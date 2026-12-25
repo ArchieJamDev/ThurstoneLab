@@ -21,7 +21,7 @@ three is reverse-keyed.
 To try it: in the box of each trait, place the statements of its
 letter without `_r` in **Positive statements** and the ones with `_r` in
 **Reverse-keyed statements**, then press **Generate blocks in order** and tick
-**Estimate the model and the scores**. The estimation takes about ten seconds.
+**Estimate the model and the scores**. The estimation takes from ten seconds to a minute, depending on the computer.
 The traits were simulated without correlation and with loadings between .45 and
 .85 in absolute value.
 

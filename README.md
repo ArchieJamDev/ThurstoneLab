@@ -7,20 +7,23 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/status-prototype%200.2.0-E6AC40" alt="Status: prototype 0.2.0">
+  <img src="https://img.shields.io/badge/version-1.0.0%20unreleased-E6AC40" alt="Version 1.0.0, unreleased">
   <img src="https://img.shields.io/badge/built%20for-jamovi%2028.21-4A86E0" alt="Built for jamovi 28.21">
   <a href="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml"><img src="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml/badge.svg" alt="CI"></a>
   <img src="https://komarev.com/ghpvc/?username=ArchieJamDev-ThurstoneLab&label=views&color=lightgrey&style=flat" alt="Views">
 </p>
 
 > **A jamovi module for forced-choice questionnaires: declare which statements
-> were ranked together, see what your design can compare, and estimate scores
-> with their error.**
+> were ranked or compared together, see what your design can compare, and
+> estimate scores with their error.**
 
 > [!IMPORTANT]
-> Version 0.2.0 is a prototype. It reads complete ranks of unlinked blocks of
-> three, it has been checked with simulated data only, and it is not in the
-> jamovi Library.
+> Version 1.0.0 is not released and is not in the jamovi Library. It gives no
+> norms and does not compare groups.
+
+The **[manual](docs/manual/ThurstoneLab-manual.md)**
+([en español](docs/manual/ThurstoneLab-manual-es.md)) explains the data formats,
+a worked example, every result, every option and every warning.
 
 ThurstoneLab is part of the same suite as
 [AssumptionsLab](https://github.com/ArchieJamDev/AssumptionsLab),
@@ -71,12 +74,12 @@ data, and a wrong block still produces numbers.
 
 ThurstoneLab starts there:
 
-- **The design is declared by clicking.** Each statement is placed once, in the
-  positive or the reverse-keyed list of its trait. The blocks are generated in
-  order or chosen from drop-downs.
+- **The design is declared by clicking or as text.** Blocks of two, three or
+  four, linked or not. In the boxes, each statement is placed once, in the
+  positive or the reverse-keyed list of its trait.
 - **Mistakes show early.** Each block is checked against the declaration and
-  against the ranks in the data. When the blocks are generated in order, a column
-  that holds the ranks 1, 2 and 3 but is in no trait keeps its place, marked
+  against the answers in the data. When the blocks are generated in order, a
+  column that looks like a forgotten statement keeps its place, marked
   *(no trait)*, so it does not shift the blocks after it. A design with ties is
   not called ready for estimation.
 - **The design is drawn.** A block map and a comparison matrix show what is
@@ -94,9 +97,9 @@ ThurstoneLab starts there:
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/design.png" width="100%" alt="Traits, blocks of three and key findings in jamovi">
+  <img src="docs/screenshots/manual-en.png" width="100%" alt="Traits, blocks and key findings in jamovi">
 </p>
-<p align="center"><em>The bundled example: traits and blocks on the left, key findings and checks on the right</em></p>
+<p align="center"><em>The bundled example: the design on the left, key findings and checks on the right</em></p>
 
 <p align="center">
   <img src="docs/screenshots/block-map.png" width="70%" alt="Block map">
@@ -116,26 +119,27 @@ ThurstoneLab starts there:
 
 | Result | Question it answers |
 |---|---|
-| **Key findings** | What is declared, and what has to be corrected? |
-| **Design** | How many comparisons are there, and are the blocks linked? |
-| **Blocks** | Is each block complete, and do its ranks in the data give a strict order? |
-| **Balance of the statements** | How often does each statement appear, and with which traits does it compete? |
-| **Block map** | Which statements were ranked together, and which ones join blocks? |
-| **Comparison matrix** | Which statements, and which traits, are never compared? |
-| **Interpretation** | What do linking and direction mean for the scores? |
-| **Model fit** | Does the model reproduce the choices, with degrees of freedom corrected for redundant comparisons? |
+| **Key findings** | What was declared, how did it fit and what needs correcting? |
+| **Design, blocks and balance** | Is each block right, and do its answers fit it? |
+| **Block map and comparison matrix** | What was compared with what? |
+| **Choices** | Is there a comparison in which almost everyone agrees? |
+| **Desirability** | Which blocks have statements of very different desirability? |
+| **Model fit** | Does the model reproduce the choices? |
+| **Comparison of models** | Does another model explain them as well? |
 | **Trait correlations** | How are the traits related, apart from the format? |
-| **Loadings** and their plot | Which statements measure their trait, and in the declared direction? |
-| **Thresholds** (optional) | How often is each statement preferred to its rivals? |
-| **Scores** and their plot | How precise are the scores of each trait? They can be saved to the data with their standard errors |
-| **Methods paragraph** | How is this analysis reported? |
-| **R code** | How are the same design and estimation written with ThurMod and lavaan? |
+| **Loadings** | Does each statement measure its trait, in its direction? |
+| **Mean utilities** | How much does each statement attract, apart from the traits? |
+| **Residuals** | Which blocks does the model reproduce worst? |
+| **Scores, precision and profile** | How sure are we of the score of each person? |
+| **Classical and Thurstonian scores** | How much does ordinary scoring change the order and the correlations? |
+| **Methods paragraph and R code** | How is this analysis reported and repeated? |
 
-The results from **Model fit** to **Methods paragraph** appear only with
-**Estimate the model and the scores**, which is off by default. ThurMod writes the
-model and lavaan estimates it, with ULSMV or WLSMV. The scores use the module's
-own code, because `get.scores()` of ThurMod 1.1.20 departs from the estimated
-model; the comparison is in [`validation/`](validation/).
+The model and the scores are estimated only with **Estimate the model and the
+scores**, which is off by default. ThurMod writes the model and lavaan estimates
+it, with ULSMV or WLSMV. The comparison of models covers latent means,
+unrestricted thresholds and Thurstone's cases II, III and V. The scores use the
+module's own code, because `get.scores()` of ThurMod 1.1.20 departs from the
+estimated model; the comparison is in [`validation/`](validation/).
 
 The interface and the report follow jamovi's language, in English or Spanish.
 Reading guides are optional and off by default.
@@ -154,45 +158,42 @@ With the bundled example, once the module is [installed](#installation):
    **Reverse-keyed statements**.
 4. Press **Generate blocks in order**.
 
-The table of blocks must show 10 blocks, each with 1,000 rows in strict order
-and **Correct** in the last column. If a statement shows *(no trait)*, place it
+The table of blocks must show 10 blocks, each with 1,000 valid rows and
+**Correct** in the last column. If a statement shows *(no trait)*, place it
 in its trait. If a block says **Ties: check these three statements**, its
 statements were not ranked together.
 
 5. Tick **Estimate the model and the scores**. In the example 1 is the first
    choice, so leave **Most preferred statement** as it is.
 
-The estimation takes from ten seconds to a minute, depending on the computer.
-Expect χ²(372) = 382, CFI = .998, RMSEA = .005 and reliabilities of .64, .66 and
+The estimation takes about 12 seconds on a Linux server, and up to three times
+as long on an ordinary computer. Expect χ²(372) = 382, CFI = .998, RMSEA = .005 and reliabilities of .64, .66 and
 .64.
 
 ---
 
 ## Preparing Your Data
 
-One row per person and one column per statement. Each column holds the rank that
-its statement received **within its block**. With two blocks of three:
+One row per person. The columns depend on how the blocks were answered. For a
+person who prefers statement 2 of a block of three, then 1, then 3:
 
-| person | A1 | B1 | C1 | A2 | B2 | C2 |
-|---|---|---|---|---|---|---|
-| 1 | 1 | 3 | 2 | 2 | 1 | 3 |
-| 2 | 2 | 1 | 3 | 1 | 3 | 2 |
+| Format | Columns per block | That person |
+|---|---|---|
+| The rank of each statement | one per statement | 2, 1, 3 |
+| The statement in each place | one per statement | 2, 1, 3 |
+| Paired comparisons (1–2, 1–3, 2–3) | one per pair | 0, 1, 1 (or 2, 1, 1) |
+| The most and the least preferred | 2 | 2, 3 |
+| Only the most preferred | 1 | 2 |
 
-Person 1 ranked A1 first, C1 second and B1 third in the first block. If the
-columns follow the order of the questionnaire, the blocks can be generated in
-one click.
+The boxes read ranks. For the other formats and for linked blocks, declare the
+design as text. The first two formats look alike and are not the same, and the
+data do not reveal the mistake: see the
+[manual](docs/manual/ThurstoneLab-manual.md#2-preparing-the-data).
 
-**Say which number is the first choice.** If 3 marks the preferred statement in
-your data, change **Most preferred statement**. The data cannot reveal a wrong
-coding: the fit is the same and every score comes out reversed. Persons without
-a strict order in every block are left out of the estimation and counted.
-
-| Format | Version 0.2.0 |
-|---|---|
-| Blocks of three, one column per statement with its rank within the block (1, 2, 3) | ✅ |
-| A statement ranked again in another block (one column per block and statement) | 🗓 Planned |
-| Paired comparisons, most/least choices | 🗓 Planned |
-| Blocks of other sizes | 🗓 Planned |
+**Say which number is the first choice.** If the highest rank marks the preferred
+statement in your data, change **Most preferred statement**. A wrong coding gives
+the same fit and reverses every score. Persons with a missing or impossible answer
+in any block are left out of the estimation and counted.
 
 ---
 
@@ -214,13 +215,13 @@ a strict order in every block are left out of the estimation and counted.
 
 What this version does not do:
 
-- **It has not been tried with real questionnaires.** The checks use data
-  simulated with the same model that is fitted. They show that the estimation
-  works, not that the model suits your questionnaire.
-- **It does not judge desirability.** The interpretation reminds you to balance
-  each block, but the module does not measure how desirable a statement is.
-- **It gives no norms or cut-off scores.** The scores are relative to your sample
-  and your design.
+- **One block size per analysis.** Blocks of different sizes cannot be mixed.
+- **It does not compare groups.** It does not test whether the model holds
+  equally in several groups.
+- **It does not measure desirability.** It uses the values that you enter.
+- **It gives no norms or cut-off scores.** The scores are relative to your sample.
+- **It has not been tried in jamovi 2.7**, and nobody outside the project has yet
+  declared a design with the manual alone.
 
 What no Thurstonian model can promise:
 
@@ -278,11 +279,12 @@ simulated parameters, unusable solutions, the Spanish report) and
 scores with ThurMod and lavaan.
 A pull request that changes the module also compiles it for Windows.
 
-In the bundled example, the 95% intervals of the scores hold the simulated value
-95.1% of the time.
+With simulated data, the 95% intervals of the scores hold the true value about 95
+times in 100, and about 94 when unknown comparisons had to be completed.
 
-The module was also tried by hand with that example in jamovi 28.21 for Windows
-and Linux; the block design, in 2.7.4 for Linux too.
+With the public answers of 2,166 persons to four versions of a HEXACO-60
+questionnaire in blocks of three (Li et al., 2025), the module gave scores in
+three. In the fourth it withheld them, because two traits could not be told apart.
 
 ---
 
@@ -309,7 +311,7 @@ source("validation/design_equivalence.R")  # compare with ThurMod
 | 1 | Declaration and preview of the block design | ✅ Prototype, 0.1.0 |
 | 2 | Estimation of the Thurstonian model and its fit | ✅ Prototype, 0.2.0 |
 | 3 | Scores with their standard errors | ✅ Prototype, 0.2.0 |
-| 4 | Other data formats and block sizes | 🗓 Planned |
+| 4 | Other data formats and block sizes, comparison of models, manual | ✅ 1.0.0, unreleased |
 
 See [NEWS.md](NEWS.md) for what changed in each version.
 
@@ -328,7 +330,7 @@ Citation metadata is in [CITATION.cff](CITATION.cff) (GitHub's **Cite this
 repository** button uses it).
 
 > Chacón Chacón, A. D. L. (2026). *ThurstoneLab: A jamovi module for
-> Thurstonian forced-choice measurement* (Version 0.2.0) [Computer software].
+> Thurstonian forced-choice measurement* (Version 1.0.0) [Computer software].
 > https://github.com/ArchieJamDev/ThurstoneLab
 
 If you report the estimation, cite ThurMod and lavaan too:
@@ -356,6 +358,11 @@ The sources cited on this page:
 > Psychological Measurement, 84*(4), 660–690.
 > https://doi.org/10.1177/00131644231205011
 
+> Li, M., Zhang, B., Li, L., Sun, T., & Brown, A. (2025). Mixed-keying or
+> desirability-matching in the construction of forced-choice measures?
+> *Organizational Research Methods, 28*(2), 296–329.
+> https://doi.org/10.1177/10944281241229784
+
 The full list is in
 [docs/Bibliography.md](docs/Bibliography.md).
 
@@ -377,10 +384,10 @@ Copyright © 2026 Arquímedes De León Chacón Chacón
 ## Resumen en español
 
 **ThurstoneLab** es un módulo de jamovi para cuestionarios de elección forzada,
-en los que la persona ordena las afirmaciones de un bloque en lugar de valorar
-cada una. La versión 0.2.0 es un prototipo: declara y revisa el diseño, estima el
-modelo TRI thurstoniano y da puntuaciones por rasgo con su error estándar. Solo
-se ha comprobado con datos simulados y no está en la biblioteca de jamovi.
+en los que la persona ordena o elige las afirmaciones de un bloque en lugar de
+valorar cada una. La versión 1.0.0 todavía no está publicada ni en la biblioteca
+de jamovi. El [manual](docs/manual/ThurstoneLab-manual-es.md) explica los datos,
+un ejemplo, los resultados, las opciones y los avisos.
 
 **Para qué sirve.** Contar cuántas veces se elige cada rasgo da puntuaciones
 ipsativas, que no comparan personas. Los modelos TRI thurstonianos (Brown y
@@ -389,30 +396,27 @@ necesitan saber qué afirmaciones formaron cada bloque, qué rasgo mide cada una
 en qué dirección. Un bloque mal declarado también produce números, así que
 ThurstoneLab empieza por ahí.
 
-**Qué hace la versión 0.2.0:**
+**Qué hace la versión 1.0.0:**
 
-- Cada afirmación se arrastra una sola vez a la caja de su rasgo, a la lista de
-  positivas o a la de inversas. Los bloques de tres se forman a mano o con
-  **Generar bloques en orden**.
-- Revisa cada bloque (afirmaciones repetidas, sin declarar o ausentes) y sus
-  rangos en los datos (orden estricto, empates y filas incompletas). Al generar
-  los bloques en orden, una columna con los rangos 1, 2 y 3 que no está en ningún
-  rasgo conserva su sitio, marcada «(sin rasgo)», y no desplaza los demás bloques.
-- Dibuja el mapa de bloques y la matriz de comparaciones.
+- Declara el diseño con cajas o como texto, con bloques de dos, tres o cuatro,
+  enlazados o no.
+- Lee rangos, afirmaciones en orden, comparaciones pareadas, elecciones de más y
+  menos y elección única.
+- Revisa cada bloque y sus respuestas, y dibuja el mapa de bloques y la matriz de
+  comparaciones.
 - Con **Estimar el modelo y las puntuaciones** (desactivada por defecto) da el
-  ajuste corregido, las correlaciones entre rasgos, las cargas y las puntuaciones
-  con su error estándar y fiabilidad, que se pueden guardar en los datos. Si la
+  ajuste, las correlaciones entre rasgos, las cargas, las utilidades medias y las
+  puntuaciones con su error estándar, que se pueden guardar en los datos. Si la
   solución no se puede usar, no da puntuaciones y dice por qué.
+- Compara el modelo con medias latentes, umbrales libres y los casos II, III y V
+  de Thurstone.
 - Interpreta los resultados con sus fuentes y da un párrafo de métodos y el
-  código R equivalente, con ThurMod y lavaan.
-- Muestra el panel y el informe en español o inglés, según el idioma de jamovi.
+  código R equivalente, en español o inglés según el idioma de jamovi.
 
-**Datos.** Una fila por persona y una columna por afirmación, con el rango (1, 2
-o 3) que recibió dentro de su bloque. Indique en **Afirmación preferida** si la
-primera elección es el 1 o el 3: los datos no revelan una codificación
-equivocada, que invierte todas las puntuaciones. Todavía no lee comparaciones pareadas,
-elecciones de más y menos, bloques de otro tamaño ni afirmaciones repetidas en
-varios bloques.
+**Datos.** Una fila por persona. Con las cajas, una columna por afirmación con el
+rango que recibió dentro de su bloque; los demás formatos se declaran con el
+diseño como texto. Indique en **Afirmación preferida** qué número es la primera
+elección: una codificación equivocada ajusta igual e invierte las puntuaciones.
 
 **Instalación.** Aún no hay una versión publicada. Con la sesión de GitHub
 iniciada, abra la última ejecución correcta de
@@ -425,12 +429,14 @@ Windows.
 rasgos y 1000 personas, descrito en [`data/README.md`](data/README.md). Coloque
 en cada rasgo las afirmaciones de su letra, las que terminan en `_r` en la lista
 de inversas, y pulse **Generar bloques en orden**: deben salir 10 bloques
-correctos. Active después **Estimar el modelo y las puntuaciones**; tarda entre
-diez segundos y un minuto, según el equipo.
+correctos. Active después **Estimar el modelo y las puntuaciones**; tarda unos
+12 segundos en un servidor Linux y hasta el triple en un ordenador corriente.
 
-**Límites.** Las puntuaciones son relativas a la muestra y al diseño, sin baremos
-ni puntos de corte. Con pocos rasgos y solo afirmaciones positivas pueden quedar
-en parte ipsativas aunque el modelo ajuste bien.
+**Límites.** Un solo tamaño de bloque por análisis, sin baremos y sin comparación
+entre grupos. No se ha probado en jamovi 2.7. Con pocos rasgos y solo
+afirmaciones positivas las puntuaciones pueden quedar en parte ipsativas aunque
+el modelo ajuste bien.
 
-**Lo siguiente.** Probarlo con datos reales y leer otros formatos y tamaños de
-bloque.
+**Comprobado.** Con datos simulados y con las respuestas públicas de 2166
+personas a cuatro versiones del HEXACO-60: dio puntuaciones en tres y las retuvo
+en la cuarta, porque no se distinguían dos rasgos.

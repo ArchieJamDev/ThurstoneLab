@@ -28,18 +28,18 @@
 #
 #   1. The R code that the report shows, run as it is, must give the loadings,
 #      correlations and corrected fit of the tables, for both estimators.
-#   2. The p value and the RMSEA interval, computed with lavaan's own degrees of
-#      freedom, must equal lavaan's.
+#   2. The RMSEA interval must equal the one of lavaan in two ordinary factor
+#      models, one that fits badly and one that fits well.
 #   3. The parameters must recover those used to simulate the example.
 #   4. FC (ThurMod's data) in five unlinked blocks, all statements positive, is a
 #      known bad case: the module must not give scores for it.
 # ES: 1: el código R que muestra el informe, ejecutado tal cual, debe dar las
 #   cargas, correlaciones y ajuste corregido de las tablas, con ambos
-#   estimadores. 2: el valor p y el intervalo del RMSEA, calculados con los
-#   grados de libertad de lavaan, deben ser los de lavaan. 3: los parámetros deben
-#   recuperar los usados para simular el ejemplo. 4: FC (datos de ThurMod) en
-#   cinco bloques sin enlazar, todo positivo, es un caso malo conocido: el módulo
-#   no debe dar puntuaciones.
+#   estimadores. 2: el intervalo del RMSEA debe ser el de lavaan en dos modelos
+#   factoriales corrientes, uno que ajusta mal y otro que ajusta bien. 3: los
+#   parámetros deben recuperar los usados para simular el ejemplo. 4: FC (datos de
+#   ThurMod) en cinco bloques sin enlazar, todo positivo, es un caso malo
+#   conocido: el módulo no debe dar puntuaciones.
 #
 # Run / Ejecutar: Rscript validation/estimation_equivalence.R
 # -----------------------------------------------------------------------------
@@ -76,22 +76,32 @@ for (estimator in c("ULSMV", "WLSMV")) {
     second <- e[match(paste0("L_", 1:30), e$label), ]
     raw <- ifelse(is.na(first$est), -second$est, first$est)
     r <- e$est[e$op == "~~" & grepl("^Trait", e$lhs) & e$lhs != e$rhs]
-    m <- as.list(fitMeasures(env$fit))
     stopifnot(
         all.equal(raw, ours$loadings$loading, tolerance = 1e-6),
         all.equal(r, ours$correlations$r, tolerance = 1e-6),
         all.equal(unname(corrected), unlist(ours$fit[c("df", "rmsea", "cfi")], use.names = FALSE)),
         length(ours$problems) == 0)
 
-    # lavaan divides by N and fit.correct() by N - 1.
-    # ES: lavaan divide entre N y fit.correct() entre N - 1.
-    for (chisq in c(m$chisq.scaled, 500)) {
-        theirs <- lavaan:::lav_fit_rmsea_ci(X2 = chisq, df = m$df.scaled, N = 1000, level = 0.90)
-        stopifnot(all.equal(helper(".tl_rmsea_interval")(chisq, m$df.scaled, 1001),
-                            unname(unlist(theirs))[1:2], tolerance = 1e-4))
-    }
     cat(estimator, ": tables equal to the code of the report. ",
         paste(names(ours$fit), signif(unlist(ours$fit), 4), sep = " = ", collapse = ", "), "\n", sep = "")
+}
+
+# The interval of the RMSEA against the one lavaan prints for a model that fits
+# badly and for one that fits well, whose lower limit is zero. lavaan divides by
+# N and fit.correct() by N - 1.
+# ES: El intervalo del RMSEA frente al que da lavaan para un modelo que ajusta mal
+# y para otro que ajusta bien, cuyo límite inferior es cero. lavaan divide entre N
+# y fit.correct() entre N - 1.
+cfa_model <- "visual =~ x1 + x2 + x3
+              textual =~ x4 + x5 + x6
+              speed =~ x7 + x8 + x9"
+poor <- cfa(cfa_model, data = HolzingerSwineford1939)
+simulated <- simulateData(parTable(poor), sample.nobs = 301, seed = 2026)
+for (cfa_fit in list(poor, cfa(cfa_model, data = simulated))) {
+    m <- fitMeasures(cfa_fit, c("chisq", "df", "rmsea.ci.lower", "rmsea.ci.upper"))
+    ci <- helper(".tl_rmsea_interval")(m[["chisq"]], m[["df"]], 301 + 1)
+    stopifnot(all.equal(ci, unname(as.numeric(m[3:4])), tolerance = 1e-4))
+    cat(sprintf("RMSEA interval equal to lavaan: %.3f to %.3f\n", ci[1], ci[2]))
 }
 
 # The seed and the order of the draws are those of data-raw/prepare_dataset.R.

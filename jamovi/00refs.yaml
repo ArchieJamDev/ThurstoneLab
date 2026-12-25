@@ -1,0 +1,59 @@
+# -----------------------------------------------------------------------------
+# ThurstoneLab
+# A jamovi module for Thurstonian forced-choice measurement and evidence-based
+# methodological decision support on block design.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of ThurstoneLab.
+#
+# ThurstoneLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# ThurstoneLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with ThurstoneLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+---
+refs:
+    brown_2011:
+        type: 'article'
+        author: 'Brown, A., & Maydeu-Olivares, A.'
+        year: 2011
+        title: 'Item response modeling of forced-choice questionnaires'
+        publisher: 'Educational and Psychological Measurement'
+        volume: '71'
+        issue: '3'
+        pages: '460-502'
+        url: https://doi.org/10.1177/0013164410375112
+
+    burkner_2019:
+        type: 'article'
+        author: 'Bürkner, P.-C., Schulte, N., & Holling, H.'
+        year: 2019
+        title: 'On the statistical and practical limitations of Thurstonian IRT models'
+        publisher: 'Educational and Psychological Measurement'
+        volume: '79'
+        issue: '5'
+        pages: '827-854'
+        url: https://doi.org/10.1177/0013164419832063
+
+    jansen_2024:
+        type: 'article'
+        author: 'Jansen, M. T., & Schulze, R.'
+        year: 2024
+        title: 'Linear factor analytic Thurstonian forced-choice models: Current status and issues'
+        publisher: 'Educational and Psychological Measurement'
+        volume: '84'
+        issue: '4'
+        pages: '660-690'
+        url: https://doi.org/10.1177/00131644231205011
+...

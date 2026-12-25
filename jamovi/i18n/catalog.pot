@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2021-07-26 12:08:06+01000\n"
+"PO-Revision-Date: 2021-07-29 16:59:59+01000\n"
+"Language: c\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+
+#: R/tfc.b.R
+msgid "%d (%d between traits)"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "%d (%d reverse-keyed)"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "%d of %d"
+msgstr ""
+
+#: R/texts.R
+msgid "%d statements of %d traits are declared, but there are no complete blocks yet. Press Generate blocks in order or add them by hand."
+msgstr ""
+
+#: R/texts.R
+msgid "%d statements of %d traits in %d blocks of three, which give %d comparisons."
+msgstr ""
+
+#: tfc/ui[1][0]/blocks.addButton
+msgid "Add New Block"
+msgstr ""
+
+#: tfc/ui[0][0]/traits.addButton
+msgid "Add New Trait"
+msgstr ""
+
+#: R/texts.R
+msgid "All the comparisons between traits join statements of the same direction. With few traits this can leave the scores close to ipsative (see Interpretation)."
+msgstr ""
+
+#: tfc/options/showBalance.title
+#: tfc/results/balance.title
+msgid "Balance of the statements"
+msgstr ""
+
+#: R/tfc.b.R
+#: tfc/results/blockTable.columns.title
+msgid "Between traits"
+msgstr ""
+
+#: tfc/results/blockTable.columns.title
+msgid "Block"
+msgstr ""
+
+#: tfc/options/showBlockMap.title
+#: tfc/results/blockMap.title
+msgid "Block map"
+msgstr ""
+
+#: tfc/options/blocks.title
+#: tfc/results/blockTable.title
+#: tfc/results/balance.columns.title
+msgid "Blocks"
+msgstr ""
+
+#: tfc/ui[1].label
+msgid "Blocks of Three"
+msgstr ""
+
+#: R/texts.R
+msgid "Blocks whose three statements measure the same trait: %s. They do not compare traits."
+msgstr ""
+
+#: R/texts.R
+msgid "Blocks with a statement that is in no trait, left out of the preview: %s. Put the statement in a trait box or change it."
+msgstr ""
+
+#: R/texts.R
+msgid "Blocks with the same statement twice, left out of the preview: %s. Change one of the two."
+msgstr ""
+
+#: R/texts.R
+msgid "Blocks with ties in the data: %s. Ranks given within a block never tie, so check that these are the blocks that were administered."
+msgstr ""
+
+#: R/texts.R
+msgid "Blocks without any complete row of data: %s."
+msgstr ""
+
+#: tfc/results/blockTable.columns.title
+msgid "Check"
+msgstr ""
+
+#: tfc/options/blockOrder/columns.title
+msgid "Column order in the data"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Compared"
+msgstr ""
+
+#: tfc/options/showPairMatrix.title
+#: tfc/results/pairMatrix.title
+msgid "Comparison matrix"
+msgstr ""
+
+#: R/tfc.b.R
+#: tfc/results/blockTable.columns.superTitle
+msgid "Comparisons"
+msgstr ""
+
+#: tfc/results/balance.columns.title
+msgid "Competes with"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Complete blocks"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Correct"
+msgstr ""
+
+#: R/texts.R
+msgid "Declare the questionnaire"
+msgstr ""
+
+#: package/analyses/tfc.description
+msgid "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of three) and previews its design before any model is estimated."
+msgstr ""
+
+#: tfc/options.description.main
+msgid "Declares a forced-choice questionnaire (which trait each statement measures, which statements are reverse-keyed and which three statements form each block) and previews the design before any model is estimated: linking between blocks, balance of the statements, a map of the blocks and a matrix of the comparisons, with plain-language interpretation."
+msgstr ""
+
+#: tfc/results/designGuide.title
+#: tfc/results/design.title
+msgid "Design"
+msgstr ""
+
+#: R/tfc.b.R
+#: tfc/results/balance.columns.title
+msgid "Direction"
+msgstr ""
+
+#: R/texts.R
+msgid "Direction. %d of the %d comparisons between traits join statements of opposite direction. They help to recover the level of each trait and not only the differences between traits (Brown & Maydeu-Olivares, 2011). Their cost is that a reverse-keyed statement next to positive ones is easier to recognize as undesirable, so check that the block stays balanced in desirability (Bürkner et al., 2019; Jansen & Schulze, 2024; see References)."
+msgstr ""
+
+#: R/texts.R
+msgid "Direction. Every comparison between traits joins statements of the same direction. These comparisons inform mainly about the differences between traits, not about their level, so with few traits the scores can stay partially ipsative and be less accurate (Brown & Maydeu-Olivares, 2011; Bürkner et al., 2019; see References). Before collecting data, consider more traits or some comparisons of opposite direction."
+msgstr ""
+
+#: R/texts.R
+msgid "Drag each statement to the box of the trait it measures. Rename the traits in place and add as many as you need."
+msgstr ""
+
+#: tfc/ui[0][0]/traits.template/blockList.ghostText
+msgid "drag statements here"
+msgstr ""
+
+#: R/texts.R
+msgid "Each column holds the rank its statement received within its block (for example 1, 2 or 3). Columns of paired comparisons and most/least choices are not read yet."
+msgstr ""
+
+#: tfc/results/design.columns.title
+msgid "Element"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Empty: choose three statements"
+msgstr ""
+
+#: tfc/options/showReport.title
+#: tfc/results/report.title
+msgid "Equivalent R code"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Extra blocks needed to link them all"
+msgstr ""
+
+#: R/texts.R
+msgid "Findings"
+msgstr ""
+
+#: package/analyses/tfc.menuSubgroup
+#: tfc/options.menuSubgroup
+msgid "Forced Choice"
+msgstr ""
+
+#: tfc/options/generateBlocks.title
+msgid "Generate blocks in order"
+msgstr ""
+
+#: tfc/results/blockTable.columns.title
+msgid "Incomplete"
+msgstr ""
+
+#: R/texts.R
+msgid "Incomplete blocks, left out of the preview: %s. Choose the missing statements."
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Incomplete: choose the missing statements"
+msgstr ""
+
+#: tfc/results/interpretation.title
+msgid "Interpretation"
+msgstr ""
+
+#: tfc/results/intro.title
+msgid "Introduction"
+msgstr ""
+
+#: R/texts.R
+#: tfc/results/keySummary.title
+msgid "Key findings"
+msgstr ""
+
+#: tfc/options/showKeySummary.title
+msgid "Key findings summary"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Linked blocks"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Linked groups of blocks"
+msgstr ""
+
+#: R/texts.R
+msgid "Linking. Because the blocks share statements, the comparisons of one block also inform the parameters of the others. If the shared statements were ranked again in each block, the data need one column per block for them; this prototype reads one column per statement, so its check of the data holds only when that column gives the order in every block."
+msgstr ""
+
+#: R/texts.R
+msgid "Linking. Each statement appears in one block. The Thurstonian IRT model can give scores that compare persons from unlinked blocks (Brown & Maydeu-Olivares, 2011; see References), so linking is not mandatory. It does add information, which matters most with few blocks and few traits."
+msgstr ""
+
+#: R/texts.R
+msgid "Next step. If the block map matches the questionnaire that was administered, the design is ready for estimation. ThurstoneLab does not estimate it yet; the R code below declares the same design for the ThurMod package."
+msgstr ""
+
+#: R/tfc.b.R
+msgid "No complete blocks yet"
+msgstr ""
+
+#: R/texts.R
+msgid "No problem was found in the declaration."
+msgstr ""
+
+#: jamovi/js/tfc.events.js:55
+msgid "no trait"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Numbers are blocks. Dark lines join a statement to several blocks."
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Numbers are blocks. No statement joins two blocks."
+msgstr ""
+
+#: tfc/options/blockOrder/turns.title
+msgid "One statement per trait in turn"
+msgstr ""
+
+#: R/texts.R
+msgid "Only one trait has statements. Comparisons between traits need at least two."
+msgstr ""
+
+#: tfc/results/blockTable.columns.title
+msgid "Opposite direction"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Opposite direction counts the comparisons between traits that join a positive and a reverse-keyed statement."
+msgstr ""
+
+#: tfc/options/blockOrder.title
+msgid "Order"
+msgstr ""
+
+#: tfc/ui[2].label
+msgid "Output"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Partially linked blocks"
+msgstr ""
+
+#: R/texts.R
+msgid "Place the reverse-keyed statements also in their own box. A statement is reverse-keyed when agreeing with it means less of the trait."
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Positive"
+msgstr ""
+
+#: R/texts.R
+msgid "Press Generate blocks in order, then review the list. Each block has three drop-downs that offer only declared statements."
+msgstr ""
+
+#: R/texts.R
+msgid "R code that declares this design for ThurMod (tested with version 1.1.20). The numbers are the positions in statements; direction is 1 for positive and -1 for reverse-keyed statements, and ThurMod does not read it."
+msgstr ""
+
+#: R/texts.R
+msgid "Read the type of design first. Linked blocks share statements, so comparisons of different blocks inform the same parameters. Unlinked blocks can also be scored with the Thurstonian IRT model; linking adds information, it is not a condition for scores that compare persons."
+msgstr ""
+
+#: tfc/options/showGuides.title
+msgid "Reading guides"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Reading the design"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Reverse"
+msgstr ""
+
+#: tfc/options/reversed.title
+msgid "Reverse-keyed statements"
+msgstr ""
+
+#: tfc/ui[0][1].label
+msgid "Reverse-Keyed Statements"
+msgstr ""
+
+#: R/texts.R
+msgid "Reverse-keyed statements that are in no trait: %s. Put them in a trait box too."
+msgstr ""
+
+#: tfc/results/blockTable.columns.superTitle
+msgid "Rows of data"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Same statement twice: change one"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Same trait in all three"
+msgstr ""
+
+#: package/datasets/Simulated forced-choice blocks of three (n=1000).name
+msgid "Simulated forced-choice blocks of three (n=1000)"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Single block"
+msgstr ""
+
+#: tfc/results/balance.columns.title
+msgid "Statement"
+msgstr ""
+
+#: tfc/ui[1][0]/blocks.columns.label
+msgid "Statement 1"
+msgstr ""
+
+#: tfc/ui[1][0]/blocks.columns.label
+msgid "Statement 2"
+msgstr ""
+
+#: tfc/ui[1][0]/blocks.columns.label
+msgid "Statement 3"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Statement in no trait: declare or change it"
+msgstr ""
+
+#: R/tfc.b.R
+#: tfc/results/blockTable.columns.title
+msgid "Statements"
+msgstr ""
+
+#: R/texts.R
+msgid "Statements in no complete block: %s."
+msgstr ""
+
+#: tfc/ui[0][0].label
+msgid "Statements of Each Trait"
+msgstr ""
+
+#: R/texts.R
+msgid "Statements placed in more than one trait: %s. Only the first trait is used; remove the statement from the others."
+msgstr ""
+
+#: tfc/results/blockTable.columns.title
+msgid "Strict order"
+msgstr ""
+
+#: R/texts.R
+msgid "The blocks are linked: every block reaches every other through shared statements."
+msgstr ""
+
+#: R/texts.R
+msgid "The blocks are partially linked: they form %d separate groups. Extra blocks of three needed to link them all: %d."
+msgstr ""
+
+#: R/texts.R
+msgid "The blocks are unlinked: no statement appears in more than one block. Extra blocks of three needed to link them all: %d."
+msgstr ""
+
+#: R/texts.R
+msgid "There is a single block."
+msgstr ""
+
+#: package/datasets/Simulated forced-choice blocks of three (n=1000).description
+msgid "Thirty statements of three traits in ten blocks of three, one of them reverse-keyed in each block, ranked by 1000 simulated persons - see data/README.md"
+msgstr ""
+
+#: R/texts.R
+msgid "This prototype previews the design. It does not estimate the Thurstonian model or scores."
+msgstr ""
+
+#: package.title
+#: package/analyses/tfc.menuGroup
+#: tfc/options.menuGroup
+msgid "Thurstone Lab"
+msgstr ""
+
+#: package.description
+msgid "ThurstoneLab is a jamovi module for forced-choice questionnaires. This prototype declares the design (traits, direction of the statements and blocks of three) and previews it before estimation: linking between blocks, balance of the statements, block map and comparison matrix. Thurstonian IRT estimation and scores are not included yet."
+msgstr ""
+
+#: package/analyses/tfc.title
+#: package/analyses/tfc.menuTitle
+#: tfc/options.title
+#: tfc/options.menuTitle
+#: tfc/ui.title
+#: tfc/results.title
+msgid "Thurstonian Forced-Choice"
+msgstr ""
+
+#: R/tfc.b.R
+#: tfc/results/balance.columns.title
+msgid "Trait"
+msgstr ""
+
+#: jamovi/js/tfc.events.js:111
+#: jamovi/js/tfc.events.js:28
+msgid "Trait {0}"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Trait %d"
+msgstr ""
+
+#: tfc/options/traits.default[0].label
+msgid "Trait 1"
+msgstr ""
+
+#: tfc/options/traits.default[1].label
+msgid "Trait 2"
+msgstr ""
+
+#: tfc/options/traits.default[2].label
+msgid "Trait 3"
+msgstr ""
+
+#: R/tfc.b.R
+#: tfc/options/traits.title
+#: tfc/results/blockTable.columns.title
+msgid "Traits"
+msgstr ""
+
+#: R/texts.R
+msgid "Traits that are never compared with each other: %s."
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Type of design"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Unlinked blocks"
+msgstr ""
+
+#: tfc/results/design.columns.title
+msgid "Value"
+msgstr ""
+
+#: R/texts.R
+msgid "Warnings"
+msgstr ""
+
+#: tfc/results/blockTable.columns.title
+msgid "With ties"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Within one trait"
+msgstr ""

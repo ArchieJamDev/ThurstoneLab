@@ -1,0 +1,157 @@
+# -----------------------------------------------------------------------------
+# ThurstoneLab
+# A jamovi module for Thurstonian forced-choice measurement and evidence-based
+# methodological decision support on block design.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of ThurstoneLab.
+#
+# ThurstoneLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# ThurstoneLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with ThurstoneLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+---
+name: tfc
+title: Thurstonian Forced-Choice
+menuGroup: Thurstone Lab
+menuSubgroup: Forced Choice
+menuTitle: Thurstonian Forced-Choice
+version: '0.1.0'
+jas: '1.2'
+
+description:
+    main: >
+      Declares a forced-choice questionnaire (which trait each statement
+      measures, which statements are reverse-keyed and which three statements
+      form each block) and previews the design before any model is estimated:
+      linking between blocks, balance of the statements, a map of the blocks
+      and a matrix of the comparisons, with plain-language interpretation.
+
+options:
+  - name: data
+    type: Data
+
+  # One box per trait. The variables are the statements, and each column holds
+  # the rank its statement received within its block.
+  # ES: Una caja por rasgo. Las variables son las afirmaciones, y cada columna
+  # contiene el rango que recibió su afirmación dentro de su bloque.
+  - name: traits
+    title: Traits
+    type: Array
+    default:
+      - label: Trait 1
+        vars: []
+      - label: Trait 2
+        vars: []
+      - label: Trait 3
+        vars: []
+    template:
+      type: Group
+      elements:
+        - name: label
+          type: String
+        - name: vars
+          type: Variables
+          suggested:
+            - ordinal
+            - nominal
+            - continuous
+          permitted:
+            - numeric
+
+  # Direction of the statements. Every statement is positively keyed unless it
+  # is placed here; the direction changes what a comparison tells about the
+  # traits, so it is declared, never guessed from the data.
+  # ES: Dirección de las afirmaciones. Toda afirmación es positiva salvo que se
+  # ponga aquí; la dirección cambia lo que una comparación dice sobre los
+  # rasgos, así que se declara, nunca se adivina a partir de los datos.
+  - name: reversed
+    title: Reverse-keyed statements
+    type: Variables
+    suggested:
+      - ordinal
+      - nominal
+      - continuous
+    permitted:
+      - numeric
+
+  # How the button orders the statements before cutting them into threes.
+  # ES: Cómo ordena el botón las afirmaciones antes de cortarlas de tres en
+  # tres.
+  - name: blockOrder
+    title: Order
+    type: List
+    options:
+      - title: Column order in the data
+        name: columns
+      - title: One statement per trait in turn
+        name: turns
+    default: columns
+
+  # Button. The panel script (jamovi/js/tfc.events.js) fills Blocks and turns
+  # this option off again; the analysis never reads it.
+  # ES: Botón. El script del panel (jamovi/js/tfc.events.js) llena Blocks y
+  # vuelve a apagar esta opción; el análisis nunca la lee.
+  - name: generateBlocks
+    title: Generate blocks in order
+    type: Action
+    default: false
+
+  # The blocks, one per row, with three statements each.
+  # ES: Los bloques, uno por fila, con tres afirmaciones cada uno.
+  - name: blocks
+    title: Blocks
+    type: Array
+    default: []
+    template:
+      type: Group
+      elements:
+        - name: s1
+          type: Variable
+        - name: s2
+          type: Variable
+        - name: s3
+          type: Variable
+
+  - name: showKeySummary
+    title: Key findings summary
+    type: Bool
+    default: true
+
+  - name: showGuides
+    title: Reading guides
+    type: Bool
+    default: false
+
+  - name: showBalance
+    title: Balance of the statements
+    type: Bool
+    default: true
+
+  - name: showBlockMap
+    title: Block map
+    type: Bool
+    default: true
+
+  - name: showPairMatrix
+    title: Comparison matrix
+    type: Bool
+    default: true
+
+  - name: showReport
+    title: Equivalent R code
+    type: Bool
+    default: true
+...

@@ -1,0 +1,165 @@
+# -----------------------------------------------------------------------------
+# ThurstoneLab
+# A jamovi module for Thurstonian forced-choice measurement and evidence-based
+# methodological decision support on block design.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of ThurstoneLab.
+#
+# ThurstoneLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# ThurstoneLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with ThurstoneLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+name: tfc
+title: Thurstonian Forced-Choice
+jrs: '1.1'
+
+items:
+  - name: intro
+    title: Introduction
+    type: Html
+
+  - name: keySummary
+    title: Key findings
+    type: Html
+    visible: false
+
+  - name: designGuide
+    title: Design
+    type: Html
+    visible: false
+
+  - name: design
+    title: Design
+    type: Table
+    visible: false
+    rows: 0
+    refs:
+      - brown_2011
+      - burkner_2019
+      - jansen_2024
+    clearWith:
+      - traits
+      - reversed
+      - blocks
+    columns:
+      - name: element
+        title: Element
+        type: text
+      - name: value
+        title: Value
+        type: text
+
+  - name: blockTable
+    title: Blocks
+    type: Table
+    visible: false
+    rows: 0
+    clearWith:
+      - traits
+      - reversed
+      - blocks
+    columns:
+      - name: block
+        title: Block
+        type: integer
+      - name: statements
+        title: Statements
+        type: text
+      - name: traits
+        title: Traits
+        type: text
+      - name: between
+        title: Between traits
+        type: integer
+        superTitle: Comparisons
+      - name: opposite
+        title: Opposite direction
+        type: integer
+        superTitle: Comparisons
+      - name: ordered
+        title: Strict order
+        type: integer
+        superTitle: Rows of data
+      - name: tied
+        title: With ties
+        type: integer
+        superTitle: Rows of data
+      - name: incomplete
+        title: Incomplete
+        type: integer
+        superTitle: Rows of data
+      - name: status
+        title: Check
+        type: text
+
+  - name: balance
+    title: Balance of the statements
+    type: Table
+    visible: false
+    rows: 0
+    clearWith:
+      - traits
+      - reversed
+      - blocks
+    columns:
+      - name: statement
+        title: Statement
+        type: text
+      - name: trait
+        title: Trait
+        type: text
+      - name: direction
+        title: Direction
+        type: text
+      - name: times
+        title: Blocks
+        type: integer
+      - name: rivals
+        title: Competes with
+        type: text
+
+  - name: blockMap
+    title: Block map
+    type: Image
+    visible: false
+    width: 640
+    height: 480
+    renderFun: .plotBlockMap
+    clearWith:
+      - traits
+      - reversed
+      - blocks
+
+  - name: pairMatrix
+    title: Comparison matrix
+    type: Image
+    visible: false
+    width: 600
+    height: 560
+    renderFun: .plotPairMatrix
+    clearWith:
+      - traits
+      - blocks
+
+  - name: interpretation
+    title: Interpretation
+    type: Html
+    visible: false
+
+  - name: report
+    title: Equivalent R code
+    type: Html
+    visible: false

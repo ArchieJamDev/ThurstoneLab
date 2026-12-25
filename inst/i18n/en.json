@@ -1,0 +1,364 @@
+{
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "plural_forms": "nplurals=2; plural=(n != 1)",
+                "lang": "en"
+            },
+            "%d (%d between traits)": [
+                ""
+            ],
+            "%d (%d reverse-keyed)": [
+                ""
+            ],
+            "%d of %d": [
+                ""
+            ],
+            "%d statements of %d traits are declared, but there are no complete blocks yet. Press Generate blocks in order or add them by hand.": [
+                ""
+            ],
+            "%d statements of %d traits in %d blocks of three, which give %d comparisons.": [
+                ""
+            ],
+            "Add New Block": [
+                ""
+            ],
+            "Add New Trait": [
+                ""
+            ],
+            "All the comparisons between traits join statements of the same direction. With few traits this can leave the scores close to ipsative (see Interpretation).": [
+                ""
+            ],
+            "Balance of the statements": [
+                ""
+            ],
+            "Between traits": [
+                ""
+            ],
+            "Block": [
+                ""
+            ],
+            "Block map": [
+                ""
+            ],
+            "Blocks": [
+                ""
+            ],
+            "Blocks of Three": [
+                ""
+            ],
+            "Blocks whose three statements measure the same trait: %s. They do not compare traits.": [
+                ""
+            ],
+            "Blocks with a statement that is in no trait, left out of the preview: %s. Put the statement in a trait box or change it.": [
+                ""
+            ],
+            "Blocks with the same statement twice, left out of the preview: %s. Change one of the two.": [
+                ""
+            ],
+            "Blocks with ties in the data: %s. Ranks given within a block never tie, so check that these are the blocks that were administered.": [
+                ""
+            ],
+            "Blocks without any complete row of data: %s.": [
+                ""
+            ],
+            "Check": [
+                ""
+            ],
+            "Column order in the data": [
+                ""
+            ],
+            "Compared": [
+                ""
+            ],
+            "Comparison matrix": [
+                ""
+            ],
+            "Comparisons": [
+                ""
+            ],
+            "Competes with": [
+                ""
+            ],
+            "Complete blocks": [
+                ""
+            ],
+            "Correct": [
+                ""
+            ],
+            "Declare the questionnaire": [
+                ""
+            ],
+            "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of three) and previews its design before any model is estimated.": [
+                ""
+            ],
+            "Declares a forced-choice questionnaire (which trait each statement measures, which statements are reverse-keyed and which three statements form each block) and previews the design before any model is estimated: linking between blocks, balance of the statements, a map of the blocks and a matrix of the comparisons, with plain-language interpretation.": [
+                ""
+            ],
+            "Design": [
+                ""
+            ],
+            "Direction": [
+                ""
+            ],
+            "Direction. %d of the %d comparisons between traits join statements of opposite direction. They help to recover the level of each trait and not only the differences between traits (Brown & Maydeu-Olivares, 2011). Their cost is that a reverse-keyed statement next to positive ones is easier to recognize as undesirable, so check that the block stays balanced in desirability (Bürkner et al., 2019; Jansen & Schulze, 2024; see References).": [
+                ""
+            ],
+            "Direction. Every comparison between traits joins statements of the same direction. These comparisons inform mainly about the differences between traits, not about their level, so with few traits the scores can stay partially ipsative and be less accurate (Brown & Maydeu-Olivares, 2011; Bürkner et al., 2019; see References). Before collecting data, consider more traits or some comparisons of opposite direction.": [
+                ""
+            ],
+            "Drag each statement to the box of the trait it measures. Rename the traits in place and add as many as you need.": [
+                ""
+            ],
+            "drag statements here": [
+                ""
+            ],
+            "Each column holds the rank its statement received within its block (for example 1, 2 or 3). Columns of paired comparisons and most/least choices are not read yet.": [
+                ""
+            ],
+            "Element": [
+                ""
+            ],
+            "Empty: choose three statements": [
+                ""
+            ],
+            "Equivalent R code": [
+                ""
+            ],
+            "Extra blocks needed to link them all": [
+                ""
+            ],
+            "Findings": [
+                ""
+            ],
+            "Forced Choice": [
+                ""
+            ],
+            "Generate blocks in order": [
+                ""
+            ],
+            "Incomplete": [
+                ""
+            ],
+            "Incomplete blocks, left out of the preview: %s. Choose the missing statements.": [
+                ""
+            ],
+            "Incomplete: choose the missing statements": [
+                ""
+            ],
+            "Interpretation": [
+                ""
+            ],
+            "Introduction": [
+                ""
+            ],
+            "Key findings": [
+                ""
+            ],
+            "Key findings summary": [
+                ""
+            ],
+            "Linked blocks": [
+                ""
+            ],
+            "Linked groups of blocks": [
+                ""
+            ],
+            "Linking. Because the blocks share statements, the comparisons of one block also inform the parameters of the others. If the shared statements were ranked again in each block, the data need one column per block for them; this prototype reads one column per statement, so its check of the data holds only when that column gives the order in every block.": [
+                ""
+            ],
+            "Linking. Each statement appears in one block. The Thurstonian IRT model can give scores that compare persons from unlinked blocks (Brown & Maydeu-Olivares, 2011; see References), so linking is not mandatory. It does add information, which matters most with few blocks and few traits.": [
+                ""
+            ],
+            "Next step. If the block map matches the questionnaire that was administered, the design is ready for estimation. ThurstoneLab does not estimate it yet; the R code below declares the same design for the ThurMod package.": [
+                ""
+            ],
+            "No complete blocks yet": [
+                ""
+            ],
+            "No problem was found in the declaration.": [
+                ""
+            ],
+            "no trait": [
+                ""
+            ],
+            "Numbers are blocks. Dark lines join a statement to several blocks.": [
+                ""
+            ],
+            "Numbers are blocks. No statement joins two blocks.": [
+                ""
+            ],
+            "One statement per trait in turn": [
+                ""
+            ],
+            "Only one trait has statements. Comparisons between traits need at least two.": [
+                ""
+            ],
+            "Opposite direction": [
+                ""
+            ],
+            "Opposite direction counts the comparisons between traits that join a positive and a reverse-keyed statement.": [
+                ""
+            ],
+            "Order": [
+                ""
+            ],
+            "Output": [
+                ""
+            ],
+            "Partially linked blocks": [
+                ""
+            ],
+            "Place the reverse-keyed statements also in their own box. A statement is reverse-keyed when agreeing with it means less of the trait.": [
+                ""
+            ],
+            "Positive": [
+                ""
+            ],
+            "Press Generate blocks in order, then review the list. Each block has three drop-downs that offer only declared statements.": [
+                ""
+            ],
+            "R code that declares this design for ThurMod (tested with version 1.1.20). The numbers are the positions in statements; direction is 1 for positive and -1 for reverse-keyed statements, and ThurMod does not read it.": [
+                ""
+            ],
+            "Read the type of design first. Linked blocks share statements, so comparisons of different blocks inform the same parameters. Unlinked blocks can also be scored with the Thurstonian IRT model; linking adds information, it is not a condition for scores that compare persons.": [
+                ""
+            ],
+            "Reading guides": [
+                ""
+            ],
+            "Reading the design": [
+                ""
+            ],
+            "Reverse": [
+                ""
+            ],
+            "Reverse-keyed statements": [
+                ""
+            ],
+            "Reverse-Keyed Statements": [
+                ""
+            ],
+            "Reverse-keyed statements that are in no trait: %s. Put them in a trait box too.": [
+                ""
+            ],
+            "Rows of data": [
+                ""
+            ],
+            "Same statement twice: change one": [
+                ""
+            ],
+            "Same trait in all three": [
+                ""
+            ],
+            "Simulated forced-choice blocks of three (n=1000)": [
+                ""
+            ],
+            "Single block": [
+                ""
+            ],
+            "Statement": [
+                ""
+            ],
+            "Statement 1": [
+                ""
+            ],
+            "Statement 2": [
+                ""
+            ],
+            "Statement 3": [
+                ""
+            ],
+            "Statement in no trait: declare or change it": [
+                ""
+            ],
+            "Statements": [
+                ""
+            ],
+            "Statements in no complete block: %s.": [
+                ""
+            ],
+            "Statements of Each Trait": [
+                ""
+            ],
+            "Statements placed in more than one trait: %s. Only the first trait is used; remove the statement from the others.": [
+                ""
+            ],
+            "Strict order": [
+                ""
+            ],
+            "The blocks are linked: every block reaches every other through shared statements.": [
+                ""
+            ],
+            "The blocks are partially linked: they form %d separate groups. Extra blocks of three needed to link them all: %d.": [
+                ""
+            ],
+            "The blocks are unlinked: no statement appears in more than one block. Extra blocks of three needed to link them all: %d.": [
+                ""
+            ],
+            "There is a single block.": [
+                ""
+            ],
+            "Thirty statements of three traits in ten blocks of three, one of them reverse-keyed in each block, ranked by 1000 simulated persons - see data/README.md": [
+                ""
+            ],
+            "This prototype previews the design. It does not estimate the Thurstonian model or scores.": [
+                ""
+            ],
+            "Thurstone Lab": [
+                ""
+            ],
+            "ThurstoneLab is a jamovi module for forced-choice questionnaires. This prototype declares the design (traits, direction of the statements and blocks of three) and previews it before estimation: linking between blocks, balance of the statements, block map and comparison matrix. Thurstonian IRT estimation and scores are not included yet.": [
+                ""
+            ],
+            "Thurstonian Forced-Choice": [
+                ""
+            ],
+            "Trait": [
+                ""
+            ],
+            "Trait {0}": [
+                ""
+            ],
+            "Trait %d": [
+                ""
+            ],
+            "Trait 1": [
+                ""
+            ],
+            "Trait 2": [
+                ""
+            ],
+            "Trait 3": [
+                ""
+            ],
+            "Traits": [
+                ""
+            ],
+            "Traits that are never compared with each other: %s.": [
+                ""
+            ],
+            "Type of design": [
+                ""
+            ],
+            "Unlinked blocks": [
+                ""
+            ],
+            "Value": [
+                ""
+            ],
+            "Warnings": [
+                ""
+            ],
+            "With ties": [
+                ""
+            ],
+            "Within one trait": [
+                ""
+            ]
+        }
+    },
+    "code": "en"
+}

@@ -1,0 +1,138 @@
+# -----------------------------------------------------------------------------
+# ThurstoneLab
+# A jamovi module for Thurstonian forced-choice measurement and evidence-based
+# methodological decision support on block design.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of ThurstoneLab.
+#
+# ThurstoneLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# ThurstoneLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with ThurstoneLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+title: Thurstonian Forced-Choice
+name: tfc
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: VariableSupplier
+    persistentItems: true
+    stretchFactor: 1
+    children:
+      - type: TargetLayoutBox
+        label: Statements of Each Trait
+        children:
+          - type: ListBox
+            name: traits
+            height: largest
+            addButton: Add New Trait
+            events:
+              listItemAdded: './tfc.events::onTraitsChanged'
+              listItemRemoved: './tfc.events::onTraitsChanged'
+              change: './tfc.events::onTraitsChanged'
+            templateName: linreg-block-template
+            template:
+              type: LayoutBox
+              margin: normal
+              children:
+                - type: TextBox
+                  valueKey:
+                    - label
+                  borderless: true
+                  name: blockName
+                  stretchFactor: 1
+                  margin: normal
+                - type: VariablesListBox
+                  valueFilter: unique
+                  valueKey:
+                    - vars
+                  name: blockList
+                  isTarget: true
+                  height: auto
+                  ghostText: drag statements here
+      - type: TargetLayoutBox
+        label: Reverse-Keyed Statements
+        children:
+          - type: VariablesListBox
+            name: reversed
+            isTarget: true
+            height: small
+  - type: CollapseBox
+    label: Blocks of Three
+    collapsed: false
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: ComboBox
+            name: blockOrder
+          - type: ActionButton
+            name: generateBlocks
+            events:
+              change: './tfc.events::onGenerateBlocks'
+          - type: ListBox
+            name: blocks
+            showColumnHeaders: true
+            fullRowSelect: true
+            stretchFactor: 1
+            height: largest
+            addButton: Add New Block
+            events:
+              listItemAdded: './tfc.events::onBlocksChanged'
+              change: './tfc.events::onBlocksChanged'
+            columns:
+              - name: s1
+                label: Statement 1
+                selectable: false
+                stretchFactor: 1
+                template:
+                  type: ComboBox
+                  options: []
+              - name: s2
+                label: Statement 2
+                selectable: false
+                stretchFactor: 1
+                template:
+                  type: ComboBox
+                  options: []
+              - name: s3
+                label: Statement 3
+                selectable: false
+                stretchFactor: 1
+                template:
+                  type: ComboBox
+                  options: []
+  - type: CollapseBox
+    label: Output
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: CheckBox
+            name: showKeySummary
+          - type: CheckBox
+            name: showGuides
+          - type: CheckBox
+            name: showBalance
+          - type: CheckBox
+            name: showBlockMap
+          - type: CheckBox
+            name: showPairMatrix
+          - type: CheckBox
+            name: showReport

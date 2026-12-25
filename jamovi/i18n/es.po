@@ -21,6 +21,10 @@ msgid "%d of %d"
 msgstr "%d de %d"
 
 #: R/texts.R
+msgid "%d statements of %d traits are declared, but none of the %d blocks can be used yet. The warnings say what to correct."
+msgstr "Hay %d afirmaciones de %d rasgos declaradas, pero todavía no se puede usar ninguno de los %d bloques. Las advertencias dicen qué corregir."
+
+#: R/texts.R
 msgid "%d statements of %d traits are declared, but there are no complete blocks yet. Press Generate blocks in order or add them by hand."
 msgstr "Hay %d afirmaciones de %d rasgos declaradas, pero todavía ningún bloque completo. Pulse Generar bloques en orden o agréguelos a mano."
 
@@ -82,8 +86,8 @@ msgid "Blocks with the same statement twice, left out of the preview: %s. Change
 msgstr "Bloques con la misma afirmación dos veces, fuera de la vista previa: %s. Cambie una de las dos."
 
 #: R/texts.R
-msgid "Blocks with ties in the data: %s. Ranks given within a block never tie, so check that these are the blocks that were administered."
-msgstr "Bloques con empates en los datos: %s. Los rangos dados dentro de un bloque nunca empatan, así que compruebe que estos son los bloques que se aplicaron."
+msgid "Blocks with ties in the data: %s. Ranks given within a block never tie, so check that these are the blocks that were administered. If you generated them in order, look for a statement missing from the trait boxes: it shifts all the blocks after it."
+msgstr "Bloques con empates en los datos: %s. Los rangos dados dentro de un bloque nunca empatan, así que compruebe que estos son los bloques que se aplicaron. Si los generó en orden, busque una afirmación que falte en las cajas de los rasgos: desplaza todos los bloques siguientes."
 
 #: R/texts.R
 msgid "Blocks without any complete row of data: %s."
@@ -154,16 +158,24 @@ msgid "Direction. Every comparison between traits joins statements of the same d
 msgstr "Dirección. Todas las comparaciones entre rasgos unen afirmaciones de la misma dirección. Estas comparaciones informan sobre todo de las diferencias entre rasgos, no de su nivel, así que con pocos rasgos las puntuaciones pueden seguir siendo parcialmente ipsativas y menos precisas (Brown & Maydeu-Olivares, 2011; Bürkner et al., 2019; vea Referencias). Antes de recoger datos, considere más rasgos o algunas comparaciones de dirección opuesta."
 
 #: R/texts.R
-msgid "Drag each statement to the box of the trait it measures. Rename the traits in place and add as many as you need."
-msgstr "Arrastre cada afirmación a la caja del rasgo que mide. Cambie ahí mismo el nombre de los rasgos y agregue los que necesite."
+msgid "Drag each statement once, to the box of the trait it measures. Rename the traits in place and add as many as you need."
+msgstr "Arrastre cada afirmación una sola vez, a la caja del rasgo que mide. Cambie ahí mismo el nombre de los rasgos y agregue los que necesite."
 
-#: tfc/ui[0][0]/traits.template/blockList.ghostText
-msgid "drag statements here"
-msgstr "arrastre afirmaciones aquí"
+#: tfc/ui[0][0]/traits.template/positiveList.ghostText
+msgid "drag positive statements here"
+msgstr "arrastre aquí las positivas"
+
+#: tfc/ui[0][0]/traits.template/reversedList.ghostText
+msgid "drag reverse-keyed statements here"
+msgstr "arrastre aquí las inversas"
 
 #: R/texts.R
 msgid "Each column holds the rank its statement received within its block (for example 1, 2 or 3). Columns of paired comparisons and most/least choices are not read yet."
 msgstr "Cada columna contiene el rango que recibió su afirmación dentro de su bloque (por ejemplo, 1, 2 o 3). Todavía no se leen columnas de comparaciones pareadas ni de más/menos."
+
+#: R/texts.R
+msgid "Each trait box has two lists: positive and reverse-keyed statements. A statement is reverse-keyed when agreeing with it means less of the trait."
+msgstr "Cada caja de rasgo tiene dos listas: afirmaciones positivas y afirmaciones inversas. Una afirmación es inversa cuando estar de acuerdo con ella significa menos del rasgo."
 
 #: tfc/results/design.columns.title
 msgid "Element"
@@ -244,9 +256,17 @@ msgstr "Enlace. Cada afirmación aparece en un solo bloque. El modelo IRT thurst
 msgid "Next step. If the block map matches the questionnaire that was administered, the design is ready for estimation. ThurstoneLab does not estimate it yet; the R code below declares the same design for the ThurMod package."
 msgstr "Siguiente paso. Si el mapa de bloques coincide con el cuestionario que se aplicó, el diseño está listo para estimar. ThurstoneLab todavía no lo estima; el código R de abajo declara el mismo diseño para el paquete ThurMod."
 
+#: R/texts.R
+msgid "Next step. This design is not ready for estimation. First correct blocks %s: the table of blocks says what is wrong with each one. The R code below declares only the complete blocks, including those with ties."
+msgstr "Siguiente paso. Este diseño todavía no está listo para estimar. Corrija primero los bloques %s: la tabla de bloques dice qué falla en cada uno. El código R de abajo declara solo los bloques completos, incluidos los que tienen empates."
+
 #: R/tfc.b.R
 msgid "No complete blocks yet"
 msgstr "Todavía sin bloques completos"
+
+#: R/tfc.b.R
+msgid "No complete row of data"
+msgstr "Ninguna fila de datos completa"
 
 #: R/texts.R
 msgid "No problem was found in the declaration."
@@ -292,13 +312,13 @@ msgstr "Salida"
 msgid "Partially linked blocks"
 msgstr "Bloques parcialmente enlazados"
 
-#: R/texts.R
-msgid "Place the reverse-keyed statements also in their own box. A statement is reverse-keyed when agreeing with it means less of the trait."
-msgstr "Ponga las afirmaciones inversas también en su propia caja. Una afirmación es inversa cuando estar de acuerdo con ella significa menos del rasgo."
-
 #: R/tfc.b.R
 msgid "Positive"
 msgstr "Positiva"
+
+#: tfc/ui[0][0]/traits.template[1].label
+msgid "Positive statements"
+msgstr "Afirmaciones positivas"
 
 #: R/texts.R
 msgid "Press Generate blocks in order, then review the list. Each block has three drop-downs that offer only declared statements."
@@ -324,17 +344,9 @@ msgstr "Cómo leer el diseño"
 msgid "Reverse"
 msgstr "Inversa"
 
-#: tfc/options/reversed.title
+#: tfc/ui[0][0]/traits.template[3].label
 msgid "Reverse-keyed statements"
 msgstr "Afirmaciones inversas"
-
-#: tfc/ui[0][1].label
-msgid "Reverse-Keyed Statements"
-msgstr "Afirmaciones inversas"
-
-#: R/texts.R
-msgid "Reverse-keyed statements that are in no trait: %s. Put them in a trait box too."
-msgstr "Afirmaciones inversas que no están en ningún rasgo: %s. Póngalas también en la caja de un rasgo."
 
 #: tfc/results/blockTable.columns.superTitle
 msgid "Rows of data"
@@ -390,8 +402,8 @@ msgid "Statements of Each Trait"
 msgstr "Afirmaciones de cada rasgo"
 
 #: R/texts.R
-msgid "Statements placed in more than one trait: %s. Only the first trait is used; remove the statement from the others."
-msgstr "Afirmaciones puestas en más de un rasgo: %s. Solo se usa el primero; quite la afirmación de los demás."
+msgid "Statements placed in more than one list: %s. Only the first one is used; remove the statement from the others."
+msgstr "Afirmaciones puestas en más de una lista: %s. Solo se usa la primera; quite la afirmación de las demás."
 
 #: tfc/results/blockTable.columns.title
 msgid "Strict order"
@@ -441,11 +453,15 @@ msgid "Thurstonian Forced-Choice"
 msgstr "Elección forzada thurstoniana"
 
 #: R/tfc.b.R
+msgid "Ties: check these three statements"
+msgstr "Empates: revise estas tres afirmaciones"
+
+#: R/tfc.b.R
 #: tfc/results/balance.columns.title
 msgid "Trait"
 msgstr "Rasgo"
 
-#: jamovi/js/tfc.events.js:111
+#: jamovi/js/tfc.events.js:161
 #: jamovi/js/tfc.events.js:28
 msgid "Trait {0}"
 msgstr "Rasgo {0}"

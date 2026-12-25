@@ -18,9 +18,9 @@ Blocks follow the order of the columns: `s01_A_r`, `s02_B` and `s03_C` are
 block 1, and so on. Each block has one statement of each trait and one of the
 three is reverse-keyed.
 
-To try it: place the ten statements of each letter in one trait box and the ten
-`_r` statements also in **Reverse-Keyed Statements**, then press **Generate
-blocks in order**.
+To try it: in the box of each trait, place the statements of its
+letter without `_r` in **Positive statements** and the ones with `_r` in
+**Reverse-keyed statements**, then press **Generate blocks in order**.
 
 The data show how the module works. They are not evidence of its validity.
 Original to ThurstoneLab and distributed under its licence (GPL-3).

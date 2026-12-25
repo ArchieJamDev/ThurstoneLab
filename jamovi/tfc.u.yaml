@@ -55,21 +55,26 @@ children:
                   name: blockName
                   stretchFactor: 1
                   margin: normal
+                - type: Label
+                  label: Positive statements
                 - type: VariablesListBox
                   valueFilter: unique
                   valueKey:
                     - vars
-                  name: blockList
+                  name: positiveList
                   isTarget: true
                   height: auto
-                  ghostText: drag statements here
-      - type: TargetLayoutBox
-        label: Reverse-Keyed Statements
-        children:
-          - type: VariablesListBox
-            name: reversed
-            isTarget: true
-            height: small
+                  ghostText: drag positive statements here
+                - type: Label
+                  label: Reverse-keyed statements
+                - type: VariablesListBox
+                  valueFilter: unique
+                  valueKey:
+                    - reversed
+                  name: reversedList
+                  isTarget: true
+                  height: auto
+                  ghostText: drag reverse-keyed statements here
   - type: CollapseBox
     label: Blocks of Three
     collapsed: false

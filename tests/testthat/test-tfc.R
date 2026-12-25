@@ -34,7 +34,7 @@ test_that("without statements only the introduction is shown", {
     # set that has some. jamovi itself passes no data in this case.
     # ES: Datos vacíos: jmvcore::select() no puede tomar cero columnas de unos
     # datos que tienen alguna. jamovi mismo no pasa datos en este caso.
-    res <- ThurstoneLab::tfc(data = data.frame(), reversed = NULL)
+    res <- ThurstoneLab::tfc(data = data.frame())
     expect_match(res$intro$content, "block", ignore.case = TRUE)
     expect_true(res$intro$visible)
     for (item in c("keySummary", "design", "blockTable", "balance", "blockMap", "pairMatrix",
@@ -82,6 +82,33 @@ test_that("ties and missing ranks are counted and reported", {
     expect_identical(as.character(b$incomplete)[1], "2")
     expect_identical(as.character(b$ordered)[1], "14")
     expect_match(runTfc(data = data)$keySummary$content, "ties", ignore.case = TRUE)
+})
+
+test_that("a statement in a block but in no trait is named", {
+    traits <- threeTraits()
+    traits[[1]] <- trait("Trait A", "a2", "a3")
+    res <- runTfc(traits = traits, reversed = character(0))
+    expect_match(res$keySummary$content, "1 (a1)", fixed = TRUE)
+    expect_match(as.character(res$blockTable$asDF$status[1]), "no trait")
+    expect_identical(as.character(res$blockTable$asDF$status[2:3]), rep("Correct", 2))
+})
+
+test_that("a design with problems is neither correct nor ready", {
+    # A statement left out of the traits shifts the generated blocks, as in the
+    # first trial of the prototype.
+    # ES: Una afirmación fuera de los rasgos desplaza los bloques generados,
+    # como en la primera prueba del prototipo.
+    res <- runTfc(blocks = list(block("b1", "c1", "a2"), block("b2", "c2", "a3"), block("b3", "c3")))
+    status <- as.character(res$blockTable$asDF$status)
+    expect_match(status[1], "Ties")
+    expect_false(any(status == "Correct"))
+    expect_match(res$interpretation$content, "not ready for estimation")
+    expect_match(res$interpretation$content, "blocks 1, 2, 3", fixed = TRUE)
+
+    ready <- runTfc()
+    expect_true(all(as.character(ready$blockTable$asDF$status) == "Correct"))
+    expect_match(ready$interpretation$content, "ready for estimation")
+    expect_no_match(ready$interpretation$content, "not ready")
 })
 
 test_that("data without rows or with empty columns do not stop the analysis", {

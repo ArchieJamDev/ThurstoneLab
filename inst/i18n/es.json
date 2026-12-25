@@ -16,6 +16,9 @@
             "%d of %d": [
                 "%d de %d"
             ],
+            "%d statements of %d traits are declared, but none of the %d blocks can be used yet. The warnings say what to correct.": [
+                "Hay %d afirmaciones de %d rasgos declaradas, pero todavía no se puede usar ninguno de los %d bloques. Las advertencias dicen qué corregir."
+            ],
             "%d statements of %d traits are declared, but there are no complete blocks yet. Press Generate blocks in order or add them by hand.": [
                 "Hay %d afirmaciones de %d rasgos declaradas, pero todavía ningún bloque completo. Pulse Generar bloques en orden o agréguelos a mano."
             ],
@@ -58,8 +61,8 @@
             "Blocks with the same statement twice, left out of the preview: %s. Change one of the two.": [
                 "Bloques con la misma afirmación dos veces, fuera de la vista previa: %s. Cambie una de las dos."
             ],
-            "Blocks with ties in the data: %s. Ranks given within a block never tie, so check that these are the blocks that were administered.": [
-                "Bloques con empates en los datos: %s. Los rangos dados dentro de un bloque nunca empatan, así que compruebe que estos son los bloques que se aplicaron."
+            "Blocks with ties in the data: %s. Ranks given within a block never tie, so check that these are the blocks that were administered. If you generated them in order, look for a statement missing from the trait boxes: it shifts all the blocks after it.": [
+                "Bloques con empates en los datos: %s. Los rangos dados dentro de un bloque nunca empatan, así que compruebe que estos son los bloques que se aplicaron. Si los generó en orden, busque una afirmación que falte en las cajas de los rasgos: desplaza todos los bloques siguientes."
             ],
             "Blocks without any complete row of data: %s.": [
                 "Bloques sin ninguna fila de datos completa: %s."
@@ -109,14 +112,20 @@
             "Direction. Every comparison between traits joins statements of the same direction. These comparisons inform mainly about the differences between traits, not about their level, so with few traits the scores can stay partially ipsative and be less accurate (Brown & Maydeu-Olivares, 2011; Bürkner et al., 2019; see References). Before collecting data, consider more traits or some comparisons of opposite direction.": [
                 "Dirección. Todas las comparaciones entre rasgos unen afirmaciones de la misma dirección. Estas comparaciones informan sobre todo de las diferencias entre rasgos, no de su nivel, así que con pocos rasgos las puntuaciones pueden seguir siendo parcialmente ipsativas y menos precisas (Brown & Maydeu-Olivares, 2011; Bürkner et al., 2019; vea Referencias). Antes de recoger datos, considere más rasgos o algunas comparaciones de dirección opuesta."
             ],
-            "Drag each statement to the box of the trait it measures. Rename the traits in place and add as many as you need.": [
-                "Arrastre cada afirmación a la caja del rasgo que mide. Cambie ahí mismo el nombre de los rasgos y agregue los que necesite."
+            "Drag each statement once, to the box of the trait it measures. Rename the traits in place and add as many as you need.": [
+                "Arrastre cada afirmación una sola vez, a la caja del rasgo que mide. Cambie ahí mismo el nombre de los rasgos y agregue los que necesite."
             ],
-            "drag statements here": [
-                "arrastre afirmaciones aquí"
+            "drag positive statements here": [
+                "arrastre aquí las positivas"
+            ],
+            "drag reverse-keyed statements here": [
+                "arrastre aquí las inversas"
             ],
             "Each column holds the rank its statement received within its block (for example 1, 2 or 3). Columns of paired comparisons and most/least choices are not read yet.": [
                 "Cada columna contiene el rango que recibió su afirmación dentro de su bloque (por ejemplo, 1, 2 o 3). Todavía no se leen columnas de comparaciones pareadas ni de más/menos."
+            ],
+            "Each trait box has two lists: positive and reverse-keyed statements. A statement is reverse-keyed when agreeing with it means less of the trait.": [
+                "Cada caja de rasgo tiene dos listas: afirmaciones positivas y afirmaciones inversas. Una afirmación es inversa cuando estar de acuerdo con ella significa menos del rasgo."
             ],
             "Element": [
                 "Elemento"
@@ -175,8 +184,14 @@
             "Next step. If the block map matches the questionnaire that was administered, the design is ready for estimation. ThurstoneLab does not estimate it yet; the R code below declares the same design for the ThurMod package.": [
                 "Siguiente paso. Si el mapa de bloques coincide con el cuestionario que se aplicó, el diseño está listo para estimar. ThurstoneLab todavía no lo estima; el código R de abajo declara el mismo diseño para el paquete ThurMod."
             ],
+            "Next step. This design is not ready for estimation. First correct blocks %s: the table of blocks says what is wrong with each one. The R code below declares only the complete blocks, including those with ties.": [
+                "Siguiente paso. Este diseño todavía no está listo para estimar. Corrija primero los bloques %s: la tabla de bloques dice qué falla en cada uno. El código R de abajo declara solo los bloques completos, incluidos los que tienen empates."
+            ],
             "No complete blocks yet": [
                 "Todavía sin bloques completos"
+            ],
+            "No complete row of data": [
+                "Ninguna fila de datos completa"
             ],
             "No problem was found in the declaration.": [
                 "No se encontró ningún problema en la declaración."
@@ -211,11 +226,11 @@
             "Partially linked blocks": [
                 "Bloques parcialmente enlazados"
             ],
-            "Place the reverse-keyed statements also in their own box. A statement is reverse-keyed when agreeing with it means less of the trait.": [
-                "Ponga las afirmaciones inversas también en su propia caja. Una afirmación es inversa cuando estar de acuerdo con ella significa menos del rasgo."
-            ],
             "Positive": [
                 "Positiva"
+            ],
+            "Positive statements": [
+                "Afirmaciones positivas"
             ],
             "Press Generate blocks in order, then review the list. Each block has three drop-downs that offer only declared statements.": [
                 "Pulse Generar bloques en orden y revise la lista. Cada bloque tiene tres desplegables que solo ofrecen afirmaciones declaradas."
@@ -237,12 +252,6 @@
             ],
             "Reverse-keyed statements": [
                 "Afirmaciones inversas"
-            ],
-            "Reverse-Keyed Statements": [
-                "Afirmaciones inversas"
-            ],
-            "Reverse-keyed statements that are in no trait: %s. Put them in a trait box too.": [
-                "Afirmaciones inversas que no están en ningún rasgo: %s. Póngalas también en la caja de un rasgo."
             ],
             "Rows of data": [
                 "Filas de datos"
@@ -283,8 +292,8 @@
             "Statements of Each Trait": [
                 "Afirmaciones de cada rasgo"
             ],
-            "Statements placed in more than one trait: %s. Only the first trait is used; remove the statement from the others.": [
-                "Afirmaciones puestas en más de un rasgo: %s. Solo se usa el primero; quite la afirmación de los demás."
+            "Statements placed in more than one list: %s. Only the first one is used; remove the statement from the others.": [
+                "Afirmaciones puestas en más de una lista: %s. Solo se usa la primera; quite la afirmación de las demás."
             ],
             "Strict order": [
                 "Orden estricto"
@@ -315,6 +324,9 @@
             ],
             "Thurstonian Forced-Choice": [
                 "Elección forzada thurstoniana"
+            ],
+            "Ties: check these three statements": [
+                "Empates: revise estas tres afirmaciones"
             ],
             "Trait": [
                 "Rasgo"

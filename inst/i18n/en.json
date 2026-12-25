@@ -16,6 +16,9 @@
             "%d of %d": [
                 ""
             ],
+            "%d statements of %d traits are declared, but none of the %d blocks can be used yet. The warnings say what to correct.": [
+                ""
+            ],
             "%d statements of %d traits are declared, but there are no complete blocks yet. Press Generate blocks in order or add them by hand.": [
                 ""
             ],
@@ -58,7 +61,7 @@
             "Blocks with the same statement twice, left out of the preview: %s. Change one of the two.": [
                 ""
             ],
-            "Blocks with ties in the data: %s. Ranks given within a block never tie, so check that these are the blocks that were administered.": [
+            "Blocks with ties in the data: %s. Ranks given within a block never tie, so check that these are the blocks that were administered. If you generated them in order, look for a statement missing from the trait boxes: it shifts all the blocks after it.": [
                 ""
             ],
             "Blocks without any complete row of data: %s.": [
@@ -109,13 +112,19 @@
             "Direction. Every comparison between traits joins statements of the same direction. These comparisons inform mainly about the differences between traits, not about their level, so with few traits the scores can stay partially ipsative and be less accurate (Brown & Maydeu-Olivares, 2011; Bürkner et al., 2019; see References). Before collecting data, consider more traits or some comparisons of opposite direction.": [
                 ""
             ],
-            "Drag each statement to the box of the trait it measures. Rename the traits in place and add as many as you need.": [
+            "Drag each statement once, to the box of the trait it measures. Rename the traits in place and add as many as you need.": [
                 ""
             ],
-            "drag statements here": [
+            "drag positive statements here": [
+                ""
+            ],
+            "drag reverse-keyed statements here": [
                 ""
             ],
             "Each column holds the rank its statement received within its block (for example 1, 2 or 3). Columns of paired comparisons and most/least choices are not read yet.": [
+                ""
+            ],
+            "Each trait box has two lists: positive and reverse-keyed statements. A statement is reverse-keyed when agreeing with it means less of the trait.": [
                 ""
             ],
             "Element": [
@@ -175,7 +184,13 @@
             "Next step. If the block map matches the questionnaire that was administered, the design is ready for estimation. ThurstoneLab does not estimate it yet; the R code below declares the same design for the ThurMod package.": [
                 ""
             ],
+            "Next step. This design is not ready for estimation. First correct blocks %s: the table of blocks says what is wrong with each one. The R code below declares only the complete blocks, including those with ties.": [
+                ""
+            ],
             "No complete blocks yet": [
+                ""
+            ],
+            "No complete row of data": [
                 ""
             ],
             "No problem was found in the declaration.": [
@@ -211,10 +226,10 @@
             "Partially linked blocks": [
                 ""
             ],
-            "Place the reverse-keyed statements also in their own box. A statement is reverse-keyed when agreeing with it means less of the trait.": [
+            "Positive": [
                 ""
             ],
-            "Positive": [
+            "Positive statements": [
                 ""
             ],
             "Press Generate blocks in order, then review the list. Each block has three drop-downs that offer only declared statements.": [
@@ -236,12 +251,6 @@
                 ""
             ],
             "Reverse-keyed statements": [
-                ""
-            ],
-            "Reverse-Keyed Statements": [
-                ""
-            ],
-            "Reverse-keyed statements that are in no trait: %s. Put them in a trait box too.": [
                 ""
             ],
             "Rows of data": [
@@ -283,7 +292,7 @@
             "Statements of Each Trait": [
                 ""
             ],
-            "Statements placed in more than one trait: %s. Only the first trait is used; remove the statement from the others.": [
+            "Statements placed in more than one list: %s. Only the first one is used; remove the statement from the others.": [
                 ""
             ],
             "Strict order": [
@@ -314,6 +323,9 @@
                 ""
             ],
             "Thurstonian Forced-Choice": [
+                ""
+            ],
+            "Ties: check these three statements": [
                 ""
             ],
             "Trait": [

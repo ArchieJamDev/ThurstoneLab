@@ -21,6 +21,10 @@ msgid "%d of %d"
 msgstr ""
 
 #: R/texts.R
+msgid "%d statements of %d traits are declared, but none of the %d blocks can be used yet. The warnings say what to correct."
+msgstr ""
+
+#: R/texts.R
 msgid "%d statements of %d traits are declared, but there are no complete blocks yet. Press Generate blocks in order or add them by hand."
 msgstr ""
 
@@ -82,7 +86,7 @@ msgid "Blocks with the same statement twice, left out of the preview: %s. Change
 msgstr ""
 
 #: R/texts.R
-msgid "Blocks with ties in the data: %s. Ranks given within a block never tie, so check that these are the blocks that were administered."
+msgid "Blocks with ties in the data: %s. Ranks given within a block never tie, so check that these are the blocks that were administered. If you generated them in order, look for a statement missing from the trait boxes: it shifts all the blocks after it."
 msgstr ""
 
 #: R/texts.R
@@ -154,15 +158,23 @@ msgid "Direction. Every comparison between traits joins statements of the same d
 msgstr ""
 
 #: R/texts.R
-msgid "Drag each statement to the box of the trait it measures. Rename the traits in place and add as many as you need."
+msgid "Drag each statement once, to the box of the trait it measures. Rename the traits in place and add as many as you need."
 msgstr ""
 
-#: tfc/ui[0][0]/traits.template/blockList.ghostText
-msgid "drag statements here"
+#: tfc/ui[0][0]/traits.template/positiveList.ghostText
+msgid "drag positive statements here"
+msgstr ""
+
+#: tfc/ui[0][0]/traits.template/reversedList.ghostText
+msgid "drag reverse-keyed statements here"
 msgstr ""
 
 #: R/texts.R
 msgid "Each column holds the rank its statement received within its block (for example 1, 2 or 3). Columns of paired comparisons and most/least choices are not read yet."
+msgstr ""
+
+#: R/texts.R
+msgid "Each trait box has two lists: positive and reverse-keyed statements. A statement is reverse-keyed when agreeing with it means less of the trait."
 msgstr ""
 
 #: tfc/results/design.columns.title
@@ -244,8 +256,16 @@ msgstr ""
 msgid "Next step. If the block map matches the questionnaire that was administered, the design is ready for estimation. ThurstoneLab does not estimate it yet; the R code below declares the same design for the ThurMod package."
 msgstr ""
 
+#: R/texts.R
+msgid "Next step. This design is not ready for estimation. First correct blocks %s: the table of blocks says what is wrong with each one. The R code below declares only the complete blocks, including those with ties."
+msgstr ""
+
 #: R/tfc.b.R
 msgid "No complete blocks yet"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "No complete row of data"
 msgstr ""
 
 #: R/texts.R
@@ -292,12 +312,12 @@ msgstr ""
 msgid "Partially linked blocks"
 msgstr ""
 
-#: R/texts.R
-msgid "Place the reverse-keyed statements also in their own box. A statement is reverse-keyed when agreeing with it means less of the trait."
-msgstr ""
-
 #: R/tfc.b.R
 msgid "Positive"
+msgstr ""
+
+#: tfc/ui[0][0]/traits.template[1].label
+msgid "Positive statements"
 msgstr ""
 
 #: R/texts.R
@@ -324,16 +344,8 @@ msgstr ""
 msgid "Reverse"
 msgstr ""
 
-#: tfc/options/reversed.title
+#: tfc/ui[0][0]/traits.template[3].label
 msgid "Reverse-keyed statements"
-msgstr ""
-
-#: tfc/ui[0][1].label
-msgid "Reverse-Keyed Statements"
-msgstr ""
-
-#: R/texts.R
-msgid "Reverse-keyed statements that are in no trait: %s. Put them in a trait box too."
 msgstr ""
 
 #: tfc/results/blockTable.columns.superTitle
@@ -390,7 +402,7 @@ msgid "Statements of Each Trait"
 msgstr ""
 
 #: R/texts.R
-msgid "Statements placed in more than one trait: %s. Only the first trait is used; remove the statement from the others."
+msgid "Statements placed in more than one list: %s. Only the first one is used; remove the statement from the others."
 msgstr ""
 
 #: tfc/results/blockTable.columns.title
@@ -441,11 +453,15 @@ msgid "Thurstonian Forced-Choice"
 msgstr ""
 
 #: R/tfc.b.R
+msgid "Ties: check these three statements"
+msgstr ""
+
+#: R/tfc.b.R
 #: tfc/results/balance.columns.title
 msgid "Trait"
 msgstr ""
 
-#: jamovi/js/tfc.events.js:111
+#: jamovi/js/tfc.events.js:161
 #: jamovi/js/tfc.events.js:28
 msgid "Trait {0}"
 msgstr ""

@@ -43,20 +43,29 @@ options:
   - name: data
     type: Data
 
-  # One box per trait. The variables are the statements, and each column holds
-  # the rank its statement received within its block.
-  # ES: Una caja por rasgo. Las variables son las afirmaciones, y cada columna
-  # contiene el rango que recibió su afirmación dentro de su bloque.
+  # One box per trait, with two lists: positive and reverse-keyed statements.
+  # Each statement is placed once, which declares its trait and its direction.
+  # The direction changes what a comparison tells about the traits, so it is
+  # declared, never guessed from the data. Each column holds the rank its
+  # statement received within its block.
+  # ES: Una caja por rasgo, con dos listas: afirmaciones positivas e inversas.
+  # Cada afirmación se coloca una sola vez, lo que declara su rasgo y su
+  # dirección. La dirección cambia lo que una comparación dice sobre los
+  # rasgos, así que se declara, nunca se adivina a partir de los datos. Cada
+  # columna contiene el rango que recibió su afirmación dentro de su bloque.
   - name: traits
     title: Traits
     type: Array
     default:
       - label: Trait 1
         vars: []
+        reversed: []
       - label: Trait 2
         vars: []
+        reversed: []
       - label: Trait 3
         vars: []
+        reversed: []
     template:
       type: Group
       elements:
@@ -70,22 +79,14 @@ options:
             - continuous
           permitted:
             - numeric
-
-  # Direction of the statements. Every statement is positively keyed unless it
-  # is placed here; the direction changes what a comparison tells about the
-  # traits, so it is declared, never guessed from the data.
-  # ES: Dirección de las afirmaciones. Toda afirmación es positiva salvo que se
-  # ponga aquí; la dirección cambia lo que una comparación dice sobre los
-  # rasgos, así que se declara, nunca se adivina a partir de los datos.
-  - name: reversed
-    title: Reverse-keyed statements
-    type: Variables
-    suggested:
-      - ordinal
-      - nominal
-      - continuous
-    permitted:
-      - numeric
+        - name: reversed
+          type: Variables
+          suggested:
+            - ordinal
+            - nominal
+            - continuous
+          permitted:
+            - numeric
 
   # How the button orders the statements before cutting them into threes.
   # ES: Cómo ordena el botón las afirmaciones antes de cortarlas de tres en

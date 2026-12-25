@@ -52,7 +52,6 @@ items:
       - jansen_2024
     clearWith:
       - traits
-      - reversed
       - blocks
     columns:
       - name: element
@@ -69,7 +68,6 @@ items:
     rows: 0
     clearWith:
       - traits
-      - reversed
       - blocks
     columns:
       - name: block
@@ -112,7 +110,6 @@ items:
     rows: 0
     clearWith:
       - traits
-      - reversed
       - blocks
     columns:
       - name: statement
@@ -140,7 +137,6 @@ items:
     renderFun: .plotBlockMap
     clearWith:
       - traits
-      - reversed
       - blocks
 
   - name: pairMatrix

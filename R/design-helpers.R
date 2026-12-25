@@ -39,8 +39,8 @@
 # -----------------------------------------------------------------------------
 # .tl_read_statements()
 #
-# Input: traits - the `traits` option (list of label + vars); reversed - the
-#   reverse-keyed statements; default_label - sprintf() pattern, already
+# Input: traits - the `traits` option (list of label + vars + reversed, the
+#   positive and the reverse-keyed statements); default_label - sprintf() pattern, already
 #   translated, for a trait without a name.
 # Output: list(table = data.frame(statement, trait, direction), traits = trait
 #   names in panel order, repeated = statements placed in more than one trait,
@@ -51,7 +51,7 @@
 #   rasgo. Una afirmación repetida conserva su primer rasgo y siempre se
 #   informa.
 # -----------------------------------------------------------------------------
-.tl_read_statements <- function(traits, reversed = character(0), default_label = "Trait %d") {
+.tl_read_statements <- function(traits, default_label = "Trait %d") {
 
     labels <- vapply(seq_along(traits), function(i) {
         label <- traits[[i]]$label
@@ -61,7 +61,11 @@
     # ES: Dos cajas con el mismo nombre son dos rasgos.
     labels <- make.unique(labels, sep = " ")
 
-    vars <- lapply(traits, function(trait) as.character(unlist(trait$vars)))
+    positive <- lapply(traits, function(trait) as.character(unlist(trait$vars)))
+    reversed <- lapply(traits, function(trait) as.character(unlist(trait$reversed)))
+    vars <- Map(c, positive, reversed)
+    direction <- unlist(Map(function(p, r) rep(c(1L, -1L), c(length(p), length(r))),
+                            positive, reversed))
     statement <- as.character(unlist(vars))
     trait <- rep(labels, lengths(vars))
     first <- !duplicated(statement)
@@ -70,11 +74,10 @@
         table = data.frame(
             statement = statement[first],
             trait = trait[first],
-            direction = ifelse(statement[first] %in% reversed, -1L, 1L),
+            direction = as.integer(direction)[first],
             stringsAsFactors = FALSE),
         traits = labels[lengths(vars) > 0],
-        repeated = unique(statement[!first]),
-        orphan_reversed = setdiff(as.character(reversed), statement))
+        repeated = unique(statement[!first]))
 }
 
 # -----------------------------------------------------------------------------
@@ -172,9 +175,9 @@
 # están enlazados; esa función cuenta filas y no descuenta los enlaces que el
 # diseño ya tiene.
 # -----------------------------------------------------------------------------
-.tl_design <- function(traits, reversed, blocks, default_label = "Trait %d") {
+.tl_design <- function(traits, blocks, default_label = "Trait %d") {
 
-    read <- .tl_read_statements(traits, reversed, default_label)
+    read <- .tl_read_statements(traits, default_label)
     statements <- read$table
     all_blocks <- .tl_read_blocks(blocks)
     status <- .tl_block_status(all_blocks, statements)
@@ -211,7 +214,7 @@
     }
 
     list(statements = statements, traits = read$traits, repeated = read$repeated,
-         orphan_reversed = read$orphan_reversed, blocks = all_blocks, status = status,
+         blocks = all_blocks, status = status,
          usable = usable, pairs = pairs, groups = groups, n_groups = n_groups, type = type,
          links_needed = max(0L, as.integer(ceiling((n_groups - 1) / 2))), never = as.character(never))
 }

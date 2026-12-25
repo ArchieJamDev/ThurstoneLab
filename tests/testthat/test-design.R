@@ -87,6 +87,22 @@ test_that("a statement in two traits keeps the first and is reported", {
     expect_identical(d$statements$trait[d$statements$statement == "y"], "A")
 })
 
+test_that("each list of a trait gives the direction of its statements", {
+    traits <- list(list(label = "A", vars = list("a1"), reversed = list("a2", "a3")),
+                   list(label = "B", vars = list(), reversed = list("b1")))
+    s <- ThurstoneLab:::.tl_design(traits, list())$statements
+    expect_identical(s$statement, c("a1", "a2", "a3", "b1"))
+    expect_identical(s$direction, c(1L, -1L, -1L, -1L))
+    expect_identical(s$trait, c("A", "A", "A", "B"))
+})
+
+test_that("a statement in both lists of a trait keeps the first and is reported", {
+    d <- ThurstoneLab:::.tl_design(
+        list(list(label = "A", vars = list("x"), reversed = list("x", "y"))), list())
+    expect_identical(d$repeated, "x")
+    expect_identical(d$statements$direction, c(1L, -1L))
+})
+
 test_that("trait names: empty gets a default, equal ones stay apart", {
     d <- design(traits = list(trait("", "x"), trait("A", "y"), trait("A", "z")), blocks = list())
     expect_identical(d$traits, c("Trait 1", "A", "A 1"))

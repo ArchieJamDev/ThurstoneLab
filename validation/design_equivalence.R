@@ -67,7 +67,7 @@ for (run in 1:200) {
     traits <- lapply(1:3, function(k) list(label = paste("Trait", k), vars = names[itf == k]))
     declared <- lapply(seq_len(nrow(blocks)), function(i)
         list(s1 = names[blocks[i, 1]], s2 = names[blocks[i, 2]], s3 = names[blocks[i, 3]]))
-    design <- helper(".tl_design")(traits, character(0), declared)
+    design <- helper(".tl_design")(traits, declared)
 
     # Linked groups, as sets of statements.
     # ES: Grupos enlazados, como conjuntos de afirmaciones.

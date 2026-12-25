@@ -60,8 +60,8 @@ data, and a wrong block still produces numbers.
 
 ThurstoneLab starts there:
 
-- **The design is declared by clicking.** One box per trait, one for the
-  reverse-keyed statements and a list of blocks that can be filled in order.
+- **The design is declared by clicking.** One box per trait, with a list for
+  its positive statements and another for its reverse-keyed ones, and a list of blocks that can be filled in order.
 - **Mistakes show early.** Each block is checked against the declaration and
   against the ranks in the data.
 - **The design is drawn.** A block map and a comparison matrix show what is
@@ -231,8 +231,8 @@ Copyright © 2026 Arquímedes De León Chacón Chacón
 La versión 0.1.0 es un prototipo: sirve para declarar el diseño y revisarlo, y
 **todavía no estima** modelos thurstonianos ni puntuaciones.
 
-Se arrastra cada afirmación a la caja de su rasgo, se marcan las inversas y se
-forman los bloques de tres, a mano o con **Generar bloques en orden**. El módulo
+Se arrastra cada afirmación una sola vez a la caja de su rasgo, a la lista de
+positivas o a la de inversas, y se forman los bloques de tres, a mano o con **Generar bloques en orden**. El módulo
 revisa cada bloque (afirmaciones repetidas, sin declarar o ausentes), comprueba
 los rangos en los datos (orden estricto, empates, filas incompletas) y dibuja el
 mapa de bloques y la matriz de comparaciones. El informe interpreta el enlace

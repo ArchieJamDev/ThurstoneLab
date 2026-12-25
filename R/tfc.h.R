@@ -7,10 +7,9 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     public = list(
         initialize = function(
             traits = list(
-                list(label="Trait 1", vars=list()),
-                list(label="Trait 2", vars=list()),
-                list(label="Trait 3", vars=list())),
-            reversed = NULL,
+                list(label="Trait 1", vars=list(), reversed=list()),
+                list(label="Trait 2", vars=list(), reversed=list()),
+                list(label="Trait 3", vars=list(), reversed=list())),
             blockOrder = "columns",
             generateBlocks = FALSE,
             blocks = list(),
@@ -31,9 +30,9 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "traits",
                 traits,
                 default=list(
-                    list(label="Trait 1", vars=list()),
-                    list(label="Trait 2", vars=list()),
-                    list(label="Trait 3", vars=list())),
+                    list(label="Trait 1", vars=list(), reversed=list()),
+                    list(label="Trait 2", vars=list(), reversed=list()),
+                    list(label="Trait 3", vars=list(), reversed=list())),
                 template=jmvcore::OptionGroup$new(
                     "traits",
                     NULL,
@@ -49,16 +48,16 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                 "nominal",
                                 "continuous"),
                             permitted=list(
+                                "numeric")),
+                        jmvcore::OptionVariables$new(
+                            "reversed",
+                            NULL,
+                            suggested=list(
+                                "ordinal",
+                                "nominal",
+                                "continuous"),
+                            permitted=list(
                                 "numeric")))))
-            private$..reversed <- jmvcore::OptionVariables$new(
-                "reversed",
-                reversed,
-                suggested=list(
-                    "ordinal",
-                    "nominal",
-                    "continuous"),
-                permitted=list(
-                    "numeric"))
             private$..blockOrder <- jmvcore::OptionList$new(
                 "blockOrder",
                 blockOrder,
@@ -113,7 +112,6 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 default=TRUE)
 
             self$.addOption(private$..traits)
-            self$.addOption(private$..reversed)
             self$.addOption(private$..blockOrder)
             self$.addOption(private$..generateBlocks)
             self$.addOption(private$..blocks)
@@ -126,7 +124,6 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         }),
     active = list(
         traits = function() private$..traits$value,
-        reversed = function() private$..reversed$value,
         blockOrder = function() private$..blockOrder$value,
         generateBlocks = function() private$..generateBlocks$value,
         blocks = function() private$..blocks$value,
@@ -138,7 +135,6 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showReport = function() private$..showReport$value),
     private = list(
         ..traits = NA,
-        ..reversed = NA,
         ..blockOrder = NA,
         ..generateBlocks = NA,
         ..blocks = NA,
@@ -197,7 +193,6 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "jansen_2024"),
                 clearWith=list(
                     "traits",
-                    "reversed",
                     "blocks"),
                 columns=list(
                     list(
@@ -216,7 +211,6 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 rows=0,
                 clearWith=list(
                     "traits",
-                    "reversed",
                     "blocks"),
                 columns=list(
                     list(
@@ -268,7 +262,6 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 rows=0,
                 clearWith=list(
                     "traits",
-                    "reversed",
                     "blocks"),
                 columns=list(
                     list(
@@ -301,7 +294,6 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 renderFun=".plotBlockMap",
                 clearWith=list(
                     "traits",
-                    "reversed",
                     "blocks")))
             self$add(jmvcore::Image$new(
                 options=options,
@@ -356,7 +348,6 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' 
 #' @param data .
 #' @param traits .
-#' @param reversed .
 #' @param blockOrder .
 #' @param generateBlocks .
 #' @param blocks .
@@ -390,10 +381,9 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 tfc <- function(
     data,
     traits = list(
-                list(label="Trait 1", vars=list()),
-                list(label="Trait 2", vars=list()),
-                list(label="Trait 3", vars=list())),
-    reversed,
+                list(label="Trait 1", vars=list(), reversed=list()),
+                list(label="Trait 2", vars=list(), reversed=list()),
+                list(label="Trait 3", vars=list(), reversed=list())),
     blockOrder = "columns",
     generateBlocks = FALSE,
     blocks = list(),
@@ -407,16 +397,13 @@ tfc <- function(
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("tfc requires jmvcore to be installed (restart may be required)")
 
-    if ( ! missing(reversed)) reversed <- jmvcore::resolveQuo(jmvcore::enquo(reversed))
     if (missing(data))
         data <- jmvcore::marshalData(
-            parent.frame(),
-            `if`( ! missing(reversed), reversed, NULL))
+            parent.frame())
 
 
     options <- tfcOptions$new(
         traits = traits,
-        reversed = reversed,
         blockOrder = blockOrder,
         generateBlocks = generateBlocks,
         blocks = blocks,

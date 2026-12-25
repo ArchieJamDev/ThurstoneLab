@@ -41,8 +41,16 @@ threeTraits <- function() list(
 unlinkedBlocks <- function() list(
     block("a1", "b1", "c1"), block("a2", "b2", "c2"), block("a3", "b3", "c3"))
 
+# Move the statements in `reversed` to the reverse-keyed list of their trait.
+# ES: Pasar las afirmaciones de `reversed` a la lista inversa de su rasgo.
+keyed <- function(traits, reversed) lapply(traits, function(t) {
+    vars <- as.character(unlist(t$vars))
+    list(label = t$label, vars = as.list(setdiff(vars, reversed)),
+         reversed = as.list(intersect(vars, reversed)))
+})
+
 design <- function(traits = threeTraits(), reversed = character(0), blocks = unlinkedBlocks())
-    ThurstoneLab:::.tl_design(traits, reversed, blocks)
+    ThurstoneLab:::.tl_design(keyed(traits, reversed), blocks)
 
 # Ranks 1-3 within each block, always in the same known order.
 # ES: Rangos 1-3 dentro de cada bloque, siempre en un orden conocido.
@@ -53,11 +61,7 @@ rankedData <- function(n = 20) {
 
 runTfc <- function(data = rankedData(), traits = threeTraits(), reversed = "a1",
                    blocks = unlinkedBlocks(), ...)
-    # do.call(): tfc() reads `reversed` unevaluated, as a column selection.
-    # ES: do.call(): tfc() lee `reversed` sin evaluar, como selección de
-    # columnas.
-    do.call(ThurstoneLab::tfc, list(data = data, traits = traits, reversed = reversed,
-                                    blocks = blocks, ...))
+    ThurstoneLab::tfc(data = data, traits = keyed(traits, reversed), blocks = blocks, ...)
 
 designValue <- function(res, element) {
     d <- res$design$asDF

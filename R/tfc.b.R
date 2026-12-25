@@ -57,7 +57,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         .init = function() {
 
             o <- self$options
-            design <- .tl_design(o$traits, o$reversed, o$blocks, .("Trait %d"))
+            design <- .tl_design(o$traits, o$blocks, .("Trait %d"))
             private$.design <- design
 
             declared <- nrow(design$statements) > 0
@@ -106,7 +106,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
             self$results$blockMap$setState(private$.mapState(design))
             self$results$pairMatrix$setState(private$.matrixState(design))
-            private$.interpret(design)
+            private$.interpret(design, checks)
             self$results$report$setContent(paste0(
                 .tl_html_block(NULL, .tl_text(self, "report", "intro")),
                 "<pre style=\"white-space: pre-wrap;\">", .tl_html_escape(.tl_design_code(design)),
@@ -189,14 +189,22 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         },
 
         # ---------------------------------------------------------------------
-        # Ranks of each usable block. Returns a data frame of counts.
+        # Ranks of each usable block. Returns a data frame of counts. A block
+        # that is complete in the panel but does not fit the data is no longer
+        # "Correct" in the table.
         # ES: Rangos de cada bloque utilizable. Devuelve una tabla de conteos.
+        # Un bloque completo en el panel que no encaja con los datos deja de
+        # figurar como "Correcto" en la tabla.
         # ---------------------------------------------------------------------
         .checkData = function(design) {
             counts <- lapply(design$usable, function(i) {
                 found <- .tl_check_ranks(self$data, design$blocks[i, ])
-                self$results$blockTable$setRow(rowNo = i, values = lapply(found, function(v)
-                    if (is.na(v)) "" else v))
+                values <- lapply(found, function(v) if (is.na(v)) "" else v)
+                if (isTRUE(found$tied > 0))
+                    values$status <- .("Ties: check these three statements")
+                else if (isTRUE(found$ordered == 0))
+                    values$status <- .("No complete row of data")
+                self$results$blockTable$setRow(rowNo = i, values = values)
                 data.frame(block = i, found)
             })
             do.call(rbind, counts)
@@ -209,7 +217,9 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             status <- design$status
             n_usable <- length(design$usable)
 
-            findings <- if (n_usable == 0)
+            findings <- if (n_usable == 0 && length(status) > 0)
+                sprintf(txt("no_usable"), nrow(s), length(design$traits), length(status))
+            else if (n_usable == 0)
                 sprintf(txt("no_blocks"), nrow(s), length(design$traits))
             else c(
                 sprintf(txt("size"), sum(s$times > 0), length(unique(s$trait[s$times > 0])), n_usable,
@@ -225,10 +235,13 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 warnings <<- c(warnings, sprintf(txt(key), list_of(items)))
             warn("short", which(status %in% c("empty", "short")))
             warn("repeated_block", which(status == "repeated"))
-            warn("undeclared", which(status == "undeclared"))
+            declared <- function(b) b %in% s$statement
+            warn("undeclared", vapply(which(status == "undeclared"), function(i) {
+                b <- design$blocks[i, ]
+                paste0(i, " (", paste(b[!declared(b)], collapse = ", "), ")")
+            }, character(1)))
             warn("single", which(status == "single"))
             warn("repeated_trait", design$repeated)
-            warn("orphan_reversed", design$orphan_reversed)
             if (length(design$traits) == 1)
                 warnings <- c(warnings, txt("one_trait"))
             if (n_usable > 0) {
@@ -251,9 +264,14 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 else .tl_html_block(NULL, txt("none_warnings"))))
         },
 
-        .interpret = function(design) {
+        .interpret = function(design, checks) {
             txt <- function(key) .tl_text(self, "interp", key)
             between <- design$pairs[design$pairs$between, , drop = FALSE]
+            # Ready only if every declared block can be used and fits the data.
+            # ES: Listo solo si todo bloque declarado sirve y encaja con los
+            # datos.
+            to_fix <- c(setdiff(seq_along(design$status), design$usable),
+                        checks$block[which(checks$tied > 0 | checks$ordered == 0)])
             paragraphs <- c(
                 if (any(design$statements$times > 1)) txt("linked")
                 else if (design$type == "unlinked") txt("unlinked"),
@@ -262,7 +280,9 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                         sprintf(txt("mixed_direction"), sum(between$opposite), nrow(between))
                     else txt("same_direction")
                 },
-                txt("next_step"))
+                if (length(to_fix) > 0)
+                    sprintf(txt("fix_first"), paste(sort(unique(to_fix)), collapse = ", "))
+                else txt("next_step"))
             self$results$interpretation$setContent(.tl_html_block(NULL, paragraphs))
         },
 

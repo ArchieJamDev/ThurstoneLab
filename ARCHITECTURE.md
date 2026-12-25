@@ -359,7 +359,7 @@ Implements
 # 6. Data Flow
 
 ```
-Statements of each trait + reverse-keyed statements + blocks of three
+Positive and reverse-keyed statements of each trait + blocks of three
 
 ↓
 

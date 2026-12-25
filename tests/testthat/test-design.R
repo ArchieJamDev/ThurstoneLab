@@ -129,9 +129,12 @@ test_that("the R code parses and declares the same design", {
     env <- new.env()
     for (e in as.list(parse(text = code, encoding = "UTF-8")))
         if (as.character(e[[1]])[1] == "<-") eval(e, env)
-    expect_identical(env$statements, d$statements$statement)
-    expect_identical(env$traits[env$itf], d$statements$trait)
-    expect_equal(env$direction, d$statements$direction)
+    # Listed in the order of the blocks.
+    # ES: Listadas en el orden de los bloques.
+    expect_identical(env$statements, c("e", "a b", "it's", "ñandú", "d", "f"))
+    at <- match(env$statements, d$statements$statement)
+    expect_identical(env$traits[env$itf], d$statements$trait[at])
+    expect_equal(env$direction, d$statements$direction[at])
     chosen <- apply(env$blocks, 1, function(b) sort(env$statements[b]))
     expect_identical(chosen, apply(d$blocks, 1, sort))
 })

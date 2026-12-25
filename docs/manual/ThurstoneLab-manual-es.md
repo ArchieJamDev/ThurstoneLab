@@ -234,7 +234,8 @@ erróneos sin ninguna señal.
 ## 9. Tiempo y peso
 
 Medido el 25 de diciembre de 2026 en un servidor Linux con jamovi 28.21, un núcleo por
-análisis. Un equipo corriente puede tardar hasta tres veces más.
+análisis. En un portátil con Windows el primer diseño tardó 43 s: un equipo corriente
+puede tardar unas cuatro veces más.
 
 | Diseño | Personas | Tiempo |
 | --- | --- | --- |

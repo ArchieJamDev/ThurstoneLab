@@ -232,7 +232,8 @@ without any sign.
 ## 9. Time and size
 
 Measured on 25 December 2026 on a Linux server with jamovi 28.21, one core per
-analysis. An ordinary computer can take up to three times as long.
+analysis. On a Windows laptop the first design took 43 s: an ordinary computer can
+take about four times as long.
 
 | Design | Persons | Time |
 | --- | --- | --- |

@@ -1,0 +1,19 @@
+# R provides `meta` (the parsed DESCRIPTION) when it reads this file, so the
+# version always matches the installed package. There is no DOI yet.
+# ES: R entrega `meta` (el DESCRIPTION leído) al leer este archivo, así que la
+# versión siempre coincide con la del paquete instalado. Todavía no hay DOI.
+version <- if (!is.null(meta$Version)) meta$Version else "unknown"
+
+bibentry(
+    bibtype = "Manual",
+    title = "ThurstoneLab: A jamovi module for Thurstonian forced-choice measurement",
+    author = person("Arquímedes De León", "Chacón Chacón"),
+    year = "2026",
+    note = paste0("Version ", version, " [jamovi module]"),
+    url = "https://github.com/ArchieJamDev/ThurstoneLab",
+    textVersion = paste0(
+        "Chacón Chacón, A. D. L. (2026). ThurstoneLab: A jamovi module for ",
+        "Thurstonian forced-choice measurement (Version ", version,
+        ") [Computer software]. https://github.com/ArchieJamDev/ThurstoneLab"
+    )
+)

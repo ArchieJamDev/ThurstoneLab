@@ -1,0 +1,75 @@
+name: Validate jamovi module
+
+on:
+  push:
+    branches: [ main ]
+  # Every pull request, also those stacked on another branch.
+  # ES: Todos los pull requests, también los apilados sobre otra rama.
+  pull_request:
+
+jobs:
+  jamovi-check:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: true
+
+      # ggplot2, ThurMod and lavaan need these system
+      # libraries to compile.
+      # ES: ggplot2, ThurMod y lavaan necesitan estas bibliotecas del sistema
+      # para compilar.
+      - name: Install Linux system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libglpk-dev libgmp3-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev
+
+      - name: Install the R packages that the tests need
+        run: |
+          Rscript -e "install.packages('remotes', repos = 'https://cloud.r-project.org')"
+          Rscript -e "remotes::install_deps(dependencies = TRUE, upgrade = 'never')"
+
+      # jmvtools::check() only looks for a jamovi installation, and this machine
+      # has none: build-jmo.yml compiles the module. This step installs it
+      # as a plain R package and runs the edge-case suite explicitly. A green
+      # check therefore proves every analysis degrades gracefully on the
+      # pathological input covered there (same design as AssumptionsLab).
+      # ES: jmvtools::check() solo busca una instalación de jamovi, y esta
+      # máquina no tiene: build-jmo.yml compila el módulo. Este paso instala
+      # ThurstoneLab como paquete de R normal y ejecuta explícitamente la suite
+      # de casos límite. Una marca verde prueba así que cada análisis degrada
+      # con elegancia ante las entradas patológicas cubiertas allí (mismo
+      # diseño que AssumptionsLab).
+      - name: Install ThurstoneLab and run the edge-case test suite
+        # Failures are also emitted as workflow annotations (::error::), so
+        # they can be read from the PR's Checks tab and the API without
+        # downloading the full log.
+        # ES: Los fallos también se emiten como anotaciones del flujo
+        # (::error::), para poder leerlos desde la pestaña Checks del PR y la
+        # API sin descargar el registro completo.
+        run: |
+          if ! R CMD INSTALL --no-multiarch --with-keep.source . > install.log 2>&1; then
+            cat install.log
+            echo "::error title=R CMD INSTALL failed::$(tail -n 40 install.log | sed ':a;N;$!ba;s/%/%25/g;s/\r/%0D/g;s/\n/%0A/g')"
+            exit 1
+          fi
+          Rscript .github/scripts/run-tests.R
+
+      # The block design, the estimation and the scores against ThurMod and
+      # lavaan. Each script stops with an error if a check fails.
+      # ES: El diseño de bloques, la estimación y las puntuaciones frente a
+      # ThurMod y lavaan. Cada script se detiene con un error si falla una
+      # comprobación.
+      - name: Check the design, the estimation and the scores against ThurMod
+        run: |
+          Rscript validation/design_equivalence.R
+          Rscript validation/estimation_equivalence.R
+          Rscript validation/scores_equivalence.R

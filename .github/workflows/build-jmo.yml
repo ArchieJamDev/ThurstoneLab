@@ -1,0 +1,149 @@
+name: Build the jamovi module (.jmo)
+
+# Builds ThurstoneLab_<version>.jmo for Windows on a GitHub machine, so a release
+# does not depend on a local computer. Run it by hand from the Actions tab
+# (Run workflow); the .jmo is attached to the run as an artifact. With
+# "Publish the release" ticked, it also creates the release v<version> on
+# main with the .jmo and the version's section of NEWS.md as notes.
+# ES: Compila ThurstoneLab_<versión>.jmo para Windows en una máquina de GitHub,
+# para que una release no dependa de un equipo local. Se ejecuta a mano desde
+# la pestaña Actions (Run workflow); el .jmo queda adjunto a la ejecución
+# como artefacto. Si se marca "Publish the release", también crea la release
+# v<versión> sobre main con el .jmo y la sección de la versión en NEWS.md
+# como notas.
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the release
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - .github/workflows/build-jmo.yml
+      - DESCRIPTION
+      - NAMESPACE
+      - R/**
+      - jamovi/**
+      - data/*.csv
+
+jobs:
+  build-windows:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      # The packages must be built with the same R minor version that jamovi
+      # bundles (jamovi 28.21 uses R 4.6). A .jmo built with another R version
+      # is rejected by jamovi ("needs to be updated"). Change this when
+      # jamovi moves to a new R version.
+      # ES: Los paquetes deben compilarse con la misma versión menor de R que
+      # trae jamovi (jamovi 28.21 usa R 4.6). jamovi rechaza un .jmo compilado
+      # con otra versión de R ("debe actualizarse"). Cambiar esto cuando
+      # jamovi pase a otra versión de R.
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.6.0'
+
+      # jamovi itself is needed: the module is compiled against the R that
+      # jamovi bundles.
+      # ES: Hace falta jamovi: el módulo se compila con el R que trae jamovi.
+      - name: Install jamovi
+        shell: pwsh
+        run: |
+          winget install --id Jamovi.Desktop.Current --exact --silent --scope machine --accept-package-agreements --accept-source-agreements --disable-interactivity
+          $home_dir = Get-ChildItem 'C:\Program Files' -Directory -Filter 'jamovi*' | Select-Object -First 1
+          if (-not $home_dir) { throw 'jamovi was not installed' }
+          Write-Host "jamovi home: $($home_dir.FullName)"
+          "JAMOVI_HOME=$($home_dir.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Install jmvtools
+        shell: pwsh
+        run: Rscript -e "install.packages('jmvtools', repos = c('https://repo.jamovi.org', 'https://cloud.r-project.org'))"
+
+      - name: Build the .jmo
+        shell: pwsh
+        run: |
+          Rscript -e "jmvtools::install(home = Sys.getenv('JAMOVI_HOME'))"
+          Get-ChildItem *.jmo
+          if (-not (Get-ChildItem ThurstoneLab_*.jmo)) { throw 'no .jmo was built' }
+
+      # jamovi reads the ribbon icon declared under menuIcons: in
+      # jamovi/0000.yaml from the installed module (<name>/icons/...), but the
+      # jmvtools compiler does not copy it into the .jmo (the compiler inside
+      # jamovi, used for the jamovi library, does). Each declared icon is added
+      # here at the same path, and the step fails if one is missing.
+      # ES: jamovi lee el icono de la barra declarado en menuIcons: de
+      # jamovi/0000.yaml desde el módulo instalado (<nombre>/icons/...), pero
+      # el compilador de jmvtools no lo copia al .jmo (el compilador interno de
+      # jamovi, el de la biblioteca, sí). Aquí se añade cada icono declarado en
+      # la misma ruta, y el paso falla si falta alguno.
+      - name: Add the menu icons to the .jmo
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+          $yaml = Get-Content jamovi/0000.yaml -Encoding utf8
+          $name = ($yaml | Select-String -Pattern '^name:\s*(\S+)\s*$').Matches[0].Groups[1].Value
+          $icons = @()
+          $inBlock = $false
+          foreach ($line in $yaml) {
+            if ($line -match '^menuIcons:\s*$') { $inBlock = $true; continue }
+            if ($inBlock) {
+              if ($line -match '^\s+[^:]+:\s*(\S+\.svg)\s*$') { $icons += $Matches[1] }
+              elseif ($line -match '^\S') { break }
+            }
+          }
+          if ($icons.Count -eq 0) { throw 'jamovi/0000.yaml declares no menuIcons' }
+          $jmo = (Get-ChildItem ThurstoneLab_*.jmo | Select-Object -First 1).FullName
+          $zip = [System.IO.Compression.ZipFile]::Open($jmo, 'Update')
+          try {
+            foreach ($icon in $icons) {
+              $source = Join-Path 'jamovi' $icon
+              if (-not (Test-Path $source)) { throw "menu icon not found: $source" }
+              $entry = "$name/$($icon -replace '\\', '/')"
+              if ($zip.GetEntry($entry)) { Write-Host "already in the .jmo: $entry"; continue }
+              [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, (Resolve-Path $source).Path, $entry, 'Optimal')
+              Write-Host "added to the .jmo: $entry"
+            }
+          } finally { $zip.Dispose() }
+          $zip = [System.IO.Compression.ZipFile]::OpenRead($jmo)
+          try {
+            foreach ($icon in $icons) {
+              $entry = "$name/$($icon -replace '\\', '/')"
+              if (-not $zip.GetEntry($entry)) { throw "the .jmo lacks $entry" }
+              Write-Host "checked: $entry ($($zip.GetEntry($entry).Length) bytes)"
+            }
+          } finally { $zip.Dispose() }
+
+      - name: Upload the .jmo
+        uses: actions/upload-artifact@v4
+        with:
+          name: ThurstoneLab-jmo-windows
+          path: ThurstoneLab_*.jmo
+          if-no-files-found: error
+
+      # Only from main, by hand, with the box ticked.
+      # ES: Solo desde main, a mano y con la casilla marcada.
+      - name: Publish the release
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Select-String -Path DESCRIPTION -Pattern '^Version:\s*(.+)$').Matches[0].Groups[1].Value.Trim()
+          $news = Get-Content NEWS.md -Encoding utf8
+          $start = ($news | Select-String -Pattern "^# ThurstoneLab $([regex]::Escape($version))\b").LineNumber
+          if (-not $start) { throw "NEWS.md has no section for $version" }
+          $rest = $news[$start..($news.Length - 1)]
+          $next = ($rest | Select-String -Pattern '^# ThurstoneLab ' | Select-Object -First 1).LineNumber
+          $body = if ($next) { $rest[0..($next - 2)] } else { $rest }
+          $intro = "Install: download ThurstoneLab_$version.jmo below (Windows), then in jamovi open ⋮ › Modules › Install from file.", ""
+          ($intro + $body) | Out-File notes.md -Encoding utf8
+          gh release create "v$version" "ThurstoneLab_$version.jmo" --target main --title "ThurstoneLab $version" --notes-file notes.md

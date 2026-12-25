@@ -1,0 +1,15 @@
+{
+  "title": "ThurstoneLab: A jamovi Module for Thurstonian Forced-Choice Measurement",
+  "creators": [
+    {
+      "name": "Chacón Chacón, Arquímedes De León",
+      "orcid": "0000-0002-7014-7513",
+      "affiliation": "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"
+    }
+  ],
+  "description": "An open-source jamovi module for forced-choice questionnaires. Version 0.2.0 is a prototype: it declares the traits, the direction of the statements and the blocks of three, checks the ranks in the data, previews the design, estimates the Thurstonian IRT model and gives trait scores with standard errors, in English and Spanish.",
+  "keywords": ["jamovi", "Forced Choice", "Thurstonian IRT", "Psychometrics", "Questionnaire Design", "Open Science"],
+  "license": "gpl-3.0",
+  "upload_type": "software",
+  "version": "0.2.0"
+}

@@ -1,0 +1,226 @@
+# -----------------------------------------------------------------------------
+# ThurstoneLab
+# A jamovi module for Thurstonian forced-choice measurement and evidence-based
+# methodological decision support on block design.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of ThurstoneLab.
+#
+# ThurstoneLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# ThurstoneLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with ThurstoneLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+
+---
+name: tfc
+title: Thurstonian Forced-Choice
+menuGroup: Thurstone Lab
+menuSubgroup: Forced Choice
+menuTitle: Thurstonian Forced-Choice
+version: '0.2.0'
+jas: '1.2'
+
+description:
+    main: >
+      Declares a forced-choice questionnaire (which trait each statement
+      measures, which statements are reverse-keyed and which three statements
+      form each block), previews the design and estimates the Thurstonian IRT
+      model: fit corrected for redundant comparisons, standardized loadings,
+      trait correlations, and scores with standard errors and reliability that
+      can be saved to the data, with plain-language interpretation.
+
+options:
+  - name: data
+    type: Data
+
+  # One box per trait, with two lists: positive and reverse-keyed statements.
+  # Each statement is placed once, which declares its trait and its direction.
+  # The direction changes what a comparison tells about the traits, so it is
+  # declared, never guessed from the data. Each column holds the rank its
+  # statement received within its block.
+  # ES: Una caja por rasgo, con dos listas: afirmaciones positivas e inversas.
+  # Cada afirmación se coloca una sola vez, lo que declara su rasgo y su
+  # dirección. La dirección cambia lo que una comparación dice sobre los
+  # rasgos, así que se declara, nunca se adivina a partir de los datos. Cada
+  # columna contiene el rango que recibió su afirmación dentro de su bloque.
+  - name: traits
+    title: Traits
+    type: Array
+    default:
+      - label: Trait 1
+        vars: []
+        reversed: []
+      - label: Trait 2
+        vars: []
+        reversed: []
+      - label: Trait 3
+        vars: []
+        reversed: []
+    template:
+      type: Group
+      elements:
+        - name: label
+          type: String
+        - name: vars
+          type: Variables
+          suggested:
+            - ordinal
+            - nominal
+            - continuous
+          permitted:
+            - numeric
+        - name: reversed
+          type: Variables
+          suggested:
+            - ordinal
+            - nominal
+            - continuous
+          permitted:
+            - numeric
+
+  # How the button orders the statements before cutting them into threes.
+  # ES: Cómo ordena el botón las afirmaciones antes de cortarlas de tres en
+  # tres.
+  - name: blockOrder
+    title: Order
+    type: List
+    options:
+      - title: Column order in the data
+        name: columns
+      - title: One statement per trait in turn
+        name: turns
+    default: columns
+
+  # Button. The panel script (jamovi/js/tfc.events.js) fills Blocks and turns
+  # this option off again; the analysis never reads it.
+  # ES: Botón. El script del panel (jamovi/js/tfc.events.js) llena Blocks y
+  # vuelve a apagar esta opción; el análisis nunca la lee.
+  - name: generateBlocks
+    title: Generate blocks in order
+    type: Action
+    default: false
+
+  # The blocks, one per row, with three statements each.
+  # ES: Los bloques, uno por fila, con tres afirmaciones cada uno.
+  - name: blocks
+    title: Blocks
+    type: Array
+    default: []
+    template:
+      type: Group
+      elements:
+        - name: s1
+          type: Variable
+        - name: s2
+          type: Variable
+        - name: s3
+          type: Variable
+
+  # Estimation. Off by default because it takes seconds to minutes and only
+  # makes sense once the blocks are right.
+  # ES: Estimación. Desactivada por defecto porque tarda de segundos a minutos y
+  # solo tiene sentido cuando los bloques están bien.
+  - name: estimate
+    title: Estimate the model and the scores
+    type: Bool
+    default: false
+
+  # Which end of the ranks is the preferred one. The data cannot tell: the
+  # opposite coding fits equally well and reverses every score.
+  # ES: Qué extremo de los rangos es el preferido. Los datos no lo revelan: la
+  # codificación opuesta ajusta igual de bien e invierte todas las puntuaciones.
+  - name: rankOrder
+    title: Most preferred statement
+    type: List
+    options:
+      - title: Lowest number (1 = first choice)
+        name: lowest
+      - title: Highest number (3 = first choice)
+        name: highest
+    default: lowest
+
+  - name: estimator
+    title: Estimator
+    type: List
+    options:
+      - title: ULSMV
+        name: ULSMV
+      - title: WLSMV
+        name: WLSMV
+    default: ULSMV
+
+  - name: ciWidth
+    title: Confidence level (%)
+    type: Number
+    min: 50
+    max: 99.9
+    default: 95
+
+  - name: showLoadingPlot
+    title: Standardized loadings plot
+    type: Bool
+    default: true
+
+  - name: showThresholds
+    title: Thresholds of the comparisons
+    type: Bool
+    default: false
+
+  - name: showScorePlot
+    title: Distribution of the scores
+    type: Bool
+    default: true
+
+  # Scores and standard errors saved to the data set, two columns per trait.
+  # ES: Puntuaciones y errores estándar guardados en los datos, dos columnas por
+  # rasgo.
+  - name: scoresOV
+    title: Scores and standard errors
+    type: Output
+
+  - name: showKeySummary
+    title: Key findings summary
+    type: Bool
+    default: true
+
+  - name: showGuides
+    title: Reading guides
+    type: Bool
+    default: false
+
+  - name: showBalance
+    title: Balance of the statements
+    type: Bool
+    default: true
+
+  - name: showBlockMap
+    title: Block map
+    type: Bool
+    default: true
+
+  - name: showPairMatrix
+    title: Comparison matrix
+    type: Bool
+    default: true
+
+  - name: showMethods
+    title: Methods paragraph
+    type: Bool
+    default: true
+
+  - name: showReport
+    title: Equivalent R code
+    type: Bool
+    default: true
+...

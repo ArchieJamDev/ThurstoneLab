@@ -1,0 +1,54 @@
+# ThurstoneLab 0.2.0 (unreleased)
+
+Estimation of the Thurstonian IRT model and scores of the persons.
+
+* **Estimate the model and the scores**, off by default. The syntax comes from
+  ThurMod and lavaan estimates it with ULSMV or WLSMV. The loadings start with
+  the declared direction of each statement.
+* **Fit** corrected for redundant comparisons: degrees of freedom, p, CFI and
+  RMSEA with its 90% interval, plus SRMR.
+* **Loadings**, raw and standardized, with intervals, a plot and the statements
+  to review; **trait correlations** and, optionally, **thresholds**.
+* **Scores** (mode of the posterior distribution, with the likelihood of the
+  whole order of each block) with standard errors and reliability. They can be
+  saved to the data. Own code, because `get.scores()` of ThurMod 1.1.20 departs
+  from the estimated model (see `validation/`).
+* **Unusable solutions give no scores.** No convergence, missing standard errors,
+  impossible variances, traits that cannot be told apart and statements clearly
+  against their declared direction are named with what to check.
+* **Most preferred statement**: whether 1 or 3 marks the first choice. The data
+  cannot reveal a wrong coding, which reverses every score.
+* Persons without a strict order in every block are left out and counted.
+* **Methods paragraph**, and R code that repeats the estimation.
+* New dependencies: ThurMod, lavaan and pbivnorm.
+
+Limits: unlinked blocks of three with complete ranks.
+
+# ThurstoneLab 0.1.0 (unreleased)
+
+First prototype: declaration and preview of a forced-choice design. It does not
+estimate models or scores.
+
+* **Thurstonian Forced-Choice**, one analysis in the **Thurstone Lab** menu.
+* **Traits and direction.** One box per trait with two lists, positive and
+  reverse-keyed statements, so each statement is placed only once.
+* **Blocks of three.** Written by hand or with *Generate blocks in order*, by
+  the order of the columns or taking the traits in turns. The drop-downs offer
+  only declared statements and show the trait of each one.
+  A statement that seems forgotten (its column holds the ranks 1, 2 and 3 but
+  it is in no trait) keeps its place in the block and is marked, so it does not
+  shift the blocks after it.
+* **Check of each block.** Repeated, missing or undeclared statements are named
+  in the table with what to correct; the block is left out of the preview.
+* **Check of the ranks.** Rows with a strict order, with ties and incomplete,
+  for each block. Ties usually mean that the block is not the administered one,
+  so the block is not marked as correct and the design is not called ready.
+* **Block map** and **comparison matrix**.
+* **Key findings, interpretation and R code** that declares the same design for
+  ThurMod. Reading guides are optional and off by default.
+* Interface and report in English and Spanish.
+* Simulated example dataset: 30 statements of three traits in ten blocks.
+
+Limits: blocks of three only, and one column per statement with its rank within
+the block. A statement ranked again in another block, paired comparisons and
+most/least choices cannot be read yet.

@@ -1,0 +1,697 @@
+{
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "plural_forms": "nplurals=2; plural=(n != 1)",
+                "lang": "es"
+            },
+            "%d (%d between traits)": [
+                "%d (%d entre rasgos)"
+            ],
+            "%d (%d reverse-keyed)": [
+                "%d (%d inversas)"
+            ],
+            "%d of %d": [
+                "%d de %d"
+            ],
+            "%d persons ranked %d statements of %d traits in %d blocks of three; %d statements were reverse-keyed.": [
+                "%d personas ordenaron %d afirmaciones de %d rasgos en %d bloques de tres; %d afirmaciones eran inversas."
+            ],
+            "%d persons without a strict order in every block were excluded.": [
+                "Se excluyó a %d personas sin un orden estricto en todos los bloques."
+            ],
+            "%d statements of %d traits are declared, but none of the %d blocks can be used yet. The warnings say what to correct.": [
+                "Hay %d afirmaciones de %d rasgos declaradas, pero todavía no se puede usar ninguno de los %d bloques. Las advertencias dicen qué corregir."
+            ],
+            "%d statements of %d traits are declared, but there are no complete blocks yet. Press Generate blocks in order or add them by hand.": [
+                "Hay %d afirmaciones de %d rasgos declaradas, pero todavía ningún bloque completo. Pulse Generar bloques en orden o agréguelos a mano."
+            ],
+            "%d statements of %d traits in %d blocks of three, which give %d comparisons.": [
+                "%d afirmaciones de %d rasgos en %d bloques de tres, que dan %d comparaciones."
+            ],
+            "%s score": [
+                "Puntuación %s"
+            ],
+            "%s SE": [
+                "EE %s"
+            ],
+            "%s%% confidence interval": [
+                "Intervalo de confianza del %s%%"
+            ],
+            "Add New Block": [
+                "Agregar bloque"
+            ],
+            "Add New Trait": [
+                "Agregar rasgo"
+            ],
+            "Against its direction": [
+                "Contraria a su dirección"
+            ],
+            "All the comparisons between traits join statements of the same direction. With few traits this can leave the scores close to ipsative (see Interpretation).": [
+                "Todas las comparaciones entre rasgos unen afirmaciones de la misma dirección. Con pocos rasgos, esto puede dejar las puntuaciones cerca de lo ipsativo (vea Interpretación)."
+            ],
+            "Balance of the statements": [
+                "Balance de las afirmaciones"
+            ],
+            "Below .30": [
+                "Menor que 0.30"
+            ],
+            "Between traits": [
+                "Entre rasgos"
+            ],
+            "Block": [
+                "Bloque"
+            ],
+            "Block map": [
+                "Mapa de bloques"
+            ],
+            "Blocks": [
+                "Bloques"
+            ],
+            "Blocks of Three": [
+                "Bloques de tres"
+            ],
+            "Blocks whose three statements measure the same trait: %s. They do not compare traits.": [
+                "Bloques cuyas tres afirmaciones miden el mismo rasgo: %s. No comparan rasgos."
+            ],
+            "Blocks with a statement that is in no trait, left out of the preview: %s. Put the statement in a trait box or change it.": [
+                "Bloques con una afirmación que no está en ningún rasgo, fuera de la vista previa: %s. Ponga la afirmación en la caja de un rasgo o cámbiela."
+            ],
+            "Blocks with the same statement twice, left out of the preview: %s. Change one of the two.": [
+                "Bloques con la misma afirmación dos veces, fuera de la vista previa: %s. Cambie una de las dos."
+            ],
+            "Blocks with ties in the data: %s. Ranks given within a block never tie, so check that these are the blocks that were administered. If you generated them in order, look for a statement missing from the trait boxes: it shifts all the blocks after it.": [
+                "Bloques con empates en los datos: %s. Los rangos dados dentro de un bloque nunca empatan, así que compruebe que estos son los bloques que se aplicaron. Si los generó en orden, busque una afirmación que falte en las cajas de los rasgos: desplaza todos los bloques siguientes."
+            ],
+            "Blocks without any complete row of data: %s.": [
+                "Bloques sin ninguna fila de datos completa: %s."
+            ],
+            "CFI": [
+                "CFI"
+            ],
+            "Check": [
+                "Revisión"
+            ],
+            "Column order in the data": [
+                "Orden de las columnas en los datos"
+            ],
+            "Compare statements by the standardized loading: the raw one depends on the scale fixed in each block.": [
+                "Compare las afirmaciones por la carga estandarizada: la bruta depende de la escala fijada en cada bloque."
+            ],
+            "Compared": [
+                "Comparadas"
+            ],
+            "Compared with": [
+                "Comparada con"
+            ],
+            "Comparison matrix": [
+                "Matriz de comparaciones"
+            ],
+            "Comparisons": [
+                "Comparaciones"
+            ],
+            "Competes with": [
+                "Compite con"
+            ],
+            "Complete blocks": [
+                "Bloques completos"
+            ],
+            "Confidence interval": [
+                "Intervalo de confianza"
+            ],
+            "Confidence level (%)": [
+                "Nivel de confianza (%)"
+            ],
+            "Correct": [
+                "Correcto"
+            ],
+            "Declare the questionnaire": [
+                "Declare el cuestionario"
+            ],
+            "Declared direction": [
+                "Dirección declarada"
+            ],
+            "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of three), previews its design and estimates the Thurstonian IRT model and the scores of the persons.": [
+                "Declara un cuestionario de elección forzada (rasgos, dirección de las afirmaciones y bloques de tres), muestra su diseño y estima el modelo IRT thurstoniano y las puntuaciones de las personas."
+            ],
+            "Declares a forced-choice questionnaire (which trait each statement measures, which statements are reverse-keyed and which three statements form each block), previews the design and estimates the Thurstonian IRT model: fit corrected for redundant comparisons, standardized loadings, trait correlations, and scores with standard errors and reliability that can be saved to the data, with plain-language interpretation.": [
+                "Declara un cuestionario de elección forzada (qué rasgo mide cada afirmación, cuáles son inversas y qué tres afirmaciones forman cada bloque), muestra el diseño y estima el modelo IRT thurstoniano: ajuste corregido por las comparaciones redundantes, cargas estandarizadas, correlaciones entre rasgos y puntuaciones con error estándar y fiabilidad que se pueden guardar en los datos, con interpretación en lenguaje llano."
+            ],
+            "Design": [
+                "Diseño"
+            ],
+            "df": [
+                "gl"
+            ],
+            "df, p, CFI and RMSEA are corrected for the redundant comparisons.": [
+                "Los gl, p, CFI y RMSEA están corregidos por las comparaciones redundantes."
+            ],
+            "Direction": [
+                "Dirección"
+            ],
+            "Direction. %d of the %d comparisons between traits join statements of opposite direction. They help to recover the level of each trait and not only the differences between traits (Brown & Maydeu-Olivares, 2011). Their cost is that a reverse-keyed statement next to positive ones is easier to recognize as undesirable, so check that the block stays balanced in desirability (Bürkner et al., 2019; Jansen & Schulze, 2024; see References).": [
+                "Dirección. %d de las %d comparaciones entre rasgos unen afirmaciones de dirección opuesta. Ayudan a recuperar el nivel de cada rasgo y no solo las diferencias entre rasgos (Brown & Maydeu-Olivares, 2011). Su coste es que una afirmación inversa junto a otras positivas se reconoce más fácilmente como indeseable, así que compruebe que el bloque sigue equilibrado en deseabilidad (Bürkner et al., 2019; Jansen & Schulze, 2024; vea Referencias)."
+            ],
+            "Direction. Every comparison between traits joins statements of the same direction. These comparisons inform mainly about the differences between traits, not about their level, so with few traits the scores can stay partially ipsative and be less accurate (Brown & Maydeu-Olivares, 2011; Bürkner et al., 2019; see References). Before collecting data, consider more traits or some comparisons of opposite direction.": [
+                "Dirección. Todas las comparaciones entre rasgos unen afirmaciones de la misma dirección. Estas comparaciones informan sobre todo de las diferencias entre rasgos, no de su nivel, así que con pocos rasgos las puntuaciones pueden seguir siendo parcialmente ipsativas y menos precisas (Brown & Maydeu-Olivares, 2011; Bürkner et al., 2019; vea Referencias). Antes de recoger datos, considere más rasgos o algunas comparaciones de dirección opuesta."
+            ],
+            "Distribution of the scores": [
+                "Distribución de las puntuaciones"
+            ],
+            "Drag each statement once, to the box of the trait it measures. Rename the traits in place and add as many as you need.": [
+                "Arrastre cada afirmación una sola vez, a la caja del rasgo que mide. Cambie ahí mismo el nombre de los rasgos y agregue los que necesite."
+            ],
+            "drag positive statements here": [
+                "arrastre aquí las positivas"
+            ],
+            "drag reverse-keyed statements here": [
+                "arrastre aquí las inversas"
+            ],
+            "Each column holds the rank its statement received within its block (for example 1, 2 or 3). Columns of paired comparisons and most/least choices are not read yet.": [
+                "Cada columna contiene el rango que recibió su afirmación dentro de su bloque (por ejemplo, 1, 2 o 3). Todavía no se leen columnas de comparaciones pareadas ni de más/menos."
+            ],
+            "Each trait box has two lists: positive and reverse-keyed statements. A statement is reverse-keyed when agreeing with it means less of the trait.": [
+                "Cada caja de rasgo tiene dos listas: afirmaciones positivas y afirmaciones inversas. Una afirmación es inversa cuando estar de acuerdo con ella significa menos del rasgo."
+            ],
+            "Element": [
+                "Elemento"
+            ],
+            "Empty: choose three statements": [
+                "Vacío: elija tres afirmaciones"
+            ],
+            "Equivalent R code": [
+                "Código R equivalente"
+            ],
+            "Estimate the model and the scores": [
+                "Estimar el modelo y las puntuaciones"
+            ],
+            "Estimator": [
+                "Estimador"
+            ],
+            "Expected: positive statements right of zero, reverse-keyed left.": [
+                "Lo esperado: positivas a la derecha del cero, inversas a la izquierda."
+            ],
+            "Extra blocks needed to link them all": [
+                "Bloques adicionales para enlazarlos todos"
+            ],
+            "Findings": [
+                "Hallazgos"
+            ],
+            "Fit. The degrees of freedom, p, CFI and RMSEA are corrected because ranking three statements makes some comparisons redundant. The SRMR needs no correction.": [
+                "Ajuste. Los grados de libertad, p, CFI y RMSEA están corregidos porque ordenar tres afirmaciones hace redundantes algunas comparaciones. El SRMR no necesita corrección."
+            ],
+            "Fit. The design is too small to test the model: after the correction there are no degrees of freedom left, so the fit says nothing for or against it. More blocks would allow the test.": [
+                "Ajuste. El diseño es demasiado pequeño para poner a prueba el modelo: tras la corrección no quedan grados de libertad, así que el ajuste no dice nada a favor ni en contra. Con más bloques se podría comprobar."
+            ],
+            "Fit. The model does not reproduce the choices closely (CFI below .95 or RMSEA above .06, orientative values of Hu & Bentler, 1999; see References). Some statements may not measure only their trait, or may differ much in desirability within their block. Start with the statements marked in the table of loadings, and take the scores with caution.": [
+                "Ajuste. El modelo no reproduce bien las elecciones (CFI menor que 0.95 o RMSEA mayor que 0.06, valores orientativos de Hu y Bentler, 1999; vea Referencias). Puede que algunas afirmaciones no midan solo su rasgo o que difieran mucho en deseabilidad dentro de su bloque. Empiece por las afirmaciones marcadas en la tabla de cargas y tome las puntuaciones con cautela."
+            ],
+            "Fit. The model reproduces the choices closely (CFI of at least .95 and RMSEA of at most .06, orientative values of Hu & Bentler, 1999; see References). This supports the declared structure, but it does not show that the scores compare persons well: that depends on the direction of the statements and on the reliability.": [
+                "Ajuste. El modelo reproduce bien las elecciones (CFI de al menos 0.95 y RMSEA de 0.06 como máximo, valores orientativos de Hu y Bentler, 1999; vea Referencias). Esto apoya la estructura declarada, pero no demuestra que las puntuaciones comparen bien a las personas: eso depende de la dirección de las afirmaciones y de la fiabilidad."
+            ],
+            "Forced Choice": [
+                "Elección forzada"
+            ],
+            "Free parameters": [
+                "Parámetros libres"
+            ],
+            "Generate blocks in order": [
+                "Generar bloques en orden"
+            ],
+            "Highest number (3 = first choice)": [
+                "El número más alto (3 = primera elección)"
+            ],
+            "Incomplete": [
+                "Incompletas"
+            ],
+            "Incomplete blocks, left out of the preview: %s. Choose the missing statements.": [
+                "Bloques incompletos, fuera de la vista previa: %s. Elija las afirmaciones que faltan."
+            ],
+            "Incomplete: choose the missing statements": [
+                "Incompleto: elija las afirmaciones que faltan"
+            ],
+            "Interpretation": [
+                "Interpretación"
+            ],
+            "Interval includes zero": [
+                "El intervalo incluye el cero"
+            ],
+            "Introduction": [
+                "Introducción"
+            ],
+            "Key findings": [
+                "Hallazgos clave"
+            ],
+            "Key findings summary": [
+                "Resumen de hallazgos clave"
+            ],
+            "Linked blocks": [
+                "Bloques enlazados"
+            ],
+            "Linked groups of blocks": [
+                "Grupos de bloques enlazados"
+            ],
+            "Linking. Because the blocks share statements, the comparisons of one block also inform the parameters of the others. If the shared statements were ranked again in each block, the data need one column per block for them; this prototype reads one column per statement, so its check of the data holds only when that column gives the order in every block.": [
+                "Enlace. Como los bloques comparten afirmaciones, las comparaciones de un bloque también informan sobre los parámetros de los demás. Si las afirmaciones compartidas se ordenaron de nuevo en cada bloque, los datos necesitan una columna por bloque para ellas; este prototipo lee una columna por afirmación, así que su revisión de los datos solo vale cuando esa columna da el orden en todos los bloques."
+            ],
+            "Linking. Each statement appears in one block. The Thurstonian IRT model can give scores that compare persons from unlinked blocks (Brown & Maydeu-Olivares, 2011; see References), so linking is not mandatory. It does add information, which matters most with few blocks and few traits.": [
+                "Enlace. Cada afirmación aparece en un solo bloque. El modelo IRT thurstoniano puede dar puntuaciones que comparan personas con bloques sin enlazar (Brown & Maydeu-Olivares, 2011; vea Referencias), así que enlazar no es obligatorio. Sí añade información, que importa más con pocos bloques y pocos rasgos."
+            ],
+            "Loadings of the statements": [
+                "Cargas de las afirmaciones"
+            ],
+            "Loadings. Every statement goes in its declared direction, is clearly different from zero and reaches .30. Compare statements by their standardized loadings; the raw ones depend on the scale fixed in each block.": [
+                "Cargas. Todas las afirmaciones van en la dirección declarada, son claramente distintas de cero y alcanzan 0.30. Compare las afirmaciones por sus cargas estandarizadas; las brutas dependen de la escala fijada en cada bloque."
+            ],
+            "Loadings. Positive statements should have positive loadings and reverse-keyed statements negative ones. Compare the standardized ones.": [
+                "Cargas. Las afirmaciones positivas deberían tener cargas positivas y las inversas, negativas. Compare las estandarizadas."
+            ],
+            "Loadings. Statements to review: %s. A low or imprecise loading means that choosing the statement says little about its trait in this format, even if it works on a rating scale. Reword or replace it, and keep the block balanced.": [
+                "Cargas. Afirmaciones por revisar: %s. Una carga baja o imprecisa indica que elegir la afirmación dice poco de su rasgo en este formato, aunque funcione en una escala de valoración. Reescríbala o reemplácela, y mantenga el bloque equilibrado."
+            ],
+            "Lower": [
+                "Inferior"
+            ],
+            "Lowest number (1 = first choice)": [
+                "El número más bajo (1 = primera elección)"
+            ],
+            "Maximum": [
+                "Máximo"
+            ],
+            "Mean": [
+                "Media"
+            ],
+            "Methods paragraph": [
+                "Párrafo de métodos"
+            ],
+            "Minimum": [
+                "Mínimo"
+            ],
+            "Model": [
+                "Modelo"
+            ],
+            "Model estimated with %d persons: CFI = %s, RMSEA = %s.": [
+                "Modelo estimado con %d personas: CFI = %s, RMSEA = %s."
+            ],
+            "Model estimated with %d persons. Its fit cannot be tested.": [
+                "Modelo estimado con %d personas. Su ajuste no se puede comprobar."
+            ],
+            "Model fit": [
+                "Ajuste del modelo"
+            ],
+            "Most preferred statement": [
+                "Afirmación preferida"
+            ],
+            "Next step. If the block map matches the questionnaire that was administered, the design is ready for estimation: tick Estimate the model and the scores.": [
+                "Siguiente paso. Si el mapa de bloques coincide con el cuestionario que se aplicó, el diseño está listo para estimar: marque Estimar el modelo y las puntuaciones."
+            ],
+            "Next step. This design is not ready for estimation. First correct blocks %s: the table of blocks says what is wrong with each one. The R code below declares only the complete blocks, including those with ties.": [
+                "Siguiente paso. Este diseño todavía no está listo para estimar. Corrija primero los bloques %s: la tabla de bloques dice qué falla en cada uno. El código R de abajo declara solo los bloques completos, incluidos los que tienen empates."
+            ],
+            "No complete blocks yet": [
+                "Todavía sin bloques completos"
+            ],
+            "No complete row of data": [
+                "Ninguna fila de datos completa"
+            ],
+            "No problem was found in the declaration.": [
+                "No se encontró ningún problema en la declaración."
+            ],
+            "no trait": [
+                "sin rasgo"
+            ],
+            "Numbers are blocks. Dark lines join a statement to several blocks.": [
+                "Los números son bloques. Las líneas oscuras unen una afirmación con varios bloques."
+            ],
+            "Numbers are blocks. No statement joins two blocks.": [
+                "Los números son bloques. Ninguna afirmación une dos bloques."
+            ],
+            "One statement per trait in turn": [
+                "Una afirmación de cada rasgo por turno"
+            ],
+            "Only one trait has statements. Comparisons between traits need at least two.": [
+                "Solo un rasgo tiene afirmaciones. Las comparaciones entre rasgos necesitan al menos dos."
+            ],
+            "Opposite direction": [
+                "Dirección opuesta"
+            ],
+            "Opposite direction counts the comparisons between traits that join a positive and a reverse-keyed statement.": [
+                "Dirección opuesta cuenta las comparaciones entre rasgos que unen una afirmación positiva y una inversa."
+            ],
+            "Order": [
+                "Orden"
+            ],
+            "Output": [
+                "Salida"
+            ],
+            "p": [
+                "p"
+            ],
+            "Partially linked blocks": [
+                "Bloques parcialmente enlazados"
+            ],
+            "Persons": [
+                "Personas"
+            ],
+            "Persons without a strict order in every block, left out of the estimation and of the scores: %d of %d.": [
+                "Personas sin un orden estricto en todos los bloques, fuera de la estimación y de las puntuaciones: %d de %d."
+            ],
+            "Positive": [
+                "Positiva"
+            ],
+            "Positive statements": [
+                "Afirmaciones positivas"
+            ],
+            "Press Generate blocks in order, then review the list. Each block has three drop-downs that offer only declared statements.": [
+                "Pulse Generar bloques en orden y revise la lista. Cada bloque tiene tres desplegables que solo ofrecen afirmaciones declaradas."
+            ],
+            "Proportion that prefers the first": [
+                "Proporción que prefiere la primera"
+            ],
+            "r": [
+                "r"
+            ],
+            "R code that declares this design and repeats the estimation with ThurMod and lavaan. The data must be in an object called data. The scores are not included: ThurstoneLab computes them with its own code, because get.scores() of ThurMod 1.1.20 reads the thresholds and the unique variances differently from the estimated model.": [
+                "Código R que declara este diseño y repite la estimación con ThurMod y lavaan. Los datos deben estar en un objeto llamado data. No incluye las puntuaciones: ThurstoneLab las calcula con código propio, porque get.scores() de ThurMod 1.1.20 lee los umbrales y las varianzas únicas de forma distinta a la del modelo estimado."
+            ],
+            "R code that declares this design for ThurMod (tested with version 1.1.20). The numbers are the positions in statements; direction is 1 for positive and -1 for reverse-keyed statements, and ThurMod does not read it.": [
+                "Código R que declara este diseño para ThurMod (probado con la versión 1.1.20). Los números son las posiciones en statements; direction vale 1 para las afirmaciones positivas y -1 para las inversas, y ThurMod no la lee."
+            ],
+            "Raw loading": [
+                "Carga bruta"
+            ],
+            "Read the type of design first. Linked blocks share statements, so comparisons of different blocks inform the same parameters. Unlinked blocks can also be scored with the Thurstonian IRT model; linking adds information, it is not a condition for scores that compare persons.": [
+                "Lea primero el tipo de diseño. Los bloques enlazados comparten afirmaciones, así que comparaciones de bloques distintos informan sobre los mismos parámetros. Los bloques sin enlazar también se pueden puntuar con el modelo IRT thurstoniano; enlazar añade información, no es una condición para obtener puntuaciones que comparen personas."
+            ],
+            "Reading guides": [
+                "Guías de lectura"
+            ],
+            "Reading the design": [
+                "Cómo leer el diseño"
+            ],
+            "Reading the model": [
+                "Cómo leer el modelo"
+            ],
+            "Reliability": [
+                "Fiabilidad"
+            ],
+            "Reliability of the scores: %s.": [
+                "Fiabilidad de las puntuaciones: %s."
+            ],
+            "Reverse": [
+                "Inversa"
+            ],
+            "Reverse-keyed statements": [
+                "Afirmaciones inversas"
+            ],
+            "Review": [
+                "Revisión"
+            ],
+            "RMSEA": [
+                "RMSEA"
+            ],
+            "RMSEA 90% CI": [
+                "IC 90 % del RMSEA"
+            ],
+            "Rows of data": [
+                "Filas de datos"
+            ],
+            "Same statement twice: change one": [
+                "Misma afirmación dos veces: cambie una"
+            ],
+            "Same trait in all three": [
+                "El mismo rasgo en las tres"
+            ],
+            "Save to the data": [
+                "Guardar en los datos"
+            ],
+            "Score": [
+                "Puntuación"
+            ],
+            "Scores": [
+                "Puntuaciones"
+            ],
+            "Scores and standard errors": [
+                "Puntuaciones y errores estándar"
+            ],
+            "Scores. The mean of each trait is 0 and its standard deviation 1 in the model, and the scores are pulled toward 0 when a person's answers give little information. The least reliable trait is %s (%.2f). The standard error belongs to each person: a decision on one person should not rest on a difference smaller than its error.": [
+                "Puntuaciones. En el modelo, la media de cada rasgo es 0 y su desviación estándar 1, y las puntuaciones se acercan a 0 cuando las respuestas de una persona dan poca información. El rasgo menos fiable es %s (%.2f). El error estándar es de cada persona: una decisión sobre una persona no debería apoyarse en una diferencia menor que su error."
+            ],
+            "Scores. Typical SE is the root mean square of the standard errors. Reliability is the part of the variance that is not error: near 1 is precise, and below about .70 it is seldom enough to report single persons.": [
+                "Puntuaciones. El EE típico es la raíz de la media de los errores estándar al cuadrado. La fiabilidad es la parte de la varianza que no es error: cerca de 1 es precisa, y por debajo de 0.70 aproximadamente rara vez basta para informar sobre personas concretas."
+            ],
+            "SD": [
+                "DE"
+            ],
+            "SE": [
+                "EE"
+            ],
+            "Shaded: one typical standard error to each side of the mean.": [
+                "Sombreado: un error estándar típico a cada lado de la media."
+            ],
+            "Simulated forced-choice blocks of three (n=1000)": [
+                "Bloques de tres de elección forzada, simulados (n=1000)"
+            ],
+            "Single block": [
+                "Un solo bloque"
+            ],
+            "Some statements have a loading near 1, as if they had no error: %s.": [
+                "Algunas afirmaciones tienen una carga cercana a 1, como si no tuvieran error: %s."
+            ],
+            "Some statements have a unique variance of zero or less, which is impossible: %s.": [
+                "Algunas afirmaciones tienen una varianza única de cero o menos, lo que es imposible: %s."
+            ],
+            "SRMR": [
+                "SRMR"
+            ],
+            "Standard error of the score of %s": [
+                "Error estándar de la puntuación de %s"
+            ],
+            "Standardized": [
+                "Estandarizada"
+            ],
+            "Standardized loading": [
+                "Carga estandarizada"
+            ],
+            "Standardized loadings": [
+                "Cargas estandarizadas"
+            ],
+            "Standardized loadings plot": [
+                "Gráfico de cargas estandarizadas"
+            ],
+            "Standardized loadings ranged from %.2f to %.2f in absolute value.": [
+                "Las cargas estandarizadas fueron de %.2f a %.2f en valor absoluto."
+            ],
+            "Statement": [
+                "Afirmación"
+            ],
+            "Statement 1": [
+                "Afirmación 1"
+            ],
+            "Statement 2": [
+                "Afirmación 2"
+            ],
+            "Statement 3": [
+                "Afirmación 3"
+            ],
+            "Statement in no trait: declare or change it": [
+                "Afirmación sin rasgo: declárela o cámbiela"
+            ],
+            "Statements": [
+                "Afirmaciones"
+            ],
+            "Statements in no complete block: %s.": [
+                "Afirmaciones que no están en ningún bloque completo: %s."
+            ],
+            "Statements of Each Trait": [
+                "Afirmaciones de cada rasgo"
+            ],
+            "Statements placed in more than one list: %s. Only the first one is used; remove the statement from the others.": [
+                "Afirmaciones puestas en más de una lista: %s. Solo se usa la primera; quite la afirmación de las demás."
+            ],
+            "Strict order": [
+                "Orden estricto"
+            ],
+            "The blocks are linked: every block reaches every other through shared statements.": [
+                "Los bloques están enlazados: cada bloque llega a todos los demás por afirmaciones compartidas."
+            ],
+            "The blocks are partially linked: they form %d separate groups. Extra blocks of three needed to link them all: %d.": [
+                "Los bloques están parcialmente enlazados: forman %d grupos separados. Bloques de tres adicionales para enlazarlos todos: %d."
+            ],
+            "The blocks are unlinked: no statement appears in more than one block. Extra blocks of three needed to link them all: %d.": [
+                "Los bloques no están enlazados: ninguna afirmación aparece en más de un bloque. Bloques de tres adicionales para enlazarlos todos: %d."
+            ],
+            "The correlations between traits are too close to 1 or -1 to separate the traits: %s. This is frequent with few traits and only positive statements, even when the fit is good.": [
+                "Las correlaciones entre rasgos están demasiado cerca de 1 o -1 para separar los rasgos: %s. Es frecuente con pocos rasgos y solo afirmaciones positivas, incluso cuando el ajuste es bueno."
+            ],
+            "The design is previewed first. When the blocks are right, tick Estimate the model and the scores to fit the Thurstonian IRT model.": [
+                "Primero se muestra el diseño. Cuando los bloques estén bien, marque Estimar el modelo y las puntuaciones para ajustar el modelo IRT thurstoniano."
+            ],
+            "The estimation did not converge. Usual causes are few persons, few blocks or only positive statements.": [
+                "La estimación no convergió. Las causas habituales son pocas personas, pocos bloques o solo afirmaciones positivas."
+            ],
+            "The highest number marked the most preferred statement.": [
+                "El número más alto indicaba la afirmación preferida."
+            ],
+            "The lowest number marked the most preferred statement.": [
+                "El número más bajo indicaba la afirmación preferida."
+            ],
+            "The model could not be estimated. lavaan stopped with this message: %s": [
+                "No se pudo estimar el modelo. lavaan se detuvo con este mensaje: %s"
+            ],
+            "The model was not estimated. Each trait needs at least two statements in the blocks. Traits with only one: %s.": [
+                "No se estimó el modelo. Cada rasgo necesita al menos dos afirmaciones en los bloques. Rasgos con una sola: %s."
+            ],
+            "The model was not estimated. Everybody answered these comparisons in the same way, so they give no information: %s. Remove or replace one of the two statements.": [
+                "No se estimó el modelo. Todas las personas respondieron igual a estas comparaciones, así que no dan información: %s. Quite o reemplace una de las dos afirmaciones."
+            ],
+            "The model was not estimated. First correct blocks %s; the table of blocks says what is wrong with each one.": [
+                "No se estimó el modelo. Primero corrija los bloques %s; la tabla de bloques dice qué falla en cada uno."
+            ],
+            "The model was not estimated. It needs statements of at least two traits.": [
+                "No se estimó el modelo. Necesita afirmaciones de al menos dos rasgos."
+            ],
+            "The model was not estimated. Only %d of %d persons have a strict order in every block. The declared blocks are probably not the ones that were administered: look at the ties in the table of blocks.": [
+                "No se estimó el modelo. Solo %d de %d personas tienen un orden estricto en todos los bloques. Probablemente los bloques declarados no son los que se aplicaron: mire los empates en la tabla de bloques."
+            ],
+            "The model was not estimated. Only %d persons have a strict order in every block.": [
+                "No se estimó el modelo. Solo %d personas tienen un orden estricto en todos los bloques."
+            ],
+            "The model was not estimated. These statements are in more than one block: %s. That needs one column of data per statement and block, which this version cannot read.": [
+                "No se estimó el modelo. Estas afirmaciones están en más de un bloque: %s. Eso necesita una columna de datos por afirmación y bloque, que esta versión no puede leer."
+            ],
+            "The ranks were recoded as %d paired comparisons and a Thurstonian IRT model (Brown & Maydeu-Olivares, 2011) was estimated with %s and theta parameterization in lavaan %s (Rosseel, 2012), with syntax generated by ThurMod %s (Jansen, 2026). The starting values of the loadings followed the declared direction of the statements.": [
+                "Los rangos se recodificaron en %d comparaciones pareadas y se estimó un modelo IRT thurstoniano (Brown & Maydeu-Olivares, 2011) con %s y parametrización theta en lavaan %s (Rosseel, 2012), con la sintaxis generada por ThurMod %s (Jansen, 2026). Los valores iniciales de las cargas siguieron la dirección declarada de las afirmaciones."
+            ],
+            "The scores take the highest number of each block as the most preferred statement. Check it: with the opposite coding the fit is the same, but every score changes its sign.": [
+                "Las puntuaciones toman el número más alto de cada bloque como la afirmación preferida. Compruébelo: con la codificación opuesta el ajuste es el mismo, pero todas las puntuaciones cambian de signo."
+            ],
+            "The scores take the lowest number of each block as the most preferred statement. Check it: with the opposite coding the fit is the same, but every score changes its sign.": [
+                "Las puntuaciones toman el número más bajo de cada bloque como la afirmación preferida. Compruébelo: con la codificación opuesta el ajuste es el mismo, pero todas las puntuaciones cambian de signo."
+            ],
+            "The solution cannot be used, so no scores are given. %s": [
+                "La solución no se puede usar, así que no se dan puntuaciones. %s"
+            ],
+            "The standard errors of some statements could not be computed, a sign that the data do not identify the model: %s.": [
+                "No se pudieron calcular los errores estándar de algunas afirmaciones, señal de que los datos no identifican el modelo: %s."
+            ],
+            "There are %.1f persons per free parameter. With fewer than 5, an orientative value, the estimates are unstable.": [
+                "Hay %.1f personas por parámetro libre. Con menos de 5, un valor orientativo, las estimaciones son inestables."
+            ],
+            "There is a single block.": [
+                "Hay un solo bloque."
+            ],
+            "These statements clearly go against their declared direction: %s. Check whether they are in the right list, positive or reverse-keyed.": [
+                "Estas afirmaciones van claramente en contra de su dirección declarada: %s. Compruebe si están en la lista correcta, positivas o inversas."
+            ],
+            "Thirty statements of three traits in ten blocks of three, one of them reverse-keyed in each block, ranked by 1000 simulated persons - see data/README.md": [
+                "Treinta afirmaciones de tres rasgos en diez bloques de tres, con una inversa en cada bloque, ordenadas por 1000 personas simuladas - vea data/README.md"
+            ],
+            "Threshold": [
+                "Umbral"
+            ],
+            "Thresholds of the comparisons": [
+                "Umbrales de las comparaciones"
+            ],
+            "Thurstone Lab": [
+                "Thurstone Lab"
+            ],
+            "ThurstoneLab is a jamovi module for forced-choice questionnaires. It declares and previews the design (traits, direction of the statements and blocks of three), estimates the Thurstonian IRT model with fit corrected for redundant comparisons, and gives trait scores with their standard errors and reliability, which can be saved to the data.": [
+                "ThurstoneLab es un módulo de jamovi para cuestionarios de elección forzada. Declara y muestra el diseño (rasgos, dirección de las afirmaciones y bloques de tres), estima el modelo IRT thurstoniano con el ajuste corregido por las comparaciones redundantes y da puntuaciones por rasgo con su error estándar y su fiabilidad, que se pueden guardar en los datos."
+            ],
+            "Thurstonian Forced-Choice": [
+                "Elección forzada thurstoniana"
+            ],
+            "Thurstonian IRT score of %s": [
+                "Puntuación IRT thurstoniana de %s"
+            ],
+            "Ties: check these three statements": [
+                "Empates: revise estas tres afirmaciones"
+            ],
+            "Trait": [
+                "Rasgo"
+            ],
+            "Trait {0}": [
+                "Rasgo {0}"
+            ],
+            "Trait %d": [
+                "Rasgo %d"
+            ],
+            "Trait 1": [
+                "Rasgo 1"
+            ],
+            "Trait 2": [
+                "Rasgo 2"
+            ],
+            "Trait 3": [
+                "Rasgo 3"
+            ],
+            "Trait correlations": [
+                "Correlaciones entre rasgos"
+            ],
+            "Trait correlations. No correlation between traits is clearly different from zero: every confidence interval includes it. This does not prove that the traits are independent; the width of the intervals shows how large a correlation could still be. These are estimates for the traits, not for the scores.": [
+                "Correlaciones entre rasgos. Ninguna correlación entre rasgos se distingue claramente de cero: todos los intervalos de confianza lo incluyen. Esto no prueba que los rasgos sean independientes; la amplitud de los intervalos indica qué correlación sería aún posible. Son estimaciones de los rasgos, no de las puntuaciones."
+            ],
+            "Trait correlations. The strongest one is between %s and %s (r = %.2f). These are estimates for the traits, not for the scores, so they are free of the negative values that classical forced-choice scoring forces. Values near 1 or -1 suggest traits that are hard to separate.": [
+                "Correlaciones entre rasgos. La más fuerte es la de %s y %s (r = %.2f). Son estimaciones de los rasgos, no de las puntuaciones, así que no arrastran los valores negativos que impone la puntuación clásica de elección forzada. Los valores cercanos a 1 o -1 indican rasgos difíciles de separar."
+            ],
+            "Trait scores were the mode of the posterior distribution, with the likelihood of the complete order of each block (Yousfi, 2020) and a normal prior with the estimated trait correlations. Their empirical reliability was %s.": [
+                "Las puntuaciones fueron la moda de la distribución posterior, con la verosimilitud del orden completo de cada bloque (Yousfi, 2020) y una distribución previa normal con las correlaciones estimadas entre rasgos. Su fiabilidad empírica fue %s."
+            ],
+            "Traits": [
+                "Rasgos"
+            ],
+            "Traits that are never compared with each other: %s.": [
+                "Rasgos que nunca se comparan entre sí: %s."
+            ],
+            "Type of design": [
+                "Tipo de diseño"
+            ],
+            "Typical SE": [
+                "EE típico"
+            ],
+            "ULSMV": [
+                "ULSMV"
+            ],
+            "Unlinked blocks": [
+                "Bloques sin enlazar"
+            ],
+            "Upper": [
+                "Superior"
+            ],
+            "Use of the scores. All the comparisons between traits join statements of the same direction, so the scores can stay partially ipsative even with a good fit, and their reliability is overestimated. Do not use them to rank persons; use them, at most, to describe the order of the traits within a person.": [
+                "Uso de las puntuaciones. Todas las comparaciones entre rasgos unen afirmaciones de la misma dirección, así que las puntuaciones pueden seguir siendo parcialmente ipsativas aunque el ajuste sea bueno, y su fiabilidad está sobrestimada. No las use para ordenar personas; úselas, como mucho, para describir el orden de los rasgos dentro de una persona."
+            ],
+            "Use of the scores. They are relative to this sample. The module gives no norms or cut-off points; selecting persons with these scores needs external norms and validity evidence.": [
+                "Uso de las puntuaciones. Son relativas a esta muestra. El módulo no da baremos ni puntos de corte; seleccionar personas con estas puntuaciones exige baremos externos y pruebas de validez."
+            ],
+            "Value": [
+                "Valor"
+            ],
+            "Warnings": [
+                "Advertencias"
+            ],
+            "With": [
+                "Con"
+            ],
+            "With degrees of freedom corrected for redundant comparisons (Jansen & Schulze, 2024), the fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f.": [
+                "Con los grados de libertad corregidos por las comparaciones redundantes (Jansen & Schulze, 2024), el ajuste fue χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, IC 90 %% [%.3f, %.3f], SRMR = %.3f."
+            ],
+            "With ties": [
+                "Con empates"
+            ],
+            "Within one trait": [
+                "Dentro de un rasgo"
+            ],
+            "WLSMV": [
+                "WLSMV"
+            ],
+            "χ²": [
+                "χ²"
+            ]
+        }
+    },
+    "code": "es"
+}

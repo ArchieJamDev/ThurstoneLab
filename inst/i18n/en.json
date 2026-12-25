@@ -6,7 +6,7 @@
             "": {
                 "domain": "messages",
                 "lang": "en",
-                "plural_forms": "nplurals=2; plural=(n != 1)"
+                "plural_forms": "nplurals=2; plural=(n!=1);"
             },
             "%d (%d between traits)": [
                 ""
@@ -17,10 +17,10 @@
             "%d of %d": [
                 ""
             ],
-            "%d persons ranked %d statements of %d traits in %d blocks of three; %d statements were reverse-keyed.": [
+            "%d persons answered %d statements of %d traits in %d blocks of %d; %d statements were reverse-keyed.": [
                 ""
             ],
-            "%d persons without a strict order in every block were excluded.": [
+            "%d persons without a valid answer in every block were excluded.": [
                 ""
             ],
             "%d statements of %d traits are declared, but none of the %d blocks can be used yet. The warnings say what to correct.": [
@@ -29,7 +29,10 @@
             "%d statements of %d traits are declared, but there are no complete blocks yet. Press Generate blocks in order or add them by hand.": [
                 ""
             ],
-            "%d statements of %d traits in %d blocks of three, which give %d comparisons.": [
+            "%d statements of %d traits in %d blocks of %d, which give %d comparisons.": [
+                ""
+            ],
+            "%s classical": [
                 ""
             ],
             "%s score": [
@@ -50,7 +53,19 @@
             "Against its direction": [
                 ""
             ],
+            "Against the IRT model": [
+                ""
+            ],
+            "All": [
+                ""
+            ],
             "All the comparisons between traits join statements of the same direction. With few traits this can leave the scores close to ipsative (see Interpretation).": [
+                ""
+            ],
+            "Almost everyone agrees": [
+                ""
+            ],
+            "As text (any format of answers)": [
                 ""
             ],
             "Balance of the statements": [
@@ -65,19 +80,28 @@
             "Block": [
                 ""
             ],
+            "Block %s": [
+                ""
+            ],
             "Block map": [
                 ""
             ],
             "Blocks": [
                 ""
             ],
-            "Blocks of Three": [
+            "Blocks %s": [
                 ""
             ],
-            "Blocks whose three statements measure the same trait: %s. They do not compare traits.": [
+            "Blocks whose statements all measure the same trait: %s. They do not compare traits.": [
                 ""
             ],
             "Blocks with a statement that is in no trait, left out of the preview: %s. Put the statement in a trait box or change it.": [
+                ""
+            ],
+            "Blocks with circular answers (A over B, B over C and C over A): %s. They give no order, so those persons are left out.": [
+                ""
+            ],
+            "Blocks with more statements than the block size, left out of the preview: %s. The size is %d, the same for all the blocks.": [
                 ""
             ],
             "Blocks with the same statement twice, left out of the preview: %s. Change one of the two.": [
@@ -86,7 +110,25 @@
             "Blocks with ties in the data: %s. Ranks given within a block never tie, so check that these are the blocks that were administered. If you generated them in order, look for a statement missing from the trait boxes: it shifts all the blocks after it.": [
                 ""
             ],
+            "Blocks with unbalanced desirability: %s. The most desirable statement can win for that reason alone.": [
+                ""
+            ],
+            "Blocks with values that the declared format does not have: %s. Those answers are left out; check the columns, their order and the format.": [
+                ""
+            ],
             "Blocks without any complete row of data: %s.": [
+                ""
+            ],
+            "Cannot be compared": [
+                ""
+            ],
+            "Case II, no traits (simple2)": [
+                ""
+            ],
+            "Case III, no traits (simple3)": [
+                ""
+            ],
+            "Case V, no traits (simple5)": [
                 ""
             ],
             "CFI": [
@@ -95,10 +137,52 @@
             "Check": [
                 ""
             ],
+            "Choices": [
+                ""
+            ],
+            "Choices. In %d of the %d comparisons almost everyone prefers the same statement. Such a comparison hardly distinguishes persons. Check whether one of the two statements is much more desirable, and reword or move it.": [
+                ""
+            ],
+            "Circular": [
+                ""
+            ],
+            "Classical (ipsative) score of %s: only for comparisons within a person": [
+                ""
+            ],
+            "Classical and Thurstonian correlations": [
+                ""
+            ],
+            "Classical and Thurstonian scores": [
+                ""
+            ],
+            "Classical and Thurstonian scores. The average correlation between traits is %.2f with classical scoring and %.2f in the model. In classical scoring the points that one trait wins are lost by another, which pushes the correlations down. Use the classical scores only to describe the order of the traits within a person.": [
+                ""
+            ],
+            "Classical score (points)": [
+                ""
+            ],
+            "Classical scores": [
+                ""
+            ],
+            "Classical scores (ipsative)": [
+                ""
+            ],
+            "Classical scoring pushes the correlations down by construction.": [
+                ""
+            ],
             "Column order in the data": [
                 ""
             ],
+            "Columns of the answers": [
+                ""
+            ],
+            "Columns of the Answers (design as text)": [
+                ""
+            ],
             "Compare statements by the standardized loading: the raw one depends on the scale fixed in each block.": [
+                ""
+            ],
+            "Compare statements only within a panel. The first of each panel is fixed at 0.": [
                 ""
             ],
             "Compared": [
@@ -110,7 +194,13 @@
             "Comparison matrix": [
                 ""
             ],
+            "Comparison of models": [
+                ""
+            ],
             "Comparisons": [
+                ""
+            ],
+            "Comparisons in which almost everyone agrees (95%% or more): %s. They say little about the traits.": [
                 ""
             ],
             "Competes with": [
@@ -128,19 +218,52 @@
             "Correct": [
                 ""
             ],
+            "Correlation": [
+                ""
+            ],
+            "Dashed: .05 and .95. Beyond them the comparison says little.": [
+                ""
+            ],
+            "Dashed: .10, an orientative value. Longer bars: blocks to review first.": [
+                ""
+            ],
+            "Dashed: .70, an orientative value for describing groups.": [
+                ""
+            ],
+            "Declare the design": [
+                ""
+            ],
             "Declare the questionnaire": [
+                ""
+            ],
+            "Declared desirability": [
                 ""
             ],
             "Declared direction": [
                 ""
             ],
-            "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of three), previews its design and estimates the Thurstonian IRT model and the scores of the persons.": [
+            "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of two, three or four), previews its design and estimates the Thurstonian IRT model and the scores of the persons.": [
                 ""
             ],
-            "Declares a forced-choice questionnaire (which trait each statement measures, which statements are reverse-keyed and which three statements form each block), previews the design and estimates the Thurstonian IRT model: fit corrected for redundant comparisons, standardized loadings, trait correlations, and scores with standard errors and reliability that can be saved to the data, with plain-language interpretation.": [
+            "Declares a forced-choice questionnaire (which trait each statement measures, which statements are reverse-keyed and which two, three or four statements form each block), previews the design, describes the choices and estimates the Thurstonian IRT model: fit corrected for redundant comparisons, standardized loadings, trait correlations, and scores with standard errors and reliability that can be saved to the data, with plain-language interpretation. It reads ranks, paired comparisons, most/least and single choices, and linked blocks.": [
                 ""
             ],
             "Design": [
+                ""
+            ],
+            "Design as Text": [
+                ""
+            ],
+            "Desirability": [
+                ""
+            ],
+            "Desirability of the statements": [
+                ""
+            ],
+            "Desirability within the blocks": [
+                ""
+            ],
+            "Desirability. The statements of blocks %s differ in declared desirability more than you accept. The choice can then reflect which statement sounds better rather than the traits, and faking is easier. Exchange statements between blocks or reword them.": [
                 ""
             ],
             "df": [
@@ -170,7 +293,10 @@
             "drag reverse-keyed statements here": [
                 ""
             ],
-            "Each column holds the rank its statement received within its block (for example 1, 2 or 3). Columns of paired comparisons and most/least choices are not read yet.": [
+            "Each block has": [
+                ""
+            ],
+            "Each point is a pair of comparisons. Off the diagonal: the model does not reproduce it.": [
                 ""
             ],
             "Each trait box has two lists: positive and reverse-keyed statements. A statement is reverse-keyed when agreeing with it means less of the trait.": [
@@ -179,7 +305,7 @@
             "Element": [
                 ""
             ],
-            "Empty: choose three statements": [
+            "Empty: choose the statements": [
                 ""
             ],
             "Equivalent R code": [
@@ -191,6 +317,9 @@
             "Estimator": [
                 ""
             ],
+            "Expected by the model": [
+                ""
+            ],
             "Expected: positive statements right of zero, reverse-keyed left.": [
                 ""
             ],
@@ -200,7 +329,7 @@
             "Findings": [
                 ""
             ],
-            "Fit. The degrees of freedom, p, CFI and RMSEA are corrected because ranking three statements makes some comparisons redundant. The SRMR needs no correction.": [
+            "Fit. The degrees of freedom, p, CFI and RMSEA are corrected because ranking three or more statements makes some comparisons redundant. The SRMR needs no correction.": [
                 ""
             ],
             "Fit. The design is too small to test the model: after the correction there are no degrees of freedom left, so the fit says nothing for or against it. More blocks would allow the test.": [
@@ -212,6 +341,18 @@
             "Fit. The model reproduces the choices closely (CFI of at least .95 and RMSEA of at most .06, orientative values of Hu & Bentler, 1999; see References). This supports the declared structure, but it does not show that the scores compare persons well: that depends on the direction of the statements and on the reliability.": [
                 ""
             ],
+            "Fits as well": [
+                ""
+            ],
+            "Fits better": [
+                ""
+            ],
+            "Fits worse": [
+                ""
+            ],
+            "fixed": [
+                ""
+            ],
             "Forced Choice": [
                 ""
             ],
@@ -221,7 +362,16 @@
             "Generate blocks in order": [
                 ""
             ],
-            "Highest number (3 = first choice)": [
+            "Highest number": [
+                ""
+            ],
+            "If the columns are not statements, or a statement is in several blocks, choose As text in Declare the design. There you write the traits and the blocks, and the columns can hold ranks, places, paired comparisons, most/least choices or single choices.": [
+                ""
+            ],
+            "Impossible": [
+                ""
+            ],
+            "Impossible values: check the columns and the format": [
                 ""
             ],
             "Incomplete": [
@@ -231,6 +381,9 @@
                 ""
             ],
             "Incomplete: choose the missing statements": [
+                ""
+            ],
+            "Informative": [
                 ""
             ],
             "Interpretation": [
@@ -248,16 +401,34 @@
             "Key findings summary": [
                 ""
             ],
+            "Largest acceptable range in a block": [
+                ""
+            ],
+            "Latent means (lmean)": [
+                ""
+            ],
+            "Least desirable": [
+                ""
+            ],
+            "Lines of the design that could not be read: %s. A trait line is written as Trait: statement, statement.": [
+                ""
+            ],
+            "Lines that match no statement or have no number: %s.": [
+                ""
+            ],
             "Linked blocks": [
                 ""
             ],
             "Linked groups of blocks": [
                 ""
             ],
-            "Linking. Because the blocks share statements, the comparisons of one block also inform the parameters of the others. If the shared statements were ranked again in each block, the data need one column per block for them; this prototype reads one column per statement, so its check of the data holds only when that column gives the order in every block.": [
+            "Linking. Because the blocks share statements, the comparisons of one block also inform the parameters of the others, and the raw loadings and mean utilities of linked blocks are on one scale. Linking is not what makes the scores comparable between persons: that depends more on the direction of the statements.": [
                 ""
             ],
             "Linking. Each statement appears in one block. The Thurstonian IRT model can give scores that compare persons from unlinked blocks (Brown & Maydeu-Olivares, 2011; see References), so linking is not mandatory. It does add information, which matters most with few blocks and few traits.": [
+                ""
+            ],
+            "Linking. Some statements are in more than one block. They were answered once in each block, so the data need one column per statement and block, and the boxes read only one column per statement. Choose As text in Declare the design to declare those columns.": [
                 ""
             ],
             "Loadings of the statements": [
@@ -284,6 +455,18 @@
             "Mean": [
                 ""
             ],
+            "Mean utilities of the statements": [
+                ""
+            ],
+            "Mean utilities of the statements (latent means model)": [
+                ""
+            ],
+            "Mean utility": [
+                ""
+            ],
+            "Mean utility: how much a statement attracts choices, whatever the person's traits. It is relative to the first statement of its scale, fixed at 0, so compare only statements of the same scale.": [
+                ""
+            ],
             "Methods paragraph": [
                 ""
             ],
@@ -293,6 +476,9 @@
             "Model": [
                 ""
             ],
+            "Model Comparison": [
+                ""
+            ],
             "Model estimated with %d persons: CFI = %s, RMSEA = %s.": [
                 ""
             ],
@@ -300,6 +486,12 @@
                 ""
             ],
             "Model fit": [
+                ""
+            ],
+            "More statements than the block size": [
+                ""
+            ],
+            "Most desirable": [
                 ""
             ],
             "Most preferred statement": [
@@ -323,16 +515,58 @@
             "no trait": [
                 ""
             ],
+            "No traits, equal variances (case V)": [
+                ""
+            ],
+            "No traits, free covariances (Thurstone's case II)": [
+                ""
+            ],
+            "No traits, free variances (case III)": [
+                ""
+            ],
+            "No value for %s": [
+                ""
+            ],
+            "not available, because the answers leave comparisons unknown.": [
+                ""
+            ],
+            "Not computable": [
+                ""
+            ],
+            "not estimated: with more than 15 statements it has too many covariances.": [
+                ""
+            ],
+            "not identified with blocks of two.": [
+                ""
+            ],
+            "not identified, because it needs all the blocks linked by shared statements.": [
+                ""
+            ],
             "Numbers are blocks. Dark lines join a statement to several blocks.": [
                 ""
             ],
             "Numbers are blocks. No statement joins two blocks.": [
                 ""
             ],
+            "Observed": [
+                ""
+            ],
+            "Observed and expected correlations of the comparisons": [
+                ""
+            ],
+            "One line per statement: statement, value": [
+                ""
+            ],
+            "One line per trait, one line per block, \"-\" before a reverse-keyed statement": [
+                ""
+            ],
             "One statement per trait in turn": [
                 ""
             ],
             "Only one trait has statements. Comparisons between traits need at least two.": [
+                ""
+            ],
+            "Only the most preferred": [
                 ""
             ],
             "Opposite direction": [
@@ -347,7 +581,7 @@
             "Output": [
                 ""
             ],
-            "p": [
+            "Paired comparisons (1 = first preferred, 0 or 2 = second)": [
                 ""
             ],
             "Partially linked blocks": [
@@ -356,7 +590,13 @@
             "Persons": [
                 ""
             ],
-            "Persons without a strict order in every block, left out of the estimation and of the scores: %d of %d.": [
+            "Persons without a valid answer in every block, left out of the estimation and of the scores: %d of %d.": [
+                ""
+            ],
+            "Persons: those whose answer tells this comparison. They are not a random part of the sample, so the proportion does not describe all of it.": [
+                ""
+            ],
+            "Point and line: score and its 95% interval. Bands: middle 50% and 90% of this sample, not norms.": [
                 ""
             ],
             "Positive": [
@@ -365,19 +605,37 @@
             "Positive statements": [
                 ""
             ],
-            "Press Generate blocks in order, then review the list. Each block has three drop-downs that offer only declared statements.": [
+            "Precision of each trait": [
+                ""
+            ],
+            "Press Generate blocks in order, then review the list. Each block has one drop-down per statement, which offers only declared statements.": [
+                ""
+            ],
+            "Profile of one person": [
+                ""
+            ],
+            "Profile of the person in row": [
                 ""
             ],
             "Proportion that prefers the first": [
                 ""
             ],
-            "r": [
+            "Proportion that prefers the first statement": [
+                ""
+            ],
+            "Proportions of the choices": [
                 ""
             ],
             "R code that declares this design and repeats the estimation with ThurMod and lavaan. The data must be in an object called data. The scores are not included: ThurstoneLab computes them with its own code, because get.scores() of ThurMod 1.1.20 reads the thresholds and the unique variances differently from the estimated model.": [
                 ""
             ],
             "R code that declares this design for ThurMod (tested with version 1.1.20). The numbers are the positions in statements; direction is 1 for positive and -1 for reverse-keyed statements, and ThurMod does not read it.": [
+                ""
+            ],
+            "R code that declares this design for ThurMod. The estimation is not included, because the comparisons that the answers leave unknown were completed by multiple imputation with the module's own code.": [
+                ""
+            ],
+            "Range": [
                 ""
             ],
             "Raw loading": [
@@ -401,6 +659,12 @@
             "Reliability of the scores: %s.": [
                 ""
             ],
+            "Residuals of each block": [
+                ""
+            ],
+            "Residuals of the comparisons and blocks": [
+                ""
+            ],
             "Reverse": [
                 ""
             ],
@@ -416,16 +680,31 @@
             "RMSEA 90% CI": [
                 ""
             ],
+            "Root mean square residual": [
+                ""
+            ],
+            "Row %d": [
+                ""
+            ],
+            "Row %d has no scores, so its profile cannot be drawn.": [
+                ""
+            ],
             "Rows of data": [
+                ""
+            ],
+            "Rule declared beforehand: a model fits worse than the IRT model when its CFI is more than .010 lower or its RMSEA more than .015 higher (Chen, 2007; orientative values, proposed for another kind of comparison). Between models that fit as well, prefer the one with fewer parameters. The scores always come from the IRT model.": [
                 ""
             ],
             "Same statement twice: change one": [
                 ""
             ],
-            "Same trait in all three": [
+            "Same trait in the whole block": [
                 ""
             ],
             "Save to the data": [
+                ""
+            ],
+            "Scale": [
                 ""
             ],
             "Score": [
@@ -456,6 +735,9 @@
                 ""
             ],
             "Single block": [
+                ""
+            ],
+            "Some statements appeared in several blocks.": [
                 ""
             ],
             "Some statements have a loading near 1, as if they had no error: %s.": [
@@ -497,6 +779,9 @@
             "Statement 3": [
                 ""
             ],
+            "Statement 4": [
+                ""
+            ],
             "Statement in no trait: declare or change it": [
                 ""
             ],
@@ -506,31 +791,58 @@
             "Statements in no complete block: %s.": [
                 ""
             ],
+            "Statements in several blocks are listed once, with their first block.": [
+                ""
+            ],
             "Statements of Each Trait": [
+                ""
+            ],
+            "Statements per block": [
                 ""
             ],
             "Statements placed in more than one list: %s. Only the first one is used; remove the statement from the others.": [
                 ""
             ],
-            "Strict order": [
+            "The answers leave some comparisons unknown. They were completed %d times by multiple imputation from the model, and the results were pooled. The fit is an average and is optimistic, because the completed part comes from the model itself.": [
+                ""
+            ],
+            "The answers were recoded as %d paired comparisons and a Thurstonian IRT model (Brown & Maydeu-Olivares, 2011) was estimated with %s and theta parameterization in lavaan %s (Rosseel, 2012), with syntax generated by ThurMod %s (Jansen, 2026). The starting values of the loadings followed the declared direction of the statements.": [
                 ""
             ],
             "The blocks are linked: every block reaches every other through shared statements.": [
                 ""
             ],
-            "The blocks are partially linked: they form %d separate groups. Extra blocks of three needed to link them all: %d.": [
+            "The blocks are partially linked: they form %d separate groups. Extra blocks needed to link them all: %d.": [
                 ""
             ],
-            "The blocks are unlinked: no statement appears in more than one block. Extra blocks of three needed to link them all: %d.": [
+            "The blocks are unlinked: no statement appears in more than one block. Extra blocks needed to link them all: %d.": [
+                ""
+            ],
+            "The comparisons that the answers left unknown were completed %d times by multiple imputation from the model, with parameters drawn from their sampling distribution, and the results were pooled with Rubin's rules; the fit measures are averages.": [
                 ""
             ],
             "The correlations between traits are too close to 1 or -1 to separate the traits: %s. This is frequent with few traits and only positive statements, even when the fit is good.": [
                 ""
             ],
+            "The data do not determine these traits: %s. None of their loadings can be told apart from zero, even if the fit is good. Usual causes are few persons, few blocks or only positive statements.": [
+                ""
+            ],
+            "the data do not identify it.": [
+                ""
+            ],
+            "The design is declared, but not its data. Put the columns of the answers in their box, block after block: this design and format need %d.": [
+                ""
+            ],
             "The design is previewed first. When the blocks are right, tick Estimate the model and the scores to fit the Thurstonian IRT model.": [
                 ""
             ],
+            "the estimation did not converge.": [
+                ""
+            ],
             "The estimation did not converge. Usual causes are few persons, few blocks or only positive statements.": [
+                ""
+            ],
+            "The fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f.": [
                 ""
             ],
             "The highest number marked the most preferred statement.": [
@@ -554,16 +866,40 @@
             "The model was not estimated. It needs statements of at least two traits.": [
                 ""
             ],
-            "The model was not estimated. Only %d of %d persons have a strict order in every block. The declared blocks are probably not the ones that were administered: look at the ties in the table of blocks.": [
+            "The model was not estimated. Only %d of %d persons have a valid answer in every block. The declared blocks are probably not the ones that were administered: look at the ties in the table of blocks.": [
                 ""
             ],
-            "The model was not estimated. Only %d persons have a strict order in every block.": [
+            "The model was not estimated. Only %d persons have a valid answer in every block.": [
                 ""
             ],
-            "The model was not estimated. These statements are in more than one block: %s. That needs one column of data per statement and block, which this version cannot read.": [
+            "The model was not estimated. The design has more parameters than its comparisons can determine. It needs more blocks.": [
                 ""
             ],
-            "The ranks were recoded as %d paired comparisons and a Thurstonian IRT model (Brown & Maydeu-Olivares, 2011) was estimated with %s and theta parameterization in lavaan %s (Rosseel, 2012), with syntax generated by ThurMod %s (Jansen, 2026). The starting values of the loadings followed the declared direction of the statements.": [
+            "The model was not estimated. There are no answers to read: the data have no rows, or the columns of the answers are missing or do not fit the design. The warnings say how many columns are needed.": [
+                ""
+            ],
+            "The model was not estimated. These pairs of statements are together in more than one block: %s. Each pair can be compared in one block only.": [
+                ""
+            ],
+            "The model was not estimated. These statements are in more than one block: %s. That needs one column of data per statement and block: choose As text in Declare the design.": [
+                ""
+            ],
+            "The model was not estimated. With blocks of two and only two traits the loadings cannot be told apart (Brown & Maydeu-Olivares, 2011). Use blocks of three or four, or a third trait.": [
+                ""
+            ],
+            "The more the points spread around the line, the more the order of the persons changes.": [
+                ""
+            ],
+            "The most and the least preferred": [
+                ""
+            ],
+            "The rank of each statement": [
+                ""
+            ],
+            "The same model written in another way": [
+                ""
+            ],
+            "The same statement brings the same error to all its blocks, so the standard errors were corrected by simulation (multiplied by up to %.2f).": [
                 ""
             ],
             "The scores take the highest number of each block as the most preferred statement. Check it: with the opposite coding the fit is the same, but every score changes its sign.": [
@@ -578,13 +914,43 @@
             "The standard errors of some statements could not be computed, a sign that the data do not identify the model: %s.": [
                 ""
             ],
+            "The statement in each place": [
+                ""
+            ],
+            "The values are the ones you entered; the module does not compute them. A block is unbalanced when its range is larger than %s.": [
+                ""
+            ],
+            "Their standard errors were multiplied by a factor obtained by simulation, because repeated statements bring the same error to several blocks.": [
+                ""
+            ],
             "There are %.1f persons per free parameter. With fewer than 5, an orientative value, the estimates are unstable.": [
+                ""
+            ],
+            "There are %d columns of answers, but this design and format need %d. Check the format, the block size and the columns; nothing is read until they agree.": [
                 ""
             ],
             "There is a single block.": [
                 ""
             ],
             "These statements clearly go against their declared direction: %s. Check whether they are in the right list, positive or reverse-keyed.": [
+                ""
+            ],
+            "They chose one statement in every pair of each block.": [
+                ""
+            ],
+            "They marked the most and the least preferred statement of each block.": [
+                ""
+            ],
+            "They marked the most preferred statement of each block.": [
+                ""
+            ],
+            "They ordered the statements of each block.": [
+                ""
+            ],
+            "They ranked the statements of each block.": [
+                ""
+            ],
+            "Thick line: the range of the block is larger than the accepted one.": [
                 ""
             ],
             "Thirty statements of three traits in ten blocks of three, one of them reverse-keyed in each block, ranked by 1000 simulated persons - see data/README.md": [
@@ -599,16 +965,25 @@
             "Thurstone Lab": [
                 ""
             ],
-            "ThurstoneLab is a jamovi module for forced-choice questionnaires. It declares and previews the design (traits, direction of the statements and blocks of three), estimates the Thurstonian IRT model with fit corrected for redundant comparisons, and gives trait scores with their standard errors and reliability, which can be saved to the data.": [
+            "ThurstoneLab is a jamovi module for forced-choice questionnaires. It declares and previews the design (traits, direction of the statements and blocks of two, three or four, also linked), reads ranks, paired comparisons, most/least and single choices, estimates the Thurstonian IRT model with fit corrected for redundant comparisons, compares it with other models of Thurstone, and gives trait scores with their standard errors and reliability, which can be saved to the data.": [
                 ""
             ],
             "Thurstonian Forced-Choice": [
                 ""
             ],
+            "Thurstonian IRT": [
+                ""
+            ],
             "Thurstonian IRT score of %s": [
                 ""
             ],
-            "Ties: check these three statements": [
+            "Thurstonian model": [
+                ""
+            ],
+            "Thurstonian score": [
+                ""
+            ],
+            "Ties: check these statements": [
                 ""
             ],
             "Trait": [
@@ -632,13 +1007,16 @@
             "Trait correlations": [
                 ""
             ],
+            "Trait correlations plot": [
+                ""
+            ],
             "Trait correlations. No correlation between traits is clearly different from zero: every confidence interval includes it. This does not prove that the traits are independent; the width of the intervals shows how large a correlation could still be. These are estimates for the traits, not for the scores.": [
                 ""
             ],
             "Trait correlations. The strongest one is between %s and %s (r = %.2f). These are estimates for the traits, not for the scores, so they are free of the negative values that classical forced-choice scoring forces. Values near 1 or -1 suggest traits that are hard to separate.": [
                 ""
             ],
-            "Trait scores were the mode of the posterior distribution, with the likelihood of the complete order of each block (Yousfi, 2020) and a normal prior with the estimated trait correlations. Their empirical reliability was %s.": [
+            "Trait scores were the mode of the posterior distribution, with the likelihood of the complete answer to each block (Yousfi, 2020) and a normal prior with the estimated trait correlations. Their empirical reliability was %s.": [
                 ""
             ],
             "Traits": [
@@ -653,10 +1031,19 @@
             "Typical SE": [
                 ""
             ],
+            "Typical SE %.2f": [
+                ""
+            ],
             "ULSMV": [
                 ""
             ],
+            "Unbalanced": [
+                ""
+            ],
             "Unlinked blocks": [
+                ""
+            ],
+            "Unrestricted thresholds (uc)": [
                 ""
             ],
             "Upper": [
@@ -668,6 +1055,9 @@
             "Use of the scores. They are relative to this sample. The module gives no norms or cut-off points; selecting persons with these scores needs external norms and validity evidence.": [
                 ""
             ],
+            "Valid": [
+                ""
+            ],
             "Value": [
                 ""
             ],
@@ -675,6 +1065,12 @@
                 ""
             ],
             "With": [
+                ""
+            ],
+            "With boxes (one column of ranks per statement)": [
+                ""
+            ],
+            "With boxes, each column holds the rank its statement received within its block (for example 1, 2 or 3). Blocks can have two, three or four statements, the same number in all.": [
                 ""
             ],
             "With degrees of freedom corrected for redundant comparisons (Jansen & Schulze, 2024), the fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f.": [
@@ -687,9 +1083,6 @@
                 ""
             ],
             "WLSMV": [
-                ""
-            ],
-            "χ²": [
                 ""
             ]
         }

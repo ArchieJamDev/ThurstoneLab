@@ -4,9 +4,11 @@ Version: 0.2.0
 Authors@R: person("Arquímedes De León", "Chacón Chacón", email = "arquimedeschacon@gmail.com", role = c("aut", "cre"), comment = c(affiliation = "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"))
 Description: A jamovi module for forced-choice questionnaires. It declares and
     previews the design (traits, direction of the statements and blocks of
-    three), estimates the Thurstonian IRT model with fit corrected for
-    redundant comparisons, and gives trait scores with their standard errors
-    and reliability, plain-language interpretation and equivalent R code.
+    two, three or four, also linked), reads ranks, paired comparisons,
+    most/least and single choices, estimates the Thurstonian IRT model with
+    fit corrected for redundant comparisons, compares it with other models of
+    Thurstone, and gives trait scores with their standard errors and
+    reliability, plain-language interpretation and equivalent R code.
 License: GPL-3
 Depends:
     R (>= 4.3.0)
@@ -20,6 +22,7 @@ Imports:
     stats,
     utils
 Suggests:
+    mvtnorm,
     testthat (>= 3.2.0),
     withr
 Encoding: UTF-8

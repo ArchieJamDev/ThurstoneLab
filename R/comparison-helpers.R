@@ -74,6 +74,7 @@
         return(list(problem = problem))
     y <- as.data.frame(input$y[input$used, , drop = FALSE])
     syntax <- ThurMod::syntax.lavaan(input$blocks, input$trait, model)
+    fixed <- integer(0)
     if (model == "simple3") {
         # ThurMod fixes one variance in the whole design, but each group of
         # linked blocks has its own scale and needs one.
@@ -96,7 +97,7 @@
                                             "baseline.df.scaled", "srmr", "npar")))
     if (!is.finite(m$chisq.scaled))
         return(list(problem = "not_identified"))
-    out <- list(fit = .tl_corrected_fit(m, input$blocks, nrow(y)), n_free = m$npar)
+    out <- list(fit = .tl_corrected_fit(m, input$blocks, nrow(y)), n_free = m$npar, fixed = fixed)
     if (model == "lmean") {
         e <- as.data.frame(suppressWarnings(lavaan::parameterEstimates(fit, level = level)))
         i <- seq_along(input$statements)

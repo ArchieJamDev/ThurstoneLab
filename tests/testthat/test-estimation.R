@@ -96,11 +96,11 @@ test_that("the estimation recovers the loadings, the correlation and the scores"
     # ES: La fiabilidad es la correlación al cuadrado con el rasgo verdadero.
     expect_equal(as.numeric(res$scores$asDF$reliability),
                  diag(stats::cor(scores$score, s$theta))^2, tolerance = 0.1)
-    expect_match(res$methods$content, "800 persons ranked 18 statements of 2 traits")
+    expect_match(res$methods$content, "800 persons answered 18 statements of 2 traits")
     expect_match(res$interpretation$content, "relative to this sample")
 })
 
-test_that("persons without a strict order are left out and counted", {
+test_that("persons without a valid answer are left out and counted", {
     data <- simulated()$data
     data$q1[1:3] <- NA
     data$q5[4] <- data$q4[4]
@@ -126,7 +126,7 @@ test_that("ranks with the highest number for the first choice give the same scor
     direct <- runModel()
     turned <- runModel(data = 4 - s$data, rankOrder = "highest")
     expect_equal(turned$fit$state$scores, direct$fit$state$scores)
-    expect_match(turned$report$content, "ranks &lt;- -ranks", fixed = TRUE)
+    expect_match(turned$report$content, "x &lt;- -x", fixed = TRUE)
     # The data do not reveal a wrong coding: same fit, opposite scores. So it is
     # declared and named under the scores.
     # ES: Los datos no revelan una codificación equivocada: mismo ajuste,
@@ -142,11 +142,6 @@ test_that("a trait that comes out mirrored is turned to its declared direction",
     trait <- c(1, 1, 1, 2, 2)
     sign <- ThurstoneLab:::.tl_trait_signs(std, trait, c(1, -1, 1, 1, 1))
     expect_equal(sign, c(-1, 1))
-    turned <- ThurstoneLab:::.tl_change_sign(
-        data.frame(std = std, lower = std - 0.1, upper = std + 0.2), sign[trait], "std")
-    expect_equal(turned$std, c(0.6, -0.5, 0.4, 0.7, 0.6))
-    expect_equal(turned$lower[1:2], c(0.4, -0.7))
-    expect_equal(turned$upper[1:2], c(0.7, -0.4))
 })
 
 test_that("each condition that prevents the estimation is explained", {
@@ -162,12 +157,12 @@ test_that("each condition that prevents the estimation is explained", {
                    "more than one block: q1, q7, q6")
     shifted <- lapply(1:5, function(b) block(paste0("q", 3 * b - 1), paste0("q", 3 * b),
                                              paste0("q", 3 * b + 1)))
-    expect_problem(runModel(blocks = shifted), "strict order in every block")
+    expect_problem(runModel(blocks = shifted), "valid answer in every block")
     constant <- s$data
     constant[c("q1", "q2", "q3")] <- list(1, 2, 3)
     expect_problem(runModel(data = constant), "q1 – q2, q1 – q3, q2 – q3")
     expect_problem(runModel(data = s$data[1:8, ]), "Only 8 persons")
-    expect_problem(runModel(data = s$data[0, ]), "Only 0 persons")
+    expect_problem(runModel(data = s$data[0, ]), "no answers to read")
     expect_problem(runTfc(estimate = TRUE), "same way")
     expect_problem(runModel(traits = list(trait("A", paste0("q", 1:18)))), "correct blocks|two traits")
 })
@@ -193,6 +188,10 @@ test_that("unusable solutions are recognized", {
     expect_identical(check(l, 1.2), "correlations")
     expect_identical(check(transform(l, unique = c(1, -0.1, 1, 1))), "negative_variance")
     expect_identical(check(transform(l, se = c(NA, 1, 1, 1))), "no_se")
+    # Fits, but its errors are so large that anything would.
+    # ES: Ajusta, pero sus errores son tan grandes que cualquier cosa ajustaría.
+    expect_identical(check(transform(l, lower = c(-1, -2, 0.5, 0.2), upper = c(2, 1, 0.9, 0.6))),
+                     "undetermined")
     # Against its direction, but within sampling error: a flag, not a problem.
     # ES: Contra su dirección, pero dentro del error de muestreo: una marca, no
     # un problema.
@@ -206,16 +205,16 @@ test_that("the probabilities of the six orders of a block add up to one", {
     # ES: Umbrales que vienen de tres medias, como en el modelo verdadero.
     pars <- list(loading = c(0.8, -0.6, 0.7), unique = c(1, 0.7, 1.2), trait = c(1, 2, 2),
                  threshold = -c(0.3 - -0.2, 0.3 - 0.1, -0.2 - 0.1))
-    orders <- rbind(c(1, 2, 3), c(1, 3, 2), c(2, 1, 3), c(2, 3, 1), c(3, 1, 2), c(3, 2, 1))
+    orders <- ThurstoneLab:::.tl_orders(3)$y
     theta <- matrix(rep(c(0.5, -1), each = 6), 6)
-    p <- ThurstoneLab:::.tl_posterior(theta, ThurstoneLab:::.tl_order_terms(orders, pars),
+    p <- ThurstoneLab:::.tl_posterior(theta, ThurstoneLab:::.tl_order_terms(orders, t(1:3), pars),
                                       matrix(0, 2, 2))
     expect_equal(sum(exp(p$value)), 1, tolerance = 1e-10)
 
     # Exact derivatives against numerical ones.
     # ES: Derivadas exactas frente a numéricas.
     at <- function(shift) ThurstoneLab:::.tl_posterior(
-        sweep(theta, 2, shift, `+`), ThurstoneLab:::.tl_order_terms(orders, pars), diag(2))
+        sweep(theta, 2, shift, `+`), ThurstoneLab:::.tl_order_terms(orders, t(1:3), pars), diag(2))
     h <- 1e-5
     expect_equal(at(c(0, 0))$gradient[, 2],
                  (at(c(0, h))$value - at(c(0, -h))$value) / (2 * h), tolerance = 1e-6)
@@ -226,7 +225,7 @@ test_that("the probabilities of the six orders of a block add up to one", {
 test_that("the results of the model follow the language and draw both plots", {
     withr::local_envvar(LANGUAGE = "es")
     res <- runModel()
-    expect_match(res$methods$content, "800 personas ordenaron 18 afirmaciones")
+    expect_match(res$methods$content, "800 personas respondieron 18 afirmaciones")
     file <- withr::local_tempfile(fileext = ".png")
     grDevices::png(file, 700, 600)
     print(ThurstoneLab:::.tl_plot_loadings(res$loadingPlot$state, ggplot2::theme_minimal()))

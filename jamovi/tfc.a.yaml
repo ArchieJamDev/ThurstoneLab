@@ -134,6 +134,7 @@ options:
   - name: answers
     title: Columns of the answers
     type: Variables
+    default: null
     suggested:
       - ordinal
       - nominal

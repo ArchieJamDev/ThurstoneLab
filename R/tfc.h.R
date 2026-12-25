@@ -107,6 +107,7 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..answers <- jmvcore::OptionVariables$new(
                 "answers",
                 answers,
+                default=NULL,
                 suggested=list(
                     "ordinal",
                     "nominal",
@@ -1527,7 +1528,7 @@ tfc <- function(
                 list(label="Trait 2", vars=list(), reversed=list()),
                 list(label="Trait 3", vars=list(), reversed=list())),
     designText = "",
-    answers,
+    answers = NULL,
     format = "ranks",
     blockOrder = "columns",
     generateBlocks = FALSE,

@@ -629,17 +629,6 @@
     vapply(seq_len(max(trait)), function(k)
         if (isTRUE(sum((std * direction)[trait == k]) < 0)) -1 else 1, numeric(1))
 
-# Changes the sign of the estimates in `columns` and turns their interval round.
-# ES: Cambia el signo de las estimaciones de `columns` y da la vuelta a su
-# intervalo.
-.tl_change_sign <- function(table, sign, columns) {
-    table[columns] <- table[columns] * sign
-    limits <- table[c("lower", "upper")] * sign
-    table$lower <- pmin(limits$lower, limits$upper)
-    table$upper <- pmax(limits$lower, limits$upper)
-    table
-}
-
 # -----------------------------------------------------------------------------
 # .tl_corrected_fit()
 #
@@ -719,6 +708,15 @@
                                     correlations$second[worst], correlations$r[worst]))
     }
 
+    # A trait none of whose loadings can be told apart from zero: the search
+    # stopped at one of many solutions that fit almost the same.
+    # ES: Un rasgo sin ninguna carga distinguible de cero: la búsqueda se detuvo en
+    # una de muchas soluciones que ajustan casi igual.
+    zero <- is.na(loadings$lower) | (loadings$lower <= 0 & loadings$upper >= 0)
+    if (length(problems) == 0)
+        add("undetermined", names(which(tapply(zero, factor(
+            loadings$trait, levels = unique(loadings$trait)), all))))
+
     # Contrary to the declared direction beyond sampling error.
     # ES: Contraria a la dirección declarada más allá del error de muestreo.
     against <- loadings$direction * loadings$std
@@ -769,14 +767,25 @@
 #
 # format, columns - see R/response-helpers.R; columns is NULL when each
 #   statement is its own column.
+# models - other models estimated (.tl_fit_other()), by name.
+# ES: models - otros modelos estimados, por nombre.
 # -----------------------------------------------------------------------------
 .tl_estimation_code <- function(estimator, highest_preferred = FALSE, format = "ranks",
-                                columns = NULL, models = character(0)) {
+                                columns = NULL, models = list()) {
     given <- "given <- matrix(match(block_names, statements), nrow(blocks))"
     read <- switch(format,
         ranks = c(if (highest_preferred) "x <- -x  # the highest number is the most preferred",
                   "ranks <- lapply(split_blocks, function(k) x[, k])"),
-        places = "ranks <- lapply(split_blocks, function(k) t(apply(x[, k], 1, order)))",
+        places = c("ranks <- lapply(split_blocks, function(k)",
+                   "    t(apply(x[, k], 1, function(v) match(seq_along(v), v))))"),
+        best_worst = c("ranks <- lapply(split_blocks, function(k) t(apply(x[, k], 1, function(v) {",
+                       "    rank <- c(2, 2, 2)",
+                       "    rank[match(v[1], 1:3)] <- 1  # most preferred",
+                       "    rank[match(v[2], 1:3)] <- 3  # least preferred",
+                       "    rank",
+                       "})))"),
+        best = c("ranks <- lapply(split_blocks, function(k)",
+                 "    cbind(match(x[, k], 1:2), match(x[, k], 2:1)))"),
         pairs = NULL)
     c_ <- function(...) paste(c(...), collapse = "\n")
     answers <- if (is.null(columns)) c_(
@@ -790,6 +799,7 @@
         "x <- as.matrix(data[columns])")
     compare <- if (format == "pairs") c_(
         "y <- 1 * (x == 1)  # 1 = the first statement was preferred",
+        "y[!x %in% 0:2] <- NA",
         "strict <- apply(y, 1, function(row) all(vapply(split(row, rep(seq_len(nrow(blocks)),",
         "    each = ncol(combos))), function(v) !anyNA(v) && !anyDuplicated(vapply(",
         "    seq_len(ncol(blocks)), function(k) sum(v[combos[1, ] == k]) +",
@@ -798,11 +808,13 @@
         "first <- as.vector(t(given[, combos[1, ]]))",
         "second <- as.vector(t(given[, combos[2, ]]))")
     else c_(
-        "split_blocks <- split(seq_len(ncol(x)), rep(seq_len(nrow(blocks)), each = ncol(blocks)))",
+        "split_blocks <- split(seq_len(ncol(x)), rep(seq_len(nrow(blocks)),",
+        "                                             each = ncol(x) / nrow(blocks)))",
         read,
         "strict <- Reduce(`&`, lapply(ranks, function(r) apply(r, 1, function(v)",
         "    !anyNA(v) && !anyDuplicated(v))))",
-        "y <- do.call(cbind, lapply(ranks, function(r) 1 * (r[strict, combos[1, ]] < r[strict, combos[2, ]])))",
+        "y <- do.call(cbind, lapply(ranks, function(r)",
+        "    1 * (r[strict, combos[1, ]] < r[strict, combos[2, ]])))",
         "first <- as.vector(t(given[, combos[1, ]]))",
         "second <- as.vector(t(given[, combos[2, ]]))")
     c_("library(lavaan)",
@@ -841,6 +853,18 @@
        "            m[\"baseline.chisq.scaled\"], m[\"baseline.df.scaled\"])",
        if (length(models) > 0) c("",
            "# Other models",
-           sprintf("fit_%s <- fit.lavaan(blocks, itf, \"%s\", data = y, estimator = \"%s\")",
-                   models, models, estimator)))
+           unlist(lapply(names(models), function(name) {
+               fixed <- models[[name]]$fixed
+               if (length(fixed) == 0)
+                   return(sprintf(
+                       "fit_%s <- fit.lavaan(blocks, itf, \"%s\", data = y, estimator = \"%s\")",
+                       name, name, estimator))
+               c("# ThurMod fixes one variance, but each linked group of blocks needs one",
+                 sprintf("fixed <- c(%s)", paste(fixed, collapse = ", ")),
+                 sprintf("syntax_%s <- paste(c(syntax.lavaan(blocks, itf, \"%s\"),", name, name),
+                 "    sprintf(\"t%d ~~ 1*t%d\", fixed, fixed)), collapse = \"\\n\")",
+                 sprintf("fit_%s <- lavaan(syntax_%s, data = y, ordered = TRUE,", name, name),
+                 "    auto.fix.first = FALSE, auto.var = TRUE, int.lv.free = TRUE,",
+                 sprintf("    parameterization = \"theta\", estimator = \"%s\")", estimator))
+           }))))
 }

@@ -145,7 +145,7 @@
     # The last separator: a name may hold a colon, and a value a decimal comma.
     # ES: El último separador: un nombre puede tener dos puntos, y un valor una
     # coma decimal.
-    pattern <- "^(.*?)\\s*[:;=\t,]\\s*(-?[0-9]+(?:[.,][0-9]+)?)$"
+    pattern <- "^(.*?)(?:\\s*[:;=\t,]\\s*|\\s+)(-?[0-9]+(?:[.,][0-9]+)?)$"
     good <- grepl(pattern, lines, perl = TRUE)
     values <- as.numeric(sub(",", ".", sub(pattern, "\\2", lines[good], perl = TRUE), fixed = TRUE))
     names(values) <- trimws(sub(pattern, "\\1", lines[good], perl = TRUE))

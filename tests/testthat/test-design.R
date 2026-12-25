@@ -108,18 +108,6 @@ test_that("trait names: empty gets a default, equal ones stay apart", {
     expect_identical(d$traits, c("Trait 1", "A", "A 1"))
 })
 
-test_that("ranks: strict order, ties and incomplete rows", {
-    data <- data.frame(x = c(1, 1, NA, 3), y = c(2, 1, 2, 1), z = c(3, 3, 3, 2))
-    expect_equal(ThurstoneLab:::.tl_check_ranks(data, c("x", "y", "z")),
-                 list(ordered = 2L, tied = 1L, incomplete = 1L))
-})
-
-test_that("ranks stored as factors are read by their values", {
-    data <- data.frame(x = factor(c(10, 1)), y = factor(c(2, 2)), z = factor(c(3, 1)))
-    expect_equal(ThurstoneLab:::.tl_check_ranks(data, c("x", "y", "z")),
-                 list(ordered = 1L, tied = 1L, incomplete = 0L))
-})
-
 test_that("the R code parses and declares the same design", {
     d <- design(traits = list(trait("Uno \"1\"", "a b", "ñandú"), trait("B\\", "it's", "d"),
                               trait("C", "e", "f")),

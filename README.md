@@ -166,8 +166,8 @@ statements were not ranked together.
 5. Tick **Estimate the model and the scores**. In the example 1 is the first
    choice, so leave **Most preferred statement** as it is.
 
-The estimation takes about 12 seconds on a Linux server, and up to three times
-as long on an ordinary computer. Expect χ²(372) = 382, CFI = .998, RMSEA = .005 and reliabilities of .64, .66 and
+The estimation took about 12 seconds on a Linux server and 43 seconds on a
+Windows PC, with identical results. Expect χ²(372) = 382, CFI = .998, RMSEA = .005 and reliabilities of .64, .66 and
 .64.
 
 ---
@@ -429,8 +429,9 @@ Windows.
 rasgos y 1000 personas, descrito en [`data/README.md`](data/README.md). Coloque
 en cada rasgo las afirmaciones de su letra, las que terminan en `_r` en la lista
 de inversas, y pulse **Generar bloques en orden**: deben salir 10 bloques
-correctos. Active después **Estimar el modelo y las puntuaciones**; tarda unos
-12 segundos en un servidor Linux y hasta el triple en un ordenador corriente.
+correctos. Active después **Estimar el modelo y las puntuaciones**; tardó unos
+12 segundos en un servidor Linux y 43 en un PC con Windows, con resultados
+idénticos.
 
 **Límites.** Un solo tamaño de bloque por análisis, sin baremos y sin comparación
 entre grupos. No se ha probado en jamovi 2.7. Con pocos rasgos y solo

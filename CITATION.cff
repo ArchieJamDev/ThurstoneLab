@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "ThurstoneLab: A jamovi Module for Thurstonian Forced-Choice Measurement"
+message: >
+  If you use ThurstoneLab in your research, please cite the software using the
+  metadata below, and cite the methods it relies on as listed in
+  docs/Bibliography.md.
+type: software
+authors:
+  - family-names: "Chacón Chacón"
+    given-names: "Arquímedes De León"
+    affiliation: "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"
+    orcid: "https://orcid.org/0000-0002-7014-7513"
+repository-code: "https://github.com/ArchieJamDev/ThurstoneLab"
+license: "GPL-3.0-only"
+version: "0.1.0"
+abstract: >
+  ThurstoneLab is an open-source jamovi module for forced-choice
+  questionnaires. This prototype declares the block design, checks the ranks in
+  the data and previews the design. It does not estimate models or scores yet.
+keywords:
+  - jamovi
+  - Forced Choice
+  - Thurstonian IRT
+  - Psychometrics
+  - Questionnaire Design
+  - Open Science
+language: en

@@ -12,12 +12,12 @@
 </p>
 
 > **A jamovi module for forced-choice questionnaires: declare which statements
-> were ranked together, and see what your design can compare before you
-> estimate anything.**
+> were ranked together, see what your design can compare, and estimate scores
+> with their error.**
 
 > [!IMPORTANT]
-> Version 0.1.0 is a prototype. It declares and previews the block design. It
-> does **not** estimate Thurstonian models or give scores yet.
+> Version 0.2.0 is a prototype. It reads complete ranks of unlinked blocks of
+> three, and it has been checked with simulated data only.
 
 ThurstoneLab is part of the same suite as
 [AssumptionsLab](https://github.com/ArchieJamDev/AssumptionsLab),
@@ -66,6 +66,9 @@ ThurstoneLab starts there:
   against the ranks in the data.
 - **The design is drawn.** A block map and a comparison matrix show what is
   compared with what.
+- **Scores come with their error.** The Thurstonian IRT model gives each person a
+  score and a standard error per trait. A solution that cannot be used gives no
+  scores, even if it fits well.
 
 ---
 
@@ -93,7 +96,13 @@ ThurstoneLab starts there:
 | **Block map** | Which statements were ranked together, and which ones join blocks? |
 | **Comparison matrix** | Which statements, and which traits, are never compared? |
 | **Interpretation** | What do linking and direction mean for the scores? |
-| **R code** | How is the same design declared for ThurMod? |
+| **Model fit** | Does the model reproduce the choices, with degrees of freedom corrected for redundant comparisons? |
+| **Trait correlations** | How are the traits related, apart from the format? |
+| **Loadings** and their plot | Which statements measure their trait, and in the declared direction? |
+| **Thresholds** (optional) | How often is each statement preferred to its rivals? |
+| **Scores** and their plot | How precise are the scores of each trait? They can be saved to the data with their standard errors |
+| **Methods paragraph** | How is this analysis reported? |
+| **R code** | How are the same design and estimation written with ThurMod and lavaan? |
 
 The interface and the report follow jamovi's language, in English or Spanish.
 Reading guides are optional and off by default.
@@ -102,7 +111,7 @@ Reading guides are optional and off by default.
 
 ## Supported Data
 
-| Data | 0.1.0 |
+| Data | 0.2.0 |
 |---|---|
 | Blocks of three, one column per statement with its rank within the block (1, 2, 3) | ✅ |
 | A statement ranked again in another block (one column per block and statement) | 🗓 Planned |
@@ -156,12 +165,14 @@ traits, ten blocks) opens from **⋮** → **Open** → **Data Library** →
 Every push and pull request runs
 [`jamovi-check.yml`](.github/workflows/jamovi-check.yml): the
 `tests/testthat/` suite (small designs solved by hand, unfinished
-declarations, ties, missing ranks, accented and symbol names, the Spanish
-report) and [`validation/`](validation/), which compares 200 random designs
-with ThurMod and checks that ThurMod and lavaan can estimate blocks of three.
+declarations, ties, missing ranks, accented and symbol names, recovery of
+simulated parameters, unusable solutions, the Spanish report) and
+[`validation/`](validation/), which compares the designs, the estimation and the
+scores with ThurMod and lavaan.
 A pull request that changes the module also compiles it for Windows.
 
-The panel was also tried by hand in jamovi 28.21 and 2.7.4 for Linux.
+The panel was also tried in jamovi 28.21 for Linux; the block design, in 2.7.4
+too.
 
 ---
 
@@ -186,8 +197,8 @@ source("validation/design_equivalence.R")  # compare with ThurMod
 | Phase | Content | Status |
 |---|---|---|
 | 1 | Declaration and preview of the block design | ✅ Prototype, 0.1.0 |
-| 2 | Estimation of the Thurstonian model and its fit | 🗓 Planned |
-| 3 | Scores and their precision | 🗓 Planned |
+| 2 | Estimation of the Thurstonian model and its fit | ✅ Prototype, 0.2.0 |
+| 3 | Scores and their precision | ✅ Prototype, 0.2.0 |
 | 4 | Other data formats and block sizes | 🗓 Planned |
 
 See [NEWS.md](NEWS.md) for what changed in each version.
@@ -207,7 +218,7 @@ Citation metadata is in [CITATION.cff](CITATION.cff) (GitHub's **Cite this
 repository** button uses it).
 
 > Chacón Chacón, A. D. L. (2026). *ThurstoneLab: A jamovi module for
-> Thurstonian forced-choice measurement* (Version 0.1.0) [Computer software].
+> Thurstonian forced-choice measurement* (Version 0.2.0) [Computer software].
 > https://github.com/ArchieJamDev/ThurstoneLab
 
 ---
@@ -228,16 +239,18 @@ Copyright © 2026 Arquímedes De León Chacón Chacón
 ## Resumen en español
 
 **ThurstoneLab** es un módulo de jamovi para cuestionarios de elección forzada.
-La versión 0.1.0 es un prototipo: sirve para declarar el diseño y revisarlo, y
-**todavía no estima** modelos thurstonianos ni puntuaciones.
+La versión 0.2.0 es un prototipo: declara y revisa el diseño, estima el modelo
+IRT thurstoniano y da puntuaciones por rasgo con su error estándar, que se pueden
+guardar en los datos. Solo se ha comprobado con datos simulados.
 
 Se arrastra cada afirmación una sola vez a la caja de su rasgo, a la lista de
 positivas o a la de inversas, y se forman los bloques de tres, a mano o con **Generar bloques en orden**. El módulo
 revisa cada bloque (afirmaciones repetidas, sin declarar o ausentes), comprueba
 los rangos en los datos (orden estricto, empates, filas incompletas) y dibuja el
 mapa de bloques y la matriz de comparaciones. El informe interpreta el enlace
-entre bloques y la dirección de las afirmaciones, y da el código R que declara
-el mismo diseño para ThurMod.
+entre bloques, la dirección de las afirmaciones, el ajuste, las cargas y las
+puntuaciones, y da un párrafo de métodos y el código R equivalente. Si la
+solución no se puede usar, no da puntuaciones y dice por qué.
 
 Los datos deben tener una columna por afirmación con el rango (1, 2 o 3) que
 recibió dentro de su bloque. Incluye un conjunto de datos simulado para

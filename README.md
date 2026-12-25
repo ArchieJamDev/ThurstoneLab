@@ -7,8 +7,10 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/status-prototype-E6AC40" alt="Status: prototype">
+  <img src="https://img.shields.io/badge/status-prototype%200.1.0-E6AC40" alt="Status: prototype 0.1.0">
+  <img src="https://img.shields.io/badge/built%20for-jamovi%2028.21-4A86E0" alt="Built for jamovi 28.21">
   <a href="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml"><img src="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml/badge.svg" alt="CI"></a>
+  <img src="https://komarev.com/ghpvc/?username=ArchieJamDev-ThurstoneLab&label=views&color=lightgrey&style=flat" alt="Views">
 </p>
 
 > **A jamovi module for forced-choice questionnaires: declare which statements
@@ -17,14 +19,16 @@
 
 > [!IMPORTANT]
 > Version 0.1.0 is a prototype. It declares and previews the block design. It
-> does **not** estimate Thurstonian models or give scores yet.
+> does **not** estimate Thurstonian models or give scores yet, and it is not in
+> the jamovi Library.
 
 ThurstoneLab is part of the same suite as
 [AssumptionsLab](https://github.com/ArchieJamDev/AssumptionsLab),
 [EGAnetLab](https://github.com/ArchieJamDev/EGAnetLab),
 [FiabilityLab](https://github.com/ArchieJamDev/FiabilityLab),
-[MokkenLab](https://github.com/ArchieJamDev/MokkenLab) and
-[PLSsemLab](https://github.com/ArchieJamDev/PLSsemLab), and follows the same
+[MokkenLab](https://github.com/ArchieJamDev/MokkenLab),
+[PLSsemLab](https://github.com/ArchieJamDev/PLSsemLab) and
+[ItemSemanticLab](https://github.com/ArchieJamDev/ItemSemanticLab), and follows the same
 idea: results come with a plain-language interpretation, the evidence behind it
 and the next step to take.
 
@@ -35,8 +39,10 @@ and the next step to take.
 - [Why ThurstoneLab?](#why-thurstonelab)
 - [Screenshots](#screenshots)
 - [Analysis](#analysis)
-- [Supported Data](#supported-data)
+- [Quick Start](#quick-start)
+- [Preparing Your Data](#preparing-your-data)
 - [Methodological Philosophy](#methodological-philosophy)
+- [Limits](#limits)
 - [Installation](#installation)
 - [Example Dataset](#example-dataset)
 - [Testing](#testing)
@@ -52,20 +58,32 @@ and the next step to take.
 ## Why ThurstoneLab?
 
 In a forced-choice questionnaire a person ranks the statements of a block
-instead of rating each one. Thurstonian IRT models (Brown & Maydeu-Olivares,
-2011) can turn those ranks into scores that compare persons, but only if the
-software knows the design: which statements formed each block, what trait each
-one measures and in which direction. None of that is in the columns of the
+instead of rating each one. If all the statements of a block are equally
+desirable, it is harder to look good on everything at once.
+
+The price is in the scores. Counting how often each trait is chosen gives
+**ipsative** scores: when one trait goes up another goes down by construction,
+so the counts do not compare persons. Thurstonian IRT models (Brown &
+Maydeu-Olivares, 2011) can turn the same ranks into scores that do, but only if
+the software knows the design: which statements formed each block, which trait
+each one measures and in which direction. None of that is in the columns of the
 data, and a wrong block still produces numbers.
 
 ThurstoneLab starts there:
 
-- **The design is declared by clicking.** One box per trait, with a list for
-  its positive statements and another for its reverse-keyed ones, and a list of blocks that can be filled in order.
+- **The design is declared by clicking.** Each statement is placed once, in the
+  positive or the reverse-keyed list of its trait. The blocks are generated in
+  order or chosen from drop-downs.
 - **Mistakes show early.** Each block is checked against the declaration and
-  against the ranks in the data.
+  against the ranks in the data. When the blocks are generated in order, a column
+  that holds the ranks 1, 2 and 3 but is in no trait keeps its place, marked
+  *(no trait)*, so it does not shift the blocks after it. A design with ties is
+  not called ready for estimation.
 - **The design is drawn.** A block map and a comparison matrix show what is
   compared with what.
+- **The report explains it.** Key findings, an interpretation with its sources
+  and the R code that declares the same design for
+  [ThurMod](https://CRAN.R-project.org/package=ThurMod).
 
 ---
 
@@ -74,9 +92,12 @@ ThurstoneLab starts there:
 <p align="center">
   <img src="docs/screenshots/design.png" width="100%" alt="Traits, blocks of three and key findings in jamovi">
 </p>
+<p align="center"><em>The bundled example: traits and blocks on the left, key findings and checks on the right</em></p>
+
 <p align="center">
   <img src="docs/screenshots/block-map.png" width="70%" alt="Block map">
 </p>
+<p align="center"><em>Block map: each number is a block, the color is the trait and a triangle is a reverse-keyed statement</em></p>
 
 ---
 
@@ -100,9 +121,40 @@ Reading guides are optional and off by default.
 
 ---
 
-## Supported Data
+## Quick Start
 
-| Data | 0.1.0 |
+With the bundled example, once the module is [installed](#installation):
+
+1. Open **⋮** → **Open** → **Data Library** → **Thurstone Lab** and choose the
+   simulated blocks of three.
+2. Open **Thurstone Lab › Forced Choice › Thurstonian Forced-Choice**.
+3. In the box of each trait, place the statements of one letter (A, B or C):
+   the names without `_r` in **Positive statements**, the names with `_r` in
+   **Reverse-keyed statements**.
+4. Press **Generate blocks in order**.
+
+The table of blocks must show 10 blocks, each with 1,000 rows in strict order
+and **Correct** in the last column. If a statement shows *(no trait)*, place it
+in its trait. If a block says **Ties: check these three statements**, its
+statements were not ranked together.
+
+---
+
+## Preparing Your Data
+
+One row per person and one column per statement. Each column holds the rank that
+its statement received **within its block**. With two blocks of three:
+
+| person | A1 | B1 | C1 | A2 | B2 | C2 |
+|---|---|---|---|---|---|---|
+| 1 | 1 | 3 | 2 | 2 | 1 | 3 |
+| 2 | 2 | 1 | 3 | 1 | 3 | 2 |
+
+Person 1 ranked A1 first, C1 second and B1 third in the first block. If the
+columns follow the order of the questionnaire, the blocks can be generated in
+one click.
+
+| Format | Version 0.1.0 |
 |---|---|
 | Blocks of three, one column per statement with its rank within the block (1, 2, 3) | ✅ |
 | A statement ranked again in another block (one column per block and statement) | 🗓 Planned |
@@ -125,15 +177,43 @@ Reading guides are optional and off by default.
 
 ---
 
+## Limits
+
+What this version does not do:
+
+- **No estimation and no scores.** A design without warnings is well declared.
+  It is not evidence that the questionnaire measures its traits.
+- **It does not judge desirability.** The interpretation reminds you to balance
+  each block, but the module does not measure how desirable a statement is.
+
+What the model will not promise either, once it is estimated:
+
+- **Scores that compare persons depend on the design.** With few traits and only
+  positive statements they can stay partly ipsative, even if the model fits well
+  (Brown & Maydeu-Olivares, 2011; Bürkner et al., 2019).
+- **Mixing directions has a cost.** A reverse-keyed statement is easier to
+  recognize as undesirable (Jansen & Schulze, 2024).
+
+---
+
 ## Installation
 
-There is no release yet. A `.jmo` for Windows is attached to each run of the
-[build workflow](.github/workflows/build-jmo.yml), in the **Actions** tab. In
-jamovi, open **⋮** → **Modules** → **Install from file** and choose the `.jmo`.
+ThurstoneLab has no release yet and is not in the jamovi Library.
 
-The build is for the current jamovi (28.21, R 4.6). A `.jmo` works only with the
-R version it was built for: if jamovi says that
-the module needs to be updated, build it from source:
+### Test build (Windows)
+
+1. Sign in to GitHub and open the latest successful run of
+   [Build the jamovi module](https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/build-jmo.yml).
+2. Under **Artifacts**, download `ThurstoneLab-jmo-windows` and unzip it.
+3. In jamovi, open **⋮** → **Modules** → **Install from file** and choose the
+   `.jmo`.
+4. The **Thurstone Lab** menu appears in the Analyses ribbon.
+
+The build is for jamovi 28.21 (R 4.6). A `.jmo` works only with the R version it
+was built for. If jamovi says that the module needs to be updated, build it from
+source.
+
+### From source
 
 ```r
 install.packages("jmvtools", repos = c("https://repo.jamovi.org", "https://cran.r-project.org"))
@@ -161,7 +241,8 @@ report) and [`validation/`](validation/), which compares 200 random designs
 with ThurMod and checks that ThurMod and lavaan can estimate blocks of three.
 A pull request that changes the module also compiles it for Windows.
 
-The panel was also tried by hand in jamovi 28.21 and 2.7.4 for Linux.
+The panel was also tried by hand in jamovi 28.21 and 2.7.4 for Linux, and an
+earlier build of 0.1.0 in jamovi 28.21 for Windows with the bundled example.
 
 ---
 
@@ -186,8 +267,8 @@ source("validation/design_equivalence.R")  # compare with ThurMod
 | Phase | Content | Status |
 |---|---|---|
 | 1 | Declaration and preview of the block design | ✅ Prototype, 0.1.0 |
-| 2 | Estimation of the Thurstonian model and its fit | 🗓 Planned |
-| 3 | Scores and their precision | 🗓 Planned |
+| 2 | Estimation of the Thurstonian model and its fit | 🚧 In development |
+| 3 | Scores with their standard errors | 🚧 In development |
 | 4 | Other data formats and block sizes | 🗓 Planned |
 
 See [NEWS.md](NEWS.md) for what changed in each version.
@@ -210,6 +291,25 @@ repository** button uses it).
 > Thurstonian forced-choice measurement* (Version 0.1.0) [Computer software].
 > https://github.com/ArchieJamDev/ThurstoneLab
 
+The sources cited on this page:
+
+> Brown, A., & Maydeu-Olivares, A. (2011). Item response modeling of
+> forced-choice questionnaires. *Educational and Psychological Measurement,
+> 71*(3), 460–502. https://doi.org/10.1177/0013164410375112
+
+> Bürkner, P.-C., Schulte, N., & Holling, H. (2019). On the statistical and
+> practical limitations of Thurstonian IRT models. *Educational and
+> Psychological Measurement, 79*(5), 827–854.
+> https://doi.org/10.1177/0013164419832063
+
+> Jansen, M. T., & Schulze, R. (2024). Linear factor analytic Thurstonian
+> forced-choice models: Current status and issues. *Educational and
+> Psychological Measurement, 84*(4), 660–690.
+> https://doi.org/10.1177/00131644231205011
+
+The full list, with the software, is in
+[docs/Bibliography.md](docs/Bibliography.md).
+
 ---
 
 ## License & Author
@@ -227,18 +327,50 @@ Copyright © 2026 Arquímedes De León Chacón Chacón
 
 ## Resumen en español
 
-**ThurstoneLab** es un módulo de jamovi para cuestionarios de elección forzada.
-La versión 0.1.0 es un prototipo: sirve para declarar el diseño y revisarlo, y
-**todavía no estima** modelos thurstonianos ni puntuaciones.
+**ThurstoneLab** es un módulo de jamovi para cuestionarios de elección forzada,
+en los que la persona ordena las afirmaciones de un bloque en lugar de valorar
+cada una. La versión 0.1.0 es un prototipo: sirve para declarar el diseño y
+revisarlo. **Todavía no estima** modelos thurstonianos ni puntuaciones, y no
+está en la biblioteca de jamovi.
 
-Se arrastra cada afirmación una sola vez a la caja de su rasgo, a la lista de
-positivas o a la de inversas, y se forman los bloques de tres, a mano o con **Generar bloques en orden**. El módulo
-revisa cada bloque (afirmaciones repetidas, sin declarar o ausentes), comprueba
-los rangos en los datos (orden estricto, empates, filas incompletas) y dibuja el
-mapa de bloques y la matriz de comparaciones. El informe interpreta el enlace
-entre bloques y la dirección de las afirmaciones, y da el código R que declara
-el mismo diseño para ThurMod.
+**Para qué sirve.** Contar cuántas veces se elige cada rasgo da puntuaciones
+ipsativas, que no comparan personas. Los modelos TRI thurstonianos (Brown y
+Maydeu-Olivares, 2011) pueden dar puntuaciones que sí las comparan, pero
+necesitan saber qué afirmaciones formaron cada bloque, qué rasgo mide cada una y
+en qué dirección. Un bloque mal declarado también produce números, así que
+ThurstoneLab empieza por ahí.
 
-Los datos deben tener una columna por afirmación con el rango (1, 2 o 3) que
-recibió dentro de su bloque. Incluye un conjunto de datos simulado para
-practicar, descrito en [`data/README.md`](data/README.md).
+**Qué hace la versión 0.1.0:**
+
+- Cada afirmación se arrastra una sola vez a la caja de su rasgo, a la lista de
+  positivas o a la de inversas. Los bloques de tres se forman a mano o con
+  **Generar bloques en orden**.
+- Revisa cada bloque (afirmaciones repetidas, sin declarar o ausentes) y sus
+  rangos en los datos (orden estricto, empates y filas incompletas). Al generar
+  los bloques en orden, una columna con los rangos 1, 2 y 3 que no está en ningún
+  rasgo conserva su sitio, marcada «(sin rasgo)», y no desplaza los demás bloques.
+- Dibuja el mapa de bloques y la matriz de comparaciones.
+- Interpreta el enlace entre bloques y la dirección de las afirmaciones, con sus
+  fuentes, y da el código R que declara el mismo diseño para ThurMod.
+- Muestra el panel y el informe en español o inglés, según el idioma de jamovi.
+
+**Datos.** Una fila por persona y una columna por afirmación, con el rango (1, 2
+o 3) que recibió dentro de su bloque. Todavía no lee comparaciones pareadas,
+elecciones de más y menos, bloques de otro tamaño ni afirmaciones repetidas en
+varios bloques.
+
+**Instalación.** Aún no hay una versión publicada. Con la sesión de GitHub
+iniciada, abra la última ejecución correcta de
+[Build the jamovi module](https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/build-jmo.yml),
+descargue `ThurstoneLab-jmo-windows`, descomprímalo y, en jamovi, use **⋮** →
+**Módulos** → **Instalar desde archivo**. Está compilado para jamovi 28.21 en
+Windows.
+
+**Para practicar.** Incluye un cuestionario simulado de 30 afirmaciones, tres
+rasgos y 1000 personas, descrito en [`data/README.md`](data/README.md). Coloque
+en cada rasgo las afirmaciones de su letra, las que terminan en `_r` en la lista
+de inversas, y pulse **Generar bloques en orden**: deben salir 10 bloques
+correctos.
+
+**Lo siguiente.** Están en desarrollo la estimación del modelo con su ajuste y
+las puntuaciones con su error estándar.

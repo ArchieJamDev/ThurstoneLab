@@ -43,13 +43,11 @@
 #   positive and the reverse-keyed statements); default_label - sprintf() pattern, already
 #   translated, for a trait without a name.
 # Output: list(table = data.frame(statement, trait, direction), traits = trait
-#   names in panel order, repeated = statements placed in more than one trait,
-#   orphan_reversed = reverse-keyed statements that are in no trait).
-#   A repeated statement keeps its first trait and is always reported.
-# ES: Salida: tabla de afirmaciones, rasgos en el orden del panel, afirmaciones
-#   puestas en más de un rasgo y afirmaciones inversas que no están en ningún
-#   rasgo. Una afirmación repetida conserva su primer rasgo y siempre se
-#   informa.
+#   names in panel order, repeated = statements placed in more than one list).
+#   A repeated statement keeps its first place and is always reported.
+# ES: Salida: tabla de afirmaciones, rasgos en el orden del panel y afirmaciones
+#   puestas en más de una lista. Una afirmación repetida conserva su primer
+#   lugar y siempre se informa.
 # -----------------------------------------------------------------------------
 .tl_read_statements <- function(traits, default_label = "Trait %d") {
 

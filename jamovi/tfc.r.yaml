@@ -658,7 +658,7 @@ items:
     type: Image
     visible: false
     width: 600
-    height: 460
+    height: 510
     renderFun: .plotResiduals
     clearWith:
       - declare
@@ -860,11 +860,11 @@ items:
       - ciWidth
 
   - name: classicalOV
-    title: Classical scores (ipsative)
+    title: Classical scores
     type: Output
     measureType: continuous
     varTitle: Classical
-    varDescription: Classical (ipsative) score
+    varDescription: Classical score
     clearWith:
       - declare
       - blockSize

@@ -154,7 +154,9 @@
                       caption = state$labels$caption) +
         ggplot2::theme_void(base_size = 13) +
         ggplot2::theme(plot.margin = ggplot2::margin(12, 12, 12, 12),
-                       plot.caption = ggplot2::element_text(hjust = 0, colour = "grey30"))
+                       plot.caption = ggplot2::element_text(hjust = 0, colour = "grey30",
+                                                           size = 11),
+                       plot.caption.position = "plot")
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_fill_manual(values = rep_len(palette, length(state$traits)),
                                                   drop = FALSE)
@@ -198,13 +200,16 @@
         ggplot2::scale_y_reverse(breaks = seq_len(n), labels = labels, expand = c(0, 0),
                                  limits = c(n + 0.5, 0.5)) +
         ggplot2::coord_equal() +
-        ggplot2::labs(x = NULL, y = NULL, fill = state$labels$comparison)
+        ggplot2::labs(x = NULL, y = NULL, fill = state$labels$comparison,
+                      caption = state$labels$caption)
     if (!is.null(ggtheme))
         plot <- plot + ggtheme
     plot <- plot + ggplot2::theme(
-        axis.text.x = ggplot2::element_text(angle = 60, hjust = 1, size = text_size),
+        axis.text.x = ggplot2::element_text(angle = 60, hjust = 1, vjust = 1,
+                                             size = text_size),
         axis.text.y = ggplot2::element_text(size = text_size),
-        legend.position = "bottom")
+        legend.position = "bottom", plot.caption = ggplot2::element_text(hjust = 0),
+        plot.caption.position = "plot")
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_fill_manual(
             values = stats::setNames(rep_len(palette, 2), levels(cells$kind)))
@@ -241,7 +246,7 @@
         plot <- plot + ggtheme
     plot <- plot + ggplot2::theme(
         legend.position = "bottom", plot.caption = ggplot2::element_text(hjust = 0),
-        axis.text.y = ggplot2::element_text(size = 9)) +
+        plot.caption.position = "plot", axis.text.y = ggplot2::element_text(size = 9)) +
         ggplot2::guides(colour = "none")
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_colour_manual(
@@ -277,7 +282,8 @@
     if (!is.null(ggtheme))
         plot <- plot + ggtheme
     plot <- plot + ggplot2::theme(legend.position = "none",
-                                  plot.caption = ggplot2::element_text(hjust = 0))
+                                  plot.caption = ggplot2::element_text(hjust = 0),
+                                  plot.caption.position = "plot")
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_fill_manual(values = rep_len(palette, n_traits), drop = FALSE)
     plot
@@ -294,6 +300,11 @@
                           plot.caption = ggplot2::element_text(hjust = 0),
                           plot.caption.position = "plot", ...)
 }
+
+# Cuts a text into lines that fit under a plot `width` pixels wide.
+# ES: Corta un texto en líneas que caben bajo un gráfico de `width` píxeles.
+.tl_wrap <- function(text, width)
+    if (length(text) == 1) paste(strwrap(text, max(30, floor(width / 7.6))), collapse = "\n")
 
 # Two colors that also differ without a palette.
 # ES: Dos colores que también se distinguen sin paleta.
@@ -343,6 +354,11 @@
     d$row <- factor(d$block, levels = rev(sort(unique(d$block))))
     d$trait <- factor(d$trait, levels = state$traits)
     d$label <- .tl_short(d$statement, 12)
+    # Names above and below the line in turn, so that close ones do not overlap.
+    # ES: Nombres encima y debajo de la línea, alternados, para que los cercanos no
+    # se tapen.
+    d <- d[order(d$block, d$value), ]
+    d$side <- ifelse(stats::ave(d$value, d$block, FUN = seq_along) %% 2 == 1, 0.3, -0.3)
     line <- do.call(rbind, lapply(split(d, d$block), function(x) data.frame(
         row = x$row[1], from = min(x$value), to = max(x$value), wide = x$block[1] %in% state$wide)))
     plot <- ggplot2::ggplot(d, ggplot2::aes(y = row)) +
@@ -350,8 +366,8 @@
                               linewidth = ifelse(line$wide, 2.2, 0.6),
                               colour = ifelse(line$wide, "grey35", "grey65")) +
         ggplot2::geom_point(ggplot2::aes(x = value, colour = trait), size = 3) +
-        ggplot2::geom_text(ggplot2::aes(x = value, label = label), nudge_y = 0.32, size = 3,
-                           colour = "grey20", check_overlap = TRUE) +
+        ggplot2::geom_text(ggplot2::aes(x = value, label = label), nudge_y = d$side, size = 3,
+                           colour = "grey20") +
         ggplot2::labs(x = state$labels$x, y = state$labels$y, colour = state$labels$trait,
                       caption = state$labels$caption)
     plot <- .tl_finish(plot, ggtheme)
@@ -382,8 +398,9 @@
         ggplot2::scale_x_continuous(breaks = seq_len(n), labels = labels, expand = c(0, 0)) +
         ggplot2::scale_y_reverse(breaks = seq_len(n), labels = labels, expand = c(0, 0)) +
         ggplot2::coord_equal() +
-        ggplot2::labs(x = NULL, y = NULL, fill = state$labels$fill)
-    .tl_finish(plot, ggtheme, axis.text.x = ggplot2::element_text(angle = 40, hjust = 1)) +
+        ggplot2::labs(x = NULL, y = NULL, fill = state$labels$fill, caption = state$labels$caption)
+    .tl_finish(plot, ggtheme,
+               axis.text.x = ggplot2::element_text(angle = 40, hjust = 1, vjust = 1)) +
         ggplot2::theme(legend.position = "right") +
         ggplot2::scale_fill_gradient2(low = colors[2], mid = "white", high = colors[1], midpoint = 0,
                                       limits = c(-1, 1), na.value = "grey85")
@@ -442,8 +459,9 @@
         worst$hjust <- ifelse(worst$x > mean(limit), 1.05, -0.05)
         plot <- plot + ggplot2::geom_point(data = worst, ggplot2::aes(x = x, y = y), size = 2.4,
                                            colour = colors[2]) +
-            ggplot2::geom_text(data = worst, ggplot2::aes(x = x, y = y, label = label, hjust = hjust),
-                               size = 2.9, colour = "grey20", check_overlap = TRUE)
+            ggplot2::geom_label(data = worst,
+                                ggplot2::aes(x = x, y = y, label = label, hjust = hjust),
+                                size = 2.9, colour = "grey20", fill = "#FFFFFFCC", linewidth = 0)
     }
     .tl_finish(plot, ggtheme)
 }
@@ -557,6 +575,7 @@
     plot <- ggplot2::ggplot(d, ggplot2::aes(y = trait, yend = trait)) +
         ggplot2::geom_segment(ggplot2::aes(x = q05, xend = q95), linewidth = 9, colour = "grey90") +
         ggplot2::geom_segment(ggplot2::aes(x = q25, xend = q75), linewidth = 9, colour = "grey78") +
+        ggplot2::geom_point(ggplot2::aes(x = q50), shape = "|", size = 7, colour = "white") +
         ggplot2::geom_segment(ggplot2::aes(x = from, xend = to), linewidth = 1,
                               colour = "grey15") +
         ggplot2::geom_point(ggplot2::aes(x = score), size = 4, shape = 21, colour = "grey15",

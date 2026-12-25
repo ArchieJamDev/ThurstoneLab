@@ -1163,7 +1163,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Observed and expected correlations of the comparisons",
                 visible=FALSE,
                 width=600,
-                height=460,
+                height=510,
                 renderFun=".plotResiduals",
                 clearWith=list(
                     "declare",
@@ -1374,10 +1374,10 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Output$new(
                 options=options,
                 name="classicalOV",
-                title="Classical scores (ipsative)",
+                title="Classical scores",
                 measureType="continuous",
                 varTitle="Classical",
-                varDescription="Classical (ipsative) score",
+                varDescription="Classical score",
                 clearWith=list(
                     "declare",
                     "blockSize",

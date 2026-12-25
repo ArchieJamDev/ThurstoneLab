@@ -323,7 +323,7 @@ options:
     type: Output
 
   - name: classicalOV
-    title: Classical scores (ipsative)
+    title: Classical scores
     type: Output
 
   # Desirability of the statements, one line each: "statement, value".

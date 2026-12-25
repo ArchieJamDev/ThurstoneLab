@@ -103,7 +103,7 @@ test_that("a design with problems is neither correct nor ready", {
     expect_match(status[1], "Ties")
     expect_false(any(status == "Correct"))
     expect_match(res$interpretation$content, "not ready for estimation")
-    expect_match(res$interpretation$content, "blocks 1, 2, 3", fixed = TRUE)
+    expect_match(res$interpretation$content, "blocks 1, 2 and 3", fixed = TRUE)
 
     ready <- runTfc()
     expect_true(all(as.character(ready$blockTable$asDF$status) == "Correct"))

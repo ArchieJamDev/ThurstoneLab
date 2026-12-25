@@ -165,8 +165,17 @@ optimista, y los errores estándar son mayores que con rangos completos.
 | Puntuaciones, precisión y perfil | ¿Qué seguridad hay en la puntuación de cada persona? |
 | Puntuaciones clásicas y thurstonianas | ¿Cuánto cambia la puntuación corriente el orden y las correlaciones? |
 
-Las puntuaciones clásicas cuentan puntos, así que lo que gana un rasgo lo pierde otro.
-Solo describen el orden de los rasgos dentro de una persona.
+Debajo de cada gráfico, un texto breve dice qué es cada barra, punto, línea o color y
+cómo se lee.
+
+Las puntuaciones clásicas cuentan los puntos que gana cada rasgo en sus bloques, y sus
+correlaciones dependen de cómo se construyeron los bloques. Si todas las afirmaciones
+van en la misma dirección, lo que gana un rasgo lo pierde otro: las correlaciones bajan
+y las puntuaciones solo describen el orden de los rasgos dentro de una persona. En una
+comparación entre una afirmación positiva y una inversa, los dos rasgos ganan el punto
+o no lo gana ninguno, lo que sube las correlaciones. Por eso, en el ejemplo, las
+correlaciones clásicas van de 0.28 a 0.40, aunque los rasgos se simularon sin
+correlación.
 
 ## 6. Redactar el informe
 

@@ -13,7 +13,8 @@ All block sizes and answer formats, comparison of models and a manual.
   statements.
 * **New results**: proportions of the choices, desirability within the blocks,
   trait correlations, residuals by comparison and block, precision, profile of a
-  person, and classical scores against the Thurstonian ones.
+  person, and classical scores against the Thurstonian ones. Every plot has its
+  explanation underneath.
 * **Linked blocks**: the standard errors of the scores are corrected for the error
   that a repeated statement brings to all its blocks.
 * **More reliable estimation.** Several starting points avoid the local solutions

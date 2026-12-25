@@ -40,6 +40,10 @@ msgid "%d statements of %d traits in %d blocks of %d, which give %d comparisons.
 msgstr "%d afirmaciones de %d rasgos en %d bloques de %d, que dan %d comparaciones."
 
 #: R/tfc.b.R
+msgid "%s and %s"
+msgstr "%s y %s"
+
+#: R/tfc.b.R
 msgid "%s classical"
 msgstr "%s, clásica"
 
@@ -54,6 +58,10 @@ msgstr "EE %s"
 #: R/tfc.b.R
 msgid "%s%% confidence interval"
 msgstr "Intervalo de confianza del %s%%"
+
+#: R/texts.R
+msgid "A colored cell: the statements of its row and column are compared in a block (a number says in how many, if more than one). White: never compared. Grey: a statement with itself. The lines separate the traits."
+msgstr "Celda de color: la afirmación de su fila y la de su columna se comparan en un bloque (un número dice en cuántos, si son varios). Blanca: nunca se comparan. Gris: la afirmación consigo misma. Las líneas separan los rasgos."
 
 #: tfc/ui/blocksBox[0]/blocks.addButton
 msgid "Add New Block"
@@ -218,6 +226,10 @@ msgid "Classical and Thurstonian scores"
 msgstr "Puntuaciones clásicas y thurstonianas"
 
 #: R/texts.R
+msgid "Classical and Thurstonian scores. The average correlation between traits is %.2f with classical scoring and %.2f in the model. Classical correlations depend on how the blocks were built. A comparison of the same direction (%d here) gives the point to one of the two traits, which pushes their correlation down; one of opposite direction (%d here) gives it to both or to neither, which pushes it up. Use the correlations of the model, and the Thurstonian scores to compare persons."
+msgstr "Puntuaciones clásicas y thurstonianas. La correlación media entre rasgos es %.2f con la puntuación clásica y %.2f en el modelo. Las correlaciones clásicas dependen de cómo se construyeron los bloques. Una comparación de la misma dirección (aquí hay %d) da el punto a uno de los dos rasgos, lo que baja su correlación; una de dirección opuesta (aquí hay %d) lo da a los dos o a ninguno, lo que la sube. Use las correlaciones del modelo, y las puntuaciones thurstonianas para comparar personas."
+
+#: R/texts.R
 msgid "Classical and Thurstonian scores. The average correlation between traits is %.2f with classical scoring and %.2f in the model. In classical scoring the points that one trait wins are lost by another, which pushes the correlations down. Use the classical scores only to describe the order of the traits within a person."
 msgstr "Puntuaciones clásicas y thurstonianas. La correlación media entre rasgos es %.2f con la puntuación clásica y %.2f en el modelo. En la puntuación clásica, los puntos que gana un rasgo los pierde otro, lo que empuja las correlaciones hacia abajo. Use las puntuaciones clásicas solo para describir el orden de los rasgos dentro de una persona."
 
@@ -226,17 +238,14 @@ msgid "Classical score (points)"
 msgstr "Puntuación clásica (puntos)"
 
 #: R/tfc.b.R
-msgid "Classical scores"
-msgstr "Puntuaciones clásicas"
-
-#: tfc/options/classicalOV.title
-#: tfc/results/classicalOV.title
-msgid "Classical scores (ipsative)"
-msgstr "Puntuaciones clásicas (ipsativas)"
+msgid "Classical score of %s: points won in the blocks"
+msgstr "Puntuación clásica de %s: puntos ganados en los bloques"
 
 #: R/tfc.b.R
-msgid "Classical scoring pushes the correlations down by construction."
-msgstr "La puntuación clásica empuja las correlaciones hacia abajo por construcción."
+#: tfc/options/classicalOV.title
+#: tfc/results/classicalOV.title
+msgid "Classical scores"
+msgstr "Puntuaciones clásicas"
 
 #: tfc/options/blockOrder/columns.title
 msgid "Column order in the data"
@@ -250,10 +259,6 @@ msgstr "Columnas de las respuestas"
 #: R/tfc.b.R
 msgid "Compare statements by the standardized loading: the raw one depends on the scale fixed in each block."
 msgstr "Compare las afirmaciones por la carga estandarizada: la bruta depende de la escala fijada en cada bloque."
-
-#: R/tfc.b.R
-msgid "Compare statements only within a panel. The first of each panel is fixed at 0."
-msgstr "Compare afirmaciones solo dentro de un panel. La primera de cada panel está fijada en 0."
 
 #: R/tfc.b.R
 msgid "Compared"
@@ -308,18 +313,6 @@ msgstr "Correcto"
 #: R/tfc.b.R
 msgid "Correlation"
 msgstr "Correlación"
-
-#: R/tfc.b.R
-msgid "Dashed: .05 and .95. Beyond them the comparison says little."
-msgstr "Discontinua: 0.05 y 0.95. Más allá, la comparación dice poco."
-
-#: R/tfc.b.R
-msgid "Dashed: .10, an orientative value. Longer bars: blocks to review first."
-msgstr "Discontinua: 0.10, valor orientativo. Barras más largas: bloques que conviene revisar primero."
-
-#: R/tfc.b.R
-msgid "Dashed: .70, an orientative value for describing groups."
-msgstr "Discontinua: 0.70, valor orientativo para describir grupos."
 
 #: tfc/options/declare.title
 msgid "Declare the design"
@@ -412,13 +405,69 @@ msgstr "arrastre aquí las positivas"
 msgid "drag reverse-keyed statements here"
 msgstr "arrastre aquí las inversas"
 
+#: R/texts.R
+msgid "Each bar counts the persons with that score; 0 is the mean of the trait in the model. Shaded band: one typical standard error to each side of the mean. The wider it is next to the distribution, the less the scores tell the persons apart."
+msgstr "Cada barra cuenta las personas con esa puntuación; 0 es la media del rasgo en el modelo. Banda sombreada: un error estándar típico a cada lado de la media. Cuanto más ancha es frente a la distribución, menos distinguen las puntuaciones a las personas."
+
+#: R/texts.R
+msgid "Each bar is a comparison, named block: first > second statement. Right of 0.50 more persons prefer the first; left of it, the second. Beyond the dashed lines (0.05 and 0.95) almost everyone agrees and the comparison says little about the traits."
+msgstr "Cada barra es una comparación, con el nombre bloque: primera > segunda afirmación. A la derecha de 0.50, más personas prefieren la primera; a la izquierda, la segunda. Más allá de las líneas discontinuas (0.05 y 0.95), casi todas coinciden y la comparación dice poco de los rasgos."
+
+#: R/texts.R
+msgid "Each bar is the reliability of the scores of a trait, from 0 to 1, with their typical standard error (SE) written inside. Dashed line: 0.70, an orientative value; below it, a score is rarely enough for decisions on single persons."
+msgstr "Cada barra es la fiabilidad de las puntuaciones de un rasgo, de 0 a 1, con su error estándar (EE) típico escrito dentro. Línea discontinua: 0.70, valor orientativo; por debajo, una puntuación rara vez basta para decidir sobre personas concretas."
+
+#: R/texts.R
+msgid "Each bar is the typical difference between the observed and expected correlations of the comparisons of a block. Longer bars: blocks to review first. Dashed line: 0.10, an orientative value."
+msgstr "Cada barra es la diferencia típica entre las correlaciones observadas y esperadas de las comparaciones de un bloque. Barras más largas: bloques que conviene revisar primero. Línea discontinua: 0.10, valor orientativo."
+
 #: tfc/options/format.title
 msgid "Each block has"
 msgstr "Cada bloque tiene"
 
-#: R/tfc.b.R
-msgid "Each point is a pair of comparisons. Off the diagonal: the model does not reproduce it."
-msgstr "Cada punto es un par de comparaciones. Fuera de la diagonal: el modelo no lo reproduce."
+#: R/texts.R
+msgid "Each cell is the correlation between two traits estimated by the model. The stronger the color, the further from 0; the two colors are the two signs. Grey: a trait with itself. The table gives the intervals."
+msgstr "Cada celda es la correlación entre dos rasgos estimada por el modelo. Cuanto más intenso el color, más lejos de 0; los dos colores son los dos signos. Gris: un rasgo consigo mismo. La tabla da los intervalos."
+
+#: R/texts.R
+msgid "Each line is a block and each point a statement, at the value you entered. The longer the line, the more the statements differ in desirability. Thick line: more than you accept (%s)."
+msgstr "Cada línea es un bloque y cada punto una afirmación, en el valor que usted escribió. Cuanto más larga la línea, más difieren las afirmaciones en deseabilidad. Línea gruesa: más de lo que usted acepta (%s)."
+
+#: R/texts.R
+msgid "Each number is a block, joined to its statements. Color: trait. Triangle: reverse-keyed statement. Dark lines: a statement that appears in several blocks and links them."
+msgstr "Cada número es un bloque, unido a sus afirmaciones. Color: rasgo. Triángulo: afirmación inversa. Líneas oscuras: una afirmación que aparece en varios bloques y los enlaza."
+
+#: R/texts.R
+msgid "Each number is a block, joined to its statements. Color: trait. Triangle: reverse-keyed statement. No statement joins two blocks."
+msgstr "Cada número es un bloque, unido a sus afirmaciones. Color: rasgo. Triángulo: afirmación inversa. Ninguna afirmación une dos bloques."
+
+#: R/texts.R
+msgid "Each pair of bars is the correlation between two traits, with classical scoring and in the model. All the comparisons between traits join statements of the same direction, so classical scoring pushes the correlations down by construction."
+msgstr "Cada par de barras es la correlación entre dos rasgos, con la puntuación clásica y en el modelo. Todas las comparaciones entre rasgos unen afirmaciones de la misma dirección, así que la puntuación clásica baja las correlaciones por construcción."
+
+#: R/texts.R
+msgid "Each pair of bars is the correlation between two traits, with classical scoring and in the model. The classical one depends on the blocks: comparisons of the same direction push it down and those of opposite direction push it up."
+msgstr "Cada par de barras es la correlación entre dos rasgos, con la puntuación clásica y en el modelo. La clásica depende de los bloques: las comparaciones de la misma dirección la bajan y las de dirección opuesta la suben."
+
+#: R/texts.R
+msgid "Each point is a pair of comparisons. On the line, the model reproduces their correlation; the further from it, the worse. The names mark the largest differences, up to three, if they are above 0.10."
+msgstr "Cada punto es un par de comparaciones. Sobre la línea, el modelo reproduce su correlación; cuanto más lejos, peor. Los nombres marcan las diferencias mayores, hasta tres, si pasan de 0.10."
+
+#: R/texts.R
+msgid "Each point is a person, and r is the correlation between the two scores. The more the points spread around the line, the more the order of the persons changes from one score to the other."
+msgstr "Cada punto es una persona, y r es la correlación entre las dos puntuaciones. Cuanto más se dispersan los puntos alrededor de la línea, más cambia el orden de las personas de una puntuación a la otra."
+
+#: R/texts.R
+msgid "Each point is the loading of a statement, with its %s%% interval. Expected: positive statements right of zero and reverse-keyed ones left. The further from zero, the better the statement measures its trait; if the line crosses zero, its loading is not clear."
+msgstr "Cada punto es la carga de una afirmación, con su intervalo del %s %%. Lo esperado: positivas a la derecha del cero e inversas a la izquierda. Cuanto más lejos del cero, mejor mide la afirmación su rasgo; si la línea cruza el cero, su carga no está clara."
+
+#: R/texts.R
+msgid "Each point is the mean utility of a statement, with its %s%% interval: further right, it attracts more choices whatever the traits. Empty circle: the first statement of each scale, fixed at 0. Compare statements only within one scale."
+msgstr "Cada punto es la utilidad media de una afirmación, con su intervalo del %s %%: más a la derecha, atrae más elecciones sean cuales sean los rasgos. Círculo vacío: la primera afirmación de cada escala, fijada en 0. Compare afirmaciones solo dentro de una misma escala."
+
+#: R/texts.R
+msgid "Each point is the score of this person in a trait, with its 95% interval. Bands: the middle 50% (dark) and 90% (light) of the persons in this sample; white mark: their median. They describe this sample and are not norms."
+msgstr "Cada punto es la puntuación de esta persona en un rasgo, con su intervalo del 95 %. Bandas: el 50 % (oscura) y el 90 % (clara) centrales de las personas de esta muestra; marca blanca: su mediana. Describen esta muestra y no son baremos."
 
 #: R/texts.R
 msgid "Each trait box has two lists: positive and reverse-keyed statements. A statement is reverse-keyed when agreeing with it means less of the trait."
@@ -448,10 +497,6 @@ msgstr "Estimador"
 #: R/tfc.b.R
 msgid "Expected by the model"
 msgstr "Esperada por el modelo"
-
-#: R/tfc.b.R
-msgid "Expected: positive statements right of zero, reverse-keyed left."
-msgstr "Lo esperado: positivas a la derecha del cero, inversas a la izquierda."
 
 #: R/tfc.b.R
 msgid "Extra blocks needed to link them all"
@@ -758,14 +803,6 @@ msgid "not identified, because it needs all the blocks linked by shared statemen
 msgstr "no está identificado, porque necesita todos los bloques enlazados por afirmaciones compartidas."
 
 #: R/tfc.b.R
-msgid "Numbers are blocks. Dark lines join a statement to several blocks."
-msgstr "Los números son bloques. Las líneas oscuras unen una afirmación con varios bloques."
-
-#: R/tfc.b.R
-msgid "Numbers are blocks. No statement joins two blocks."
-msgstr "Los números son bloques. Ninguna afirmación une dos bloques."
-
-#: R/tfc.b.R
 msgid "Observed"
 msgstr "Observada"
 
@@ -831,10 +868,6 @@ msgstr "Personas sin una respuesta válida en todos los bloques, fuera de la est
 #: R/texts.R
 msgid "Persons: those whose answer tells this comparison. They are not a random part of the sample, so the proportion does not describe all of it."
 msgstr "Personas: aquellas cuya respuesta dice esta comparación. No son una parte al azar de la muestra, así que la proporción no la describe entera."
-
-#: R/tfc.b.R
-msgid "Point and line: score and its 95% interval. Bands: middle 50% and 90% of this sample, not norms."
-msgstr "Punto y línea: puntuación y su intervalo del 95 %. Bandas: el 50 % y el 90 % centrales de esta muestra, no baremos."
 
 #: R/tfc.b.R
 msgid "Positive"
@@ -1019,10 +1052,6 @@ msgstr "DE"
 #: tfc/results/thresholds.columns.title
 msgid "SE"
 msgstr "EE"
-
-#: R/tfc.b.R
-msgid "Shaded: one typical standard error to each side of the mean."
-msgstr "Sombreado: un error estándar típico a cada lado de la media."
 
 #: package/datasets/Simulatedforced-choiceblocksofthree(n=1000).name
 msgid "Simulated forced-choice blocks of three (n=1000)"
@@ -1242,10 +1271,6 @@ msgstr "No se estimó el modelo. Estas afirmaciones están en más de un bloque:
 msgid "The model was not estimated. With blocks of two and only two traits the loadings cannot be told apart (Brown & Maydeu-Olivares, 2011). Use blocks of three or four, or a third trait."
 msgstr "No se estimó el modelo. Con bloques de dos y solo dos rasgos no se pueden distinguir las cargas (Brown y Maydeu-Olivares, 2011). Use bloques de tres o cuatro, o un tercer rasgo."
 
-#: R/tfc.b.R
-msgid "The more the points spread around the line, the more the order of the persons changes."
-msgstr "Cuanto más se dispersan los puntos alrededor de la línea, más cambia el orden de las personas."
-
 #: tfc/options/format/best_worst.title
 msgid "The most and the least preferred"
 msgstr "La más y la menos preferida"
@@ -1325,10 +1350,6 @@ msgstr "Pusieron en orden las afirmaciones de cada bloque."
 #: R/texts.R
 msgid "They ranked the statements of each block."
 msgstr "Dieron un rango a cada afirmación de cada bloque."
-
-#: R/tfc.b.R
-msgid "Thick line: the range of the block is larger than the accepted one."
-msgstr "Línea gruesa: la amplitud del bloque es mayor que la aceptada."
 
 #: package/datasets/Simulatedforced-choiceblocksofthree(n=1000).description
 msgid "Thirty statements of three traits in ten blocks of three, one of them reverse-keyed in each block, ranked by 1000 simulated persons - see data/README.md"
@@ -1426,8 +1447,8 @@ msgid "Trait correlations. No correlation between traits is clearly different fr
 msgstr "Correlaciones entre rasgos. Ninguna correlación entre rasgos se distingue claramente de cero: todos los intervalos de confianza lo incluyen. Esto no prueba que los rasgos sean independientes; la amplitud de los intervalos indica qué correlación sería aún posible. Son estimaciones de los rasgos, no de las puntuaciones."
 
 #: R/texts.R
-msgid "Trait correlations. The strongest one is between %s and %s (r = %.2f). These are estimates for the traits, not for the scores, so they are free of the negative values that classical forced-choice scoring forces. Values near 1 or -1 suggest traits that are hard to separate."
-msgstr "Correlaciones entre rasgos. La más fuerte es la de %s y %s (r = %.2f). Son estimaciones de los rasgos, no de las puntuaciones, así que no arrastran los valores negativos que impone la puntuación clásica de elección forzada. Los valores cercanos a 1 o -1 indican rasgos difíciles de separar."
+msgid "Trait correlations. The strongest one is between %s and %s (r = %.2f). These are estimates for the traits, not for the scores, so they are free of the distortion that classical forced-choice scoring adds. Values near 1 or -1 suggest traits that are hard to separate."
+msgstr "Correlaciones entre rasgos. La más fuerte es la de %s y %s (r = %.2f). Son estimaciones de los rasgos, no de las puntuaciones, así que están libres de la distorsión que añade la puntuación clásica de elección forzada. Los valores cercanos a 1 o -1 indican rasgos difíciles de separar."
 
 #: R/texts.R
 msgid "Trait scores were the mode of the posterior distribution, with the likelihood of the complete answer to each block (Yousfi, 2020) and a normal prior with the estimated trait correlations. Their empirical reliability was %s."

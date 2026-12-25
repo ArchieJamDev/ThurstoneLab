@@ -85,6 +85,7 @@ test_that("classical scores and the profile of a person are drawn", {
     for (name in names(plots)) {
         state <- res[[name]]$state
         expect_false(is.null(state), info = name)
+        expect_gt(nchar(state$labels$caption), 100)
         draw <- getFromNamespace(paste0(".tl_plot_", plots[[name]]), "ThurstoneLab")
         grDevices::png(file, 700, 600)
         expect_no_warning(print(draw(state, ggplot2::theme_minimal(), NULL)))
@@ -110,4 +111,61 @@ test_that("designs that the model cannot estimate are explained", {
     small <- runText(small, "ranks", estimate = TRUE)
     expect_equal(small$fit$asDF$df, 0)
     expect_no_match(small$keySummary$content, "CFI = ")
+})
+
+# What the text says of the classical scores must be true in the data: ipsative
+# only without comparisons of opposite direction.
+# ES: Lo que el texto dice de las puntuaciones clásicas debe cumplirse en los
+# datos: ipsativas solo sin comparaciones de dirección opuesta.
+test_that("the text on the classical scores follows the direction of the statements", {
+    scored <- function(sim) {
+        parsed <- ThurstoneLab:::.tl_read_text(sim$text)
+        design <- ThurstoneLab:::.tl_design(parsed$traits, parsed$blocks, size = sim$size)
+        data <- answersAs(sim, "ranks")
+        input <- ThurstoneLab:::.tl_model_input(
+            design, ThurstoneLab:::.tl_answers(design, data, names(data), "ranks", FALSE))
+        list(points = ThurstoneLab:::.tl_classical(input),
+             directions = ThurstoneLab:::.tl_directions(design))
+    }
+    withr::with_seed(8, loading <- stats::runif(36, 0.55, 0.85))
+    blocks <- matrix(1:36, ncol = 3, byrow = TRUE)
+    mean_r <- function(x) mean(stats::cor(x)[lower.tri(diag(3))])
+
+    same <- simulateBlocks(blocks, rep_len(1:3, 36), loading, 600, r = 0)
+    s <- scored(same)
+    expect_equal(s$directions, c(same = 36, opposite = 0))
+    expect_equal(stats::sd(rowSums(s$points)), 0)
+    expect_lt(mean_r(s$points), -0.3)
+
+    turned <- loading * rep(c(-1, 1, 1, 1, -1, 1, 1, 1, -1), 4)
+    mixed <- simulateBlocks(blocks, rep_len(1:3, 36), turned, 600, r = 0)
+    s <- scored(mixed)
+    expect_equal(s$directions, c(same = 12, opposite = 24))
+    expect_gt(stats::sd(rowSums(s$points)), 1)
+    expect_gt(mean_r(s$points), 0.2)
+
+    res <- runText(mixed, "ranks", estimate = TRUE, showClassical = TRUE, showContrast = TRUE)
+    expect_match(res$interpretation$content, "same direction \\(12 here\\).*opposite direction \\(24 here\\)")
+    expect_no_match(res$interpretation$content, "are lost by another")
+    expect_match(res$contrastPlot$state$labels$caption, "opposite direction push it up")
+    expect_match(res$keySummary$content, "\\(T1\\), .* \\(T2\\) and .* \\(T3\\)")
+})
+
+# Every plot of the report has an explanation, which fits its width.
+# ES: Todos los gráficos del informe tienen una explicación, que cabe en su ancho.
+test_that("every plot has its explanation", {
+    sim <- threeByThree(6, 400)
+    res <- runText(sim, "ranks", estimate = TRUE, modelLmean = TRUE, showChoices = TRUE,
+                   showCorrelationPlot = TRUE, showResiduals = TRUE, showPrecision = TRUE,
+                   showClassical = TRUE, showContrast = TRUE, person = 3,
+                   desirability = paste(sim$name, seq_along(sim$name), collapse = "\n"))
+    images <- Filter(function(item) inherits(item, "Image"), res$items)
+    expect_length(images, 14)
+    for (image in images) {
+        caption <- image$state$labels$caption
+        expect_true(is.character(caption) && nchar(caption) > 100, info = image$name)
+        lines <- strsplit(ThurstoneLab:::.tl_wrap(caption, image$width), "\n")[[1]]
+        expect_lt(max(nchar(lines)) * 7, image$width)
+        expect_lte(length(lines), 6)
+    }
 })

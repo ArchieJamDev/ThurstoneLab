@@ -146,6 +146,6 @@ test_that("almost unanimous comparisons and unbalanced desirability are named", 
     d <- res$desirabilityTable$asDF
     expect_equal(as.numeric(d$range[1:2]), c(4, 0.5))
     expect_match(as.character(d$review[1]), "Unbalanced")
-    expect_match(as.character(d$review[3]), "No value for a3, b3, c3")
+    expect_match(as.character(d$review[3]), "No value for a3, b3 and c3")
     expect_match(res$interpretation$content, "blocks 1 differ")
 })

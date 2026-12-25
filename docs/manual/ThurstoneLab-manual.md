@@ -163,8 +163,16 @@ the standard errors are larger than with complete ranks.
 | Scores, precision and profile | How sure are we of the score of each person? |
 | Classical and Thurstonian scores | How much does ordinary scoring distort the order and the correlations? |
 
-Classical scores count points, so what one trait wins another loses. They only
-describe the order of the traits within a person.
+Under every plot, a short text says what each bar, point, line or color is and how to
+read it.
+
+Classical scores count the points that each trait wins in its blocks, and their
+correlations depend on how the blocks were built. If all the statements go in the same
+direction, what one trait wins another loses: the correlations are pushed down and the
+scores only describe the order of the traits within a person. In a comparison between a
+positive and a reverse-keyed statement both traits win the point or neither does, which
+pushes the correlations up. That is why, in the example, the classical correlations are
+0.28 to 0.40, although the traits were simulated without correlation.
 
 ## 6. Writing it up
 

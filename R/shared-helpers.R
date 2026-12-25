@@ -109,12 +109,14 @@
     paste0("<", tag, " style=\"", list_style, "\">\n", items_html, "\n</", tag, ">")
 }
 
-# n colors from the palette chosen in jamovi's settings, or NULL.
-# ES: n colores de la paleta elegida en los ajustes de jamovi, o NULL.
-.tl_plot_series_palette <- function(n, theme = NULL) {
+# n colors from the palette chosen in jamovi's settings, or NULL. `type` is
+# "fill" for areas and "color", darker, for points and lines.
+# ES: n colores de la paleta elegida en los ajustes de jamovi, o NULL. `type` es
+# "fill" para áreas y "color", más oscuro, para puntos y líneas.
+.tl_plot_series_palette <- function(n, theme = NULL, type = "fill") {
     n <- max(1L, as.integer(n))
     pal <- if (is.list(theme) && !is.null(theme$palette)) theme$palette else "jmv"
-    colors <- tryCatch(jmvcore::colorPalette(n = n, pal = pal, type = "fill"),
+    colors <- tryCatch(jmvcore::colorPalette(n = n, pal = pal, type = type),
                        error = function(e) NULL)
     if (is.null(colors) || length(colors) < n)
         return(NULL)

@@ -12,11 +12,12 @@ authors:
     orcid: "https://orcid.org/0000-0002-7014-7513"
 repository-code: "https://github.com/ArchieJamDev/ThurstoneLab"
 license: "GPL-3.0-only"
-version: "0.1.0"
+version: "0.2.0"
 abstract: >
   ThurstoneLab is an open-source jamovi module for forced-choice
-  questionnaires. This prototype declares the block design, checks the ranks in
-  the data and previews the design. It does not estimate models or scores yet.
+  questionnaires. This prototype declares and previews the block design, checks
+  the ranks in the data, estimates the Thurstonian IRT model and gives trait
+  scores with standard errors.
 keywords:
   - jamovi
   - Forced Choice

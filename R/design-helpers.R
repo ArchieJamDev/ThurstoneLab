@@ -27,12 +27,12 @@
 # ES: Cálculos del diseño de bloques.
 #
 # Every function here is plain R on plain data (no jamovi objects), so the
-# tests and validation/design_equivalence.R can compare it with ThurMod. The
-# module does not depend on ThurMod: previewing a design needs only counting
+# tests and validation/design_equivalence.R can compare it with ThurMod. This
+# file does not use ThurMod: previewing a design needs only counting
 # and connectivity.
 # ES: Todas las funciones son R simple sobre datos simples (sin objetos de
 # jamovi), para que las pruebas y validation/design_equivalence.R las comparen
-# con ThurMod. El módulo no depende de ThurMod: la vista previa de un diseño
+# con ThurMod. Este archivo no usa ThurMod: la vista previa de un diseño
 # solo necesita contar y ver qué bloques están conectados.
 # -----------------------------------------------------------------------------
 
@@ -43,13 +43,11 @@
 #   positive and the reverse-keyed statements); default_label - sprintf() pattern, already
 #   translated, for a trait without a name.
 # Output: list(table = data.frame(statement, trait, direction), traits = trait
-#   names in panel order, repeated = statements placed in more than one trait,
-#   orphan_reversed = reverse-keyed statements that are in no trait).
-#   A repeated statement keeps its first trait and is always reported.
-# ES: Salida: tabla de afirmaciones, rasgos en el orden del panel, afirmaciones
-#   puestas en más de un rasgo y afirmaciones inversas que no están en ningún
-#   rasgo. Una afirmación repetida conserva su primer rasgo y siempre se
-#   informa.
+#   names in panel order, repeated = statements placed in more than one list).
+#   A repeated statement keeps its first place and is always reported.
+# ES: Salida: tabla de afirmaciones, rasgos en el orden del panel y afirmaciones
+#   puestas en más de una lista. Una afirmación repetida conserva su primer
+#   lugar y siempre se informa.
 # -----------------------------------------------------------------------------
 .tl_read_statements <- function(traits, default_label = "Trait %d") {
 
@@ -220,6 +218,28 @@
 }
 
 # -----------------------------------------------------------------------------
+# .tl_read_ranks()
+#
+# Ranks of the given statements as a numeric matrix, persons x statements.
+# ES: Rangos de las afirmaciones dadas en una matriz numérica, personas x
+# afirmaciones.
+# -----------------------------------------------------------------------------
+.tl_read_ranks <- function(data, statements) {
+    # A factor without jamovi's values (a text column) is read by its labels:
+    # its internal codes only follow the alphabetical order.
+    # ES: Un factor sin los valores de jamovi (una columna de texto) se lee por
+    # sus etiquetas: sus códigos internos solo siguen el orden alfabético.
+    read <- function(column) {
+        column <- jmvcore::toNumeric(column)
+        if (!is.numeric(column))
+            column <- suppressWarnings(as.numeric(as.character(column)))
+        as.numeric(column)
+    }
+    x <- vapply(statements, function(v) read(data[[v]]), numeric(nrow(data)))
+    matrix(x, ncol = length(statements))
+}
+
+# -----------------------------------------------------------------------------
 # .tl_check_ranks()
 #
 # Rows of data of one block that give a strict order (three different values),
@@ -233,18 +253,7 @@
 .tl_check_ranks <- function(data, block) {
     if (is.null(data) || nrow(data) == 0 || !all(block %in% names(data)))
         return(list(ordered = NA_integer_, tied = NA_integer_, incomplete = NA_integer_))
-    # A factor without jamovi's values (a text column) is read by its labels:
-    # its internal codes only follow the alphabetical order.
-    # ES: Un factor sin los valores de jamovi (una columna de texto) se lee por
-    # sus etiquetas: sus códigos internos solo siguen el orden alfabético.
-    read <- function(column) {
-        column <- jmvcore::toNumeric(column)
-        if (!is.numeric(column))
-            column <- suppressWarnings(as.numeric(as.character(column)))
-        as.numeric(column)
-    }
-    x <- vapply(block, function(v) read(data[[v]]), numeric(nrow(data)))
-    x <- matrix(x, ncol = 3)
+    x <- .tl_read_ranks(data, block)
     incomplete <- rowSums(is.na(x)) > 0
     tied <- !incomplete & (x[, 1] == x[, 2] | x[, 1] == x[, 3] | x[, 2] == x[, 3])
     list(ordered = sum(!incomplete & !tied), tied = sum(tied), incomplete = sum(incomplete))
@@ -255,17 +264,20 @@
 #
 # R code that declares the same design for ThurMod. ThurMod numbers the
 # statements and names each comparison i<x>i<y> in the order of the block, so
-# the numbers are sorted within each block.
+# the statements are listed in the order of the blocks and the numbers are
+# sorted within each block.
 # ES: Código R que declara el mismo diseño para ThurMod. ThurMod numera las
 # afirmaciones y nombra cada comparación i<x>i<y> según el orden del bloque,
-# por eso los números se ordenan dentro de cada bloque.
+# por eso las afirmaciones se listan en el orden de los bloques y los números se
+# ordenan dentro de cada bloque.
 # -----------------------------------------------------------------------------
 .tl_design_code <- function(design) {
-    s <- design$statements[design$statements$times > 0, , drop = FALSE]
+    used <- design$blocks[design$usable, , drop = FALSE]
+    s <- design$statements[match(unique(as.vector(t(used))), design$statements$statement), ,
+                           drop = FALSE]
     quoted <- function(x) paste(vapply(x, function(v) encodeString(v, quote = "\""), character(1)),
                                 collapse = ", ")
     wrap <- function(x) paste(strwrap(x, width = 62, exdent = 4), collapse = "\n")
-    used <- design$blocks[design$usable, , drop = FALSE]
     rows <- apply(used, 1, function(b) paste(sort(match(b, s$statement)), collapse = ", "))
     paste(c(
         "library(ThurMod)",

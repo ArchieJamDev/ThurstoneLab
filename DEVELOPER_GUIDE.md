@@ -871,8 +871,8 @@ sido completados.
 
 # 18. Future Development
 
-Future work follows the phase order in ARCHITECTURE.md §14: estimation of the
-Thurstonian model, scores and their precision, and other data formats.
+Future work follows the phase order in ARCHITECTURE.md §14: other data formats
+and blocks of other sizes.
 
 Every new analysis should integrate seamlessly with the existing project.
 

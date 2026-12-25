@@ -13,11 +13,19 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             blockOrder = "columns",
             generateBlocks = FALSE,
             blocks = list(),
+            estimate = FALSE,
+            rankOrder = "lowest",
+            estimator = "ULSMV",
+            ciWidth = 95,
+            showLoadingPlot = TRUE,
+            showThresholds = FALSE,
+            showScorePlot = TRUE,
             showKeySummary = TRUE,
             showGuides = FALSE,
             showBalance = TRUE,
             showBlockMap = TRUE,
             showPairMatrix = TRUE,
+            showMethods = TRUE,
             showReport = TRUE, ...) {
 
             super$initialize(
@@ -86,6 +94,44 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         jmvcore::OptionVariable$new(
                             "s3",
                             NULL))))
+            private$..estimate <- jmvcore::OptionBool$new(
+                "estimate",
+                estimate,
+                default=FALSE)
+            private$..rankOrder <- jmvcore::OptionList$new(
+                "rankOrder",
+                rankOrder,
+                options=list(
+                    "lowest",
+                    "highest"),
+                default="lowest")
+            private$..estimator <- jmvcore::OptionList$new(
+                "estimator",
+                estimator,
+                options=list(
+                    "ULSMV",
+                    "WLSMV"),
+                default="ULSMV")
+            private$..ciWidth <- jmvcore::OptionNumber$new(
+                "ciWidth",
+                ciWidth,
+                min=50,
+                max=99.9,
+                default=95)
+            private$..showLoadingPlot <- jmvcore::OptionBool$new(
+                "showLoadingPlot",
+                showLoadingPlot,
+                default=TRUE)
+            private$..showThresholds <- jmvcore::OptionBool$new(
+                "showThresholds",
+                showThresholds,
+                default=FALSE)
+            private$..showScorePlot <- jmvcore::OptionBool$new(
+                "showScorePlot",
+                showScorePlot,
+                default=TRUE)
+            private$..scoresOV <- jmvcore::OptionOutput$new(
+                "scoresOV")
             private$..showKeySummary <- jmvcore::OptionBool$new(
                 "showKeySummary",
                 showKeySummary,
@@ -106,6 +152,10 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showPairMatrix",
                 showPairMatrix,
                 default=TRUE)
+            private$..showMethods <- jmvcore::OptionBool$new(
+                "showMethods",
+                showMethods,
+                default=TRUE)
             private$..showReport <- jmvcore::OptionBool$new(
                 "showReport",
                 showReport,
@@ -115,11 +165,20 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..blockOrder)
             self$.addOption(private$..generateBlocks)
             self$.addOption(private$..blocks)
+            self$.addOption(private$..estimate)
+            self$.addOption(private$..rankOrder)
+            self$.addOption(private$..estimator)
+            self$.addOption(private$..ciWidth)
+            self$.addOption(private$..showLoadingPlot)
+            self$.addOption(private$..showThresholds)
+            self$.addOption(private$..showScorePlot)
+            self$.addOption(private$..scoresOV)
             self$.addOption(private$..showKeySummary)
             self$.addOption(private$..showGuides)
             self$.addOption(private$..showBalance)
             self$.addOption(private$..showBlockMap)
             self$.addOption(private$..showPairMatrix)
+            self$.addOption(private$..showMethods)
             self$.addOption(private$..showReport)
         }),
     active = list(
@@ -127,22 +186,40 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         blockOrder = function() private$..blockOrder$value,
         generateBlocks = function() private$..generateBlocks$value,
         blocks = function() private$..blocks$value,
+        estimate = function() private$..estimate$value,
+        rankOrder = function() private$..rankOrder$value,
+        estimator = function() private$..estimator$value,
+        ciWidth = function() private$..ciWidth$value,
+        showLoadingPlot = function() private$..showLoadingPlot$value,
+        showThresholds = function() private$..showThresholds$value,
+        showScorePlot = function() private$..showScorePlot$value,
+        scoresOV = function() private$..scoresOV$value,
         showKeySummary = function() private$..showKeySummary$value,
         showGuides = function() private$..showGuides$value,
         showBalance = function() private$..showBalance$value,
         showBlockMap = function() private$..showBlockMap$value,
         showPairMatrix = function() private$..showPairMatrix$value,
+        showMethods = function() private$..showMethods$value,
         showReport = function() private$..showReport$value),
     private = list(
         ..traits = NA,
         ..blockOrder = NA,
         ..generateBlocks = NA,
         ..blocks = NA,
+        ..estimate = NA,
+        ..rankOrder = NA,
+        ..estimator = NA,
+        ..ciWidth = NA,
+        ..showLoadingPlot = NA,
+        ..showThresholds = NA,
+        ..showScorePlot = NA,
+        ..scoresOV = NA,
         ..showKeySummary = NA,
         ..showGuides = NA,
         ..showBalance = NA,
         ..showBlockMap = NA,
         ..showPairMatrix = NA,
+        ..showMethods = NA,
         ..showReport = NA)
 )
 
@@ -158,7 +235,17 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         balance = function() private$.items[["balance"]],
         blockMap = function() private$.items[["blockMap"]],
         pairMatrix = function() private$.items[["pairMatrix"]],
+        modelGuide = function() private$.items[["modelGuide"]],
+        fit = function() private$.items[["fit"]],
+        correlations = function() private$.items[["correlations"]],
+        loadings = function() private$.items[["loadings"]],
+        loadingPlot = function() private$.items[["loadingPlot"]],
+        thresholds = function() private$.items[["thresholds"]],
+        scores = function() private$.items[["scores"]],
+        scorePlot = function() private$.items[["scorePlot"]],
+        scoresOV = function() private$.items[["scoresOV"]],
         interpretation = function() private$.items[["interpretation"]],
+        methods = function() private$.items[["methods"]],
         report = function() private$.items[["report"]]),
     private = list(),
     public=list(
@@ -308,8 +395,339 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "blocks")))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="modelGuide",
+                title="Model",
+                visible=FALSE))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="fit",
+                title="Model fit",
+                visible=FALSE,
+                rows=1,
+                refs=list(
+                    "jansen_2024",
+                    "hu_1999",
+                    "thurmod",
+                    "lavaan"),
+                clearWith=list(
+                    "traits",
+                    "blocks",
+                    "estimate",
+                    "rankOrder",
+                    "estimator",
+                    "ciWidth"),
+                columns=list(
+                    list(
+                        `name`="chisq", 
+                        `title`="\u03C7\u00B2", 
+                        `type`="number"),
+                    list(
+                        `name`="df", 
+                        `title`="df", 
+                        `type`="integer"),
+                    list(
+                        `name`="p", 
+                        `title`="p", 
+                        `type`="number", 
+                        `format`="zto,pvalue"),
+                    list(
+                        `name`="cfi", 
+                        `title`="CFI", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="rmsea", 
+                        `title`="RMSEA", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="lower", 
+                        `title`="Lower", 
+                        `type`="number", 
+                        `format`="zto", 
+                        `superTitle`="RMSEA 90% CI"),
+                    list(
+                        `name`="upper", 
+                        `title`="Upper", 
+                        `type`="number", 
+                        `format`="zto", 
+                        `superTitle`="RMSEA 90% CI"),
+                    list(
+                        `name`="srmr", 
+                        `title`="SRMR", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="n", 
+                        `title`="Persons", 
+                        `type`="integer"),
+                    list(
+                        `name`="free", 
+                        `title`="Free parameters", 
+                        `type`="integer"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="correlations",
+                title="Trait correlations",
+                visible=FALSE,
+                rows=0,
+                clearWith=list(
+                    "traits",
+                    "blocks",
+                    "estimate",
+                    "rankOrder",
+                    "estimator",
+                    "ciWidth"),
+                columns=list(
+                    list(
+                        `name`="first", 
+                        `title`="Trait", 
+                        `type`="text"),
+                    list(
+                        `name`="second", 
+                        `title`="With", 
+                        `type`="text"),
+                    list(
+                        `name`="r", 
+                        `title`="r", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="se", 
+                        `title`="SE", 
+                        `type`="number"),
+                    list(
+                        `name`="lower", 
+                        `title`="Lower", 
+                        `type`="number", 
+                        `format`="zto", 
+                        `superTitle`="Confidence interval"),
+                    list(
+                        `name`="upper", 
+                        `title`="Upper", 
+                        `type`="number", 
+                        `format`="zto", 
+                        `superTitle`="Confidence interval"),
+                    list(
+                        `name`="p", 
+                        `title`="p", 
+                        `type`="number", 
+                        `format`="zto,pvalue"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="loadings",
+                title="Loadings of the statements",
+                visible=FALSE,
+                rows=0,
+                clearWith=list(
+                    "traits",
+                    "blocks",
+                    "estimate",
+                    "rankOrder",
+                    "estimator",
+                    "ciWidth"),
+                columns=list(
+                    list(
+                        `name`="block", 
+                        `title`="Block", 
+                        `type`="integer"),
+                    list(
+                        `name`="statement", 
+                        `title`="Statement", 
+                        `type`="text"),
+                    list(
+                        `name`="trait", 
+                        `title`="Trait", 
+                        `type`="text"),
+                    list(
+                        `name`="direction", 
+                        `title`="Declared direction", 
+                        `type`="text"),
+                    list(
+                        `name`="std", 
+                        `title`="Standardized", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="stdSe", 
+                        `title`="SE", 
+                        `type`="number"),
+                    list(
+                        `name`="lower", 
+                        `title`="Lower", 
+                        `type`="number", 
+                        `format`="zto", 
+                        `superTitle`="Confidence interval"),
+                    list(
+                        `name`="upper", 
+                        `title`="Upper", 
+                        `type`="number", 
+                        `format`="zto", 
+                        `superTitle`="Confidence interval"),
+                    list(
+                        `name`="p", 
+                        `title`="p", 
+                        `type`="number", 
+                        `format`="zto,pvalue"),
+                    list(
+                        `name`="raw", 
+                        `title`="Raw loading", 
+                        `type`="number"),
+                    list(
+                        `name`="review", 
+                        `title`="Review", 
+                        `type`="text"))))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="loadingPlot",
+                title="Standardized loadings",
+                visible=FALSE,
+                width=640,
+                height=560,
+                renderFun=".plotLoadings",
+                clearWith=list(
+                    "traits",
+                    "blocks",
+                    "estimate",
+                    "rankOrder",
+                    "estimator",
+                    "ciWidth")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="thresholds",
+                title="Thresholds of the comparisons",
+                visible=FALSE,
+                rows=0,
+                clearWith=list(
+                    "traits",
+                    "blocks",
+                    "estimate",
+                    "rankOrder",
+                    "estimator",
+                    "ciWidth"),
+                columns=list(
+                    list(
+                        `name`="block", 
+                        `title`="Block", 
+                        `type`="integer"),
+                    list(
+                        `name`="first", 
+                        `title`="Statement", 
+                        `type`="text"),
+                    list(
+                        `name`="second", 
+                        `title`="Compared with", 
+                        `type`="text"),
+                    list(
+                        `name`="preferred", 
+                        `title`="Proportion that prefers the first", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="threshold", 
+                        `title`="Threshold", 
+                        `type`="number"),
+                    list(
+                        `name`="se", 
+                        `title`="SE", 
+                        `type`="number"),
+                    list(
+                        `name`="lower", 
+                        `title`="Lower", 
+                        `type`="number", 
+                        `superTitle`="Confidence interval"),
+                    list(
+                        `name`="upper", 
+                        `title`="Upper", 
+                        `type`="number", 
+                        `superTitle`="Confidence interval"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="scores",
+                title="Scores",
+                visible=FALSE,
+                rows=0,
+                refs=list(
+                    "yousfi_2020"),
+                clearWith=list(
+                    "traits",
+                    "blocks",
+                    "estimate",
+                    "rankOrder",
+                    "estimator",
+                    "ciWidth"),
+                columns=list(
+                    list(
+                        `name`="trait", 
+                        `title`="Trait", 
+                        `type`="text"),
+                    list(
+                        `name`="n", 
+                        `title`="Persons", 
+                        `type`="integer"),
+                    list(
+                        `name`="mean", 
+                        `title`="Mean", 
+                        `type`="number"),
+                    list(
+                        `name`="sd", 
+                        `title`="SD", 
+                        `type`="number"),
+                    list(
+                        `name`="min", 
+                        `title`="Minimum", 
+                        `type`="number"),
+                    list(
+                        `name`="max", 
+                        `title`="Maximum", 
+                        `type`="number"),
+                    list(
+                        `name`="se", 
+                        `title`="Typical SE", 
+                        `type`="number"),
+                    list(
+                        `name`="reliability", 
+                        `title`="Reliability", 
+                        `type`="number", 
+                        `format`="zto"))))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="scorePlot",
+                title="Distribution of the scores",
+                visible=FALSE,
+                width=640,
+                height=360,
+                renderFun=".plotScores",
+                clearWith=list(
+                    "traits",
+                    "blocks",
+                    "estimate",
+                    "rankOrder",
+                    "estimator",
+                    "ciWidth")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="scoresOV",
+                title="Scores and standard errors",
+                measureType="continuous",
+                varTitle="Score",
+                varDescription="Thurstonian IRT score",
+                clearWith=list(
+                    "traits",
+                    "blocks",
+                    "estimate",
+                    "rankOrder",
+                    "estimator",
+                    "ciWidth")))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="interpretation",
                 title="Interpretation",
+                visible=FALSE))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="methods",
+                title="Methods paragraph",
                 visible=FALSE))
             self$add(jmvcore::Html$new(
                 options=options,
@@ -325,7 +743,7 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "ThurstoneLab",
                 name = "tfc",
-                version = c(0,1,0),
+                version = c(0,2,0),
                 options = options,
                 results = tfcResults$new(options=options),
                 data = data,
@@ -335,27 +753,36 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 pause = NULL,
                 completeWhenFilled = FALSE,
                 requiresMissings = FALSE,
-                weightsSupport = 'auto')
+                weightsSupport = 'none')
         }))
 
 #' Thurstonian Forced-Choice
 #'
 #' Declares a forced-choice questionnaire (which trait each statement 
 #' measures, which statements are reverse-keyed and which three statements 
-#' form each block) and previews the design before any model is estimated: 
-#' linking between blocks, balance of the statements, a map of the blocks and 
-#' a matrix of the comparisons, with plain-language interpretation.
+#' form each block), previews the design and estimates the Thurstonian IRT 
+#' model: fit corrected for redundant comparisons, standardized loadings, 
+#' trait correlations, and scores with standard errors and reliability that 
+#' can be saved to the data, with plain-language interpretation.
 #' 
 #' @param data .
 #' @param traits .
 #' @param blockOrder .
 #' @param generateBlocks .
 #' @param blocks .
+#' @param estimate .
+#' @param rankOrder .
+#' @param estimator .
+#' @param ciWidth .
+#' @param showLoadingPlot .
+#' @param showThresholds .
+#' @param showScorePlot .
 #' @param showKeySummary .
 #' @param showGuides .
 #' @param showBalance .
 #' @param showBlockMap .
 #' @param showPairMatrix .
+#' @param showMethods .
 #' @param showReport .
 #' @return A results object containing:
 #' \tabular{llllll}{
@@ -367,7 +794,17 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$balance} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$blockMap} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$pairMatrix} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$modelGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$fit} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$correlations} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$loadings} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$loadingPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$thresholds} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$scores} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$scorePlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$scoresOV} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$interpretation} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$methods} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$report} \tab \tab \tab \tab \tab a html \cr
 #' }
 #'
@@ -387,11 +824,19 @@ tfc <- function(
     blockOrder = "columns",
     generateBlocks = FALSE,
     blocks = list(),
+    estimate = FALSE,
+    rankOrder = "lowest",
+    estimator = "ULSMV",
+    ciWidth = 95,
+    showLoadingPlot = TRUE,
+    showThresholds = FALSE,
+    showScorePlot = TRUE,
     showKeySummary = TRUE,
     showGuides = FALSE,
     showBalance = TRUE,
     showBlockMap = TRUE,
     showPairMatrix = TRUE,
+    showMethods = TRUE,
     showReport = TRUE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
@@ -407,11 +852,19 @@ tfc <- function(
         blockOrder = blockOrder,
         generateBlocks = generateBlocks,
         blocks = blocks,
+        estimate = estimate,
+        rankOrder = rankOrder,
+        estimator = estimator,
+        ciWidth = ciWidth,
+        showLoadingPlot = showLoadingPlot,
+        showThresholds = showThresholds,
+        showScorePlot = showScorePlot,
         showKeySummary = showKeySummary,
         showGuides = showGuides,
         showBalance = showBalance,
         showBlockMap = showBlockMap,
         showPairMatrix = showPairMatrix,
+        showMethods = showMethods,
         showReport = showReport)
 
     analysis <- tfcClass$new(

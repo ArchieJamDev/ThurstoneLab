@@ -38,10 +38,16 @@ Bürkner, P.-C., Schulte, N., & Holling, H. (2019). On the statistical and pract
 
 Jansen, M. T., & Schulze, R. (2024). Linear factor analytic Thurstonian forced-choice models: Current status and issues. *Educational and Psychological Measurement, 84*(4), 660–690. https://doi.org/10.1177/00131644231205011
 
+Yousfi, S. (2020). Person parameter estimation for IRT models of forced-choice data: Merits and perils of pseudo-likelihood approaches. In M. Wiberg et al. (Eds.), *Quantitative Psychology* (Springer Proceedings in Mathematics & Statistics, Vol. 322). Springer. https://doi.org/10.1007/978-3-030-43469-4_3
+
+## Model fit
+
+Hu, L., & Bentler, P. M. (1999). Cutoff criteria for fit indexes in covariance structure analysis: Conventional criteria versus new alternatives. *Structural Equation Modeling, 6*(1), 1–55. https://doi.org/10.1080/10705519909540118
+
 ## Software
 
-Used by the scripts in `validation/` and by the R code that the report shows;
-the module does not depend on them yet.
+The module estimates with them, and the R code that the report shows uses them
+too.
 
 Jansen, M. T. *ThurMod: Thurstonian CFA and Thurstonian IRT modeling* (Version 1.1.20) [R package]. https://CRAN.R-project.org/package=ThurMod
 

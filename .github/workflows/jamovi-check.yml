@@ -3,8 +3,9 @@ name: Validate jamovi module
 on:
   push:
     branches: [ main ]
+  # Every pull request, also those stacked on another branch.
+  # ES: Todos los pull requests, también los apilados sobre otra rama.
   pull_request:
-    branches: [ main ]
 
 jobs:
   jamovi-check:
@@ -22,10 +23,10 @@ jobs:
           r-version: 'release'
           use-public-rspm: true
 
-      # ggplot2, and ThurMod and lavaan for the validation step, need these
-      # system libraries to compile.
-      # ES: ggplot2, y ThurMod y lavaan para la validación, necesitan estas
-      # bibliotecas del sistema para compilar.
+      # ggplot2, ThurMod and lavaan need these system
+      # libraries to compile.
+      # ES: ggplot2, ThurMod y lavaan necesitan estas bibliotecas del sistema
+      # para compilar.
       - name: Install Linux system dependencies
         run: |
           sudo apt-get update
@@ -62,16 +63,13 @@ jobs:
           fi
           Rscript .github/scripts/run-tests.R
 
-      # The block design against ThurMod (design_equivalence.R), and whether
-      # ThurMod and lavaan estimate blocks of three (thurmod_viability.R).
-      # Each script stops with an error if a check fails. They are only used
-      # here: the module does not depend on ThurMod or lavaan yet.
-      # ES: El diseño de bloques frente a ThurMod (design_equivalence.R), y si
-      # ThurMod y lavaan estiman bloques de tres (thurmod_viability.R). Cada
-      # script se detiene con un error si falla una comprobación. Solo se usan
-      # aquí: el módulo todavía no depende de ThurMod ni de lavaan.
-      - name: Check the design against ThurMod
+      # The block design, the estimation and the scores against ThurMod and
+      # lavaan. Each script stops with an error if a check fails.
+      # ES: El diseño de bloques, la estimación y las puntuaciones frente a
+      # ThurMod y lavaan. Cada script se detiene con un error si falla una
+      # comprobación.
+      - name: Check the design, the estimation and the scores against ThurMod
         run: |
-          Rscript -e "install.packages(c('ThurMod', 'lavaan'))"
           Rscript validation/design_equivalence.R
-          Rscript validation/thurmod_viability.R
+          Rscript validation/estimation_equivalence.R
+          Rscript validation/scores_equivalence.R

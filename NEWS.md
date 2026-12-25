@@ -1,3 +1,29 @@
+# ThurstoneLab 0.2.0 (unreleased)
+
+Estimation of the Thurstonian IRT model and scores of the persons.
+
+* **Estimate the model and the scores**, off by default. The syntax comes from
+  ThurMod and lavaan estimates it with ULSMV or WLSMV. The loadings start with
+  the declared direction of each statement.
+* **Fit** corrected for redundant comparisons: degrees of freedom, p, CFI and
+  RMSEA with its 90% interval, plus SRMR.
+* **Loadings**, raw and standardized, with intervals, a plot and the statements
+  to review; **trait correlations** and, optionally, **thresholds**.
+* **Scores** (mode of the posterior distribution, with the likelihood of the
+  whole order of each block) with standard errors and reliability. They can be
+  saved to the data. Own code, because `get.scores()` of ThurMod 1.1.20 departs
+  from the estimated model (see `validation/`).
+* **Unusable solutions give no scores.** No convergence, missing standard errors,
+  impossible variances, traits that cannot be told apart and statements clearly
+  against their declared direction are named with what to check.
+* **Most preferred statement**: whether 1 or 3 marks the first choice. The data
+  cannot reveal a wrong coding, which reverses every score.
+* Persons without a strict order in every block are left out and counted.
+* **Methods paragraph**, and R code that repeats the estimation.
+* New dependencies: ThurMod, lavaan and pbivnorm.
+
+Limits: unlinked blocks of three with complete ranks.
+
 # ThurstoneLab 0.1.0 (unreleased)
 
 First prototype: declaration and preview of a forced-choice design. It does not

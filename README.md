@@ -7,20 +7,20 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/status-prototype%200.1.0-E6AC40" alt="Status: prototype 0.1.0">
+  <img src="https://img.shields.io/badge/status-prototype%200.2.0-E6AC40" alt="Status: prototype 0.2.0">
   <img src="https://img.shields.io/badge/built%20for-jamovi%2028.21-4A86E0" alt="Built for jamovi 28.21">
   <a href="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml"><img src="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml/badge.svg" alt="CI"></a>
   <img src="https://komarev.com/ghpvc/?username=ArchieJamDev-ThurstoneLab&label=views&color=lightgrey&style=flat" alt="Views">
 </p>
 
 > **A jamovi module for forced-choice questionnaires: declare which statements
-> were ranked together, and see what your design can compare before you
-> estimate anything.**
+> were ranked together, see what your design can compare, and estimate scores
+> with their error.**
 
 > [!IMPORTANT]
-> Version 0.1.0 is a prototype. It declares and previews the block design. It
-> does **not** estimate Thurstonian models or give scores yet, and it is not in
-> the jamovi Library.
+> Version 0.2.0 is a prototype. It reads complete ranks of unlinked blocks of
+> three, it has been checked with simulated data only, and it is not in the
+> jamovi Library.
 
 ThurstoneLab is part of the same suite as
 [AssumptionsLab](https://github.com/ArchieJamDev/AssumptionsLab),
@@ -81,9 +81,13 @@ ThurstoneLab starts there:
   not called ready for estimation.
 - **The design is drawn.** A block map and a comparison matrix show what is
   compared with what.
-- **The report explains it.** Key findings, an interpretation with its sources
-  and the R code that declares the same design for
-  [ThurMod](https://CRAN.R-project.org/package=ThurMod).
+- **Scores come with their error.** The Thurstonian IRT model gives each person
+  a score and a standard error per trait. A solution that cannot be used gives no
+  scores, even if it fits well, and the report says why.
+- **The report explains it.** Key findings, an interpretation with its sources,
+  a methods paragraph and the R code that repeats the analysis with
+  [ThurMod](https://CRAN.R-project.org/package=ThurMod) and
+  [lavaan](https://CRAN.R-project.org/package=lavaan).
 
 ---
 
@@ -98,6 +102,11 @@ ThurstoneLab starts there:
   <img src="docs/screenshots/block-map.png" width="70%" alt="Block map">
 </p>
 <p align="center"><em>Block map: each number is a block, the color is the trait and a triangle is a reverse-keyed statement</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/scores.png" width="70%" alt="Scores of each trait and their distribution">
+</p>
+<p align="center"><em>Scores of the bundled example, in Spanish: reliability and distribution of each trait; the shading is one typical standard error to each side of the mean</em></p>
 
 ---
 
@@ -114,7 +123,19 @@ ThurstoneLab starts there:
 | **Block map** | Which statements were ranked together, and which ones join blocks? |
 | **Comparison matrix** | Which statements, and which traits, are never compared? |
 | **Interpretation** | What do linking and direction mean for the scores? |
-| **R code** | How is the same design declared for ThurMod? |
+| **Model fit** | Does the model reproduce the choices, with degrees of freedom corrected for redundant comparisons? |
+| **Trait correlations** | How are the traits related, apart from the format? |
+| **Loadings** and their plot | Which statements measure their trait, and in the declared direction? |
+| **Thresholds** (optional) | How often is each statement preferred to its rivals? |
+| **Scores** and their plot | How precise are the scores of each trait? They can be saved to the data with their standard errors |
+| **Methods paragraph** | How is this analysis reported? |
+| **R code** | How are the same design and estimation written with ThurMod and lavaan? |
+
+The results from **Model fit** to **Methods paragraph** appear only with
+**Estimate the model and the scores**, which is off by default. ThurMod writes the
+model and lavaan estimates it, with ULSMV or WLSMV. The scores use the module's
+own code, because `get.scores()` of ThurMod 1.1.20 departs from the estimated
+model; the comparison is in [`validation/`](validation/).
 
 The interface and the report follow jamovi's language, in English or Spanish.
 Reading guides are optional and off by default.
@@ -138,6 +159,13 @@ and **Correct** in the last column. If a statement shows *(no trait)*, place it
 in its trait. If a block says **Ties: check these three statements**, its
 statements were not ranked together.
 
+5. Tick **Estimate the model and the scores**. In the example 1 is the first
+   choice, so leave **Most preferred statement** as it is.
+
+The estimation takes from ten seconds to a minute, depending on the computer.
+Expect χ²(372) = 382, CFI = .998, RMSEA = .005 and reliabilities of .64, .66 and
+.64.
+
 ---
 
 ## Preparing Your Data
@@ -154,7 +182,12 @@ Person 1 ranked A1 first, C1 second and B1 third in the first block. If the
 columns follow the order of the questionnaire, the blocks can be generated in
 one click.
 
-| Format | Version 0.1.0 |
+**Say which number is the first choice.** If 3 marks the preferred statement in
+your data, change **Most preferred statement**. The data cannot reveal a wrong
+coding: the fit is the same and every score comes out reversed. Persons without
+a strict order in every block are left out of the estimation and counted.
+
+| Format | Version 0.2.0 |
 |---|---|
 | Blocks of three, one column per statement with its rank within the block (1, 2, 3) | ✅ |
 | A statement ranked again in another block (one column per block and statement) | 🗓 Planned |
@@ -181,12 +214,15 @@ one click.
 
 What this version does not do:
 
-- **No estimation and no scores.** A design without warnings is well declared.
-  It is not evidence that the questionnaire measures its traits.
+- **It has not been tried with real questionnaires.** The checks use data
+  simulated with the same model that is fitted. They show that the estimation
+  works, not that the model suits your questionnaire.
 - **It does not judge desirability.** The interpretation reminds you to balance
   each block, but the module does not measure how desirable a statement is.
+- **It gives no norms or cut-off scores.** The scores are relative to your sample
+  and your design.
 
-What the model will not promise either, once it is estimated:
+What no Thurstonian model can promise:
 
 - **Scores that compare persons depend on the design.** With few traits and only
   positive statements they can stay partly ipsative, even if the model fits well
@@ -236,13 +272,17 @@ traits, ten blocks) opens from **⋮** → **Open** → **Data Library** →
 Every push and pull request runs
 [`jamovi-check.yml`](.github/workflows/jamovi-check.yml): the
 `tests/testthat/` suite (small designs solved by hand, unfinished
-declarations, ties, missing ranks, accented and symbol names, the Spanish
-report) and [`validation/`](validation/), which compares 200 random designs
-with ThurMod and checks that ThurMod and lavaan can estimate blocks of three.
+declarations, ties, missing ranks, accented and symbol names, recovery of
+simulated parameters, unusable solutions, the Spanish report) and
+[`validation/`](validation/), which compares the designs, the estimation and the
+scores with ThurMod and lavaan.
 A pull request that changes the module also compiles it for Windows.
 
-The panel was also tried by hand in jamovi 28.21 and 2.7.4 for Linux, and an
-earlier build of 0.1.0 in jamovi 28.21 for Windows with the bundled example.
+In the bundled example, the 95% intervals of the scores hold the simulated value
+95.1% of the time.
+
+The module was also tried by hand with that example in jamovi 28.21 for Windows
+and Linux; the block design, in 2.7.4 for Linux too.
 
 ---
 
@@ -267,8 +307,8 @@ source("validation/design_equivalence.R")  # compare with ThurMod
 | Phase | Content | Status |
 |---|---|---|
 | 1 | Declaration and preview of the block design | ✅ Prototype, 0.1.0 |
-| 2 | Estimation of the Thurstonian model and its fit | 🚧 In development |
-| 3 | Scores with their standard errors | 🚧 In development |
+| 2 | Estimation of the Thurstonian model and its fit | ✅ Prototype, 0.2.0 |
+| 3 | Scores with their standard errors | ✅ Prototype, 0.2.0 |
 | 4 | Other data formats and block sizes | 🗓 Planned |
 
 See [NEWS.md](NEWS.md) for what changed in each version.
@@ -288,8 +328,17 @@ Citation metadata is in [CITATION.cff](CITATION.cff) (GitHub's **Cite this
 repository** button uses it).
 
 > Chacón Chacón, A. D. L. (2026). *ThurstoneLab: A jamovi module for
-> Thurstonian forced-choice measurement* (Version 0.1.0) [Computer software].
+> Thurstonian forced-choice measurement* (Version 0.2.0) [Computer software].
 > https://github.com/ArchieJamDev/ThurstoneLab
+
+If you report the estimation, cite ThurMod and lavaan too:
+
+> Jansen, M. T. *ThurMod: Thurstonian CFA and Thurstonian IRT modeling*
+> (Version 1.1.20) [R package]. https://CRAN.R-project.org/package=ThurMod
+
+> Rosseel, Y. (2012). lavaan: An R package for structural equation modeling.
+> *Journal of Statistical Software, 48*(2), 1–36.
+> https://doi.org/10.18637/jss.v048.i02
 
 The sources cited on this page:
 
@@ -307,7 +356,7 @@ The sources cited on this page:
 > Psychological Measurement, 84*(4), 660–690.
 > https://doi.org/10.1177/00131644231205011
 
-The full list, with the software, is in
+The full list is in
 [docs/Bibliography.md](docs/Bibliography.md).
 
 ---
@@ -329,9 +378,9 @@ Copyright © 2026 Arquímedes De León Chacón Chacón
 
 **ThurstoneLab** es un módulo de jamovi para cuestionarios de elección forzada,
 en los que la persona ordena las afirmaciones de un bloque en lugar de valorar
-cada una. La versión 0.1.0 es un prototipo: sirve para declarar el diseño y
-revisarlo. **Todavía no estima** modelos thurstonianos ni puntuaciones, y no
-está en la biblioteca de jamovi.
+cada una. La versión 0.2.0 es un prototipo: declara y revisa el diseño, estima el
+modelo TRI thurstoniano y da puntuaciones por rasgo con su error estándar. Solo
+se ha comprobado con datos simulados y no está en la biblioteca de jamovi.
 
 **Para qué sirve.** Contar cuántas veces se elige cada rasgo da puntuaciones
 ipsativas, que no comparan personas. Los modelos TRI thurstonianos (Brown y
@@ -340,7 +389,7 @@ necesitan saber qué afirmaciones formaron cada bloque, qué rasgo mide cada una
 en qué dirección. Un bloque mal declarado también produce números, así que
 ThurstoneLab empieza por ahí.
 
-**Qué hace la versión 0.1.0:**
+**Qué hace la versión 0.2.0:**
 
 - Cada afirmación se arrastra una sola vez a la caja de su rasgo, a la lista de
   positivas o a la de inversas. Los bloques de tres se forman a mano o con
@@ -350,12 +399,18 @@ ThurstoneLab empieza por ahí.
   los bloques en orden, una columna con los rangos 1, 2 y 3 que no está en ningún
   rasgo conserva su sitio, marcada «(sin rasgo)», y no desplaza los demás bloques.
 - Dibuja el mapa de bloques y la matriz de comparaciones.
-- Interpreta el enlace entre bloques y la dirección de las afirmaciones, con sus
-  fuentes, y da el código R que declara el mismo diseño para ThurMod.
+- Con **Estimar el modelo y las puntuaciones** (desactivada por defecto) da el
+  ajuste corregido, las correlaciones entre rasgos, las cargas y las puntuaciones
+  con su error estándar y fiabilidad, que se pueden guardar en los datos. Si la
+  solución no se puede usar, no da puntuaciones y dice por qué.
+- Interpreta los resultados con sus fuentes y da un párrafo de métodos y el
+  código R equivalente, con ThurMod y lavaan.
 - Muestra el panel y el informe en español o inglés, según el idioma de jamovi.
 
 **Datos.** Una fila por persona y una columna por afirmación, con el rango (1, 2
-o 3) que recibió dentro de su bloque. Todavía no lee comparaciones pareadas,
+o 3) que recibió dentro de su bloque. Indique en **Afirmación preferida** si la
+primera elección es el 1 o el 3: los datos no revelan una codificación
+equivocada, que invierte todas las puntuaciones. Todavía no lee comparaciones pareadas,
 elecciones de más y menos, bloques de otro tamaño ni afirmaciones repetidas en
 varios bloques.
 
@@ -370,7 +425,12 @@ Windows.
 rasgos y 1000 personas, descrito en [`data/README.md`](data/README.md). Coloque
 en cada rasgo las afirmaciones de su letra, las que terminan en `_r` en la lista
 de inversas, y pulse **Generar bloques en orden**: deben salir 10 bloques
-correctos.
+correctos. Active después **Estimar el modelo y las puntuaciones**; tarda entre
+diez segundos y un minuto, según el equipo.
 
-**Lo siguiente.** Están en desarrollo la estimación del modelo con su ajuste y
-las puntuaciones con su error estándar.
+**Límites.** Las puntuaciones son relativas a la muestra y al diseño, sin baremos
+ni puntos de corte. Con pocos rasgos y solo afirmaciones positivas pueden quedar
+en parte ipsativas aunque el modelo ajuste bien.
+
+**Lo siguiente.** Probarlo con datos reales y leer otros formatos y tamaños de
+bloque.

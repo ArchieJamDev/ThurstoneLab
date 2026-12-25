@@ -7,7 +7,7 @@ rebuilds it with a fixed seed.
 
 | File | Rows × columns | Use it for |
 |---|---|---|
-| `thurstonelab_blocks3.csv` | 1,000 × 31 | Declaring traits, direction and blocks of three |
+| `thurstonelab_blocks3.csv` | 1,000 × 31 | Declaring traits, direction and blocks of three; estimating the model and the scores |
 
 | Columns | Content |
 | --- | --- |
@@ -20,7 +20,10 @@ three is reverse-keyed.
 
 To try it: in the box of each trait, place the statements of its
 letter without `_r` in **Positive statements** and the ones with `_r` in
-**Reverse-keyed statements**, then press **Generate blocks in order**.
+**Reverse-keyed statements**, then press **Generate blocks in order** and tick
+**Estimate the model and the scores**. The estimation takes from ten seconds to a minute, depending on the computer.
+The traits were simulated without correlation and with loadings between .45 and
+.85 in absolute value.
 
 The data show how the module works. They are not evidence of its validity.
 Original to ThurstoneLab and distributed under its licence (GPL-3).

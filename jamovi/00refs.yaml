@@ -46,6 +46,17 @@ refs:
         pages: '827-854'
         url: https://doi.org/10.1177/0013164419832063
 
+    hu_1999:
+        type: 'article'
+        author: 'Hu, L., & Bentler, P. M.'
+        year: 1999
+        title: 'Cutoff criteria for fit indexes in covariance structure analysis: Conventional criteria versus new alternatives'
+        publisher: 'Structural Equation Modeling'
+        volume: '6'
+        issue: '1'
+        pages: '1-55'
+        url: https://doi.org/10.1080/10705519909540118
+
     jansen_2024:
         type: 'article'
         author: 'Jansen, M. T., & Schulze, R.'
@@ -56,4 +67,31 @@ refs:
         issue: '4'
         pages: '660-690'
         url: https://doi.org/10.1177/00131644231205011
+
+    lavaan:
+        type: 'article'
+        author: 'Rosseel, Y.'
+        year: 2012
+        title: 'lavaan: An R package for structural equation modeling'
+        publisher: 'Journal of Statistical Software'
+        volume: '48'
+        issue: '2'
+        pages: '1-36'
+        url: https://doi.org/10.18637/jss.v048.i02
+
+    thurmod:
+        type: 'software'
+        author: 'Jansen, M. T.'
+        year: 2026
+        title: 'ThurMod: Thurstonian CFA and Thurstonian IRT modeling (Version 1.1.20)'
+        publisher: '[R package]. Retrieved from https://CRAN.R-project.org/package=ThurMod'
+        url: https://CRAN.R-project.org/package=ThurMod
+
+    yousfi_2020:
+        type: 'chapter'
+        author: 'Yousfi, S.'
+        year: 2020
+        title: 'Person parameter estimation for IRT models of forced-choice data: Merits and perils of pseudo-likelihood approaches'
+        publisher: 'In M. Wiberg et al. (Eds.), Quantitative Psychology (IMPS 2019). Springer'
+        url: https://doi.org/10.1007/978-3-030-43469-4_3
 ...

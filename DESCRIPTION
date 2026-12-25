@@ -1,12 +1,12 @@
 Package: ThurstoneLab
 Title: Thurstonian Forced-Choice Measurement Lab
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: person("Arquímedes De León", "Chacón Chacón", email = "arquimedeschacon@gmail.com", role = c("aut", "cre"), comment = c(affiliation = "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"))
-Description: A jamovi module for forced-choice questionnaires. This prototype
-    declares the design (traits, direction of the statements and blocks of
-    three) and previews it before any model is estimated, with a check of the
-    ranks, plain-language interpretation and equivalent R code. Thurstonian
-    IRT estimation and scores are not included yet.
+Description: A jamovi module for forced-choice questionnaires. It declares and
+    previews the design (traits, direction of the statements and blocks of
+    three), estimates the Thurstonian IRT model with fit corrected for
+    redundant comparisons, and gives trait scores with their standard errors
+    and reliability, plain-language interpretation and equivalent R code.
 License: GPL-3
 Depends:
     R (>= 4.3.0)
@@ -14,6 +14,9 @@ Imports:
     jmvcore,
     R6,
     ggplot2,
+    lavaan,
+    pbivnorm,
+    ThurMod,
     stats,
     utils
 Suggests:

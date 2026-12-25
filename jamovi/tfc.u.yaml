@@ -121,6 +121,52 @@ children:
                 template:
                   type: ComboBox
                   options: []
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: CheckBox
+        name: estimate
+      - type: ComboBox
+        name: rankOrder
+        enable: (estimate)
+  - type: CollapseBox
+    label: Model
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: ComboBox
+            name: estimator
+            enable: (estimate)
+          - type: TextBox
+            name: ciWidth
+            format: number
+            enable: (estimate)
+          - type: CheckBox
+            name: showLoadingPlot
+            enable: (estimate)
+          - type: CheckBox
+            name: showThresholds
+            enable: (estimate)
+  - type: CollapseBox
+    label: Scores
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: CheckBox
+            name: showScorePlot
+            enable: (estimate)
+          - type: Label
+            label: Save to the data
+            children:
+              - type: Output
+                name: scoresOV
+                enable: (estimate)
   - type: CollapseBox
     label: Output
     collapsed: true
@@ -139,5 +185,8 @@ children:
             name: showBlockMap
           - type: CheckBox
             name: showPairMatrix
+          - type: CheckBox
+            name: showMethods
+            enable: (estimate)
           - type: CheckBox
             name: showReport

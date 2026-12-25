@@ -23,12 +23,12 @@
 # -----------------------------------------------------------------------------
 
 # -----------------------------------------------------------------------------
-# Plots of the block design.
-# ES: Gráficos del diseño de bloques.
+# Plots of the block design, the loadings and the scores.
+# ES: Gráficos del diseño de bloques, las cargas y las puntuaciones.
 #
-# Both functions receive plain data and texts already translated, and return a
+# These functions receive plain data and texts already translated, and return a
 # ggplot object.
-# ES: Ambas funciones reciben datos simples y textos ya traducidos, y devuelven
+# ES: Estas funciones reciben datos simples y textos ya traducidos, y devuelven
 # un objeto ggplot.
 # -----------------------------------------------------------------------------
 
@@ -205,6 +205,78 @@
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_fill_manual(
             values = stats::setNames(rep_len(palette, 2), levels(cells$kind)))
+    plot
+}
+
+# -----------------------------------------------------------------------------
+# .tl_plot_loadings()
+#
+# Standardized loadings with their interval, grouped by trait. Triangles are
+# reverse-keyed statements, expected on the left of zero; circles are positive
+# ones, expected on the right.
+# ES: Cargas estandarizadas con su intervalo, agrupadas por rasgo. Los triángulos
+# son afirmaciones inversas, que se esperan a la izquierda del cero; los
+# círculos son positivas, que se esperan a la derecha.
+# -----------------------------------------------------------------------------
+.tl_plot_loadings <- function(state, ggtheme = NULL, palette = NULL) {
+
+    d <- state$loadings
+    d$trait <- factor(d$trait, levels = state$traits)
+    d$row <- factor(seq_len(nrow(d)), levels = rev(seq_len(nrow(d))))
+    d$direction <- factor(d$direction, levels = c(1, -1),
+                          labels = c(state$labels$positive, state$labels$reverse))
+    plot <- ggplot2::ggplot(d, ggplot2::aes(x = std, y = row, colour = trait)) +
+        ggplot2::geom_vline(xintercept = 0, colour = "grey45", linewidth = 0.5) +
+        ggplot2::geom_segment(ggplot2::aes(x = lower, xend = upper, yend = row), linewidth = 0.8) +
+        ggplot2::geom_point(ggplot2::aes(shape = direction), size = 2.8) +
+        ggplot2::facet_grid(trait ~ ., scales = "free_y", space = "free_y") +
+        ggplot2::scale_y_discrete(labels = function(i) .tl_short(d$statement[as.integer(i)], 18)) +
+        ggplot2::scale_shape_manual(values = c(16, 17), drop = TRUE) +
+        ggplot2::labs(x = state$labels$x, y = NULL, shape = state$labels$direction,
+                      caption = state$labels$caption)
+    if (!is.null(ggtheme))
+        plot <- plot + ggtheme
+    plot <- plot + ggplot2::theme(
+        legend.position = "bottom", plot.caption = ggplot2::element_text(hjust = 0),
+        axis.text.y = ggplot2::element_text(size = 9)) +
+        ggplot2::guides(colour = "none")
+    if (!is.null(palette))
+        plot <- plot + ggplot2::scale_colour_manual(
+            values = rep_len(palette, length(state$traits)), drop = FALSE)
+    plot
+}
+
+# -----------------------------------------------------------------------------
+# .tl_plot_scores()
+#
+# Distribution of the scores of each trait. The band is one typical standard
+# error to each side of the mean: how uncertain the score of one person is,
+# next to how much the persons differ.
+# ES: Distribución de las puntuaciones de cada rasgo. La banda es un error
+# estándar típico a cada lado de la media: cuánta incertidumbre tiene la
+# puntuación de una persona, junto a cuánto difieren las personas.
+# -----------------------------------------------------------------------------
+.tl_plot_scores <- function(state, ggtheme = NULL, palette = NULL) {
+
+    n_traits <- length(state$traits)
+    as_trait <- function(k) factor(state$traits[k], levels = state$traits)
+    d <- data.frame(score = as.vector(state$score),
+                    trait = as_trait(rep(seq_len(n_traits), each = nrow(state$score))))
+    band <- data.frame(trait = as_trait(seq_len(n_traits)), mean = state$mean, se = state$se)
+    plot <- ggplot2::ggplot(d) +
+        ggplot2::geom_rect(data = band, ggplot2::aes(xmin = mean - se, xmax = mean + se,
+                                                     ymin = -Inf, ymax = Inf),
+                           fill = "grey70", alpha = 0.45) +
+        ggplot2::geom_histogram(ggplot2::aes(x = score, fill = trait), bins = 25,
+                                colour = "white", linewidth = 0.3, alpha = 0.85) +
+        ggplot2::facet_wrap(~trait, ncol = min(3, n_traits)) +
+        ggplot2::labs(x = state$labels$x, y = state$labels$y, caption = state$labels$caption)
+    if (!is.null(ggtheme))
+        plot <- plot + ggtheme
+    plot <- plot + ggplot2::theme(legend.position = "none",
+                                  plot.caption = ggplot2::element_text(hjust = 0))
+    if (!is.null(palette))
+        plot <- plot + ggplot2::scale_fill_manual(values = rep_len(palette, n_traits), drop = FALSE)
     plot
 }
 

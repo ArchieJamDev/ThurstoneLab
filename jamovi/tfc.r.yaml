@@ -150,8 +150,295 @@ items:
       - traits
       - blocks
 
+  - name: modelGuide
+    title: Model
+    type: Html
+    visible: false
+
+  - name: fit
+    title: Model fit
+    type: Table
+    visible: false
+    rows: 1
+    refs:
+      - jansen_2024
+      - hu_1999
+      - thurmod
+      - lavaan
+    clearWith:
+      - traits
+      - blocks
+      - estimate
+      - rankOrder
+      - estimator
+      - ciWidth
+    columns:
+      - name: chisq
+        title: χ²
+        type: number
+      - name: df
+        title: df
+        type: integer
+      - name: p
+        title: p
+        type: number
+        format: zto,pvalue
+      - name: cfi
+        title: CFI
+        type: number
+        format: zto
+      - name: rmsea
+        title: RMSEA
+        type: number
+        format: zto
+      - name: lower
+        title: Lower
+        type: number
+        format: zto
+        superTitle: RMSEA 90% CI
+      - name: upper
+        title: Upper
+        type: number
+        format: zto
+        superTitle: RMSEA 90% CI
+      - name: srmr
+        title: SRMR
+        type: number
+        format: zto
+      - name: n
+        title: Persons
+        type: integer
+      - name: free
+        title: Free parameters
+        type: integer
+
+  - name: correlations
+    title: Trait correlations
+    type: Table
+    visible: false
+    rows: 0
+    clearWith:
+      - traits
+      - blocks
+      - estimate
+      - rankOrder
+      - estimator
+      - ciWidth
+    columns:
+      - name: first
+        title: Trait
+        type: text
+      - name: second
+        title: With
+        type: text
+      - name: r
+        title: r
+        type: number
+        format: zto
+      - name: se
+        title: SE
+        type: number
+      - name: lower
+        title: Lower
+        type: number
+        format: zto
+        superTitle: Confidence interval
+      - name: upper
+        title: Upper
+        type: number
+        format: zto
+        superTitle: Confidence interval
+      - name: p
+        title: p
+        type: number
+        format: zto,pvalue
+
+  - name: loadings
+    title: Loadings of the statements
+    type: Table
+    visible: false
+    rows: 0
+    clearWith:
+      - traits
+      - blocks
+      - estimate
+      - rankOrder
+      - estimator
+      - ciWidth
+    columns:
+      - name: block
+        title: Block
+        type: integer
+      - name: statement
+        title: Statement
+        type: text
+      - name: trait
+        title: Trait
+        type: text
+      - name: direction
+        title: Declared direction
+        type: text
+      - name: std
+        title: Standardized
+        type: number
+        format: zto
+      - name: stdSe
+        title: SE
+        type: number
+      - name: lower
+        title: Lower
+        type: number
+        format: zto
+        superTitle: Confidence interval
+      - name: upper
+        title: Upper
+        type: number
+        format: zto
+        superTitle: Confidence interval
+      - name: p
+        title: p
+        type: number
+        format: zto,pvalue
+      - name: raw
+        title: Raw loading
+        type: number
+      - name: review
+        title: Review
+        type: text
+
+  - name: loadingPlot
+    title: Standardized loadings
+    type: Image
+    visible: false
+    width: 640
+    height: 560
+    renderFun: .plotLoadings
+    clearWith:
+      - traits
+      - blocks
+      - estimate
+      - rankOrder
+      - estimator
+      - ciWidth
+
+  - name: thresholds
+    title: Thresholds of the comparisons
+    type: Table
+    visible: false
+    rows: 0
+    clearWith:
+      - traits
+      - blocks
+      - estimate
+      - rankOrder
+      - estimator
+      - ciWidth
+    columns:
+      - name: block
+        title: Block
+        type: integer
+      - name: first
+        title: Statement
+        type: text
+      - name: second
+        title: Compared with
+        type: text
+      - name: preferred
+        title: Proportion that prefers the first
+        type: number
+        format: zto
+      - name: threshold
+        title: Threshold
+        type: number
+      - name: se
+        title: SE
+        type: number
+      - name: lower
+        title: Lower
+        type: number
+        superTitle: Confidence interval
+      - name: upper
+        title: Upper
+        type: number
+        superTitle: Confidence interval
+
+  - name: scores
+    title: Scores
+    type: Table
+    visible: false
+    rows: 0
+    refs:
+      - yousfi_2020
+    clearWith:
+      - traits
+      - blocks
+      - estimate
+      - rankOrder
+      - estimator
+      - ciWidth
+    columns:
+      - name: trait
+        title: Trait
+        type: text
+      - name: n
+        title: Persons
+        type: integer
+      - name: mean
+        title: Mean
+        type: number
+      - name: sd
+        title: SD
+        type: number
+      - name: min
+        title: Minimum
+        type: number
+      - name: max
+        title: Maximum
+        type: number
+      - name: se
+        title: Typical SE
+        type: number
+      - name: reliability
+        title: Reliability
+        type: number
+        format: zto
+
+  - name: scorePlot
+    title: Distribution of the scores
+    type: Image
+    visible: false
+    width: 640
+    height: 360
+    renderFun: .plotScores
+    clearWith:
+      - traits
+      - blocks
+      - estimate
+      - rankOrder
+      - estimator
+      - ciWidth
+
+  - name: scoresOV
+    title: Scores and standard errors
+    type: Output
+    measureType: continuous
+    varTitle: Score
+    varDescription: Thurstonian IRT score
+    clearWith:
+      - traits
+      - blocks
+      - estimate
+      - rankOrder
+      - estimator
+      - ciWidth
+
   - name: interpretation
     title: Interpretation
+    type: Html
+    visible: false
+
+  - name: methods
+    title: Methods paragraph
     type: Html
     visible: false
 

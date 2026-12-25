@@ -21,6 +21,14 @@ msgid "%d of %d"
 msgstr ""
 
 #: R/texts.R
+msgid "%d persons ranked %d statements of %d traits in %d blocks of three; %d statements were reverse-keyed."
+msgstr ""
+
+#: R/texts.R
+msgid "%d persons without a strict order in every block were excluded."
+msgstr ""
+
+#: R/texts.R
 msgid "%d statements of %d traits are declared, but none of the %d blocks can be used yet. The warnings say what to correct."
 msgstr ""
 
@@ -32,12 +40,28 @@ msgstr ""
 msgid "%d statements of %d traits in %d blocks of three, which give %d comparisons."
 msgstr ""
 
+#: R/tfc.b.R
+msgid "%s score"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "%s SE"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "%s%% confidence interval"
+msgstr ""
+
 #: tfc/ui[1][0]/blocks.addButton
 msgid "Add New Block"
 msgstr ""
 
 #: tfc/ui[0][0]/traits.addButton
 msgid "Add New Trait"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Against its direction"
 msgstr ""
 
 #: R/texts.R
@@ -50,11 +74,17 @@ msgid "Balance of the statements"
 msgstr ""
 
 #: R/tfc.b.R
+msgid "Below .30"
+msgstr ""
+
+#: R/tfc.b.R
 #: tfc/results/blockTable.columns.title
 msgid "Between traits"
 msgstr ""
 
 #: tfc/results/blockTable.columns.title
+#: tfc/results/loadings.columns.title
+#: tfc/results/thresholds.columns.title
 msgid "Block"
 msgstr ""
 
@@ -93,6 +123,10 @@ msgstr ""
 msgid "Blocks without any complete row of data: %s."
 msgstr ""
 
+#: tfc/results/fit.columns.title
+msgid "CFI"
+msgstr ""
+
 #: tfc/results/blockTable.columns.title
 msgid "Check"
 msgstr ""
@@ -102,7 +136,15 @@ msgid "Column order in the data"
 msgstr ""
 
 #: R/tfc.b.R
+msgid "Compare statements by the standardized loading: the raw one depends on the scale fixed in each block."
+msgstr ""
+
+#: R/tfc.b.R
 msgid "Compared"
+msgstr ""
+
+#: tfc/results/thresholds.columns.title
+msgid "Compared with"
 msgstr ""
 
 #: tfc/options/showPairMatrix.title
@@ -123,6 +165,16 @@ msgstr ""
 msgid "Complete blocks"
 msgstr ""
 
+#: tfc/results/correlations.columns.superTitle
+#: tfc/results/loadings.columns.superTitle
+#: tfc/results/thresholds.columns.superTitle
+msgid "Confidence interval"
+msgstr ""
+
+#: tfc/options/ciWidth.title
+msgid "Confidence level (%)"
+msgstr ""
+
 #: R/tfc.b.R
 msgid "Correct"
 msgstr ""
@@ -131,17 +183,30 @@ msgstr ""
 msgid "Declare the questionnaire"
 msgstr ""
 
+#: R/tfc.b.R
+#: tfc/results/loadings.columns.title
+msgid "Declared direction"
+msgstr ""
+
 #: package/analyses/tfc.description
-msgid "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of three) and previews its design before any model is estimated."
+msgid "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of three), previews its design and estimates the Thurstonian IRT model and the scores of the persons."
 msgstr ""
 
 #: tfc/options.description.main
-msgid "Declares a forced-choice questionnaire (which trait each statement measures, which statements are reverse-keyed and which three statements form each block) and previews the design before any model is estimated: linking between blocks, balance of the statements, a map of the blocks and a matrix of the comparisons, with plain-language interpretation."
+msgid "Declares a forced-choice questionnaire (which trait each statement measures, which statements are reverse-keyed and which three statements form each block), previews the design and estimates the Thurstonian IRT model: fit corrected for redundant comparisons, standardized loadings, trait correlations, and scores with standard errors and reliability that can be saved to the data, with plain-language interpretation."
 msgstr ""
 
 #: tfc/results/designGuide.title
 #: tfc/results/design.title
 msgid "Design"
+msgstr ""
+
+#: tfc/results/fit.columns.title
+msgid "df"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "df, p, CFI and RMSEA are corrected for the redundant comparisons."
 msgstr ""
 
 #: R/tfc.b.R
@@ -155,6 +220,11 @@ msgstr ""
 
 #: R/texts.R
 msgid "Direction. Every comparison between traits joins statements of the same direction. These comparisons inform mainly about the differences between traits, not about their level, so with few traits the scores can stay partially ipsative and be less accurate (Brown & Maydeu-Olivares, 2011; Bürkner et al., 2019; see References). Before collecting data, consider more traits or some comparisons of opposite direction."
+msgstr ""
+
+#: tfc/options/showScorePlot.title
+#: tfc/results/scorePlot.title
+msgid "Distribution of the scores"
 msgstr ""
 
 #: R/texts.R
@@ -190,6 +260,18 @@ msgstr ""
 msgid "Equivalent R code"
 msgstr ""
 
+#: tfc/options/estimate.title
+msgid "Estimate the model and the scores"
+msgstr ""
+
+#: tfc/options/estimator.title
+msgid "Estimator"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Expected: positive statements right of zero, reverse-keyed left."
+msgstr ""
+
 #: R/tfc.b.R
 msgid "Extra blocks needed to link them all"
 msgstr ""
@@ -198,13 +280,37 @@ msgstr ""
 msgid "Findings"
 msgstr ""
 
+#: R/texts.R
+msgid "Fit. The degrees of freedom, p, CFI and RMSEA are corrected because ranking three statements makes some comparisons redundant. The SRMR needs no correction."
+msgstr ""
+
+#: R/texts.R
+msgid "Fit. The design is too small to test the model: after the correction there are no degrees of freedom left, so the fit says nothing for or against it. More blocks would allow the test."
+msgstr ""
+
+#: R/texts.R
+msgid "Fit. The model does not reproduce the choices closely (CFI below .95 or RMSEA above .06, orientative values of Hu & Bentler, 1999; see References). Some statements may not measure only their trait, or may differ much in desirability within their block. Start with the statements marked in the table of loadings, and take the scores with caution."
+msgstr ""
+
+#: R/texts.R
+msgid "Fit. The model reproduces the choices closely (CFI of at least .95 and RMSEA of at most .06, orientative values of Hu & Bentler, 1999; see References). This supports the declared structure, but it does not show that the scores compare persons well: that depends on the direction of the statements and on the reliability."
+msgstr ""
+
 #: package/analyses/tfc.menuSubgroup
 #: tfc/options.menuSubgroup
 msgid "Forced Choice"
 msgstr ""
 
+#: tfc/results/fit.columns.title
+msgid "Free parameters"
+msgstr ""
+
 #: tfc/options/generateBlocks.title
 msgid "Generate blocks in order"
+msgstr ""
+
+#: tfc/options/rankOrder/highest.title
+msgid "Highest number (3 = first choice)"
 msgstr ""
 
 #: tfc/results/blockTable.columns.title
@@ -221,6 +327,10 @@ msgstr ""
 
 #: tfc/results/interpretation.title
 msgid "Interpretation"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Interval includes zero"
 msgstr ""
 
 #: tfc/results/intro.title
@@ -252,8 +362,73 @@ msgstr ""
 msgid "Linking. Each statement appears in one block. The Thurstonian IRT model can give scores that compare persons from unlinked blocks (Brown & Maydeu-Olivares, 2011; see References), so linking is not mandatory. It does add information, which matters most with few blocks and few traits."
 msgstr ""
 
+#: tfc/results/loadings.title
+msgid "Loadings of the statements"
+msgstr ""
+
 #: R/texts.R
-msgid "Next step. If the block map matches the questionnaire that was administered, the design is ready for estimation. ThurstoneLab does not estimate it yet; the R code below declares the same design for the ThurMod package."
+msgid "Loadings. Every statement goes in its declared direction, is clearly different from zero and reaches .30. Compare statements by their standardized loadings; the raw ones depend on the scale fixed in each block."
+msgstr ""
+
+#: R/texts.R
+msgid "Loadings. Positive statements should have positive loadings and reverse-keyed statements negative ones. Compare the standardized ones."
+msgstr ""
+
+#: R/texts.R
+msgid "Loadings. Statements to review: %s. A low or imprecise loading means that choosing the statement says little about its trait in this format, even if it works on a rating scale. Reword or replace it, and keep the block balanced."
+msgstr ""
+
+#: tfc/results/fit.columns.title
+#: tfc/results/correlations.columns.title
+#: tfc/results/loadings.columns.title
+#: tfc/results/thresholds.columns.title
+msgid "Lower"
+msgstr ""
+
+#: tfc/options/rankOrder/lowest.title
+msgid "Lowest number (1 = first choice)"
+msgstr ""
+
+#: tfc/results/scores.columns.title
+msgid "Maximum"
+msgstr ""
+
+#: tfc/results/scores.columns.title
+msgid "Mean"
+msgstr ""
+
+#: tfc/options/showMethods.title
+#: tfc/results/methods.title
+msgid "Methods paragraph"
+msgstr ""
+
+#: tfc/results/scores.columns.title
+msgid "Minimum"
+msgstr ""
+
+#: tfc/ui[3].label
+#: tfc/results/modelGuide.title
+msgid "Model"
+msgstr ""
+
+#: R/texts.R
+msgid "Model estimated with %d persons: CFI = %s, RMSEA = %s."
+msgstr ""
+
+#: R/texts.R
+msgid "Model estimated with %d persons. Its fit cannot be tested."
+msgstr ""
+
+#: tfc/results/fit.title
+msgid "Model fit"
+msgstr ""
+
+#: tfc/options/rankOrder.title
+msgid "Most preferred statement"
+msgstr ""
+
+#: R/texts.R
+msgid "Next step. If the block map matches the questionnaire that was administered, the design is ready for estimation: tick Estimate the model and the scores."
 msgstr ""
 
 #: R/texts.R
@@ -304,12 +479,28 @@ msgstr ""
 msgid "Order"
 msgstr ""
 
-#: tfc/ui[2].label
+#: tfc/ui[5].label
 msgid "Output"
+msgstr ""
+
+#: tfc/results/fit.columns.title
+#: tfc/results/correlations.columns.title
+#: tfc/results/loadings.columns.title
+msgid "p"
 msgstr ""
 
 #: R/tfc.b.R
 msgid "Partially linked blocks"
+msgstr ""
+
+#: R/tfc.b.R
+#: tfc/results/fit.columns.title
+#: tfc/results/scores.columns.title
+msgid "Persons"
+msgstr ""
+
+#: R/texts.R
+msgid "Persons without a strict order in every block, left out of the estimation and of the scores: %d of %d."
 msgstr ""
 
 #: R/tfc.b.R
@@ -324,8 +515,24 @@ msgstr ""
 msgid "Press Generate blocks in order, then review the list. Each block has three drop-downs that offer only declared statements."
 msgstr ""
 
+#: tfc/results/thresholds.columns.title
+msgid "Proportion that prefers the first"
+msgstr ""
+
+#: tfc/results/correlations.columns.title
+msgid "r"
+msgstr ""
+
+#: R/texts.R
+msgid "R code that declares this design and repeats the estimation with ThurMod and lavaan. The data must be in an object called data. The scores are not included: ThurstoneLab computes them with its own code, because get.scores() of ThurMod 1.1.20 reads the thresholds and the unique variances differently from the estimated model."
+msgstr ""
+
 #: R/texts.R
 msgid "R code that declares this design for ThurMod (tested with version 1.1.20). The numbers are the positions in statements; direction is 1 for positive and -1 for reverse-keyed statements, and ThurMod does not read it."
+msgstr ""
+
+#: tfc/results/loadings.columns.title
+msgid "Raw loading"
 msgstr ""
 
 #: R/texts.R
@@ -340,12 +547,36 @@ msgstr ""
 msgid "Reading the design"
 msgstr ""
 
+#: R/texts.R
+msgid "Reading the model"
+msgstr ""
+
+#: tfc/results/scores.columns.title
+msgid "Reliability"
+msgstr ""
+
+#: R/texts.R
+msgid "Reliability of the scores: %s."
+msgstr ""
+
 #: R/tfc.b.R
 msgid "Reverse"
 msgstr ""
 
 #: tfc/ui[0][0]/traits.template[3].label
 msgid "Reverse-keyed statements"
+msgstr ""
+
+#: tfc/results/loadings.columns.title
+msgid "Review"
+msgstr ""
+
+#: tfc/results/fit.columns.title
+msgid "RMSEA"
+msgstr ""
+
+#: tfc/results/fit.columns.superTitle
+msgid "RMSEA 90% CI"
 msgstr ""
 
 #: tfc/results/blockTable.columns.superTitle
@@ -360,6 +591,46 @@ msgstr ""
 msgid "Same trait in all three"
 msgstr ""
 
+#: tfc/ui[4][0][1].label
+msgid "Save to the data"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Score"
+msgstr ""
+
+#: tfc/ui[4].label
+#: tfc/results/scores.title
+msgid "Scores"
+msgstr ""
+
+#: tfc/options/scoresOV.title
+#: tfc/results/scoresOV.title
+msgid "Scores and standard errors"
+msgstr ""
+
+#: R/texts.R
+msgid "Scores. The mean of each trait is 0 and its standard deviation 1 in the model, and the scores are pulled toward 0 when a person's answers give little information. The least reliable trait is %s (%.2f). The standard error belongs to each person: a decision on one person should not rest on a difference smaller than its error."
+msgstr ""
+
+#: R/texts.R
+msgid "Scores. Typical SE is the root mean square of the standard errors. Reliability is the part of the variance that is not error: near 1 is precise, and below about .70 it is seldom enough to report single persons."
+msgstr ""
+
+#: tfc/results/scores.columns.title
+msgid "SD"
+msgstr ""
+
+#: tfc/results/correlations.columns.title
+#: tfc/results/loadings.columns.title
+#: tfc/results/thresholds.columns.title
+msgid "SE"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Shaded: one typical standard error to each side of the mean."
+msgstr ""
+
 #: package/datasets/Simulated forced-choice blocks of three (n=1000).name
 msgid "Simulated forced-choice blocks of three (n=1000)"
 msgstr ""
@@ -368,7 +639,45 @@ msgstr ""
 msgid "Single block"
 msgstr ""
 
+#: R/texts.R
+msgid "Some statements have a loading near 1, as if they had no error: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "Some statements have a unique variance of zero or less, which is impossible: %s."
+msgstr ""
+
+#: tfc/results/fit.columns.title
+msgid "SRMR"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Standard error of the score of %s"
+msgstr ""
+
+#: tfc/results/loadings.columns.title
+msgid "Standardized"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Standardized loading"
+msgstr ""
+
+#: tfc/results/loadingPlot.title
+msgid "Standardized loadings"
+msgstr ""
+
+#: tfc/options/showLoadingPlot.title
+msgid "Standardized loadings plot"
+msgstr ""
+
+#: R/texts.R
+msgid "Standardized loadings ranged from %.2f to %.2f in absolute value."
+msgstr ""
+
 #: tfc/results/balance.columns.title
+#: tfc/results/loadings.columns.title
+#: tfc/results/thresholds.columns.title
 msgid "Statement"
 msgstr ""
 
@@ -422,15 +731,100 @@ msgid "The blocks are unlinked: no statement appears in more than one block. Ext
 msgstr ""
 
 #: R/texts.R
+msgid "The correlations between traits are too close to 1 or -1 to separate the traits: %s. This is frequent with few traits and only positive statements, even when the fit is good."
+msgstr ""
+
+#: R/texts.R
+msgid "The design is previewed first. When the blocks are right, tick Estimate the model and the scores to fit the Thurstonian IRT model."
+msgstr ""
+
+#: R/texts.R
+msgid "The estimation did not converge. Usual causes are few persons, few blocks or only positive statements."
+msgstr ""
+
+#: R/texts.R
+msgid "The highest number marked the most preferred statement."
+msgstr ""
+
+#: R/texts.R
+msgid "The lowest number marked the most preferred statement."
+msgstr ""
+
+#: R/texts.R
+msgid "The model could not be estimated. lavaan stopped with this message: %s"
+msgstr ""
+
+#: R/texts.R
+msgid "The model was not estimated. Each trait needs at least two statements in the blocks. Traits with only one: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "The model was not estimated. Everybody answered these comparisons in the same way, so they give no information: %s. Remove or replace one of the two statements."
+msgstr ""
+
+#: R/texts.R
+msgid "The model was not estimated. First correct blocks %s; the table of blocks says what is wrong with each one."
+msgstr ""
+
+#: R/texts.R
+msgid "The model was not estimated. It needs statements of at least two traits."
+msgstr ""
+
+#: R/texts.R
+msgid "The model was not estimated. Only %d of %d persons have a strict order in every block. The declared blocks are probably not the ones that were administered: look at the ties in the table of blocks."
+msgstr ""
+
+#: R/texts.R
+msgid "The model was not estimated. Only %d persons have a strict order in every block."
+msgstr ""
+
+#: R/texts.R
+msgid "The model was not estimated. These statements are in more than one block: %s. That needs one column of data per statement and block, which this version cannot read."
+msgstr ""
+
+#: R/texts.R
+msgid "The ranks were recoded as %d paired comparisons and a Thurstonian IRT model (Brown & Maydeu-Olivares, 2011) was estimated with %s and theta parameterization in lavaan %s (Rosseel, 2012), with syntax generated by ThurMod %s (Jansen, 2026). The starting values of the loadings followed the declared direction of the statements."
+msgstr ""
+
+#: R/texts.R
+msgid "The scores take the highest number of each block as the most preferred statement. Check it: with the opposite coding the fit is the same, but every score changes its sign."
+msgstr ""
+
+#: R/texts.R
+msgid "The scores take the lowest number of each block as the most preferred statement. Check it: with the opposite coding the fit is the same, but every score changes its sign."
+msgstr ""
+
+#: R/texts.R
+msgid "The solution cannot be used, so no scores are given. %s"
+msgstr ""
+
+#: R/texts.R
+msgid "The standard errors of some statements could not be computed, a sign that the data do not identify the model: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "There are %.1f persons per free parameter. With fewer than 5, an orientative value, the estimates are unstable."
+msgstr ""
+
+#: R/texts.R
 msgid "There is a single block."
+msgstr ""
+
+#: R/texts.R
+msgid "These statements clearly go against their declared direction: %s. Check whether they are in the right list, positive or reverse-keyed."
 msgstr ""
 
 #: package/datasets/Simulated forced-choice blocks of three (n=1000).description
 msgid "Thirty statements of three traits in ten blocks of three, one of them reverse-keyed in each block, ranked by 1000 simulated persons - see data/README.md"
 msgstr ""
 
-#: R/texts.R
-msgid "This prototype previews the design. It does not estimate the Thurstonian model or scores."
+#: tfc/results/thresholds.columns.title
+msgid "Threshold"
+msgstr ""
+
+#: tfc/options/showThresholds.title
+#: tfc/results/thresholds.title
+msgid "Thresholds of the comparisons"
 msgstr ""
 
 #: package.title
@@ -440,7 +834,7 @@ msgid "Thurstone Lab"
 msgstr ""
 
 #: package.description
-msgid "ThurstoneLab is a jamovi module for forced-choice questionnaires. This prototype declares the design (traits, direction of the statements and blocks of three) and previews it before estimation: linking between blocks, balance of the statements, block map and comparison matrix. Thurstonian IRT estimation and scores are not included yet."
+msgid "ThurstoneLab is a jamovi module for forced-choice questionnaires. It declares and previews the design (traits, direction of the statements and blocks of three), estimates the Thurstonian IRT model with fit corrected for redundant comparisons, and gives trait scores with their standard errors and reliability, which can be saved to the data."
 msgstr ""
 
 #: package/analyses/tfc.title
@@ -453,11 +847,18 @@ msgid "Thurstonian Forced-Choice"
 msgstr ""
 
 #: R/tfc.b.R
+msgid "Thurstonian IRT score of %s"
+msgstr ""
+
+#: R/tfc.b.R
 msgid "Ties: check these three statements"
 msgstr ""
 
 #: R/tfc.b.R
 #: tfc/results/balance.columns.title
+#: tfc/results/correlations.columns.title
+#: tfc/results/loadings.columns.title
+#: tfc/results/scores.columns.title
 msgid "Trait"
 msgstr ""
 
@@ -482,6 +883,22 @@ msgstr ""
 msgid "Trait 3"
 msgstr ""
 
+#: tfc/results/correlations.title
+msgid "Trait correlations"
+msgstr ""
+
+#: R/texts.R
+msgid "Trait correlations. No correlation between traits is clearly different from zero: every confidence interval includes it. This does not prove that the traits are independent; the width of the intervals shows how large a correlation could still be. These are estimates for the traits, not for the scores."
+msgstr ""
+
+#: R/texts.R
+msgid "Trait correlations. The strongest one is between %s and %s (r = %.2f). These are estimates for the traits, not for the scores, so they are free of the negative values that classical forced-choice scoring forces. Values near 1 or -1 suggest traits that are hard to separate."
+msgstr ""
+
+#: R/texts.R
+msgid "Trait scores were the mode of the posterior distribution, with the likelihood of the complete order of each block (Yousfi, 2020) and a normal prior with the estimated trait correlations. Their empirical reliability was %s."
+msgstr ""
+
 #: R/tfc.b.R
 #: tfc/options/traits.title
 #: tfc/results/blockTable.columns.title
@@ -496,8 +913,31 @@ msgstr ""
 msgid "Type of design"
 msgstr ""
 
+#: tfc/results/scores.columns.title
+msgid "Typical SE"
+msgstr ""
+
+#: tfc/options/estimator/ULSMV.title
+msgid "ULSMV"
+msgstr ""
+
 #: R/tfc.b.R
 msgid "Unlinked blocks"
+msgstr ""
+
+#: tfc/results/fit.columns.title
+#: tfc/results/correlations.columns.title
+#: tfc/results/loadings.columns.title
+#: tfc/results/thresholds.columns.title
+msgid "Upper"
+msgstr ""
+
+#: R/texts.R
+msgid "Use of the scores. All the comparisons between traits join statements of the same direction, so the scores can stay partially ipsative even with a good fit, and their reliability is overestimated. Do not use them to rank persons; use them, at most, to describe the order of the traits within a person."
+msgstr ""
+
+#: R/texts.R
+msgid "Use of the scores. They are relative to this sample. The module gives no norms or cut-off points; selecting persons with these scores needs external norms and validity evidence."
 msgstr ""
 
 #: tfc/results/design.columns.title
@@ -508,10 +948,26 @@ msgstr ""
 msgid "Warnings"
 msgstr ""
 
+#: tfc/results/correlations.columns.title
+msgid "With"
+msgstr ""
+
+#: R/texts.R
+msgid "With degrees of freedom corrected for redundant comparisons (Jansen & Schulze, 2024), the fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f."
+msgstr ""
+
 #: tfc/results/blockTable.columns.title
 msgid "With ties"
 msgstr ""
 
 #: R/tfc.b.R
 msgid "Within one trait"
+msgstr ""
+
+#: tfc/options/estimator/WLSMV.title
+msgid "WLSMV"
+msgstr ""
+
+#: tfc/results/fit.columns.title
+msgid "χ²"
 msgstr ""

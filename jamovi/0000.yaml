@@ -1,17 +1,17 @@
 ---
 name: ThurstoneLab
 title: Thurstone Lab
-version: 0.1.0
+version: 0.2.0
 jms: '1.0'
 authors:
   - Arquímedes De León Chacón Chacón
 maintainer: Arquímedes De León Chacón Chacón <arquimedeschacon@gmail.com>
 description: >
-  ThurstoneLab is a jamovi module for forced-choice questionnaires. This
-  prototype declares the design (traits, direction of the statements and
-  blocks of three) and previews it before estimation: linking between blocks,
-  balance of the statements, block map and comparison matrix. Thurstonian IRT
-  estimation and scores are not included yet.
+  ThurstoneLab is a jamovi module for forced-choice questionnaires. It
+  declares and previews the design (traits, direction of the statements and
+  blocks of three), estimates the Thurstonian IRT model with fit corrected for
+  redundant comparisons, and gives trait scores with their standard errors and
+  reliability, which can be saved to the data.
 usesNative: false
 minApp: 1.0.8
 menuIcons:
@@ -25,8 +25,8 @@ analyses:
     menuTitle: Thurstonian Forced-Choice
     description: >
       Declares a forced-choice questionnaire (traits, direction of the
-      statements and blocks of three) and previews its design before any model
-      is estimated.
+      statements and blocks of three), previews its design and estimates the
+      Thurstonian IRT model and the scores of the persons.
     category: analyses
 datasets:
   - name: Simulated forced-choice blocks of three (n=1000)

@@ -159,7 +159,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 code <- paste(code, .tl_estimation_code(
                     self$options$estimator, private$.highest(), private$.format(),
                     if (private$.asText()) self$options$answers,
-                    Filter(function(m) is.null(m$problem), model$others)), sep = "\n\n")
+                    Filter(function(m) is.null(m$problem), model$others), model$held), sep = "\n\n")
             self$results$report$setContent(paste0(
                 .tl_html_block(NULL, .tl_text(self, "report",
                     if (estimated) "estimation" else if (partial) "partial" else "intro")),
@@ -965,6 +965,9 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                         sprintf(txt("found_scores"), private$.reliabilities(model))),
                 warnings = c(
                     problem,
+                    if (length(model$held) > 0)
+                        sprintf(txt("held"), paste(model$loadings$statement[model$held],
+                                                   collapse = ", ")),
                     if (left_out > 0) sprintf(txt("rows"), as.integer(left_out),
                                               as.integer(model$n_total)),
                     if (per_parameter < 5) sprintf(txt("sample"), per_parameter)))

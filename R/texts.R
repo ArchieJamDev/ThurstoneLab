@@ -137,6 +137,7 @@
             failed = .("The model could not be estimated. lavaan stopped with this message: %s"),
             unusable = .("The solution cannot be used, so no scores are given. %s"),
             not_converged = .("The estimation did not converge. Usual causes are few persons, few blocks or only positive statements."),
+            held = .("The estimated unique variance of these statements was slightly negative, which is impossible but can come from sampling error alone: %s. It was kept at 0.05 and the model was estimated again. Interpret them with care: a loading so close to 1 is rarely real."),
             undetermined = .("The data do not determine these traits: %s. None of their loadings can be told apart from zero, even if the fit is good. Usual causes are few persons, few blocks or only positive statements."),
             no_se = .("The standard errors of some statements could not be computed, a sign that the data do not identify the model: %s."),
             negative_variance = .("Some statements have a unique variance of zero or less, which is impossible: %s."),

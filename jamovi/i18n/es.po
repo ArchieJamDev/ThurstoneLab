@@ -720,7 +720,7 @@ msgstr "Ninguna fila de datos completa"
 msgid "No problem was found in the declaration."
 msgstr "No se encontró ningún problema en la declaración."
 
-#: jamovi/js/tfc.events.js:101
+#: jamovi/js/tfc.events.js:102
 msgid "no trait"
 msgstr "sin rasgo"
 
@@ -1174,6 +1174,10 @@ msgid "The design is previewed first. When the blocks are right, tick Estimate t
 msgstr "Primero se muestra el diseño. Cuando los bloques estén bien, marque Estimar el modelo y las puntuaciones para ajustar el modelo IRT thurstoniano."
 
 #: R/texts.R
+msgid "The estimated unique variance of these statements was slightly negative, which is impossible but can come from sampling error alone: %s. It was kept at 0.05 and the model was estimated again. Interpret them with care: a loading so close to 1 is rarely real."
+msgstr "La varianza única estimada de estas afirmaciones salió ligeramente negativa, lo que es imposible pero puede deberse solo al error de muestreo: %s. Se mantuvo en 0.05 y se volvió a estimar el modelo. Interprételas con cautela: una carga tan cercana a 1 rara vez es real."
+
+#: R/texts.R
 msgid "the estimation did not converge."
 msgstr "la estimación no convergió."
 
@@ -1390,8 +1394,8 @@ msgstr "Empates: revise estas afirmaciones"
 msgid "Trait"
 msgstr "Rasgo"
 
-#: jamovi/js/tfc.events.js:218
-#: jamovi/js/tfc.events.js:71
+#: jamovi/js/tfc.events.js:219
+#: jamovi/js/tfc.events.js:72
 msgid "Trait {0}"
 msgstr "Rasgo {0}"
 

@@ -27,6 +27,9 @@ name: tfc
 jus: '3.0'
 stage: 0
 compilerMode: tame
+events:
+  loaded: './tfc.events::loaded'
+  update: './tfc.events::update'
 children:
   - type: LayoutBox
     margin: large

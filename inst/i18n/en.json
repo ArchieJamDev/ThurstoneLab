@@ -836,6 +836,9 @@
             "The design is previewed first. When the blocks are right, tick Estimate the model and the scores to fit the Thurstonian IRT model.": [
                 ""
             ],
+            "The estimated unique variance of these statements was slightly negative, which is impossible but can come from sampling error alone: %s. It was kept at 0.05 and the model was estimated again. Interpret them with care: a loading so close to 1 is rarely real.": [
+                ""
+            ],
             "the estimation did not converge.": [
                 ""
             ],

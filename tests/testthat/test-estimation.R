@@ -200,6 +200,34 @@ test_that("unusable solutions are recognized", {
     expect_identical(ThurstoneLab:::.tl_loading_flags(weak), c("contrary", "", "", ""))
 })
 
+test_that("a variance slightly below zero is kept above it and named", {
+    l <- data.frame(std = c(0.6, 1, 0.5), unique = c(1, -0.05, 0.8),
+                    unique_se = c(0, 0.1, 0.1))
+    zero <- function(l, codes) ThurstoneLab:::.tl_near_zero(
+        list(loadings = l, problems = lapply(codes, function(code) list(code = code))))
+    expect_equal(zero(l, c("negative_variance", "extreme_loading")), 2)
+    expect_equal(zero(transform(l, unique = c(1, 0.003, 0.8)), "extreme_loading"), 2)
+    # Too negative for sampling error, or with other problems: unusable.
+    # ES: Demasiado negativa para el error de muestreo, o con otros problemas: no
+    # sirve.
+    expect_length(zero(transform(l, unique_se = c(0, 0.01, 0.1)), "negative_variance"), 0)
+    expect_length(zero(l, c("negative_variance", "correlations")), 0)
+
+    # q1 has almost no error of its own, so its estimate can fall below zero.
+    # ES: q1 casi no tiene error propio, así que su estimación puede caer por
+    # debajo de cero.
+    loading <- c(0.7, 0.995, 0.7, 0.7, -0.6, 0.7, -0.7, 0.7, 0.6, 0.7, 0.7, -0.7, 0.6, 0.8, 0.7)
+    sim <- simulateBlocks(matrix(1:15, ncol = 3, byrow = TRUE), rep_len(1:3, 15), loading,
+                          n = 400, seed = 2)
+    res <- runText(sim, "ranks", estimate = TRUE)
+    model <- res$fit$state
+    expect_identical(model$loadings$statement[model$held], "q2")
+    expect_equal(model$pars$unique[model$held], 0.05, tolerance = 1e-4)
+    expect_null(noticesOf(res))
+    expect_match(res$keySummary$content, "kept at 0.05")
+    expect_match(res$report$content, "Unique variances kept above zero")
+})
+
 test_that("the probabilities of the six orders of a block add up to one", {
     # Thresholds that come from three means, as in the true model.
     # ES: Umbrales que vienen de tres medias, como en el modelo verdadero.

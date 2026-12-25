@@ -25,11 +25,12 @@ const blockSize = (ui) => SIZES[ui.blockSize.value()] || 3;
 // ES: Texto de varias líneas. jamovi no tiene ese control, así que la caja de una
 // línea de la opción se oculta y un área de texto escribe en ella.
 const multiline = function(control, rows, example) {
-    const root = control && (control.el || (control.$el && control.$el[0]));
-    if ( ! root || ! root.querySelector || control.tlArea)
+    if ( ! control || control.tlArea)
         return;
-    const input = root.matches('input') ? root : root.querySelector('input');
-    if ( ! input)
+    const root = control.el || (control.$el && control.$el[0]);
+    const input = control.input || (control.$input && control.$input[0]) ||
+        (root && root.querySelector && root.querySelector('input'));
+    if ( ! input || ! input.parentNode)
         return;
     const area = document.createElement('textarea');
     area.rows = rows;

@@ -171,7 +171,7 @@
 #    brutas dependen de la varianza única fijada en cada bloque y no se pueden
 #    comparar entre bloques. lavaan da su error estándar.
 # -----------------------------------------------------------------------------
-.tl_model_syntax <- function(blocks, trait, direction) {
+.tl_model_syntax <- function(blocks, trait, direction, held = NULL) {
     syntax <- ThurMod::syntax.lavaan(blocks, trait, "irt")
     for (i in which(direction < 0)) {
         syntax <- gsub(sprintf("start(1) * L%d *", i), sprintf("start(-1) * L%d *", i),
@@ -198,6 +198,17 @@
                      paste(ifelse(unique$sign < 0, "-", "+"), unique$label))
     standardized <- sprintf("S%d := %s%s / sqrt(%s^2 %s)", i, ifelse(loading$sign < 0, "-", ""),
                             loading$label, loading$label, unique)
+    # The unique variance of a comparison is the sum of two that start at 1.
+    # Without this value lavaan starts it lower and can stop at a local solution.
+    # ES: La varianza única de una comparación es la suma de dos que empiezan en 1.
+    # Sin este valor lavaan la empieza más abajo y puede detenerse en una solución
+    # local.
+    syntax <- gsub("~~ (e[0-9]+e[0-9]+ [*])", "~~ start(2) * \\1", syntax)
+    fixed <- which(!is.na(held))
+    if (length(fixed) > 0)
+        syntax <- paste0(syntax, "\n\n# Unique variances kept above zero:\n", paste(sprintf(
+            "%s == %s", .tl_labels(syntax, fixed, "e")$label,
+            format(held[fixed] * .tl_labels(syntax, fixed, "e")$sign)), collapse = "\n"))
     syntax <- gsub("\n{3,}", "\n\n", syntax)
     paste0(syntax, "\n\n# Standardized loadings:\n", paste(standardized, collapse = "\n"), "\n")
 }
@@ -236,10 +247,11 @@
 # deja comparaciones sin conocer.
 #
 # Input: r - correlations between the comparisons; input - .tl_model_input();
-#   from - a previous solution to start from.
+#   from - a previous solution to start from; held - unique variances to keep
+#   fixed, NA for the others.
 # Output: list(loading, unique, correlation, usable).
 # -----------------------------------------------------------------------------
-.tl_start <- function(r, input, from = NULL, max_iter = 200) {
+.tl_start <- function(r, input, from = NULL, max_iter = 200, held = NULL) {
 
     n <- length(input$statements)
     n_traits <- length(input$traits)
@@ -247,7 +259,8 @@
     a <- matrix(0, m, n)
     a[cbind(seq_len(m), input$pairs$first)] <- 1
     a[cbind(seq_len(m), input$pairs$second)] <- -1
-    free <- setdiff(seq_len(n), .tl_fixed_unique(input$blocks))
+    kept <- which(!is.na(held))
+    free <- setdiff(seq_len(n), c(.tl_fixed_unique(input$blocks), kept))
     upper <- which(upper.tri(diag(n_traits)), arr.ind = TRUE)
     low <- lower.tri(r)
     target <- r[low]
@@ -257,6 +270,7 @@
     # correlaciones.
     split <- function(x) {
         unique <- rep(1, n)
+        unique[kept] <- held[kept]
         unique[free] <- x[n + seq_along(free)]
         correlation <- diag(n_traits)
         correlation[upper] <- x[n + length(free) + seq_len(nrow(upper))]
@@ -330,7 +344,34 @@
     p <- split(x)
     admissible <- all(p$unique > 0) &&
         min(eigen(p$correlation, symmetric = TRUE, only.values = TRUE)$values) > 0
-    c(p, list(usable = converged && admissible))
+    c(p, list(usable = converged && admissible, converged = converged,
+              distance = sum(residual^2)))
+}
+
+# -----------------------------------------------------------------------------
+# .tl_best_start()
+#
+# The closest solution from three different places. Real data can have several
+# local solutions, and one search may stop at a worse one: HEXACO-60 (Li et al.,
+# 2025) has versions with one solution and a version with two. An impossible
+# solution that is the closest is also returned: it has to be reported, not
+# exchanged for a worse one that looks better.
+# ES: La solución más cercana desde tres lugares distintos. Los datos reales pueden
+# tener varias soluciones locales, y una sola búsqueda puede detenerse en una
+# peor. Una solución imposible que sea la más cercana también se devuelve: hay que
+# informar de ella, no cambiarla por otra peor que lo parezca menos.
+# -----------------------------------------------------------------------------
+.tl_best_start <- function(r, input, held = NULL) {
+    n_traits <- length(input$traits)
+    one <- function(loading, correlation) {
+        from <- list(loading = input$direction * loading, unique = rep(1, length(input$trait)),
+                     correlation = (1 - correlation) * diag(n_traits) + correlation)
+        tryCatch(.tl_start(r, input, from, held = held), error = function(e) NULL)
+    }
+    found <- list(one(0.8, 0), one(0.4, 0.2), one(1.2, 0.2))
+    found <- Filter(function(x) isTRUE(x$converged), found)
+    if (length(found) > 0)
+        found[[which.min(vapply(found, function(x) x$distance, numeric(1)))]]
 }
 
 # Statements whose unique variance is fixed at 1: all in blocks of two, and the
@@ -455,11 +496,44 @@
     y <- input$y[input$used, , drop = FALSE]
     if (input$partial)
         return(.tl_fit_partial(input, y, estimator, level, checkpoint))
-    found <- .tl_estimate(input, y, estimator)
-    if (is.null(found$estimates))
-        return(found)
-    .tl_model_tables(input, y, found$estimates, found$measures, found$residuals, level,
-                     found$messages)
+    held <- rep(NA_real_, length(input$statements))
+    for (round in 1:4) {
+        found <- .tl_estimate(input, y, estimator, held = held)
+        if (is.null(found$estimates))
+            return(found)
+        model <- .tl_model_tables(input, y, found$estimates, found$measures, found$residuals,
+                                  level, found$messages, held)
+        more <- .tl_near_zero(model)
+        if (length(more) == 0)
+            break
+        checkpoint()
+        held[more] <- 0.05
+    }
+    model
+}
+
+# -----------------------------------------------------------------------------
+# .tl_near_zero()
+#
+# Unique variances below or almost at zero that the model may keep above it. Only
+# if nothing else is wrong and their interval holds positive values: then the
+# negative estimate can come from sampling error alone (Savalei & Kolenikov,
+# 2008). Otherwise the solution stays unusable. The statements that were fixed
+# are named in the results.
+# ES: Varianzas únicas por debajo de cero, o casi en él, que el modelo puede
+# mantener por encima. Solo si no hay ningún otro problema y su intervalo contiene
+# valores positivos: entonces la estimación negativa puede deberse solo al error de
+# muestreo. Si no, la solución sigue sin poder usarse. Los resultados nombran las
+# afirmaciones fijadas.
+# -----------------------------------------------------------------------------
+.tl_near_zero <- function(model) {
+    codes <- vapply(model$problems, function(p) p$code, character(1))
+    if (length(codes) == 0 || !all(codes %in% c("negative_variance", "extreme_loading")))
+        return(integer(0))
+    l <- model$loadings
+    low <- which(l$unique <= 0 | (abs(l$std) > 0.99 & l$unique < 0.05))
+    if (length(low) > 0 && all(is.finite(l$unique_se[low])) && all(l$unique[low] + 1.96 * l$unique_se[low] > 0)) low
+    else integer(0)
 }
 
 # One estimation with complete comparisons: list(estimates (one row per
@@ -472,8 +546,8 @@
 # ES: cold - si se intenta de nuevo desde el inicio por defecto. Las imputaciones
 #   no lo hacen: sortean otra compleción, y necesitan la covarianza de los
 #   parámetros.
-.tl_estimate <- function(input, y, estimator, cold = TRUE) {
-    syntax <- .tl_model_syntax(input$blocks, input$trait, input$direction)
+.tl_estimate <- function(input, y, estimator, cold = TRUE, held = NULL) {
+    syntax <- .tl_model_syntax(input$blocks, input$trait, input$direction, held)
     messages <- character(0)
     run <- function(...) tryCatch(withCallingHandlers(
         .tl_lavaan(syntax, y, estimator, ...),
@@ -483,9 +557,9 @@
         }), error = function(e) e)
     good <- function(fit) !inherits(fit, "error") && isTRUE(lavaan::lavInspect(fit, "converged"))
 
-    start <- tryCatch(.tl_start(.tl_tetrachoric(y), input), error = function(e) NULL)
+    start <- tryCatch(.tl_best_start(.tl_tetrachoric(y), input, held), error = function(e) NULL)
     fit <- NULL
-    if (isTRUE(start$usable))
+    if (!is.null(start))
         fit <- run(start = .tl_start_table(syntax, y, input, start))
     # Without a usable start, or if lavaan cannot use it, from the signs of the
     # declared directions.
@@ -515,7 +589,7 @@
         unique <- list(est = rep(1, length(i)), se = rep(0, length(i)))
     # lavaan may give no error for the ones that are fixed.
     # ES: lavaan puede no dar error para las que están fijas.
-    unique$se[.tl_fixed_unique(input$blocks)] <- 0
+    unique$se[c(.tl_fixed_unique(input$blocks), which(!is.na(held)))] <- 0
     standard <- pick(match(paste0("S", i), e$label))
     threshold <- pick(match(paste(colnames(y), "|"), paste(e$lhs, e$op)))
     # The sign of a whole trait is arbitrary: changing it in its loadings, its
@@ -581,7 +655,8 @@
 # ES: Tablas del módulo a partir de las estimaciones. `df` son los grados de
 # libertad de cada intervalo: infinitos, salvo con imputaciones.
 # -----------------------------------------------------------------------------
-.tl_model_tables <- function(input, y, estimates, measures, residuals, level, messages = NULL) {
+.tl_model_tables <- function(input, y, estimates, measures, residuals, level, messages = NULL,
+                             held = NULL) {
     if (is.null(estimates$df))
         estimates$df <- Inf
     of <- function(kind) estimates[estimates$kind == kind, ]
@@ -595,7 +670,8 @@
         trait = input$traits[input$trait], direction = input$direction,
         loading = of("loading")$est, se = of("loading")$se,
         std = std$est, std_se = std$se, lower = std$est - margin(std), upper = std$est + margin(std),
-        p = p_value(std), unique = of("unique")$est, stringsAsFactors = FALSE)
+        p = p_value(std), unique = of("unique")$est, unique_se = of("unique")$se,
+        stringsAsFactors = FALSE)
     t <- of("threshold")
     thresholds <- data.frame(
         block = input$block_no[input$pairs$block], first = input$statements[input$pairs$first],
@@ -620,7 +696,8 @@
          n = length(input$used), n_free = measures$npar,
          pars = list(loading = loadings$loading, unique = loadings$unique, trait = input$trait,
                      threshold = thresholds$threshold),
-         problems = .tl_solution_problems(loadings, correlations, correlation))
+         held = which(!is.na(held)),
+         problems = .tl_solution_problems(loadings, correlations, correlation, which(!is.na(held))))
 }
 
 # 1 or -1 for each trait: -1 if its loadings add up against the declaration.
@@ -687,7 +764,7 @@
 # problema es una lista con su código y los elementos afectados; con cualquiera
 # de ellos no se dan puntuaciones.
 # -----------------------------------------------------------------------------
-.tl_solution_problems <- function(loadings, correlations, correlation) {
+.tl_solution_problems <- function(loadings, correlations, correlation, held = integer(0)) {
 
     problems <- list()
     add <- function(code, items) if (length(items) > 0)
@@ -695,7 +772,7 @@
 
     add("no_se", loadings$statement[!is.finite(loadings$se) | !is.finite(loadings$std_se)])
     add("negative_variance", loadings$statement[!is.finite(loadings$unique) | loadings$unique <= 0])
-    add("extreme_loading", loadings$statement[which(abs(loadings$std) > 0.99)])
+    add("extreme_loading", loadings$statement[setdiff(which(abs(loadings$std) > 0.99), held)])
 
     # A smallest eigenvalue near zero: some trait is a combination of the others
     # (for two traits, 0.02 is a correlation of .98).
@@ -767,11 +844,13 @@
 #
 # format, columns - see R/response-helpers.R; columns is NULL when each
 #   statement is its own column.
+# held - statements whose unique variance was kept at 0.05 (.tl_near_zero()).
+# ES: held - afirmaciones cuya varianza única se mantuvo en 0,05.
 # models - other models estimated (.tl_fit_other()), by name.
 # ES: models - otros modelos estimados, por nombre.
 # -----------------------------------------------------------------------------
 .tl_estimation_code <- function(estimator, highest_preferred = FALSE, format = "ranks",
-                                columns = NULL, models = list()) {
+                                columns = NULL, models = list(), held = integer(0)) {
     given <- "given <- matrix(match(block_names, statements), nrow(blocks))"
     read <- switch(format,
         ranks = c(if (highest_preferred) "x <- -x  # the highest number is the most preferred",
@@ -843,6 +922,15 @@
        "    syntax <- gsub(paste(\"start(0) *\", label),",
        "                   sprintf(\"start(%d) * %s\", start, label), syntax, fixed = TRUE)",
        "}",
+       "# The unique variance of a comparison is the sum of two that start at 1",
+       "syntax <- gsub(\"~~ (e[0-9]+e[0-9]+ [*])\", \"~~ start(2) * \\\\1\", syntax)",
+       if (length(held) > 0) c(
+           "# Unique variances kept above zero",
+           sprintf("for (i in c(%s)) {", paste(held, collapse = ", ")),
+           "    turned <- grepl(sprintf(\"* e_%d *\", i), syntax, fixed = TRUE)",
+           "    syntax <- paste0(syntax, sprintf(if (turned) \"\\ne_%d == -0.05\" else",
+           "        \"\\ne%d == 0.05\", i))",
+           "}"),
        "",
        "fit <- lavaan(syntax, data = y, ordered = TRUE, auto.fix.first = FALSE,",
        "              auto.th = TRUE, parameterization = \"theta\",",

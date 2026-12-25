@@ -31,18 +31,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libglpk-dev libgmp3-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev
 
-      - name: Install tools and check the jamovi module
+      - name: Install the R packages that the tests need
         run: |
-          Rscript -e "install.packages(c('remotes', 'rcmdcheck'), repos = 'https://cloud.r-project.org')"
-          Rscript -e "install.packages('jmvtools', repos = c('https://repo.jamovi.org', 'https://cloud.r-project.org'))"
+          Rscript -e "install.packages('remotes', repos = 'https://cloud.r-project.org')"
           Rscript -e "remotes::install_deps(dependencies = TRUE, upgrade = 'never')"
-          Rscript -e "jmvtools::check()"
 
-      # jmvtools::check() never runs tests/, so this step installs ThurstoneLab
+      # jmvtools::check() only looks for a jamovi installation, and this machine
+      # has none: build-jmo.yml compiles the module. This step installs it
       # as a plain R package and runs the edge-case suite explicitly. A green
       # check therefore proves every analysis degrades gracefully on the
       # pathological input covered there (same design as AssumptionsLab).
-      # ES: jmvtools::check() nunca ejecuta tests/, así que este paso instala
+      # ES: jmvtools::check() solo busca una instalación de jamovi, y esta
+      # máquina no tiene: build-jmo.yml compila el módulo. Este paso instala
       # ThurstoneLab como paquete de R normal y ejecuta explícitamente la suite
       # de casos límite. Una marca verde prueba así que cada análisis degrada
       # con elegancia ante las entradas patológicas cubiertas allí (mismo

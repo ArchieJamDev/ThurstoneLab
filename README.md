@@ -131,7 +131,8 @@ There is no release yet. A `.jmo` for Windows is attached to each run of the
 [build workflow](.github/workflows/build-jmo.yml), in the **Actions** tab. In
 jamovi, open **⋮** → **Modules** → **Install from file** and choose the `.jmo`.
 
-A `.jmo` works only with the R version it was built for. If jamovi says that
+The build is for the current jamovi (28.21, R 4.6). A `.jmo` works only with the
+R version it was built for: if jamovi says that
 the module needs to be updated, build it from source:
 
 ```r
@@ -153,11 +154,12 @@ traits, ten blocks) opens from **⋮** → **Open** → **Data Library** →
 ## Testing
 
 Every push and pull request runs
-[`jamovi-check.yml`](.github/workflows/jamovi-check.yml): `jmvtools::check()`,
-the `tests/testthat/` suite (small designs solved by hand, unfinished
+[`jamovi-check.yml`](.github/workflows/jamovi-check.yml): the
+`tests/testthat/` suite (small designs solved by hand, unfinished
 declarations, ties, missing ranks, accented and symbol names, the Spanish
 report) and [`validation/`](validation/), which compares 200 random designs
 with ThurMod and checks that ThurMod and lavaan can estimate blocks of three.
+A pull request that changes the module also compiles it for Windows.
 
 The panel was also tried by hand in jamovi 28.21 and 2.7.4 for Linux.
 

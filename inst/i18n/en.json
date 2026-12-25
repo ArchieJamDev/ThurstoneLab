@@ -631,6 +631,9 @@
             "Trait correlations": [
                 ""
             ],
+            "Trait correlations. No correlation between traits is clearly different from zero: every confidence interval includes it. This does not prove that the traits are independent; the width of the intervals shows how large a correlation could still be. These are estimates for the traits, not for the scores.": [
+                ""
+            ],
             "Trait correlations. The strongest one is between %s and %s (r = %.2f). These are estimates for the traits, not for the scores, so they are free of the negative values that classical forced-choice scoring forces. Values near 1 or -1 suggest traits that are hard to separate.": [
                 ""
             ],

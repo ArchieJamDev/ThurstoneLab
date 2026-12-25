@@ -56,7 +56,7 @@
                 "Balance de las afirmaciones"
             ],
             "Below .30": [
-                "Menor que 0,30"
+                "Menor que 0.30"
             ],
             "Between traits": [
                 "Entre rasgos"
@@ -206,10 +206,10 @@
                 "Ajuste. El diseño es demasiado pequeño para poner a prueba el modelo: tras la corrección no quedan grados de libertad, así que el ajuste no dice nada a favor ni en contra. Con más bloques se podría comprobar."
             ],
             "Fit. The model does not reproduce the choices closely (CFI below .95 or RMSEA above .06, orientative values of Hu & Bentler, 1999; see References). Some statements may not measure only their trait, or may differ much in desirability within their block. Start with the statements marked in the table of loadings, and take the scores with caution.": [
-                "Ajuste. El modelo no reproduce bien las elecciones (CFI menor que 0,95 o RMSEA mayor que 0,06, valores orientativos de Hu y Bentler, 1999; vea Referencias). Puede que algunas afirmaciones no midan solo su rasgo o que difieran mucho en deseabilidad dentro de su bloque. Empiece por las afirmaciones marcadas en la tabla de cargas y tome las puntuaciones con cautela."
+                "Ajuste. El modelo no reproduce bien las elecciones (CFI menor que 0.95 o RMSEA mayor que 0.06, valores orientativos de Hu y Bentler, 1999; vea Referencias). Puede que algunas afirmaciones no midan solo su rasgo o que difieran mucho en deseabilidad dentro de su bloque. Empiece por las afirmaciones marcadas en la tabla de cargas y tome las puntuaciones con cautela."
             ],
             "Fit. The model reproduces the choices closely (CFI of at least .95 and RMSEA of at most .06, orientative values of Hu & Bentler, 1999; see References). This supports the declared structure, but it does not show that the scores compare persons well: that depends on the direction of the statements and on the reliability.": [
-                "Ajuste. El modelo reproduce bien las elecciones (CFI de al menos 0,95 y RMSEA de 0,06 como máximo, valores orientativos de Hu y Bentler, 1999; vea Referencias). Esto apoya la estructura declarada, pero no demuestra que las puntuaciones comparen bien a las personas: eso depende de la dirección de las afirmaciones y de la fiabilidad."
+                "Ajuste. El modelo reproduce bien las elecciones (CFI de al menos 0.95 y RMSEA de 0.06 como máximo, valores orientativos de Hu y Bentler, 1999; vea Referencias). Esto apoya la estructura declarada, pero no demuestra que las puntuaciones comparen bien a las personas: eso depende de la dirección de las afirmaciones y de la fiabilidad."
             ],
             "Forced Choice": [
                 "Elección forzada"
@@ -263,7 +263,7 @@
                 "Cargas de las afirmaciones"
             ],
             "Loadings. Every statement goes in its declared direction, is clearly different from zero and reaches .30. Compare statements by their standardized loadings; the raw ones depend on the scale fixed in each block.": [
-                "Cargas. Todas las afirmaciones van en la dirección declarada, son claramente distintas de cero y alcanzan 0,30. Compare las afirmaciones por sus cargas estandarizadas; las brutas dependen de la escala fijada en cada bloque."
+                "Cargas. Todas las afirmaciones van en la dirección declarada, son claramente distintas de cero y alcanzan 0.30. Compare las afirmaciones por sus cargas estandarizadas; las brutas dependen de la escala fijada en cada bloque."
             ],
             "Loadings. Positive statements should have positive loadings and reverse-keyed statements negative ones. Compare the standardized ones.": [
                 "Cargas. Las afirmaciones positivas deberían tener cargas positivas y las inversas, negativas. Compare las estandarizadas."
@@ -440,7 +440,7 @@
                 "Puntuaciones. En el modelo, la media de cada rasgo es 0 y su desviación estándar 1, y las puntuaciones se acercan a 0 cuando las respuestas de una persona dan poca información. El rasgo menos fiable es %s (%.2f). El error estándar es de cada persona: una decisión sobre una persona no debería apoyarse en una diferencia menor que su error."
             ],
             "Scores. Typical SE is the root mean square of the standard errors. Reliability is the part of the variance that is not error: near 1 is precise, and below about .70 it is seldom enough to report single persons.": [
-                "Puntuaciones. El EE típico es la raíz de la media de los errores estándar al cuadrado. La fiabilidad es la parte de la varianza que no es error: cerca de 1 es precisa, y por debajo de 0,70 aproximadamente rara vez basta para informar sobre personas concretas."
+                "Puntuaciones. El EE típico es la raíz de la media de los errores estándar al cuadrado. La fiabilidad es la parte de la varianza que no es error: cerca de 1 es precisa, y por debajo de 0.70 aproximadamente rara vez basta para informar sobre personas concretas."
             ],
             "SD": [
                 "DE"
@@ -630,6 +630,9 @@
             ],
             "Trait correlations": [
                 "Correlaciones entre rasgos"
+            ],
+            "Trait correlations. No correlation between traits is clearly different from zero: every confidence interval includes it. This does not prove that the traits are independent; the width of the intervals shows how large a correlation could still be. These are estimates for the traits, not for the scores.": [
+                "Correlaciones entre rasgos. Ninguna correlación entre rasgos se distingue claramente de cero: todos los intervalos de confianza lo incluyen. Esto no prueba que los rasgos sean independientes; la amplitud de los intervalos indica qué correlación sería aún posible. Son estimaciones de los rasgos, no de las puntuaciones."
             ],
             "Trait correlations. The strongest one is between %s and %s (r = %.2f). These are estimates for the traits, not for the scores, so they are free of the negative values that classical forced-choice scoring forces. Values near 1 or -1 suggest traits that are hard to separate.": [
                 "Correlaciones entre rasgos. La más fuerte es la de %s y %s (r = %.2f). Son estimaciones de los rasgos, no de las puntuaciones, así que no arrastran los valores negativos que impone la puntuación clásica de elección forzada. Los valores cercanos a 1 o -1 indican rasgos difíciles de separar."

@@ -389,6 +389,21 @@
 }
 
 # -----------------------------------------------------------------------------
+# .tl_strongest_correlation()
+#
+# Row of the strongest correlation among those whose interval leaves zero out;
+# integer(0) when there is none, because the largest of several correlations that
+# could be zero is not a finding.
+# ES: Fila de la correlación más fuerte entre las que tienen un intervalo que
+# excluye el cero; integer(0) cuando no hay ninguna, porque la mayor de varias
+# correlaciones que podrían ser cero no es un hallazgo.
+# -----------------------------------------------------------------------------
+.tl_strongest_correlation <- function(correlations) {
+    clear <- which(correlations$lower > 0 | correlations$upper < 0)
+    clear[which.max(abs(correlations$r[clear]))]
+}
+
+# -----------------------------------------------------------------------------
 # .tl_loading_flags()
 #
 # Statements to review, one code each or "": "contrary" (sign against the

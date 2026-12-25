@@ -78,6 +78,7 @@ test_that("the estimation recovers the loadings, the correlation and the scores"
     expect_lt(max(abs(l$std - s$loading)), 0.2)
     expect_gt(stats::cor(l$std, s$loading), 0.98)
     expect_equal(res$correlations$asDF$r, 0.4, tolerance = 0.3)
+    expect_match(res$interpretation$content, "The strongest one is between Alpha and Beta")
     f <- res$fit$asDF
     # 18 comparisons, 6 blocks: lavaan's degrees of freedom less one per block.
     # ES: 18 comparaciones, 6 bloques: los grados de libertad de lavaan menos uno
@@ -232,4 +233,21 @@ test_that("the results of the model follow the language and draw both plots", {
     print(ThurstoneLab:::.tl_plot_scores(res$scorePlot$state, ggplot2::theme_minimal()))
     grDevices::dev.off()
     expect_gt(file.size(file), 1000)
+})
+
+test_that("only correlations distinguishable from zero are called the strongest", {
+    r <- data.frame(r = c(0.30, -0.40, 0.45), lower = c(0.1, -0.6, -0.1), upper = c(0.5, -0.2, 0.9))
+    expect_identical(ThurstoneLab:::.tl_strongest_correlation(r), 2L)
+    expect_length(ThurstoneLab:::.tl_strongest_correlation(r[3, ]), 0)
+})
+
+# jamovi's tables and the numbers of the texts use a point in every language.
+# ES: Las tablas de jamovi y los números de los textos usan el punto en todos los
+# idiomas.
+test_that("the Spanish texts use the decimal point of the tables", {
+    path <- system.file("i18n", "es.json", package = "ThurstoneLab")
+    expect_true(nzchar(path))
+    es <- paste(readLines(path, encoding = "UTF-8", warn = FALSE), collapse = "\n")
+    expect_match(es, "0.95", fixed = TRUE)
+    expect_no_match(es, "[0-9],[0-9]")
 })

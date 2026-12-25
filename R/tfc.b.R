@@ -576,15 +576,16 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             txt <- function(key) .tl_text(self, "interp", key)
             f <- model$fit
             flagged <- model$loadings$statement[nzchar(.tl_loading_flags(model$loadings))]
-            strongest <- which.max(abs(model$correlations$r))
+            strongest <- .tl_strongest_correlation(model$correlations)
             reliability <- .tl_reliability(model$scores)
             least <- which.min(reliability)
             c(if (!is.finite(f$rmsea)) txt("fit_none")
                 else if (f$cfi >= 0.95 && f$rmsea <= 0.06) txt("fit_good") else txt("fit_poor"),
               if (length(flagged) == 0) txt("loadings_ok")
                 else sprintf(txt("loadings_review"), paste(flagged, collapse = ", ")),
-              sprintf(txt("correlations"), model$correlations$first[strongest],
-                      model$correlations$second[strongest], model$correlations$r[strongest]),
+              if (length(strongest) == 0) txt("correlations_none")
+                else sprintf(txt("correlations"), model$correlations$first[strongest],
+                             model$correlations$second[strongest], model$correlations$r[strongest]),
               sprintf(txt("scores"), model$traits[least], reliability[least]),
               if (opposite) txt("normative") else txt("ipsative"))
         },

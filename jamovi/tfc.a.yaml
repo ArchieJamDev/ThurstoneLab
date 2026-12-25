@@ -34,15 +34,46 @@ jas: '1.2'
 description:
     main: >
       Declares a forced-choice questionnaire (which trait each statement
-      measures, which statements are reverse-keyed and which three statements
-      form each block), previews the design and estimates the Thurstonian IRT
-      model: fit corrected for redundant comparisons, standardized loadings,
-      trait correlations, and scores with standard errors and reliability that
-      can be saved to the data, with plain-language interpretation.
+      measures, which statements are reverse-keyed and which two, three or four
+      statements form each block), previews the design, describes the choices
+      and estimates the Thurstonian IRT model: fit corrected for redundant
+      comparisons, standardized loadings, trait correlations, and scores with
+      standard errors and reliability that can be saved to the data, with
+      plain-language interpretation. It reads ranks, paired comparisons,
+      most/least and single choices, and linked blocks.
 
 options:
   - name: data
     type: Data
+
+  # Two ways to declare the same thing. With the boxes, each statement is a column
+  # of ranks. As text, the statements only need a name, so the columns can hold
+  # any format, also one column per statement and block in linked designs.
+  # ES: Dos formas de declarar lo mismo. Con las cajas, cada afirmación es una
+  # columna de rangos. Como texto, las afirmaciones solo necesitan un nombre, así
+  # que las columnas pueden tener cualquier formato, también una columna por
+  # afirmación y bloque en diseños enlazados.
+  - name: declare
+    title: Declare the design
+    type: List
+    options:
+      - title: With boxes (one column of ranks per statement)
+        name: boxes
+      - title: As text (any format of answers)
+        name: text
+    default: boxes
+
+  - name: blockSize
+    title: Statements per block
+    type: List
+    options:
+      - title: "2"
+        name: two
+      - title: "3"
+        name: three
+      - title: "4"
+        name: four
+    default: three
 
   # One box per trait, with two lists: positive and reverse-keyed statements.
   # Each statement is placed once, which declares its trait and its direction.
@@ -89,9 +120,47 @@ options:
           permitted:
             - numeric
 
-  # How the button orders the statements before cutting them into threes.
-  # ES: Cómo ordena el botón las afirmaciones antes de cortarlas de tres en
-  # tres.
+  # The design as text: "Trait: statement, -reverse-keyed statement" and one line
+  # per block. See .tl_read_text().
+  # ES: El diseño como texto: "Rasgo: afirmación, -afirmación inversa" y una línea
+  # por bloque. Véase .tl_read_text().
+  - name: designText
+    title: Design
+    type: String
+    default: ''
+
+  # Columns of the answers when the design is text, block after block.
+  # ES: Columnas de las respuestas cuando el diseño es texto, bloque tras bloque.
+  - name: answers
+    title: Columns of the answers
+    type: Variables
+    suggested:
+      - ordinal
+      - nominal
+      - continuous
+    permitted:
+      - numeric
+
+  # Declared, never guessed: several formats hold the same numbers.
+  # ES: Se declara, nunca se adivina: varios formatos contienen los mismos números.
+  - name: format
+    title: Each block has
+    type: List
+    options:
+      - title: The rank of each statement
+        name: ranks
+      - title: The statement in each place
+        name: places
+      - title: Paired comparisons (1 = first preferred, 0 or 2 = second)
+        name: pairs
+      - title: The most and the least preferred
+        name: best_worst
+      - title: Only the most preferred
+        name: best
+    default: ranks
+
+  # How the button orders the statements before cutting them into blocks.
+  # ES: Cómo ordena el botón las afirmaciones antes de cortarlas en bloques.
   - name: blockOrder
     title: Order
     type: List
@@ -111,8 +180,9 @@ options:
     type: Action
     default: false
 
-  # The blocks, one per row, with three statements each.
-  # ES: Los bloques, uno por fila, con tres afirmaciones cada uno.
+  # The blocks, one per row. Only the first `blockSize` statements count.
+  # ES: Los bloques, uno por fila. Solo cuentan las primeras `blockSize`
+  # afirmaciones.
   - name: blocks
     title: Blocks
     type: Array
@@ -125,6 +195,8 @@ options:
         - name: s2
           type: Variable
         - name: s3
+          type: Variable
+        - name: s4
           type: Variable
 
   # Estimation. Off by default because it takes seconds to minutes and only
@@ -146,7 +218,7 @@ options:
     options:
       - title: Lowest number (1 = first choice)
         name: lowest
-      - title: Highest number (3 = first choice)
+      - title: Highest number
         name: highest
     default: lowest
 
@@ -167,6 +239,43 @@ options:
     max: 99.9
     default: 95
 
+  # Other models of ThurMod, estimated only when asked for.
+  # ES: Otros modelos de ThurMod, que solo se estiman si se piden.
+  - name: modelLmean
+    title: Mean utilities of the statements (latent means model)
+    type: Bool
+    default: false
+
+  - name: modelUc
+    title: Unrestricted thresholds (uc)
+    type: Bool
+    default: false
+
+  - name: modelSimple2
+    title: No traits, free covariances (Thurstone's case II)
+    type: Bool
+    default: false
+
+  - name: modelSimple3
+    title: No traits, free variances (case III)
+    type: Bool
+    default: false
+
+  - name: modelSimple5
+    title: No traits, equal variances (case V)
+    type: Bool
+    default: false
+
+  - name: showCorrelationPlot
+    title: Trait correlations plot
+    type: Bool
+    default: true
+
+  - name: showResiduals
+    title: Residuals of the comparisons and blocks
+    type: Bool
+    default: false
+
   - name: showLoadingPlot
     title: Standardized loadings plot
     type: Bool
@@ -182,12 +291,57 @@ options:
     type: Bool
     default: true
 
+  - name: showPrecision
+    title: Precision of each trait
+    type: Bool
+    default: false
+
+  - name: showClassical
+    title: Classical and Thurstonian scores
+    type: Bool
+    default: true
+
+  - name: showContrast
+    title: Classical and Thurstonian correlations
+    type: Bool
+    default: false
+
+  # Row of the data; 0 draws no profile.
+  # ES: Fila de los datos; 0 no dibuja ningún perfil.
+  - name: person
+    title: Profile of the person in row
+    type: Integer
+    min: 0
+    default: 0
+
   # Scores and standard errors saved to the data set, two columns per trait.
   # ES: Puntuaciones y errores estándar guardados en los datos, dos columnas por
   # rasgo.
   - name: scoresOV
     title: Scores and standard errors
     type: Output
+
+  - name: classicalOV
+    title: Classical scores (ipsative)
+    type: Output
+
+  # Desirability of the statements, one line each: "statement, value".
+  # ES: Deseabilidad de las afirmaciones, una por línea: "afirmación, valor".
+  - name: desirability
+    title: Desirability of the statements
+    type: String
+    default: ''
+
+  - name: desirabilityGap
+    title: Largest acceptable range in a block
+    type: Number
+    min: 0
+    default: 1
+
+  - name: showChoices
+    title: Proportions of the choices
+    type: Bool
+    default: true
 
   - name: showKeySummary
     title: Key findings summary

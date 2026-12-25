@@ -1,11 +1,12 @@
 {
+    "code": "es",
     "domain": "messages",
     "locale_data": {
         "messages": {
             "": {
                 "domain": "messages",
-                "plural_forms": "nplurals=2; plural=(n != 1)",
-                "lang": "es"
+                "lang": "es",
+                "plural_forms": "nplurals=2; plural=(n != 1)"
             },
             "%d (%d between traits)": [
                 "%d (%d entre rasgos)"
@@ -692,6 +693,5 @@
                 "χ²"
             ]
         }
-    },
-    "code": "es"
+    }
 }

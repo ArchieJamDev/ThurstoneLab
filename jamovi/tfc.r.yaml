@@ -51,8 +51,11 @@ items:
       - burkner_2019
       - jansen_2024
     clearWith:
+      - declare
+      - blockSize
       - traits
       - blocks
+      - designText
     columns:
       - name: element
         title: Element
@@ -67,8 +70,14 @@ items:
     visible: false
     rows: 0
     clearWith:
+      - declare
+      - blockSize
       - traits
       - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
     columns:
       - name: block
         title: Block
@@ -88,7 +97,7 @@ items:
         type: integer
         superTitle: Comparisons
       - name: ordered
-        title: Strict order
+        title: Valid
         type: integer
         superTitle: Rows of data
       - name: tied
@@ -99,6 +108,15 @@ items:
         title: Incomplete
         type: integer
         superTitle: Rows of data
+      - name: impossible
+        title: Impossible
+        type: integer
+        superTitle: Rows of data
+      - name: circular
+        title: Circular
+        type: integer
+        superTitle: Rows of data
+        visible: (declare:text && format:pairs && !blockSize:two)
       - name: status
         title: Check
         type: text
@@ -109,8 +127,11 @@ items:
     visible: false
     rows: 0
     clearWith:
+      - declare
+      - blockSize
       - traits
       - blocks
+      - designText
     columns:
       - name: statement
         title: Statement
@@ -136,8 +157,11 @@ items:
     height: 480
     renderFun: .plotBlockMap
     clearWith:
+      - declare
+      - blockSize
       - traits
       - blocks
+      - designText
 
   - name: pairMatrix
     title: Comparison matrix
@@ -147,8 +171,111 @@ items:
     height: 560
     renderFun: .plotPairMatrix
     clearWith:
+      - declare
+      - blockSize
       - traits
       - blocks
+      - designText
+
+  - name: desirabilityTable
+    title: Desirability within the blocks
+    type: Table
+    visible: false
+    rows: 0
+    refs:
+      - jansen_2024
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - desirability
+      - desirabilityGap
+    columns:
+      - name: block
+        title: Block
+        type: integer
+      - name: lowest
+        title: Least desirable
+        type: text
+      - name: highest
+        title: Most desirable
+        type: text
+      - name: range
+        title: Range
+        type: number
+      - name: review
+        title: Review
+        type: text
+
+  - name: desirabilityPlot
+    title: Desirability within the blocks
+    type: Image
+    visible: false
+    width: 640
+    height: 420
+    renderFun: .plotDesirability
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - desirability
+      - desirabilityGap
+
+  - name: choices
+    title: Choices
+    type: Table
+    visible: false
+    rows: 0
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+    columns:
+      - name: block
+        title: Block
+        type: integer
+      - name: first
+        title: Statement
+        type: text
+      - name: second
+        title: Compared with
+        type: text
+      - name: n
+        title: Persons
+        type: integer
+      - name: p
+        title: Proportion that prefers the first
+        type: number
+        format: zto
+      - name: review
+        title: Review
+        type: text
+
+  - name: choicePlot
+    title: Proportions of the choices
+    type: Image
+    visible: false
+    width: 640
+    height: 560
+    renderFun: .plotChoices
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
 
   - name: modelGuide
     title: Model
@@ -166,10 +293,15 @@ items:
       - thurmod
       - lavaan
     clearWith:
+      - declare
+      - blockSize
       - traits
       - blocks
-      - estimate
+      - designText
+      - answers
+      - format
       - rankOrder
+      - estimate
       - estimator
       - ciWidth
     columns:
@@ -212,16 +344,76 @@ items:
         title: Free parameters
         type: integer
 
+  - name: modelsTable
+    title: Comparison of models
+    type: Table
+    visible: false
+    rows: 0
+    refs:
+      - maydeu_2005
+      - thurstone_1927
+      - chen_2007
+      - thurmod
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+    columns:
+      - name: model
+        title: Model
+        type: text
+      - name: chisq
+        title: χ²
+        type: number
+      - name: df
+        title: df
+        type: integer
+      - name: p
+        title: p
+        type: number
+        format: zto,pvalue
+      - name: cfi
+        title: CFI
+        type: number
+        format: zto
+      - name: rmsea
+        title: RMSEA
+        type: number
+        format: zto
+      - name: srmr
+        title: SRMR
+        type: number
+        format: zto
+      - name: free
+        title: Free parameters
+        type: integer
+      - name: comment
+        title: Against the IRT model
+        type: text
+
   - name: correlations
     title: Trait correlations
     type: Table
     visible: false
     rows: 0
     clearWith:
+      - declare
+      - blockSize
       - traits
       - blocks
-      - estimate
+      - designText
+      - answers
+      - format
       - rankOrder
+      - estimate
       - estimator
       - ciWidth
     columns:
@@ -253,16 +445,41 @@ items:
         type: number
         format: zto,pvalue
 
+  - name: correlationPlot
+    title: Trait correlations
+    type: Image
+    visible: false
+    width: 480
+    height: 420
+    renderFun: .plotCorrelations
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+
   - name: loadings
     title: Loadings of the statements
     type: Table
     visible: false
     rows: 0
     clearWith:
+      - declare
+      - blockSize
       - traits
       - blocks
-      - estimate
+      - designText
+      - answers
+      - format
       - rankOrder
+      - estimate
       - estimator
       - ciWidth
     columns:
@@ -314,12 +531,81 @@ items:
     height: 560
     renderFun: .plotLoadings
     clearWith:
+      - declare
+      - blockSize
       - traits
       - blocks
-      - estimate
+      - designText
+      - answers
+      - format
       - rankOrder
+      - estimate
       - estimator
       - ciWidth
+
+  - name: utilities
+    title: Mean utilities of the statements
+    type: Table
+    visible: false
+    rows: 0
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+      - modelLmean
+    columns:
+      - name: group
+        title: Scale
+        type: text
+      - name: statement
+        title: Statement
+        type: text
+      - name: trait
+        title: Trait
+        type: text
+      - name: mean
+        title: Mean utility
+        type: number
+      - name: se
+        title: SE
+        type: number
+      - name: lower
+        title: Lower
+        type: number
+        superTitle: Confidence interval
+      - name: upper
+        title: Upper
+        type: number
+        superTitle: Confidence interval
+
+  - name: utilityPlot
+    title: Mean utilities of the statements
+    type: Image
+    visible: false
+    width: 640
+    height: 560
+    renderFun: .plotUtilities
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+      - modelLmean
 
   - name: thresholds
     title: Thresholds of the comparisons
@@ -327,10 +613,15 @@ items:
     visible: false
     rows: 0
     clearWith:
+      - declare
+      - blockSize
       - traits
       - blocks
-      - estimate
+      - designText
+      - answers
+      - format
       - rankOrder
+      - estimate
       - estimator
       - ciWidth
     columns:
@@ -362,6 +653,46 @@ items:
         type: number
         superTitle: Confidence interval
 
+  - name: residualPlot
+    title: Observed and expected correlations of the comparisons
+    type: Image
+    visible: false
+    width: 520
+    height: 460
+    renderFun: .plotResiduals
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+
+  - name: blockResidualPlot
+    title: Residuals of each block
+    type: Image
+    visible: false
+    width: 640
+    height: 360
+    renderFun: .plotBlockResiduals
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+
   - name: scores
     title: Scores
     type: Table
@@ -370,10 +701,15 @@ items:
     refs:
       - yousfi_2020
     clearWith:
+      - declare
+      - blockSize
       - traits
       - blocks
-      - estimate
+      - designText
+      - answers
+      - format
       - rankOrder
+      - estimate
       - estimator
       - ciWidth
     columns:
@@ -411,12 +747,98 @@ items:
     height: 360
     renderFun: .plotScores
     clearWith:
+      - declare
+      - blockSize
       - traits
       - blocks
-      - estimate
+      - designText
+      - answers
+      - format
       - rankOrder
+      - estimate
       - estimator
       - ciWidth
+
+  - name: precisionPlot
+    title: Precision of each trait
+    type: Image
+    visible: false
+    width: 640
+    height: 320
+    renderFun: .plotPrecision
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+
+  - name: classicalPlot
+    title: Classical and Thurstonian scores
+    type: Image
+    visible: false
+    width: 680
+    height: 320
+    renderFun: .plotClassical
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+
+  - name: contrastPlot
+    title: Classical and Thurstonian correlations
+    type: Image
+    visible: false
+    width: 640
+    height: 360
+    renderFun: .plotContrast
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+
+  - name: profilePlot
+    title: Profile of one person
+    type: Image
+    visible: false
+    width: 640
+    height: 360
+    renderFun: .plotProfile
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+      - person
 
   - name: scoresOV
     title: Scores and standard errors
@@ -425,12 +847,33 @@ items:
     varTitle: Score
     varDescription: Thurstonian IRT score
     clearWith:
+      - declare
+      - blockSize
       - traits
       - blocks
-      - estimate
+      - designText
+      - answers
+      - format
       - rankOrder
+      - estimate
       - estimator
       - ciWidth
+
+  - name: classicalOV
+    title: Classical scores (ipsative)
+    type: Output
+    measureType: continuous
+    varTitle: Classical
+    varDescription: Classical (ipsative) score
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
 
   - name: interpretation
     title: Interpretation

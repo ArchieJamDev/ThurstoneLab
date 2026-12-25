@@ -90,7 +90,7 @@ children:
                   height: auto
                   ghostText: drag reverse-keyed statements here
       - type: TargetLayoutBox
-        label: Columns of the Answers (design as text)
+        label: Columns of the answers
         children:
           - type: VariablesListBox
             name: answers

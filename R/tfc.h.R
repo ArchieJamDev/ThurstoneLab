@@ -1162,7 +1162,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="residualPlot",
                 title="Observed and expected correlations of the comparisons",
                 visible=FALSE,
-                width=520,
+                width=600,
                 height=460,
                 renderFun=".plotResiduals",
                 clearWith=list(
@@ -1411,7 +1411,7 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "ThurstoneLab",
                 name = "tfc",
-                version = c(0,2,0),
+                version = c(1,0,0),
                 options = options,
                 results = tfcResults$new(options=options),
                 data = data,

@@ -243,12 +243,9 @@ msgid "Column order in the data"
 msgstr "Orden de las columnas en los datos"
 
 #: tfc/options/answers.title
+#: tfc/ui[1][1].label
 msgid "Columns of the answers"
 msgstr "Columnas de las respuestas"
-
-#: tfc/ui[1][1].label
-msgid "Columns of the Answers (design as text)"
-msgstr "Columnas de las respuestas (diseño como texto)"
 
 #: R/tfc.b.R
 msgid "Compare statements by the standardized loading: the raw one depends on the scale fixed in each block."

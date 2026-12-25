@@ -481,7 +481,7 @@
         ggplot2::geom_text(ggplot2::aes(x = 0.02, label = label), hjust = 0, size = 3.8) +
         ggplot2::geom_vline(xintercept = 0.70, colour = "grey30", linetype = "dashed",
                             linewidth = 0.5) +
-        ggplot2::scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
+        ggplot2::scale_x_continuous(limits = c(0, 1), expand = c(0, 0, 0.03, 0)) +
         ggplot2::labs(x = state$labels$x, y = NULL, caption = state$labels$caption)
     plot <- .tl_finish(plot, ggtheme) + ggplot2::theme(legend.position = "none")
     if (!is.null(palette))

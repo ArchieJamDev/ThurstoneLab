@@ -243,11 +243,8 @@ msgid "Column order in the data"
 msgstr ""
 
 #: tfc/options/answers.title
-msgid "Columns of the answers"
-msgstr ""
-
 #: tfc/ui[1][1].label
-msgid "Columns of the Answers (design as text)"
+msgid "Columns of the answers"
 msgstr ""
 
 #: R/tfc.b.R

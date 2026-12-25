@@ -59,15 +59,20 @@ mixed <- function(n, every, seed) {
 }
 by_row <- function(n, size) matrix(seq_len(n), ncol = size, byrow = TRUE)
 linked <- rbind(by_row(18, 3), c(1, 5, 9), c(4, 8, 12), c(7, 11, 15), c(10, 14, 18), c(13, 17, 3))
+# Case II (simple2) needs linked blocks and few statements.
+# ES: El caso II (simple2) necesita bloques enlazados y pocas afirmaciones.
+small <- rbind(by_row(9, 3), c(1, 5, 9), c(4, 8, 3), c(7, 2, 6))
 
 designs <- list(
     two = simulateBlocks(by_row(36, 2), rep_len(1:3, 36), mixed(36, 5, 1), 1000),
     three = simulateBlocks(by_row(24, 3), rep_len(1:3, 24), mixed(24, 5, 2), 800),
     four = simulateBlocks(by_row(20, 4), rep_len(1:4, 20), mixed(20, 3, 3), 800),
-    linked = simulateBlocks(linked, rep_len(1:3, 18), mixed(18, 5, 4), 1000))
+    linked = simulateBlocks(linked, rep_len(1:3, 18), mixed(18, 5, 4), 1000),
+    small = simulateBlocks(small, rep_len(1:3, 9), mixed(9, 5, 5), 1000))
 formats <- list(two = c("best", "pairs"), three = c("best_worst", "places"),
-                four = c("ranks", "pairs"), linked = c("ranks", "places"))
-others <- c("lmean", "uc", "simple3", "simple5")
+                four = c("ranks", "pairs"), linked = c("ranks", "places"),
+                small = "ranks")
+others <- c("lmean", "uc", "simple2", "simple3", "simple5")
 
 for (name in names(designs)) for (format in formats[[name]]) {
     sim <- designs[[name]]

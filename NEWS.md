@@ -1,3 +1,31 @@
+# ThurstoneLab 1.0.0 (unreleased)
+
+All block sizes and answer formats, comparison of models and a manual.
+
+* **Blocks of two, three and four**, the same size in the whole questionnaire.
+* **Design as text**, for what the boxes cannot declare: one line per trait and one
+  per block. It reads ranks, statements in order, paired comparisons, most/least
+  and single choices, and **linked blocks** with one column per statement and block.
+* **Unknown comparisons.** Most/least with four statements and single choice with
+  three or four are completed by multiple imputation from the model.
+* **Comparison of models**: latent means, unrestricted thresholds and Thurstone's
+  cases II, III and V, with a rule declared beforehand. **Mean utilities** of the
+  statements.
+* **New results**: proportions of the choices, desirability within the blocks,
+  trait correlations, residuals by comparison and block, precision, profile of a
+  person, and classical scores against the Thurstonian ones.
+* **Linked blocks**: the standard errors of the scores are corrected for the error
+  that a repeated statement brings to all its blocks.
+* **More reliable estimation.** Several starting points avoid the local solutions
+  found with real data (HEXACO-60). A unique variance slightly below zero is kept
+  at 0.05, with a warning, instead of withholding every score. A solution that the
+  data do not determine gives no scores, even if it fits well.
+* **Faster**: about four times with the example, and the same solution.
+* The drop-downs of the blocks are filled when a saved analysis is opened.
+* **Manual** in English and Spanish, in `docs/manual/`.
+
+Analyses saved with 0.2.0 keep their options: none changed its name.
+
 # ThurstoneLab 0.2.0 (unreleased)
 
 Estimation of the Thurstonian IRT model and scores of the persons.

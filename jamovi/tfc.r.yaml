@@ -657,7 +657,7 @@ items:
     title: Observed and expected correlations of the comparisons
     type: Image
     visible: false
-    width: 520
+    width: 600
     height: 460
     renderFun: .plotResiduals
     clearWith:

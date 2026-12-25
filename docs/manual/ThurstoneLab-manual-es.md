@@ -1,0 +1,273 @@
+# Manual de ThurstoneLab
+
+**Versión 1.0.0** · [English version](ThurstoneLab-manual.md)
+
+ThurstoneLab añade a jamovi un análisis, **Thurstone Lab › Elección forzada ›
+Elección forzada thurstoniana**. Sirve para cuestionarios en los que la persona
+ordena o elige entre las afirmaciones de un bloque en lugar de valorar cada una.
+
+1. [Qué hace y qué no hace](#1-qué-hace-y-qué-no-hace)
+2. [Preparar los datos](#2-preparar-los-datos)
+3. [Ejemplo paso a paso](#3-ejemplo-paso-a-paso)
+4. [Diseño como texto: otros formatos y bloques enlazados](#4-diseño-como-texto-otros-formatos-y-bloques-enlazados)
+5. [Leer los resultados](#5-leer-los-resultados)
+6. [Redactar el informe](#6-redactar-el-informe)
+7. [Opciones](#7-opciones)
+8. [Advertencias y qué hacer](#8-advertencias-y-qué-hacer)
+9. [Tiempo y peso](#9-tiempo-y-peso)
+10. [Referencias](#10-referencias)
+
+## 1. Qué hace y qué no hace
+
+**Hace**
+
+- Declara y revisa el diseño: rasgos, dirección de cada afirmación y bloques de dos,
+  tres o cuatro, enlazados o no.
+- Lee rangos, afirmaciones en orden, comparaciones pareadas, elecciones más/menos y
+  elecciones únicas.
+- Estima el modelo IRT thurstoniano (Brown y Maydeu-Olivares, 2011), con el ajuste
+  corregido por las comparaciones redundantes (Jansen y Schulze, 2024).
+- Da a cada persona una puntuación y un error estándar por rasgo, y los guarda.
+- Compara el modelo con otros de la misma familia y da utilidades medias.
+- Explica en lenguaje llano qué significan los resultados y qué conviene revisar.
+
+**No hace**
+
+- Mezclar bloques de distinto tamaño en un mismo análisis.
+- Medir lo deseable que es una afirmación. Usa los valores que usted escribe.
+- Dar baremos ni puntos de corte. Las puntuaciones son relativas a su muestra.
+- Comprobar si el modelo funciona igual en varios grupos.
+- Sustituir un cuestionario bien construido. Con pocos rasgos y solo afirmaciones
+  positivas, las puntuaciones pueden no comparar bien a las personas aunque el ajuste
+  sea excelente.
+
+## 2. Preparar los datos
+
+Una fila por persona. Las columnas dependen de cómo se respondieron los bloques. Con
+las afirmaciones 1, 2 y 3 en un bloque, y una persona que prefiere la 2, luego la 1 y
+luego la 3:
+
+| Formato | Columnas por bloque | Esa persona |
+| --- | --- | --- |
+| El rango de cada afirmación | una por afirmación | 2, 1, 3 |
+| La afirmación en cada puesto | una por afirmación | 2, 1, 3 |
+| Comparaciones pareadas (1–2, 1–3, 2–3) | una por par | 0, 1, 1 (o 2, 1, 1) |
+| La más y la menos preferida | 2 | 2, 3 |
+| Solo la más preferida | 1 | 2 |
+
+Los dos primeros formatos se parecen y no son lo mismo. En el primero, la columna 1
+contiene el rango de la afirmación 1. En el segundo, contiene el número de la
+afirmación que quedó primera. Con el orden 3, 1, 2 los rangos son 2, 3, 1 y los
+puestos son 3, 1, 2. Los datos no revelan un error aquí.
+
+- El número de una afirmación es su posición en el bloque, empezando por 1.
+- En bloques de cuatro, los pares van así: 1–2, 1–3, 1–4, 2–3, 2–4, 3–4.
+- En bloques de dos, use *Solo la más preferida* o *Comparaciones pareadas*.
+- Una persona con una respuesta ausente o imposible en algún bloque queda fuera de la
+  estimación y se cuenta.
+
+**Cuántas personas y bloques.** No hay un número fijo. Como guía, el módulo avisa por
+debajo de cinco personas por parámetro libre y necesita al menos dos afirmaciones por
+rasgo. Mezclar afirmaciones positivas e inversas en un mismo bloque es lo que más
+ayuda a recuperar el nivel de cada rasgo.
+
+## 3. Ejemplo paso a paso
+
+El módulo incluye un cuestionario simulado: 1000 personas, 30 afirmaciones, tres
+rasgos y diez bloques de tres, con una afirmación inversa en cada bloque.
+
+1. Abra **⋮ → Abrir → Biblioteca de Datos → Thurstone Lab** y elija los bloques de
+   tres simulados.
+2. Abra **Thurstone Lab › Elección forzada › Elección forzada thurstoniana**.
+3. En la caja de cada rasgo, ponga las afirmaciones de una letra (A, B o C). Los
+   nombres que terminan en `_r` van en **Afirmaciones inversas** y los demás en
+   **Afirmaciones positivas**.
+4. Pulse **Generar bloques en orden**. La tabla de bloques debe mostrar 10 bloques,
+   cada uno con 1000 filas válidas y *Correcto*.
+5. Marque **Estimar el modelo y las puntuaciones**. En estos datos el 1 es la primera
+   elección, así que deje **Afirmación preferida** como está.
+
+![El ejemplo declarado y sus hallazgos clave](../screenshots/manual-es.png)
+
+Debe ver esto:
+
+| Resultado | Valor |
+| --- | --- |
+| Ajuste del modelo | χ²(372) = 382, p = .352, CFI = 0.998, RMSEA = 0.005 [0.000, 0.013], SRMR = 0.046 |
+| Correlaciones entre rasgos | 0.02 (A–B), 0.02 (A–C), −0.04 (B–C) |
+| Cargas estandarizadas | de 0.42 a 0.89 en valor absoluto, cada una en su dirección |
+| Fiabilidad de las puntuaciones | 0.64 (A), 0.66 (B), 0.64 (C) |
+
+Los rasgos se simularon sin correlación, así que lo correcto son correlaciones
+cercanas a cero. Una fiabilidad cercana a 0.65 basta para describir grupos y no para
+decidir sobre una persona.
+
+6. Abra **Puntuaciones** en el panel y marque **Puntuaciones y errores estándar** para
+   añadirlas a los datos.
+7. Abra **Comparación de modelos** y marque *Utilidades medias* y *Sin rasgos,
+   varianzas iguales*. El modelo de medias latentes ajusta igual de bien
+   (CFI = 0.998) con menos parámetros; el modelo sin rasgos ajusta mucho peor
+   (CFI = 0.307), lo que apoya que los rasgos hacen falta.
+
+## 4. Diseño como texto: otros formatos y bloques enlazados
+
+Las cajas leen una columna de rangos por afirmación. Para todo lo demás, elija **Como
+texto (cualquier formato de respuesta)** en **Declarar el diseño**:
+
+```
+Apertura: o1, o2, -o3
+Calma: c1, -c2, c3
+Orden: -r1, r2, r3
+
+o1, c1, r1
+o2, c2, r2
+o3, c3, r3
+```
+
+- Una línea por rasgo: su nombre, dos puntos y sus afirmaciones. Un `-` antes de una
+  afirmación la marca como inversa.
+- Una línea por bloque, con sus afirmaciones en el orden en que se mostraron.
+- Los nombres de las afirmaciones son libres: no tienen que ser columnas.
+
+Después elija el formato en **Cada bloque tiene** y ponga las columnas en **Columnas de
+las respuestas**, bloque tras bloque. El orden de las columnas es lo único que une los
+datos con el diseño, así que revise la tabla de bloques antes de seguir. Si el número
+de columnas no encaja, no se lee nada y los hallazgos clave dicen cuántas hacen falta.
+
+**Bloques enlazados.** Escriba la afirmación en cada bloque donde aparece y dé una
+columna por afirmación *y* bloque. Dos mismas afirmaciones no pueden estar juntas en
+dos bloques. Las afirmaciones repetidas llevan el mismo error a varios bloques; el
+módulo corrige por ello, mediante simulación, los errores estándar de las
+puntuaciones.
+
+**Más/menos con cuatro afirmaciones, y elección única con tres o cuatro.** Estas
+respuestas dejan comparaciones sin conocer: quien marca solo la mejor no dice cómo se
+comparan las demás. Dejarlas fuera sesgaría los resultados, porque lo que falta
+depende de la respuesta (Brown y Maydeu-Olivares, 2012). El módulo las completa 300
+veces a partir del propio modelo y combina los resultados. El ajuste es entonces
+optimista, y los errores estándar son mayores que con rangos completos.
+
+## 5. Leer los resultados
+
+| Resultado | Pregunta que responde |
+| --- | --- |
+| Hallazgos clave | ¿Qué se declaró, cómo ajustó y qué hay que corregir? |
+| Diseño, bloques y balance | ¿Está bien cada bloque y encajan sus respuestas? |
+| Mapa de bloques y matriz de comparaciones | ¿Qué se comparó con qué? |
+| Elecciones | ¿Hay alguna comparación en la que casi todos coinciden? |
+| Deseabilidad | ¿Qué bloques tienen afirmaciones de deseabilidad muy distinta? |
+| Ajuste del modelo | ¿Reproduce el modelo las elecciones? |
+| Comparación de modelos | ¿Las explica igual de bien otro modelo? |
+| Correlaciones entre rasgos | ¿Cómo se relacionan los rasgos, aparte del formato? |
+| Cargas | ¿Mide cada afirmación su rasgo, en su dirección? |
+| Utilidades medias | ¿Cuánto atrae cada afirmación, aparte de los rasgos? |
+| Residuos | ¿Qué bloques reproduce peor el modelo? |
+| Puntuaciones, precisión y perfil | ¿Qué seguridad hay en la puntuación de cada persona? |
+| Puntuaciones clásicas y thurstonianas | ¿Cuánto cambia la puntuación corriente el orden y las correlaciones? |
+
+Las puntuaciones clásicas cuentan puntos, así que lo que gana un rasgo lo pierde otro.
+Solo describen el orden de los rasgos dentro de una persona.
+
+## 6. Redactar el informe
+
+El módulo escribe el párrafo de métodos con sus números. Para el ejemplo, un informe
+completo podría ser:
+
+> 1000 personas ordenaron 30 afirmaciones de tres rasgos en diez bloques de tres; diez
+> afirmaciones eran inversas. Los rangos se recodificaron como 30 comparaciones
+> pareadas y se estimó un modelo IRT thurstoniano (Brown y Maydeu-Olivares, 2011) con
+> ULSMV en lavaan (Rosseel, 2012), con la sintaxis de ThurMod (Jansen, 2026). Con los
+> grados de libertad corregidos por las comparaciones redundantes (Jansen y Schulze,
+> 2024), el ajuste fue χ²(372) = 381.78, p = .352, CFI = 0.998, RMSEA = 0.005, IC 90 %
+> [0.000, 0.013], SRMR = 0.046. Las cargas estandarizadas fueron de 0.42 a 0.89 en
+> valor absoluto. Las puntuaciones fueron la moda de la distribución posterior, con
+> una fiabilidad empírica de 0.64, 0.66 y 0.64.
+
+Añada la muestra, cómo se construyeron y equilibraron los bloques y qué afirmaciones
+revisó. Si se completaron comparaciones por imputación, dígalo: el párrafo de métodos
+lo incluye.
+
+## 7. Opciones
+
+| Opción | Por defecto | Qué hace |
+| --- | --- | --- |
+| Declarar el diseño | Con cajas | Cajas o texto |
+| Afirmaciones por bloque | 3 | 2, 3 o 4, las mismas en todos los bloques |
+| Cada bloque tiene | Rangos | Formato de las respuestas (diseño como texto) |
+| Orden | Orden de las columnas | Cómo forma los bloques *Generar bloques en orden* |
+| Estimar el modelo y las puntuaciones | No | Ejecuta el modelo |
+| Afirmación preferida | El número más bajo | Si la primera elección es el 1 o el rango más alto |
+| Estimador | ULSMV | ULSMV o WLSMV |
+| Nivel de confianza | 95 % | De todos los intervalos salvo el del RMSEA (90 %) |
+| Gráficos de correlaciones y de cargas | Sí | Gráficos del modelo |
+| Umbrales, residuos | No | Más detalle del modelo |
+| Comparación de modelos | No | Medias latentes, umbrales sin restricción y casos II, III y V de Thurstone |
+| Distribución, puntuaciones clásicas | Sí | Gráficos de las puntuaciones |
+| Precisión, contraste de correlaciones, perfil de una fila | No | Más gráficos de las puntuaciones |
+| Puntuaciones y errores estándar; puntuaciones clásicas | No | Añaden columnas a los datos |
+| Deseabilidad de las afirmaciones | Vacía | Una línea por afirmación: nombre y valor |
+| Mayor amplitud aceptable | 1 | A partir de la cual un bloque se llama desequilibrado |
+| Guías de lectura | No | Explicaciones breves antes de las tablas |
+
+El modelo sin rasgos con covarianzas libres (caso II) solo se estima con bloques
+enlazados y hasta 15 afirmaciones. Los de los casos II y III no están identificados con
+bloques de dos.
+
+## 8. Advertencias y qué hacer
+
+| Advertencia | Qué hacer |
+| --- | --- |
+| Bloques con empates | Probablemente las afirmaciones no se ordenaron juntas. Revise los bloques |
+| Valores imposibles | Revise el formato y el orden de las columnas |
+| Respuestas circulares | Se prefirió A sobre B, B sobre C y C sobre A. Esas personas quedan fuera |
+| Los datos no determinan estos rasgos | Añada personas, bloques o afirmaciones inversas. No se dan puntuaciones |
+| Correlaciones demasiado cercanas a 1 o −1 | El diseño no puede distinguir los rasgos. No se dan puntuaciones |
+| Afirmaciones claramente contra su dirección | Compruebe si están en la lista correcta y cómo se codificaron los rangos |
+| Varianza única mantenida en 0.05 | La estimación cayó justo por debajo de cero, lo que puede deberse al error de muestreo. Mire esa afirmación con cautela |
+| Menos de cinco personas por parámetro | Lea los resultados como provisionales |
+
+**Dos errores que ninguna advertencia puede detectar.** Si la primera elección es el
+rango más alto y usted no lo indica, el ajuste es el mismo y todas las puntuaciones
+salen invertidas. Y si se declaran rangos como puestos, o al revés, los resultados son
+erróneos sin ninguna señal.
+
+## 9. Tiempo y peso
+
+Medido el 25 de diciembre de 2026 en un servidor Linux con jamovi 28.21, un núcleo por
+análisis. Un equipo corriente puede tardar hasta tres veces más.
+
+| Diseño | Personas | Tiempo |
+| --- | --- | --- |
+| 10 bloques de tres, rangos completos | 1000 | 12 s |
+| Lo mismo, con dos modelos para comparar | 1000 | 20 s |
+| 20 bloques de tres, seis rasgos, rangos completos (datos reales) | 540 | 18 a 27 s |
+| 6 bloques de cuatro, más/menos | 1000 | 35 a 55 s |
+| 10 bloques de tres o 6 de cuatro, elección única | 1000 | 35 a 70 s |
+
+Después, mostrar u ocultar un resultado no vuelve a estimar. El módulo para Windows
+(`.jmo`) pesa unos 0.65 MB.
+
+**Qué se ha comprobado.** Las cargas, las correlaciones y el ajuste son iguales a los
+de ThurMod y lavaan con bloques de dos, tres y cuatro, enlazados o no. Con datos
+simulados, los intervalos del 95 % de las puntuaciones contienen el valor verdadero
+unas 95 veces de cada 100, y unas 94 si hubo que completar comparaciones
+desconocidas. Con las respuestas públicas de 2166 personas a cuatro versiones de un
+cuestionario HEXACO-60 en bloques de tres (Li et al., 2025), el módulo dio
+puntuaciones en tres. En la cuarta las retuvo, porque dos rasgos no se podían
+distinguir. Los detalles están en [`validation/`](../../validation/README.md).
+
+## 10. Referencias
+
+Brown, A., & Maydeu-Olivares, A. (2011). Item response modeling of forced-choice questionnaires. *Educational and Psychological Measurement, 71*(3), 460–502. https://doi.org/10.1177/0013164410375112
+
+Brown, A., & Maydeu-Olivares, A. (2012). Fitting a Thurstonian IRT model to forced-choice data using Mplus. *Behavior Research Methods, 44*(4), 1135–1147. https://doi.org/10.3758/s13428-012-0217-x
+
+Jansen, M. T. *ThurMod: Thurstonian CFA and Thurstonian IRT modeling* (Version 1.1.20) [R package]. https://CRAN.R-project.org/package=ThurMod
+
+Jansen, M. T., & Schulze, R. (2024). Linear factor analytic Thurstonian forced-choice models: Current status and issues. *Educational and Psychological Measurement, 84*(4), 660–690. https://doi.org/10.1177/00131644231205011
+
+Li, M., Zhang, B., Li, L., Sun, T., & Brown, A. (2025). Mixed-keying or desirability-matching in the construction of forced-choice measures? *Organizational Research Methods, 28*(2), 296–329. https://doi.org/10.1177/10944281241229784
+
+Rosseel, Y. (2012). lavaan: An R package for structural equation modeling. *Journal of Statistical Software, 48*(2), 1–36. https://doi.org/10.18637/jss.v048.i02
+
+La lista completa está en [docs/Bibliography.md](../Bibliography.md).

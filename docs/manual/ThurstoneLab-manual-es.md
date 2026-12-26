@@ -318,6 +318,8 @@ lo incluye.
 | Deseabilidad de las afirmaciones | Vacía | Una línea por afirmación, como `nombre: valor` |
 | Mayor amplitud aceptable | 1 | A partir de la cual un bloque se llama desequilibrado |
 | Ayudas (texto fijo) | Sí | Texto que explica cada sección y cada gráfico y no cambia con los datos |
+| Resumen de hallazgos clave, balance de las afirmaciones, mapa de bloques, matriz de comparaciones, proporciones de las elecciones | Sí | Secciones del informe sobre el diseño |
+| Párrafo de métodos, código R equivalente | Sí | Texto para redactar y repetir el análisis |
 | Sintaxis de Mplus (solo texto) | No | El mismo modelo como archivo de entrada de Mplus, una vez estimado aquí |
 
 El modelo sin rasgos con covarianzas libres (caso II) solo se estima con bloques

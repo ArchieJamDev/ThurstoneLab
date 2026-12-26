@@ -38,10 +38,25 @@
             "%s classical": [
                 ""
             ],
+            "%s compared with %s": [
+                ""
+            ],
             "%s score": [
                 ""
             ],
             "%s SE": [
+                ""
+            ],
+            "%s: %d of %d blocks work clearly differently: %s.": [
+                ""
+            ],
+            "%s: at no score": [
+                ""
+            ],
+            "%s: from %s to %s": [
+                ""
+            ],
+            "%s: no block works clearly differently.": [
                 ""
             ],
             "%s%% confidence interval": [
@@ -54,6 +69,9 @@
                 ""
             ],
             "Add New Trait": [
+                ""
+            ],
+            "Adjusted p": [
                 ""
             ],
             "Against its direction": [
@@ -74,10 +92,16 @@
             "As text (any format of answers)": [
                 ""
             ],
+            "At no score": [
+                ""
+            ],
             "Balance of the statements": [
                 ""
             ],
             "Below .30": [
+                ""
+            ],
+            "Between %s and %s": [
                 ""
             ],
             "Between traits": [
@@ -92,10 +116,19 @@
             "Block map": [
                 ""
             ],
+            "Block that works differently": [
+                ""
+            ],
+            "Block without a clear difference": [
+                ""
+            ],
             "Blocks": [
                 ""
             ],
             "Blocks %s": [
+                ""
+            ],
+            "Blocks that work differently (DIF)": [
                 ""
             ],
             "Blocks whose statements all measure the same trait: %s. They do not compare traits.": [
@@ -138,6 +171,15 @@
                 ""
             ],
             "CFI": [
+                ""
+            ],
+            "Change": [
+                ""
+            ],
+            "Change in each comparison": [
+                ""
+            ],
+            "Change in the probability of preferring the first statement": [
                 ""
             ],
             "Check": [
@@ -194,6 +236,15 @@
             "Comparison matrix": [
                 ""
             ],
+            "Comparison of Groups": [
+                ""
+            ],
+            "Comparison of groups. %s: no block works clearly differently, so the differences in the traits can be interpreted. This does not prove that all the blocks are equal; it says that the data show no clear difference.": [
+                ""
+            ],
+            "Comparison of groups. %s: persons with the same traits choose differently in %d of the blocks (%s). The largest change is in %s – %s, %.0f points in 100 on average. Review the wording of those blocks, and whether one statement means something else or is more desirable in one of the groups.": [
+                ""
+            ],
             "Comparison of models": [
                 ""
             ],
@@ -233,10 +284,10 @@
             "Declared direction": [
                 ""
             ],
-            "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of two, three or four), previews its design and estimates the Thurstonian IRT model and the scores of the persons.": [
+            "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of two, three or four), previews its design and estimates the Thurstonian IRT model, the scores of the persons and their precision, and compares groups (invariance and DIF).": [
                 ""
             ],
-            "Declares a forced-choice questionnaire (which trait each statement measures, which statements are reverse-keyed and which two, three or four statements form each block), previews the design, describes the choices and estimates the Thurstonian IRT model: fit corrected for redundant comparisons, standardized loadings, trait correlations, and scores with standard errors and reliability that can be saved to the data, with plain-language interpretation. It reads ranks, paired comparisons, most/least and single choices, and linked blocks.": [
+            "Declares a forced-choice questionnaire (which trait each statement measures, which statements are reverse-keyed and which two, three or four statements form each block), previews the design, describes the choices and estimates the Thurstonian IRT model: fit corrected for redundant comparisons, standardized loadings, trait correlations, and scores with standard errors and reliability that can be saved to the data, with plain-language interpretation. It reads ranks, paired comparisons, most/least and single choices, and linked blocks. It shows the precision along each trait and compares groups: invariance, blocks that work differently (DIF) and differences in the traits.": [
                 ""
             ],
             "Design": [
@@ -261,6 +312,18 @@
                 ""
             ],
             "df, p, CFI and RMSEA are corrected for the redundant comparisons.": [
+                ""
+            ],
+            "Difference in means": [
+                ""
+            ],
+            "Differences between groups in the traits": [
+                ""
+            ],
+            "Differences in the traits. %s: no difference in means is clearly different from zero.": [
+                ""
+            ],
+            "Differences in the traits. %s: the means clearly differ in %s, in standard deviations of the reference. They come from the model, without the blocks that work differently, and are more accurate than comparing the means of the scores.": [
                 ""
             ],
             "Direction": [
@@ -305,6 +368,9 @@
             "Each line is a block and each point a statement, at the value you entered. The longer the line, the more the statements differ in desirability. Thick line: more than you accept (%s).": [
                 ""
             ],
+            "Each line is the typical standard error of the persons with that score, between the lowest and the highest score of this sample. The lower the line, the more precise the score. Dashed line: a reliability of 0.70, a rough guideline; above it, a score is rarely enough for decisions on single persons.": [
+                ""
+            ],
             "Each number is a block, joined to its statements. Color: trait. Triangle: reverse-keyed statement. Dark lines: a statement that appears in several blocks and links them.": [
                 ""
             ],
@@ -323,6 +389,12 @@
             "Each point is a person, and r is the correlation between the two scores. The more the points spread around the line, the more the order of the persons changes from one score to the other.": [
                 ""
             ],
+            "Each point is how far the mean of a group is from that of %s, in standard deviations of the reference, with its %s%% interval. If the line crosses zero, the difference is not clear. Blocks that work differently are not used.": [
+                ""
+            ],
+            "Each point is how much the probability of preferring the first statement changes from %s to the other group, in persons with the same traits. At zero, the comparison works the same in both. A triangle marks the blocks with a clear difference: review their statements first.": [
+                ""
+            ],
             "Each point is the loading of a statement, with its %s%% interval. Expected: positive statements right of zero and reverse-keyed ones left. The further from zero, the better the statement measures its trait; if the line crosses zero, its loading is not clear.": [
                 ""
             ],
@@ -339,6 +411,15 @@
                 ""
             ],
             "Empty: choose the statements": [
+                ""
+            ],
+            "Equal loadings": [
+                ""
+            ],
+            "Equal loadings: loadings and unique variances are the same in both groups. Equal thresholds: the thresholds are too, once the loadings are taken as equal. Rejected: p below .05. With large samples small differences are rejected too, so look at the size of the change in the table of blocks.": [
+                ""
+            ],
+            "Equal thresholds": [
                 ""
             ],
             "Equivalent R code": [
@@ -392,10 +473,34 @@
             "Generate blocks in order": [
                 ""
             ],
+            "Group": [
+                ""
+            ],
+            "Group %s. %s": [
+                ""
+            ],
+            "Groups": [
+                ""
+            ],
+            "Groups compared": [
+                ""
+            ],
+            "Groups to compare": [
+                ""
+            ],
+            "Groups with fewer than 500 persons: %s. The comparison then misses differences that are not large, so finding none is not proof that there are none.": [
+                ""
+            ],
+            "Half or more of the blocks work differently in %s, so too few are left to put the traits of both groups on one scale. Do not compare the means of these groups.": [
+                ""
+            ],
             "Highest number": [
                 ""
             ],
             "How good each statement sounds (optional, one per line, as statement: value)": [
+                ""
+            ],
+            "Hypothesis": [
                 ""
             ],
             "If the columns are not statements, or a statement is in several blocks, choose As text in Declare the design. There you write the traits and the blocks, and the columns can hold ranks, places, paired comparisons, most/least choices or single choices.": [
@@ -405,6 +510,9 @@
                 ""
             ],
             "Impossible values: check the columns and the format": [
+                ""
+            ],
+            "In standard deviations of %s. Ratio of SD: standard deviation of the group divided by that of the reference. Blocks that work differently are left out, except in With every block.": [
                 ""
             ],
             "Incomplete": [
@@ -428,6 +536,18 @@
             "Introduction": [
                 ""
             ],
+            "Invariance between groups": [
+                ""
+            ],
+            "It has %d persons with a valid answer in every block, and the comparison needs at least 200.": [
+                ""
+            ],
+            "Its comparison with the reference could not be computed.": [
+                ""
+            ],
+            "Its solution cannot be used, so it is not compared. Usually the group is too small for the number of statements. %s": [
+                ""
+            ],
             "Key findings": [
                 ""
             ],
@@ -435,6 +555,9 @@
                 ""
             ],
             "Largest acceptable range in a block": [
+                ""
+            ],
+            "Largest change in": [
                 ""
             ],
             "Latent means (lmean)": [
@@ -465,6 +588,12 @@
                 ""
             ],
             "List the statements": [
+                ""
+            ],
+            "Loadings": [
+                ""
+            ],
+            "Loadings and thresholds": [
                 ""
             ],
             "Loadings of the statements": [
@@ -578,6 +707,9 @@
             "not identified, because it needs all the blocks linked by shared statements.": [
                 ""
             ],
+            "Not rejected": [
+                ""
+            ],
             "Observed": [
                 ""
             ],
@@ -608,6 +740,9 @@
             "Output": [
                 ""
             ],
+            "p adjusted with Holm's method over all the tests of each pair of groups. Change: for persons with the same traits, how much the probability of preferring one statement to the other changes between the groups, on average and without its sign (0.10 is 10 points in 100). The difference belongs to the block: the data cannot tell which of its statements causes it.": [
+                ""
+            ],
             "Paired comparisons (1 = first preferred, 0 or 2 = second)": [
                 ""
             ],
@@ -617,16 +752,31 @@
             "Persons": [
                 ""
             ],
+            "Persons without a group, left out of the comparison: %d.": [
+                ""
+            ],
             "Persons without a valid answer in every block, left out of the estimation and of the scores: %d of %d.": [
                 ""
             ],
             "Persons: those whose answer tells this comparison. They are not a random part of the sample, so the proportion does not describe all of it.": [
                 ""
             ],
+            "Plot of the differences by comparison": [
+                ""
+            ],
+            "Plot of the differences in the traits": [
+                ""
+            ],
             "Positive": [
                 ""
             ],
             "Positive statements": [
+                ""
+            ],
+            "Precision along the trait": [
+                ""
+            ],
+            "Precision along the trait. Scores with a reliability of at least .70, a rough guideline: %s. Outside those scores each person is measured with more error, so a cut-off point there separates persons badly. To gain precision at one end, add blocks whose choices are still in doubt for persons at that end.": [
                 ""
             ],
             "Precision of each trait": [
@@ -662,6 +812,9 @@
             "Range": [
                 ""
             ],
+            "Ratio of SD": [
+                ""
+            ],
             "Raw loading": [
                 ""
             ],
@@ -677,7 +830,13 @@
             "Reading the model": [
                 ""
             ],
+            "Rejected": [
+                ""
+            ],
             "Reliability": [
+                ""
+            ],
+            "Reliability of .70 or more": [
                 ""
             ],
             "Reliability of the scores: %s.": [
@@ -687,6 +846,9 @@
                 ""
             ],
             "Residuals of the comparisons and blocks": [
+                ""
+            ],
+            "Result": [
                 ""
             ],
             "Reverse": [
@@ -752,6 +914,9 @@
             "SE": [
                 ""
             ],
+            "Simulated forced-choice blocks in two groups (n=1200)": [
+                ""
+            ],
             "Simulated forced-choice blocks of three (n=1000)": [
                 ""
             ],
@@ -768,6 +933,12 @@
                 ""
             ],
             "SRMR": [
+                ""
+            ],
+            "Standard error": [
+                ""
+            ],
+            "Standard error at a score of": [
                 ""
             ],
             "Standard error of the score of %s": [
@@ -869,6 +1040,18 @@
             "The fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f.": [
                 ""
             ],
+            "The groups %s were compared with %s as the reference. The model was estimated in each group separately (free baseline; Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests adjusted with Holm's method, with the remaining blocks as anchors.": [
+                ""
+            ],
+            "The groups were not compared. The comparison needs the complete order of each block, and these answers leave comparisons unknown.": [
+                ""
+            ],
+            "The groups were not compared. The variable has a single group.": [
+                ""
+            ],
+            "The groups were not compared. The variable has more than ten groups; use one with fewer.": [
+                ""
+            ],
             "The highest number marked the most preferred statement.": [
                 ""
             ],
@@ -914,13 +1097,25 @@
             "The most and the least preferred": [
                 ""
             ],
+            "The precision along each trait was computed from the information of the complete answer to each block (Frick, 2023) and of the prior.": [
+                ""
+            ],
             "The rank of each statement": [
+                ""
+            ],
+            "The reference is %s, the first level of the variable. To change it, reorder the levels in the data. The fit is that of the model estimated in each group on its own.": [
                 ""
             ],
             "The same model written in another way": [
                 ""
             ],
             "The same statement brings the same error to all its blocks, so the standard errors were corrected by simulation (multiplied by up to %.2f).": [
+                ""
+            ],
+            "The same thirty statements ranked by two groups of 600 simulated persons, with one block that works differently in the second group - see data/README.md": [
+                ""
+            ],
+            "The scores in the data take every block as equal in all the groups. If some blocks work differently, do not compare persons of different groups with them.": [
                 ""
             ],
             "The scores take the highest number of each block as the most preferred statement. Check it: with the opposite coding the fit is the same, but every score changes its sign.": [
@@ -975,6 +1170,9 @@
                 ""
             ],
             "Threshold": [
+                ""
+            ],
+            "Thresholds": [
                 ""
             ],
             "Thresholds of the comparisons": [
@@ -1052,6 +1250,9 @@
             "Typical SE %.2f": [
                 ""
             ],
+            "Typical standard error of the persons with each score; empty where nobody in this sample has that score. The reliability at a score is 1 minus the square of its error, and .70 is a rough guideline.": [
+                ""
+            ],
             "ULSMV": [
                 ""
             ],
@@ -1092,6 +1293,9 @@
                 ""
             ],
             "With degrees of freedom corrected for redundant comparisons (Jansen & Schulze, 2024), the fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f.": [
+                ""
+            ],
+            "With every block": [
                 ""
             ],
             "With ties": [

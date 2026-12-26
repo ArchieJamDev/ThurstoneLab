@@ -40,7 +40,9 @@ description:
       comparisons, standardized loadings, trait correlations, and scores with
       standard errors and reliability that can be saved to the data, with
       plain-language interpretation. It reads ranks, paired comparisons,
-      most/least and single choices, and linked blocks.
+      most/least and single choices, and linked blocks. It shows the precision
+      along each trait and compares groups: invariance, blocks that work
+      differently (DIF) and differences in the traits.
 
 options:
   - name: data
@@ -298,6 +300,11 @@ options:
     type: Bool
     default: false
 
+  - name: showPrecisionCurve
+    title: Precision along the trait
+    type: Bool
+    default: true
+
   - name: showClassical
     title: Classical and Thurstonian scores
     type: Bool
@@ -326,6 +333,29 @@ options:
   - name: classicalOV
     title: Classical scores
     type: Output
+
+  # Groups whose statements and traits are compared. The first level is the
+  # reference.
+  # ES: Grupos cuyas afirmaciones y rasgos se comparan. El primer nivel es la
+  # referencia.
+  - name: group
+    title: Groups to compare
+    type: Variable
+    suggested:
+      - nominal
+    permitted:
+      - factor
+    default: null
+
+  - name: showDifPlot
+    title: Plot of the differences by comparison
+    type: Bool
+    default: true
+
+  - name: showImpactPlot
+    title: Plot of the differences in the traits
+    type: Bool
+    default: true
 
   # Button. The panel script writes one line per statement in the editor below and
   # turns this option off again; the analysis never reads it.

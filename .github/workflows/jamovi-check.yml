@@ -75,3 +75,4 @@ jobs:
           Rscript validation/scores_equivalence.R
           Rscript validation/formats_equivalence.R
           Rscript validation/partial_formats.R
+          Rscript validation/group_comparison.R

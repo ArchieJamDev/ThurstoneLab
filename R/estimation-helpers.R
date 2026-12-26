@@ -360,6 +360,15 @@
 # tener varias soluciones locales, y una sola búsqueda puede detenerse en una
 # peor. Una solución imposible que sea la más cercana también se devuelve: hay que
 # informar de ella, no cambiarla por otra peor que lo parezca menos.
+#
+# input$start - solution of all the persons together, when `input` is one of
+#   their groups. Small groups have many local solutions, and the one to compare
+#   is the one that continues that of all the persons, so it is the only start
+#   unless it fails.
+# ES: input$start - solución de todas las personas juntas, cuando `input` es uno de
+#   sus grupos. Los grupos pequeños tienen muchas soluciones locales, y la que hay
+#   que comparar es la que continúa la de todas las personas, así que es el único
+#   inicio salvo que falle.
 # -----------------------------------------------------------------------------
 .tl_best_start <- function(r, input, held = NULL) {
     n_traits <- length(input$traits)
@@ -367,6 +376,11 @@
         from <- list(loading = input$direction * loading, unique = rep(1, length(input$trait)),
                      correlation = (1 - correlation) * diag(n_traits) + correlation)
         tryCatch(.tl_start(r, input, from, held = held), error = function(e) NULL)
+    }
+    if (!is.null(input$start)) {
+        near <- tryCatch(.tl_start(r, input, input$start, held = held), error = function(e) NULL)
+        if (isTRUE(near$converged))
+            return(near)
     }
     found <- list(one(0.8, 0), one(0.4, 0.2), one(1.2, 0.2))
     found <- Filter(function(x) isTRUE(x$converged), found)
@@ -485,7 +499,8 @@
 #
 # Output: list(error) if lavaan stopped; otherwise loadings, thresholds,
 #   correlations, residuals, fit, n, n_free, pars and correlation (for
-#   .tl_scores()), and problems (see .tl_solution_problems()). A solution that did
+#   .tl_scores()), covariance (of loadings, unique variances, thresholds and
+#   correlations, for .tl_group_values()) and problems (see .tl_solution_problems()). A solution that did
 #   not converge has only `problems`.
 # ES: Salida: list(error) si lavaan se detuvo; si no, las tablas, lo que necesita
 #   .tl_scores() y los problemas de la solución. Una solución sin convergencia
@@ -497,13 +512,15 @@
     if (input$partial)
         return(.tl_fit_partial(input, y, estimator, level, checkpoint))
     held <- rep(NA_real_, length(input$statements))
+    held[input$held] <- 0.05
     for (round in 1:4) {
         found <- .tl_estimate(input, y, estimator, held = held)
         if (is.null(found$estimates))
             return(found)
         model <- .tl_model_tables(input, y, found$estimates, found$measures, found$residuals,
                                   level, found$messages, held)
-        more <- .tl_near_zero(model)
+        model$covariance <- found$covariance
+        more <- .tl_near_zero(model, group = !is.null(input$start))
         if (length(more) == 0)
             break
         checkpoint()
@@ -525,13 +542,25 @@
 # valores positivos: entonces la estimación negativa puede deberse solo al error de
 # muestreo. Si no, la solución sigue sin poder usarse. Los resultados nombran las
 # afirmaciones fijadas.
+#
+# group - whether the persons are a group of a sample whose model can be used. That
+#   model shows that the statements have a unique variance, so an impossible one
+#   in the group is a matter of its size, and it is kept above zero without the
+#   two conditions. Otherwise a trait can collapse into that single statement.
+# ES: group - si las personas son un grupo de una muestra cuyo modelo se puede
+#   usar. Ese modelo muestra que las afirmaciones tienen varianza única, así que
+#   una imposible en el grupo se debe a su tamaño, y se mantiene por encima de cero
+#   sin las dos condiciones. Si no, un rasgo puede reducirse a esa sola afirmación.
 # -----------------------------------------------------------------------------
-.tl_near_zero <- function(model) {
+.tl_near_zero <- function(model, group = FALSE) {
     codes <- vapply(model$problems, function(p) p$code, character(1))
-    if (length(codes) == 0 || !all(codes %in% c("negative_variance", "extreme_loading")))
+    possible <- codes %in% c("negative_variance", "extreme_loading")
+    if (!any(possible) || !(group || all(possible)))
         return(integer(0))
     l <- model$loadings
     low <- which(l$unique <= 0 | (abs(l$std) > 0.99 & l$unique < 0.05))
+    if (group)
+        return(setdiff(low, model$held))
     if (length(low) > 0 && all(is.finite(l$unique_se[low])) && all(l$unique[low] + 1.96 * l$unique_se[low] > 0)) low
     else integer(0)
 }
@@ -618,7 +647,7 @@
     implied <- unclass(lavaan::lavInspect(fit, "implied")$cov)
     order <- match(colnames(y), colnames(observed))
     low <- lower.tri(observed)
-    joint <- if (!cold) {
+    joint <- {
         v <- unclass(lavaan::vcov(fit))
         loading <- .tl_labels(syntax, i, "L")
         unique <- .tl_labels(syntax, i, "e")
@@ -848,9 +877,12 @@
 # ES: held - afirmaciones cuya varianza única se mantuvo en 0,05.
 # models - other models estimated (.tl_fit_other()), by name.
 # ES: models - otros modelos estimados, por nombre.
+# group - name of the variable of groups and number of groups, or NULL.
+# ES: group - nombre de la variable de grupos y número de grupos, o NULL.
 # -----------------------------------------------------------------------------
 .tl_estimation_code <- function(estimator, highest_preferred = FALSE, format = "ranks",
-                                columns = NULL, models = list(), held = integer(0)) {
+                                columns = NULL, models = list(), held = integer(0),
+                                group = NULL) {
     given <- "given <- matrix(match(block_names, statements), nrow(blocks))"
     read <- switch(format,
         ranks = c(if (highest_preferred) "x <- -x  # the highest number is the most preferred",
@@ -954,5 +986,20 @@
                  sprintf("fit_%s <- lavaan(syntax_%s, data = y, ordered = TRUE,", name, name),
                  "    auto.fix.first = FALSE, auto.var = TRUE, int.lv.free = TRUE,",
                  sprintf("    parameterization = \"theta\", estimator = \"%s\")", estimator))
-           }))))
+           }))),
+       if (!is.null(group)) c("",
+           "# All the groups at once, with every statement equal and other means and",
+           "# standard deviations of the traits. ThurstoneLab compares the groups with",
+           "# its own code, from the model of each one",
+           sprintf("group <- as.factor(data[[%s]])", encodeString(group$name, quote = "\"")),
+           "syntax_groups <- syntax",
+           "for (k in unique(itf))",
+           "    syntax_groups <- sub(sprintf(\"Trait%d ~~ 1 * Trait%d\", k, k), sprintf(",
+           sprintf("        \"Trait%%d ~~ c(1%1$s) * Trait%%d\\nTrait%%d ~ c(0%1$s) * 1\", k, k, k),",
+                   strrep(", NA", group$n - 1)),
+           "        syntax_groups, fixed = TRUE)",
+           "fit_groups <- lavaan(syntax_groups, data = data.frame(y, group = group[strict]),",
+           "    group = \"group\", group.label = levels(group), group.equal = \"thresholds\",",
+           "    ordered = names(y), auto.fix.first = FALSE, auto.th = TRUE,",
+           sprintf("    parameterization = \"theta\", estimator = \"%s\")", estimator)))
 }

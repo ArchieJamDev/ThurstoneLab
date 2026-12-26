@@ -38,11 +38,26 @@
             "%s classical": [
                 "%s, clásica"
             ],
+            "%s compared with %s": [
+                "%s comparado con %s"
+            ],
             "%s score": [
                 "Puntuación %s"
             ],
             "%s SE": [
                 "EE %s"
+            ],
+            "%s: %d of %d blocks work clearly differently: %s.": [
+                "%s: %d de %d bloques funcionan claramente distinto: %s."
+            ],
+            "%s: at no score": [
+                "%s: en ninguna puntuación"
+            ],
+            "%s: from %s to %s": [
+                "%s: de %s a %s"
+            ],
+            "%s: no block works clearly differently.": [
+                "%s: ningún bloque funciona claramente distinto."
             ],
             "%s%% confidence interval": [
                 "Intervalo de confianza del %s%%"
@@ -55,6 +70,9 @@
             ],
             "Add New Trait": [
                 "Agregar rasgo"
+            ],
+            "Adjusted p": [
+                "p ajustada"
             ],
             "Against its direction": [
                 "Contraria a su dirección"
@@ -74,11 +92,17 @@
             "As text (any format of answers)": [
                 "Como texto (cualquier formato de respuesta)"
             ],
+            "At no score": [
+                "En ninguna puntuación"
+            ],
             "Balance of the statements": [
                 "Balance de las afirmaciones"
             ],
             "Below .30": [
                 "Menor que 0.30"
+            ],
+            "Between %s and %s": [
+                "Entre %s y %s"
             ],
             "Between traits": [
                 "Entre rasgos"
@@ -92,11 +116,20 @@
             "Block map": [
                 "Mapa de bloques"
             ],
+            "Block that works differently": [
+                "Bloque que funciona distinto"
+            ],
+            "Block without a clear difference": [
+                "Bloque sin diferencia clara"
+            ],
             "Blocks": [
                 "Bloques"
             ],
             "Blocks %s": [
                 "Bloques %s"
+            ],
+            "Blocks that work differently (DIF)": [
+                "Bloques que funcionan distinto (DIF)"
             ],
             "Blocks whose statements all measure the same trait: %s. They do not compare traits.": [
                 "Bloques cuyas afirmaciones miden todas el mismo rasgo: %s. No comparan rasgos."
@@ -139,6 +172,15 @@
             ],
             "CFI": [
                 "CFI"
+            ],
+            "Change": [
+                "Cambio"
+            ],
+            "Change in each comparison": [
+                "Cambio en cada comparación"
+            ],
+            "Change in the probability of preferring the first statement": [
+                "Cambio en la probabilidad de preferir la primera afirmación"
             ],
             "Check": [
                 "Revisión"
@@ -194,6 +236,15 @@
             "Comparison matrix": [
                 "Matriz de comparaciones"
             ],
+            "Comparison of Groups": [
+                "Comparación de grupos"
+            ],
+            "Comparison of groups. %s: no block works clearly differently, so the differences in the traits can be interpreted. This does not prove that all the blocks are equal; it says that the data show no clear difference.": [
+                "Comparación de grupos. %s: ningún bloque funciona claramente distinto, así que las diferencias en los rasgos se pueden interpretar. Esto no prueba que todos los bloques sean iguales; dice que los datos no muestran una diferencia clara."
+            ],
+            "Comparison of groups. %s: persons with the same traits choose differently in %d of the blocks (%s). The largest change is in %s – %s, %.0f points in 100 on average. Review the wording of those blocks, and whether one statement means something else or is more desirable in one of the groups.": [
+                "Comparación de grupos. %s: personas con los mismos rasgos eligen distinto en %d de los bloques (%s). El mayor cambio está en %s – %s, %.0f puntos de cada 100 en promedio. Revise la redacción de esos bloques, y si alguna afirmación significa otra cosa o es más deseable en uno de los grupos."
+            ],
             "Comparison of models": [
                 "Comparación de modelos"
             ],
@@ -233,11 +284,11 @@
             "Declared direction": [
                 "Dirección declarada"
             ],
-            "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of two, three or four), previews its design and estimates the Thurstonian IRT model and the scores of the persons.": [
-                "Declara un cuestionario de elección forzada (rasgos, dirección de las afirmaciones y bloques de dos, tres o cuatro), muestra su diseño y estima el modelo IRT thurstoniano y las puntuaciones de las personas."
+            "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of two, three or four), previews its design and estimates the Thurstonian IRT model, the scores of the persons and their precision, and compares groups (invariance and DIF).": [
+                "Declara un cuestionario de elección forzada (rasgos, dirección de las afirmaciones y bloques de dos, tres o cuatro), muestra su diseño y estima el modelo IRT thurstoniano, las puntuaciones de las personas y su precisión, y compara grupos (invarianza y DIF)."
             ],
-            "Declares a forced-choice questionnaire (which trait each statement measures, which statements are reverse-keyed and which two, three or four statements form each block), previews the design, describes the choices and estimates the Thurstonian IRT model: fit corrected for redundant comparisons, standardized loadings, trait correlations, and scores with standard errors and reliability that can be saved to the data, with plain-language interpretation. It reads ranks, paired comparisons, most/least and single choices, and linked blocks.": [
-                "Declara un cuestionario de elección forzada (qué rasgo mide cada afirmación, cuáles son inversas y qué dos, tres o cuatro afirmaciones forman cada bloque), muestra el diseño, describe las elecciones y estima el modelo IRT thurstoniano: ajuste corregido por las comparaciones redundantes, cargas estandarizadas, correlaciones entre rasgos y puntuaciones con error estándar y fiabilidad que se pueden guardar en los datos, con interpretación en lenguaje llano. Lee rangos, comparaciones pareadas, elecciones más/menos y únicas, y bloques enlazados."
+            "Declares a forced-choice questionnaire (which trait each statement measures, which statements are reverse-keyed and which two, three or four statements form each block), previews the design, describes the choices and estimates the Thurstonian IRT model: fit corrected for redundant comparisons, standardized loadings, trait correlations, and scores with standard errors and reliability that can be saved to the data, with plain-language interpretation. It reads ranks, paired comparisons, most/least and single choices, and linked blocks. It shows the precision along each trait and compares groups: invariance, blocks that work differently (DIF) and differences in the traits.": [
+                "Declara un cuestionario de elección forzada (qué rasgo mide cada afirmación, cuáles son inversas y qué dos, tres o cuatro afirmaciones forman cada bloque), muestra el diseño, describe las elecciones y estima el modelo IRT thurstoniano: ajuste corregido por las comparaciones redundantes, cargas estandarizadas, correlaciones entre rasgos y puntuaciones con error estándar y fiabilidad que se pueden guardar en los datos, con interpretación en lenguaje llano. Lee rangos, comparaciones pareadas, elecciones más/menos y únicas, y bloques enlazados. Muestra la precisión a lo largo de cada rasgo y compara grupos: invarianza, bloques que funcionan distinto (DIF) y diferencias en los rasgos."
             ],
             "Design": [
                 "Diseño"
@@ -262,6 +313,18 @@
             ],
             "df, p, CFI and RMSEA are corrected for the redundant comparisons.": [
                 "Los gl, p, CFI y RMSEA están corregidos por las comparaciones redundantes."
+            ],
+            "Difference in means": [
+                "Diferencia de medias"
+            ],
+            "Differences between groups in the traits": [
+                "Diferencias entre grupos en los rasgos"
+            ],
+            "Differences in the traits. %s: no difference in means is clearly different from zero.": [
+                "Diferencias en los rasgos. %s: ninguna diferencia de medias es claramente distinta de cero."
+            ],
+            "Differences in the traits. %s: the means clearly differ in %s, in standard deviations of the reference. They come from the model, without the blocks that work differently, and are more accurate than comparing the means of the scores.": [
+                "Diferencias en los rasgos. %s: las medias difieren claramente en %s, en desviaciones estándar de la referencia. Salen del modelo, sin los bloques que funcionan distinto, y son más exactas que comparar las medias de las puntuaciones."
             ],
             "Direction": [
                 "Dirección"
@@ -305,6 +368,9 @@
             "Each line is a block and each point a statement, at the value you entered. The longer the line, the more the statements differ in desirability. Thick line: more than you accept (%s).": [
                 "Cada línea es un bloque y cada punto una afirmación, en el valor que usted escribió. Cuanto más larga la línea, más difieren las afirmaciones en deseabilidad. Línea gruesa: más de lo que usted acepta (%s)."
             ],
+            "Each line is the typical standard error of the persons with that score, between the lowest and the highest score of this sample. The lower the line, the more precise the score. Dashed line: a reliability of 0.70, a rough guideline; above it, a score is rarely enough for decisions on single persons.": [
+                "Cada línea es el error estándar típico de las personas con esa puntuación, entre la puntuación más baja y la más alta de esta muestra. Cuanto más baja la línea, más precisa la puntuación. Línea discontinua: una fiabilidad de 0.70, un valor orientativo; por encima, una puntuación rara vez basta para decidir sobre una persona."
+            ],
             "Each number is a block, joined to its statements. Color: trait. Triangle: reverse-keyed statement. Dark lines: a statement that appears in several blocks and links them.": [
                 "Cada número es un bloque, unido a sus afirmaciones. Color: rasgo. Triángulo: afirmación inversa. Líneas oscuras: una afirmación que aparece en varios bloques y los enlaza."
             ],
@@ -323,6 +389,12 @@
             "Each point is a person, and r is the correlation between the two scores. The more the points spread around the line, the more the order of the persons changes from one score to the other.": [
                 "Cada punto es una persona, y r es la correlación entre las dos puntuaciones. Cuanto más se dispersan los puntos alrededor de la línea, más cambia el orden de las personas de una puntuación a la otra."
             ],
+            "Each point is how far the mean of a group is from that of %s, in standard deviations of the reference, with its %s%% interval. If the line crosses zero, the difference is not clear. Blocks that work differently are not used.": [
+                "Cada punto es la distancia entre la media de un grupo y la de %s, en desviaciones estándar de la referencia, con su intervalo del %s%%. Si la línea cruza el cero, la diferencia no es clara. No se usan los bloques que funcionan distinto."
+            ],
+            "Each point is how much the probability of preferring the first statement changes from %s to the other group, in persons with the same traits. At zero, the comparison works the same in both. A triangle marks the blocks with a clear difference: review their statements first.": [
+                "Cada punto es cuánto cambia la probabilidad de preferir la primera afirmación al pasar de %s al otro grupo, en personas con los mismos rasgos. En cero, la comparación funciona igual en ambos. Un triángulo marca los bloques con una diferencia clara: revise primero sus afirmaciones."
+            ],
             "Each point is the loading of a statement, with its %s%% interval. Expected: positive statements right of zero and reverse-keyed ones left. The further from zero, the better the statement measures its trait; if the line crosses zero, its loading is not clear.": [
                 "Cada punto es la carga de una afirmación, con su intervalo del %s %%. Lo esperado: positivas a la derecha del cero e inversas a la izquierda. Cuanto más lejos del cero, mejor mide la afirmación su rasgo; si la línea cruza el cero, su carga no está clara."
             ],
@@ -340,6 +412,15 @@
             ],
             "Empty: choose the statements": [
                 "Vacío: elija las afirmaciones"
+            ],
+            "Equal loadings": [
+                "Cargas iguales"
+            ],
+            "Equal loadings: loadings and unique variances are the same in both groups. Equal thresholds: the thresholds are too, once the loadings are taken as equal. Rejected: p below .05. With large samples small differences are rejected too, so look at the size of the change in the table of blocks.": [
+                "Cargas iguales: las cargas y las varianzas únicas son las mismas en ambos grupos. Umbrales iguales: también lo son los umbrales, una vez que las cargas se toman como iguales. Rechazada: p menor que .05. Con muestras grandes se rechazan también diferencias pequeñas, así que mire el tamaño del cambio en la tabla de bloques."
+            ],
+            "Equal thresholds": [
+                "Umbrales iguales"
             ],
             "Equivalent R code": [
                 "Código R equivalente"
@@ -392,11 +473,35 @@
             "Generate blocks in order": [
                 "Generar bloques en orden"
             ],
+            "Group": [
+                "Grupo"
+            ],
+            "Group %s. %s": [
+                "Grupo %s. %s"
+            ],
+            "Groups": [
+                "Grupos"
+            ],
+            "Groups compared": [
+                "Grupos comparados"
+            ],
+            "Groups to compare": [
+                "Grupos que se comparan"
+            ],
+            "Groups with fewer than 500 persons: %s. The comparison then misses differences that are not large, so finding none is not proof that there are none.": [
+                "Grupos con menos de 500 personas: %s. La comparación pasa entonces por alto las diferencias que no son grandes, así que no encontrar ninguna no prueba que no las haya."
+            ],
+            "Half or more of the blocks work differently in %s, so too few are left to put the traits of both groups on one scale. Do not compare the means of these groups.": [
+                "La mitad o más de los bloques funcionan distinto en %s, así que quedan muy pocos para poner los rasgos de ambos grupos en una misma escala. No compare las medias de estos grupos."
+            ],
             "Highest number": [
                 "El número más alto"
             ],
             "How good each statement sounds (optional, one per line, as statement: value)": [
                 "Lo bien que suena cada afirmación (opcional, una por línea, como afirmación: valor)"
+            ],
+            "Hypothesis": [
+                "Hipótesis"
             ],
             "If the columns are not statements, or a statement is in several blocks, choose As text in Declare the design. There you write the traits and the blocks, and the columns can hold ranks, places, paired comparisons, most/least choices or single choices.": [
                 "Si las columnas no son afirmaciones, o una afirmación está en varios bloques, elija Como texto en Declarar el diseño. Ahí se escriben los rasgos y los bloques, y las columnas pueden contener rangos, puestos, comparaciones pareadas, elecciones más/menos o elecciones únicas."
@@ -406,6 +511,9 @@
             ],
             "Impossible values: check the columns and the format": [
                 "Valores imposibles: revise las columnas y el formato"
+            ],
+            "In standard deviations of %s. Ratio of SD: standard deviation of the group divided by that of the reference. Blocks that work differently are left out, except in With every block.": [
+                "En desviaciones estándar de %s. Razón de DE: desviación estándar del grupo entre la de la referencia. Los bloques que funcionan distinto quedan fuera, salvo en Con todos los bloques."
             ],
             "Incomplete": [
                 "Incompletas"
@@ -428,6 +536,18 @@
             "Introduction": [
                 "Introducción"
             ],
+            "Invariance between groups": [
+                "Invarianza entre grupos"
+            ],
+            "It has %d persons with a valid answer in every block, and the comparison needs at least 200.": [
+                "Tiene %d personas con una respuesta válida en todos los bloques, y la comparación necesita al menos 200."
+            ],
+            "Its comparison with the reference could not be computed.": [
+                "No se pudo calcular su comparación con la referencia."
+            ],
+            "Its solution cannot be used, so it is not compared. Usually the group is too small for the number of statements. %s": [
+                "Su solución no se puede usar, así que no se compara. Lo habitual es que el grupo sea demasiado pequeño para el número de afirmaciones. %s"
+            ],
             "Key findings": [
                 "Hallazgos clave"
             ],
@@ -436,6 +556,9 @@
             ],
             "Largest acceptable range in a block": [
                 "Mayor amplitud aceptable en un bloque"
+            ],
+            "Largest change in": [
+                "Mayor cambio en"
             ],
             "Latent means (lmean)": [
                 "Medias latentes (lmean)"
@@ -466,6 +589,12 @@
             ],
             "List the statements": [
                 "Escribir los nombres de las afirmaciones"
+            ],
+            "Loadings": [
+                "Cargas"
+            ],
+            "Loadings and thresholds": [
+                "Cargas y umbrales"
             ],
             "Loadings of the statements": [
                 "Cargas de las afirmaciones"
@@ -578,6 +707,9 @@
             "not identified, because it needs all the blocks linked by shared statements.": [
                 "no está identificado, porque necesita todos los bloques enlazados por afirmaciones compartidas."
             ],
+            "Not rejected": [
+                "No rechazada"
+            ],
             "Observed": [
                 "Observada"
             ],
@@ -608,6 +740,9 @@
             "Output": [
                 "Salida"
             ],
+            "p adjusted with Holm's method over all the tests of each pair of groups. Change: for persons with the same traits, how much the probability of preferring one statement to the other changes between the groups, on average and without its sign (0.10 is 10 points in 100). The difference belongs to the block: the data cannot tell which of its statements causes it.": [
+                "p ajustada con el método de Holm sobre todos los contrastes de cada pareja de grupos. Cambio: en personas con los mismos rasgos, cuánto cambia entre los grupos la probabilidad de preferir una afirmación a la otra, en promedio y sin su signo (0.10 son 10 puntos de cada 100). La diferencia es del bloque: los datos no pueden decir cuál de sus afirmaciones la causa."
+            ],
             "Paired comparisons (1 = first preferred, 0 or 2 = second)": [
                 "Comparaciones pareadas (1 = se prefirió la primera, 0 o 2 = la segunda)"
             ],
@@ -617,17 +752,32 @@
             "Persons": [
                 "Personas"
             ],
+            "Persons without a group, left out of the comparison: %d.": [
+                "Personas sin grupo, fuera de la comparación: %d."
+            ],
             "Persons without a valid answer in every block, left out of the estimation and of the scores: %d of %d.": [
                 "Personas sin una respuesta válida en todos los bloques, fuera de la estimación y de las puntuaciones: %d de %d."
             ],
             "Persons: those whose answer tells this comparison. They are not a random part of the sample, so the proportion does not describe all of it.": [
                 "Personas: aquellas cuya respuesta dice esta comparación. No son una parte al azar de la muestra, así que la proporción no la describe entera."
             ],
+            "Plot of the differences by comparison": [
+                "Gráfico de las diferencias por comparación"
+            ],
+            "Plot of the differences in the traits": [
+                "Gráfico de las diferencias en los rasgos"
+            ],
             "Positive": [
                 "Positiva"
             ],
             "Positive statements": [
                 "Afirmaciones positivas"
+            ],
+            "Precision along the trait": [
+                "Precisión a lo largo del rasgo"
+            ],
+            "Precision along the trait. Scores with a reliability of at least .70, a rough guideline: %s. Outside those scores each person is measured with more error, so a cut-off point there separates persons badly. To gain precision at one end, add blocks whose choices are still in doubt for persons at that end.": [
+                "Precisión a lo largo del rasgo. Puntuaciones con una fiabilidad de al menos 0.70, un valor orientativo: %s. Fuera de ellas cada persona se mide con más error, así que un punto de corte allí separa mal a las personas. Para ganar precisión en un extremo, agregue bloques cuya elección siga en duda para las personas de ese extremo."
             ],
             "Precision of each trait": [
                 "Precisión de cada rasgo"
@@ -662,6 +812,9 @@
             "Range": [
                 "Amplitud"
             ],
+            "Ratio of SD": [
+                "Razón de DE"
+            ],
             "Raw loading": [
                 "Carga bruta"
             ],
@@ -677,8 +830,14 @@
             "Reading the model": [
                 "Cómo leer el modelo"
             ],
+            "Rejected": [
+                "Rechazada"
+            ],
             "Reliability": [
                 "Fiabilidad"
+            ],
+            "Reliability of .70 or more": [
+                "Fiabilidad de .70 o más"
             ],
             "Reliability of the scores: %s.": [
                 "Fiabilidad de las puntuaciones: %s."
@@ -688,6 +847,9 @@
             ],
             "Residuals of the comparisons and blocks": [
                 "Residuos de las comparaciones y de los bloques"
+            ],
+            "Result": [
+                "Resultado"
             ],
             "Reverse": [
                 "Inversa"
@@ -752,6 +914,9 @@
             "SE": [
                 "EE"
             ],
+            "Simulated forced-choice blocks in two groups (n=1200)": [
+                "Bloques de elección forzada simulados en dos grupos (n=1200)"
+            ],
             "Simulated forced-choice blocks of three (n=1000)": [
                 "Bloques de tres de elección forzada, simulados (n=1000)"
             ],
@@ -769,6 +934,12 @@
             ],
             "SRMR": [
                 "SRMR"
+            ],
+            "Standard error": [
+                "Error estándar"
+            ],
+            "Standard error at a score of": [
+                "Error estándar en la puntuación"
             ],
             "Standard error of the score of %s": [
                 "Error estándar de la puntuación de %s"
@@ -869,6 +1040,18 @@
             "The fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f.": [
                 "El ajuste fue χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, IC 90 %% [%.3f, %.3f], SRMR = %.3f."
             ],
+            "The groups %s were compared with %s as the reference. The model was estimated in each group separately (free baseline; Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests adjusted with Holm's method, with the remaining blocks as anchors.": [
+                "Se compararon los grupos %s, con %s como referencia. El modelo se estimó en cada grupo por separado (línea base libre; Lee et al., 2021) y los parámetros se compararon dejando que difirieran las medias y las desviaciones estándar de los rasgos. La igualdad de cargas y la de umbrales se contrastaron con estadísticos escalados y desplazados (Asparouhov y Muthén, 2010), y cada bloque con contrastes de Wald ajustados con el método de Holm, con los demás bloques como anclas."
+            ],
+            "The groups were not compared. The comparison needs the complete order of each block, and these answers leave comparisons unknown.": [
+                "No se compararon los grupos. La comparación necesita el orden completo de cada bloque, y estas respuestas dejan comparaciones sin conocer."
+            ],
+            "The groups were not compared. The variable has a single group.": [
+                "No se compararon los grupos. La variable tiene un solo grupo."
+            ],
+            "The groups were not compared. The variable has more than ten groups; use one with fewer.": [
+                "No se compararon los grupos. La variable tiene más de diez grupos; use una con menos."
+            ],
             "The highest number marked the most preferred statement.": [
                 "El número más alto indicaba la afirmación preferida."
             ],
@@ -914,14 +1097,26 @@
             "The most and the least preferred": [
                 "La más y la menos preferida"
             ],
+            "The precision along each trait was computed from the information of the complete answer to each block (Frick, 2023) and of the prior.": [
+                "La precisión a lo largo de cada rasgo se calculó con la información de la respuesta completa a cada bloque (Frick, 2023) y la de la distribución previa."
+            ],
             "The rank of each statement": [
                 "El rango de cada afirmación"
+            ],
+            "The reference is %s, the first level of the variable. To change it, reorder the levels in the data. The fit is that of the model estimated in each group on its own.": [
+                "La referencia es %s, el primer nivel de la variable. Para cambiarla, reordene los niveles en los datos. El ajuste es el del modelo estimado en cada grupo por separado."
             ],
             "The same model written in another way": [
                 "El mismo modelo escrito de otra manera"
             ],
             "The same statement brings the same error to all its blocks, so the standard errors were corrected by simulation (multiplied by up to %.2f).": [
                 "Una misma afirmación lleva el mismo error a todos sus bloques, así que los errores estándar se corrigieron por simulación (multiplicados por hasta %.2f)."
+            ],
+            "The same thirty statements ranked by two groups of 600 simulated persons, with one block that works differently in the second group - see data/README.md": [
+                "Las mismas treinta afirmaciones ordenadas por dos grupos de 600 personas simuladas, con un bloque que funciona distinto en el segundo grupo; véase data/README.md"
+            ],
+            "The scores in the data take every block as equal in all the groups. If some blocks work differently, do not compare persons of different groups with them.": [
+                "Las puntuaciones guardadas toman todos los bloques como iguales en todos los grupos. Si algunos bloques funcionan distinto, no compare con ellas a personas de grupos distintos."
             ],
             "The scores take the highest number of each block as the most preferred statement. Check it: with the opposite coding the fit is the same, but every score changes its sign.": [
                 "Las puntuaciones toman el número más alto de cada bloque como la afirmación preferida. Compruébelo: con la codificación opuesta el ajuste es el mismo, pero todas las puntuaciones cambian de signo."
@@ -976,6 +1171,9 @@
             ],
             "Threshold": [
                 "Umbral"
+            ],
+            "Thresholds": [
+                "Umbrales"
             ],
             "Thresholds of the comparisons": [
                 "Umbrales de las comparaciones"
@@ -1052,6 +1250,9 @@
             "Typical SE %.2f": [
                 "EE típico %.2f"
             ],
+            "Typical standard error of the persons with each score; empty where nobody in this sample has that score. The reliability at a score is 1 minus the square of its error, and .70 is a rough guideline.": [
+                "Error estándar típico de las personas con cada puntuación; vacío donde nadie de esta muestra tiene esa puntuación. La fiabilidad en una puntuación es 1 menos el cuadrado de su error, y 0.70 es un valor orientativo."
+            ],
             "ULSMV": [
                 "ULSMV"
             ],
@@ -1093,6 +1294,9 @@
             ],
             "With degrees of freedom corrected for redundant comparisons (Jansen & Schulze, 2024), the fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f.": [
                 "Con los grados de libertad corregidos por las comparaciones redundantes (Jansen & Schulze, 2024), el ajuste fue χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, IC 90 %% [%.3f, %.3f], SRMR = %.3f."
+            ],
+            "With every block": [
+                "Con todos los bloques"
             ],
             "With ties": [
                 "Con empates"

@@ -56,15 +56,15 @@
 # Probability that one, two or three standard normal variables with correlations
 # `r` stay below the columns of `x`, with its first and second derivatives.
 # The derivatives are exact; the trivariate probability is integrated with 40
-# Gauss-Legendre nodes over the first variable.
+# Gauss-Legendre `nodes` over the first variable.
 # ES: Probabilidad de que una, dos o tres variables normales estándar con
 # correlaciones `r` queden por debajo de las columnas de `x`, con sus primeras y
 # segundas derivadas. Las derivadas son exactas; la probabilidad trivariada se
-# integra con 40 nodos de Gauss-Legendre sobre la primera variable.
+# integra con 40 `nodes` de Gauss-Legendre sobre la primera variable.
 #
 # Output: list(p, gradient (n x m), hessian (n x m x m)).
 # -----------------------------------------------------------------------------
-.tl_orthant <- function(x, r) {
+.tl_orthant <- function(x, r, nodes = 40) {
     n <- nrow(x)
     m <- ncol(x)
     phi2 <- function(a, b, rho)
@@ -111,7 +111,7 @@
             rowSums(matrix(hessian[, i, -i], n) * rep(r[i, -i], each = n))
 
     p <- if (m == 2) below2(x[, 1], x[, 2], r[1, 2]) else {
-        rule <- .tl_gauss_legendre()
+        rule <- .tl_gauss_legendre(nodes)
         upper <- pmin(x[, 1], 8)
         half <- (pmax(upper, -8) + 9) / 2
         total <- numeric(n)

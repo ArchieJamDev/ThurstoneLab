@@ -7,19 +7,19 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/version-1.0.0%20unreleased-E6AC40" alt="Version 1.0.0, unreleased">
+  <img src="https://img.shields.io/badge/version-1.1.0%20unreleased-E6AC40" alt="Version 1.1.0, unreleased">
   <img src="https://img.shields.io/badge/built%20for-jamovi%2028.21-4A86E0" alt="Built for jamovi 28.21">
   <a href="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml"><img src="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml/badge.svg" alt="CI"></a>
   <img src="https://komarev.com/ghpvc/?username=ArchieJamDev-ThurstoneLab&label=views&color=lightgrey&style=flat" alt="Views">
 </p>
 
-> **A jamovi module for forced-choice questionnaires: declare which statements
-> were ranked or compared together, see what your design can compare, and
-> estimate scores with their error.**
+> **A jamovi module for forced-choice questionnaires: plan one by simulation,
+> declare which statements were ranked or compared together, estimate scores
+> with their error and compare groups.**
 
 > [!IMPORTANT]
-> Version 1.0.0 is not released and is not in the jamovi Library. It gives no
-> norms and does not compare groups.
+> Version 1.1.0 is not released and is not in the jamovi Library. It gives no
+> norms or cut-off scores.
 
 The **[manual](docs/manual/ThurstoneLab-manual.md)**
 ([en español](docs/manual/ThurstoneLab-manual-es.md)) explains the data formats,
@@ -41,7 +41,7 @@ and the next step to take.
 
 - [Why ThurstoneLab?](#why-thurstonelab)
 - [Screenshots](#screenshots)
-- [Analysis](#analysis)
+- [Analyses](#analyses)
 - [Quick Start](#quick-start)
 - [Preparing Your Data](#preparing-your-data)
 - [Methodological Philosophy](#methodological-philosophy)
@@ -96,10 +96,15 @@ ThurstoneLab starts there:
 
 ## Screenshots
 
-The module in jamovi, in Spanish, with a simulated questionnaire.
+The module in jamovi with simulated questionnaires: the comparison between
+groups in English, and the rest in Spanish.
 
 <p align="center">
   <img src="docs/screenshots/demo.gif" width="100%" alt="ThurstoneLab demo">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/groups-en.png" width="100%" alt="Blocks that work differently between two groups">
 </p>
 
 <table width="100%">
@@ -147,9 +152,11 @@ The module in jamovi, in Spanish, with a simulated questionnaire.
 
 ---
 
-## Analysis
+## Analyses
 
-**Thurstone Lab › Forced Choice › Thurstonian Forced-Choice**
+Both are in **Thurstone Lab › Forced Choice**.
+
+### Thurstonian Forced-Choice
 
 | Result | Question it answers |
 |---|---|
@@ -165,8 +172,12 @@ The module in jamovi, in Spanish, with a simulated questionnaire.
 | **Mean utilities** | How much does each statement attract, apart from the traits? |
 | **Residuals** | Which blocks does the model reproduce worst? |
 | **Scores, precision and profile** | How sure are we of the score of each person? |
+| **Precision along the trait** | At which scores does the questionnaire measure well? |
+| **Invariance between groups and DIF** | Do the blocks work the same in every group? |
+| **Differences between groups in the traits** | How much do the groups differ? |
 | **Classical and Thurstonian scores** | How much does ordinary scoring change the order and the correlations? |
 | **Methods paragraph and R code** | How is this analysis reported and repeated? |
+| **Syntax for Mplus** | How is the same model written for Mplus? It is text only and off by default; the module never runs Mplus. |
 
 The model and the scores are estimated only with **Estimate the model and the
 scores**, which is off by default. ThurMod writes the model and lavaan estimates
@@ -175,8 +186,33 @@ unrestricted thresholds and Thurstone's cases II, III and V. The scores use the
 module's own code, because `get.scores()` of ThurMod 1.1.20 departs from the
 estimated model; the comparison is in [`validation/`](validation/).
 
+**Desirability** is typed in an editor with numbered lines, and so is a design
+written as text. To compare groups, put a nominal variable in **Groups to
+compare**; its first level is the reference. At least 200 persons per group are
+required and 500 or more are advisable.
+
+### Simulation and Sample Size
+
+It needs no data. You declare a design and the values that you assume, and it
+simulates persons who follow the model.
+
+| Question | What it gives |
+|---|---|
+| **What reliability can this design reach?** | The reliability of each trait, and the blocks needed for a target |
+| **How many persons do I need?** | Usable solutions, error, bias and coverage in 100 simulated samples of each size, with a verdict under your own targets |
+| **Blocks of two, three or four?** | The same number of statements in each size, linked or not, compared by the minutes that they take |
+
+It also gives three plots, a methods paragraph, the design as text for the main
+analysis and R code that simulates a synthetic sample. The assumed loadings
+decide the result, and it says nothing about validity: see the
+[manual](docs/manual/ThurstoneLab-manual.md#10-simulation-and-sample-size).
+
+### The report
+
 The interface and the report follow jamovi's language, in English or Spanish.
-Reading guides are optional and off by default.
+The **interpretations** change with your data and are always shown, with a
+suggested decision at the end. The **help**, a fixed text that explains each
+table and plot, is on at first; untick **Help (fixed text)** for a shorter report.
 
 ---
 
@@ -250,8 +286,11 @@ in any block are left out of the estimation and counted.
 What this version does not do:
 
 - **One block size per analysis.** Blocks of different sizes cannot be mixed.
-- **It does not compare groups.** It does not test whether the model holds
-  equally in several groups.
+- **Comparing groups has limits.** It needs the complete order of each block,
+  it does not say which statement causes a difference and it does not correct the
+  saved scores for blocks that work differently.
+- **The simulation assumes complete ranks**, without missing answers or groups,
+  and does not simulate designs of more than 120 comparisons.
 - **It does not measure desirability.** It uses the values that you enter.
 - **It gives no norms or cut-off scores.** The scores are relative to your sample.
 - **It has not been tried in jamovi 2.7**, and nobody outside the project has yet
@@ -280,6 +319,7 @@ ThurstoneLab has no release yet and is not in the jamovi Library.
    `.jmo`.
 4. The **Thurstone Lab** menu appears in the Analyses ribbon.
 
+A second menu entry, **Simulation and Sample Size**, needs no data.
 The build is for jamovi 28.21 (R 4.6). A `.jmo` works only with the R version it
 was built for. If jamovi says that the module needs to be updated, build it from
 source.
@@ -346,6 +386,8 @@ source("validation/design_equivalence.R")  # compare with ThurMod
 | 2 | Estimation of the Thurstonian model and its fit | ✅ Prototype, 0.2.0 |
 | 3 | Scores with their standard errors | ✅ Prototype, 0.2.0 |
 | 4 | Other data formats and block sizes, comparison of models, manual | ✅ 1.0.0, unreleased |
+| 5 | Precision along the trait and comparison between groups (invariance and DIF) | ✅ 1.0.0, unreleased |
+| 6 | Simulation, sample size and syntax for Mplus | ✅ 1.1.0, unreleased |
 
 See [NEWS.md](NEWS.md) for what changed in each version.
 
@@ -364,7 +406,7 @@ Citation metadata is in [CITATION.cff](CITATION.cff) (GitHub's **Cite this
 repository** button uses it).
 
 > Chacón Chacón, A. D. L. (2026). *ThurstoneLab: A jamovi module for
-> Thurstonian forced-choice measurement* (Version 1.0.0) [Computer software].
+> Thurstonian forced-choice measurement* (Version 1.1.0) [Computer software].
 > https://github.com/ArchieJamDev/ThurstoneLab
 
 If you report the estimation, cite ThurMod and lavaan too:
@@ -419,7 +461,7 @@ Copyright © 2026 Arquímedes De León Chacón Chacón
 
 **ThurstoneLab** es un módulo de jamovi para cuestionarios de elección forzada,
 en los que la persona ordena o elige las afirmaciones de un bloque en lugar de
-valorar cada una. La versión 1.0.0 todavía no está publicada ni en la biblioteca
+valorar cada una. La versión 1.1.0 todavía no está publicada ni en la biblioteca
 de jamovi. El [manual](docs/manual/ThurstoneLab-manual-es.md) explica los datos,
 un ejemplo, los resultados, las opciones y los avisos.
 
@@ -430,7 +472,7 @@ necesitan saber qué afirmaciones formaron cada bloque, qué rasgo mide cada una
 en qué dirección. Un bloque mal declarado también produce números, así que
 ThurstoneLab empieza por ahí.
 
-**Qué hace la versión 1.0.0:**
+**Qué hace la versión 1.1.0:**
 
 - Declara el diseño con cajas o como texto, con bloques de dos, tres o cuatro,
   enlazados o no.
@@ -445,7 +487,14 @@ ThurstoneLab empieza por ahí.
 - Compara el modelo con medias latentes, umbrales libres y los casos II, III y V
   de Thurstone.
 - Interpreta los resultados con sus fuentes y da un párrafo de métodos y el
-  código R equivalente, en español o inglés según el idioma de jamovi.
+  código R equivalente, en español o inglés según el idioma de jamovi. La ayuda
+  de texto fijo se puede ocultar; las interpretaciones se muestran siempre.
+- Muestra la precisión a lo largo de cada rasgo y compara grupos: invarianza,
+  funcionamiento diferencial de los bloques y diferencias en los rasgos.
+- Escribe la sintaxis para Mplus, como texto. Nunca ejecuta Mplus.
+- Con **Simulación y tamaño muestral**, sin datos, planifica un cuestionario: la
+  fiabilidad alcanzable, el tamaño de muestra y la comparación de bloques de dos,
+  tres y cuatro.
 
 **Datos.** Una fila por persona. Con las cajas, una columna por afirmación con el
 rango que recibió dentro de su bloque; los demás formatos se declaran con el
@@ -467,8 +516,10 @@ correctos. Active después **Estimar el modelo y las puntuaciones**; tardó unos
 12 segundos en un servidor Linux y 43 en un PC con Windows, con resultados
 idénticos.
 
-**Límites.** Un solo tamaño de bloque por análisis, sin baremos y sin comparación
-entre grupos. No se ha probado en jamovi 2.7. Con pocos rasgos y solo
+**Límites.** Un solo tamaño de bloque por análisis y sin baremos ni puntos de
+corte. La comparación entre grupos necesita el orden completo de cada bloque y al
+menos 200 personas por grupo. La simulación supone rangos completos y no dice
+nada sobre la validez. No se ha probado en jamovi 2.7. Con pocos rasgos y solo
 afirmaciones positivas las puntuaciones pueden quedar en parte ipsativas aunque
 el modelo ajuste bien.
 

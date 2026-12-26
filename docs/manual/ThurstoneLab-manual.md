@@ -311,6 +311,8 @@ paragraph includes it.
 | Desirability of the statements | Empty | One line per statement, as `name: value` |
 | Largest acceptable range | 1 | From which a block is called unbalanced |
 | Help (fixed text) | On | Text that explains each section and plot and does not change with the data |
+| Key findings summary, balance of the statements, block map, comparison matrix, proportions of the choices | On | Sections of the report about the design |
+| Methods paragraph, equivalent R code | On | Text to report and repeat the analysis |
 | Syntax for Mplus (text only) | Off | The same model as an Mplus input file, once it has been estimated here |
 
 The model without traits with free covariances (case II) is estimated only with

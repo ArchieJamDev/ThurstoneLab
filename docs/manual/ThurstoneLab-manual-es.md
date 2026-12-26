@@ -122,6 +122,17 @@ decidir sobre una persona.
    (CFI = 0.998) con menos parámetros; el modelo sin rasgos ajusta mucho peor
    (CFI = 0.307), lo que apoya que los rasgos hacen falta.
 
+### Practicar con datos reales
+
+La biblioteca de datos tiene también cuatro cuestionarios reales: el HEXACO-60 en bloques
+de tres, respondido por entre 536 y 549 personas cada uno (Li et al., 2025). Tienen seis
+rasgos y 20 bloques. Ponga en la caja de cada rasgo las columnas con su letra (H, E, X, A,
+C u O), las que terminan en `_r` en **Afirmaciones inversas**, pulse **Generar bloques en
+orden** y estime. Las versiones 1, 3 y 4 dan puntuaciones; la 2 no, porque dos rasgos no se
+distinguen, y sirve para ver qué dice entonces el informe. El ajuste es modesto (CFI de
+0.80 a 0.89), como suele pasar con respuestas reales. Columnas, valores esperados y
+licencia: [`data/README.md`](../../data/README.md).
+
 ## 4. Diseño como texto: otros formatos y bloques enlazados
 
 Las cajas leen una columna de rangos por afirmación. Para todo lo demás, elija **Como
@@ -403,6 +414,12 @@ modelo. Responde a tres preguntas:
 3. **¿Bloques de dos, de tres o de cuatro?** Marque **Comparar bloques de dos, tres y
    cuatro**. Compara el mismo número de afirmaciones en cada tamaño, con bloques enlazados o
    no, según los minutos que ocupan.
+
+![El panel y la fiabilidad alcanzable](../screenshots/simulation-panel.png)
+
+![Resultados por tamaño de muestra](../screenshots/simulation-sample-size.png)
+
+![Comparación de diseños](../screenshots/simulation-designs.png)
 
 **El diseño.** *Regular* lo construye con el número de rasgos, de bloques y de afirmaciones
 inversas, con los rasgos equilibrados. *Como texto* lee el suyo, escrito como en la

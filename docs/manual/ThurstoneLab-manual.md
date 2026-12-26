@@ -119,6 +119,17 @@ decide about one person.
    parameters; the model without traits fits much worse (CFI = .307), which
    supports that the traits are needed.
 
+### Practice with real data
+
+The data library also has four real questionnaires: the HEXACO-60 in blocks of three,
+answered by 536 to 549 persons each (Li et al., 2025). They have six traits and 20 blocks.
+Put in each trait box the columns with its letter (H, E, X, A, C or O), those ending in
+`_r` in **Reverse-keyed statements**, press **Generate blocks in order** and estimate.
+Versions 1, 3 and 4 give scores; version 2 does not, because two traits cannot be told
+apart, and shows what the report says then. The fit is modest (CFI from .80 to .89), as
+often happens with real answers. Columns, expected values and licence:
+[`data/README.md`](../../data/README.md).
+
 ## 4. Design as text: other formats and linked blocks
 
 The boxes read one column of ranks per statement. For everything else, choose **As
@@ -396,6 +407,12 @@ It answers three questions:
 3. **Blocks of two, three or four?** Tick **Compare blocks of two, three and four**. It
    compares the same number of statements in each size, linked or not, by the minutes
    that they take.
+
+![The panel and the reachable reliability (jamovi in Spanish)](../screenshots/simulation-panel.png)
+
+![Results by sample size](../screenshots/simulation-sample-size.png)
+
+![Comparison of designs](../screenshots/simulation-designs.png)
 
 **The design.** *Regular* builds it from the number of traits, blocks and reverse-keyed
 statements, with the traits balanced. *As text* reads yours, written as in

@@ -169,10 +169,6 @@ msgid "A loading below .30, a rough guideline, or an interval that includes zero
 msgstr ""
 
 #: R/texts.R
-msgid "a long, thick line."
-msgstr ""
-
-#: R/texts.R
 msgid "A low or imprecise loading means that choosing the statement says little about its trait in this format, even if it works on a rating scale."
 msgstr ""
 
@@ -210,6 +206,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "a wide distribution next to a narrow band."
+msgstr ""
+
+#: R/texts.R
+msgid "a wide, dark band."
 msgstr ""
 
 #: R/texts.R
@@ -891,7 +891,7 @@ msgid "each point is a person; r is the correlation between the two scores."
 msgstr ""
 
 #: R/texts.R
-msgid "each point is a statement, with the color of its trait; a thick line, a block above the range you accept."
+msgid "each point is a statement, with the color of its trait, and the band goes from the lowest to the highest value of its block; dark band, a block above the range you accept."
 msgstr ""
 
 #: R/texts.R
@@ -1344,6 +1344,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "move the cut-off point or add blocks that inform there."
+msgstr ""
+
+#: R/texts.R
+msgid "narrow bands: statements that sound equally good."
 msgstr ""
 
 #: R/texts.R
@@ -1994,10 +1998,6 @@ msgstr ""
 
 #: R/texts.R
 msgid "short intervals; which side they are on depends on the question of the study."
-msgstr ""
-
-#: R/texts.R
-msgid "short lines: statements that sound equally good."
 msgstr ""
 
 #: tfc/options/showGuides.description

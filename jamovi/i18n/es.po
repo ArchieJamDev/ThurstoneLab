@@ -169,10 +169,6 @@ msgid "A loading below .30, a rough guideline, or an interval that includes zero
 msgstr "Una carga menor que 0.30, un valor orientativo, o un intervalo que incluye el cero señalan una afirmación que dice poco de su rasgo en este formato."
 
 #: R/texts.R
-msgid "a long, thick line."
-msgstr "una línea larga y gruesa."
-
-#: R/texts.R
 msgid "A low or imprecise loading means that choosing the statement says little about its trait in this format, even if it works on a rating scale."
 msgstr "Una carga baja o imprecisa indica que elegir la afirmación dice poco de su rasgo en este formato, aunque funcione en una escala de valoración."
 
@@ -211,6 +207,10 @@ msgstr "un valor cercano a 1 o a -1: los dos rasgos apenas se distinguen."
 #: R/texts.R
 msgid "a wide distribution next to a narrow band."
 msgstr "una distribución ancha frente a una banda estrecha."
+
+#: R/texts.R
+msgid "a wide, dark band."
+msgstr "una banda ancha y oscura."
 
 #: R/texts.R
 msgid "add blocks for that trait, or use its scores only for groups."
@@ -891,8 +891,8 @@ msgid "each point is a person; r is the correlation between the two scores."
 msgstr "cada punto es una persona; r es la correlación entre las dos puntuaciones."
 
 #: R/texts.R
-msgid "each point is a statement, with the color of its trait; a thick line, a block above the range you accept."
-msgstr "cada punto es una afirmación, con el color de su rasgo; una línea gruesa, un bloque que supera la amplitud que usted acepta."
+msgid "each point is a statement, with the color of its trait, and the band goes from the lowest to the highest value of its block; dark band, a block above the range you accept."
+msgstr "cada punto es una afirmación, con el color de su rasgo, y la banda va del valor más bajo al más alto de su bloque; banda oscura, un bloque que supera la amplitud que usted acepta."
 
 #: R/texts.R
 msgid "Each row gives the proportion of persons who prefer the first statement. Near .50 the persons are divided; near 0 or 1 almost everyone chooses the same."
@@ -1345,6 +1345,10 @@ msgstr "Afirmación preferida"
 #: R/texts.R
 msgid "move the cut-off point or add blocks that inform there."
 msgstr "mueva el punto de corte o añada bloques que informen ahí."
+
+#: R/texts.R
+msgid "narrow bands: statements that sound equally good."
+msgstr "bandas estrechas: afirmaciones que suenan igual de bien."
 
 #: R/texts.R
 msgid "Next steps"
@@ -1995,10 +1999,6 @@ msgstr "banda sombreada: un error estándar típico a cada lado de la media."
 #: R/texts.R
 msgid "short intervals; which side they are on depends on the question of the study."
 msgstr "intervalos cortos; de qué lado están depende de la pregunta del estudio."
-
-#: R/texts.R
-msgid "short lines: statements that sound equally good."
-msgstr "líneas cortas: afirmaciones que suenan igual de bien."
 
 #: tfc/options/showGuides.description
 msgid "Show the fixed explanations: the guide of each section and of each plot. Untick it for a compact report; the applied interpretations of your own results and the suggested decision are always shown."

@@ -332,34 +332,44 @@
 # -----------------------------------------------------------------------------
 # .tl_plot_desirability()
 #
-# Declared desirability of the statements of each block (G15), joined by a line
-# as long as the range of the block.
-# ES: Deseabilidad declarada de las afirmaciones de cada bloque (G15), unidas por
-# una línea tan larga como la amplitud del bloque.
+# Declared desirability of the statements of each block (G15), over a band as
+# wide as the range of the block. Each statement has its own row, the most
+# desirable first, so that equal values do not hide each other.
+# ES: Deseabilidad declarada de las afirmaciones de cada bloque (G15), sobre una
+# banda tan ancha como la amplitud del bloque. Cada afirmación tiene su propia
+# fila, la más deseable primero, para que los valores iguales no se tapen.
 # -----------------------------------------------------------------------------
 .tl_plot_desirability <- function(state, ggtheme = NULL, palette = NULL) {
     d <- state$points
-    d$row <- factor(d$block, levels = rev(sort(unique(d$block))))
+    d <- d[order(d$block, -d$value), ]
+    blocks <- unique(d$block)
     d$trait <- factor(d$trait, levels = state$traits)
-    d$label <- .tl_short(d$statement, 12)
-    # Names above and below the line in turn, so that close ones do not overlap.
-    # ES: Nombres encima y debajo de la línea, alternados, para que los cercanos no
-    # se tapen.
-    d <- d[order(d$block, d$value), ]
-    d$side <- ifelse(stats::ave(d$value, d$block, FUN = seq_along) %% 2 == 1, 0.3, -0.3)
-    line <- do.call(rbind, lapply(split(d, d$block), function(x) data.frame(
-        row = x$row[1], from = min(x$value), to = max(x$value), wide = x$block[1] %in% state$wide)))
-    plot <- ggplot2::ggplot(d, ggplot2::aes(y = row)) +
-        ggplot2::geom_segment(data = line, ggplot2::aes(x = from, xend = to, yend = row),
-                              linewidth = ifelse(line$wide, 2.2, 0.6),
-                              colour = ifelse(line$wide, "grey35", "grey65")) +
-        ggplot2::geom_point(ggplot2::aes(x = value, colour = trait), size = 3) +
-        ggplot2::geom_text(ggplot2::aes(x = value, label = label), nudge_y = d$side, size = 3.4,
-                           colour = "grey20") +
-        ggplot2::labs(x = state$labels$x, y = state$labels$y, colour = state$labels$trait)
+    size <- stats::ave(d$value, d$block, FUN = length)
+    place <- stats::ave(d$value, d$block, FUN = seq_along)
+    d$row <- match(d$block, blocks) + 0.8 * (place - (size + 1) / 2) / size
+    d$label <- .tl_short(d$statement, 28)
+    band <- do.call(rbind, lapply(split(d, d$block), function(x) data.frame(
+        row = match(x$block[1], blocks), from = min(x$value), to = max(x$value),
+        wide = x$block[1] %in% state$wide)))
+    plot <- ggplot2::ggplot(d) +
+        ggplot2::geom_hline(yintercept = seq_along(blocks)[-1] - 0.5, colour = "grey92") +
+        ggplot2::geom_rect(data = band, ggplot2::aes(xmin = from, xmax = to, ymin = row - 0.4,
+                                                     ymax = row + 0.4),
+                           fill = ifelse(band$wide, "grey72", "grey92")) +
+        ggplot2::geom_point(ggplot2::aes(x = value, y = row, fill = trait), shape = 21,
+                            size = 3.2, colour = "white") +
+        ggplot2::geom_text(ggplot2::aes(x = value, y = row, label = paste0("  ", label)),
+                           hjust = 0, size = 3.4, colour = "grey15") +
+        # Room at the right for the longest name.
+        # ES: Espacio a la derecha para el nombre más largo.
+        ggplot2::scale_x_continuous(expand = ggplot2::expansion(
+            mult = c(0.05, 0.05 + 0.014 * max(nchar(d$label))))) +
+        ggplot2::scale_y_reverse(breaks = seq_along(blocks), labels = blocks,
+                                 expand = ggplot2::expansion(add = 0.1)) +
+        ggplot2::labs(x = state$labels$x, y = state$labels$y, fill = state$labels$trait)
     plot <- .tl_finish(plot, ggtheme)
     if (!is.null(palette))
-        plot <- plot + ggplot2::scale_colour_manual(
+        plot <- plot + ggplot2::scale_fill_manual(
             values = rep_len(palette, length(state$traits)), drop = FALSE)
     plot
 }

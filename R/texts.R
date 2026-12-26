@@ -312,9 +312,9 @@
                 .("see in which blocks some statements sound much better than others."),
                 .("declared desirability, with the values you entered."),
                 .("blocks."),
-                .("each point is a statement, with the color of its trait; a thick line, a block above the range you accept."),
-                .("short lines: statements that sound equally good."),
-                .("a long, thick line."),
+                .("each point is a statement, with the color of its trait, and the band goes from the lowest to the highest value of its block; dark band, a block above the range you accept."),
+                .("narrow bands: statements that sound equally good."),
+                .("a wide, dark band."),
                 .("compare it with the choices of that block, and review it in a new pilot.")),
             correlations = c(
                 .("see at a glance which traits go together and which are opposed."),

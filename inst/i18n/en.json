@@ -128,9 +128,6 @@
             "A loading below .30, a rough guideline, or an interval that includes zero marks a statement that says little about its trait in this format.": [
                 ""
             ],
-            "a long, thick line.": [
-                ""
-            ],
             "A low or imprecise loading means that choosing the statement says little about its trait in this format, even if it works on a rating scale.": [
                 ""
             ],
@@ -159,6 +156,9 @@
                 ""
             ],
             "a wide distribution next to a narrow band.": [
+                ""
+            ],
+            "a wide, dark band.": [
                 ""
             ],
             "add blocks for that trait, or use its scores only for groups.": [
@@ -620,7 +620,7 @@
             "each point is a person; r is the correlation between the two scores.": [
                 ""
             ],
-            "each point is a statement, with the color of its trait; a thick line, a block above the range you accept.": [
+            "each point is a statement, with the color of its trait, and the band goes from the lowest to the highest value of its block; dark band, a block above the range you accept.": [
                 ""
             ],
             "Each row gives the proportion of persons who prefer the first statement. Near .50 the persons are divided; near 0 or 1 almost everyone chooses the same.": [
@@ -942,6 +942,9 @@
                 ""
             ],
             "move the cut-off point or add blocks that inform there.": [
+                ""
+            ],
+            "narrow bands: statements that sound equally good.": [
                 ""
             ],
             "Next steps": [
@@ -1407,9 +1410,6 @@
                 ""
             ],
             "short intervals; which side they are on depends on the question of the study.": [
-                ""
-            ],
-            "short lines: statements that sound equally good.": [
                 ""
             ],
             "Show the fixed explanations: the guide of each section and of each plot. Untick it for a compact report; the applied interpretations of your own results and the suggested decision are always shown.": [

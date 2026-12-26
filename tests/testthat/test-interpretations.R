@@ -108,3 +108,17 @@ test_that("a statement against its direction and a poor fit are not called good"
     poor <- modelWith(c(0.5, 0.5), cfi = 0.80)
     expect_false(identical(say("fit", poor)$meaning, say("fit", turned)$meaning))
 })
+
+test_that("statements of equal desirability do not hide each other in the plot", {
+    points <- data.frame(block = rep(c(2, 5), c(3, 4)), statement = paste0("s", 1:7),
+                         value = c(3, 3, 3, 1, 4, 4, 2), trait = c("A", "B", "C", "A", "B", "C", "A"))
+    plot <- helper(".tl_plot_desirability")(list(
+        points = points, wide = 5, traits = c("A", "B", "C"),
+        labels = list(x = "x", y = "y", trait = "t")), ggplot2::theme_minimal())
+    drawn <- ggplot2::layer_data(plot, 3)
+    expect_equal(nrow(drawn), 7)
+    expect_gt(min(diff(sort(drawn$y))), 0.15)
+    band <- ggplot2::layer_data(plot, 2)
+    expect_equal(band$xmax - band$xmin, c(0, 3))
+    expect_false(band$fill[1] == band$fill[2])
+})

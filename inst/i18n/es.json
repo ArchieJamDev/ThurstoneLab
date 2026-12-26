@@ -128,9 +128,6 @@
             "A loading below .30, a rough guideline, or an interval that includes zero marks a statement that says little about its trait in this format.": [
                 "Una carga menor que 0.30, un valor orientativo, o un intervalo que incluye el cero señalan una afirmación que dice poco de su rasgo en este formato."
             ],
-            "a long, thick line.": [
-                "una línea larga y gruesa."
-            ],
             "A low or imprecise loading means that choosing the statement says little about its trait in this format, even if it works on a rating scale.": [
                 "Una carga baja o imprecisa indica que elegir la afirmación dice poco de su rasgo en este formato, aunque funcione en una escala de valoración."
             ],
@@ -160,6 +157,9 @@
             ],
             "a wide distribution next to a narrow band.": [
                 "una distribución ancha frente a una banda estrecha."
+            ],
+            "a wide, dark band.": [
+                "una banda ancha y oscura."
             ],
             "add blocks for that trait, or use its scores only for groups.": [
                 "añada bloques para ese rasgo, o use sus puntuaciones solo para grupos."
@@ -620,8 +620,8 @@
             "each point is a person; r is the correlation between the two scores.": [
                 "cada punto es una persona; r es la correlación entre las dos puntuaciones."
             ],
-            "each point is a statement, with the color of its trait; a thick line, a block above the range you accept.": [
-                "cada punto es una afirmación, con el color de su rasgo; una línea gruesa, un bloque que supera la amplitud que usted acepta."
+            "each point is a statement, with the color of its trait, and the band goes from the lowest to the highest value of its block; dark band, a block above the range you accept.": [
+                "cada punto es una afirmación, con el color de su rasgo, y la banda va del valor más bajo al más alto de su bloque; banda oscura, un bloque que supera la amplitud que usted acepta."
             ],
             "Each row gives the proportion of persons who prefer the first statement. Near .50 the persons are divided; near 0 or 1 almost everyone chooses the same.": [
                 "Cada fila da la proporción de personas que prefieren la primera afirmación. Cerca de 0.50 las personas se reparten; cerca de 0 o de 1 casi todas eligen lo mismo."
@@ -943,6 +943,9 @@
             ],
             "move the cut-off point or add blocks that inform there.": [
                 "mueva el punto de corte o añada bloques que informen ahí."
+            ],
+            "narrow bands: statements that sound equally good.": [
+                "bandas estrechas: afirmaciones que suenan igual de bien."
             ],
             "Next steps": [
                 "Próximos pasos"
@@ -1408,9 +1411,6 @@
             ],
             "short intervals; which side they are on depends on the question of the study.": [
                 "intervalos cortos; de qué lado están depende de la pregunta del estudio."
-            ],
-            "short lines: statements that sound equally good.": [
-                "líneas cortas: afirmaciones que suenan igual de bien."
             ],
             "Show the fixed explanations: the guide of each section and of each plot. Untick it for a compact report; the applied interpretations of your own results and the suggested decision are always shown.": [
                 "Muestra las explicaciones fijas: la guía de cada sección y de cada gráfico. Desmárquela para un informe compacto; las interpretaciones aplicadas de sus propios resultados y la decisión sugerida se muestran siempre."

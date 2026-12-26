@@ -411,7 +411,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             r$desirabilityTable$setNote("source", sprintf(
                 .("The values are the ones you entered; the module does not compute them. A block is unbalanced when its range is larger than %s."),
                 format(self$options$desirabilityGap)))
-            r$desirabilityPlot$setSize(640, max(300, 44 * nrow(found$range) + 115))
+            r$desirabilityPlot$setSize(640, max(300, 18 * nrow(found$points) + 115))
             points <- found$points[!is.na(found$points$value), ]
             points$trait <- design$statements$trait[match(points$statement, design$statements$statement)]
             r$desirabilityPlot$setState(list(

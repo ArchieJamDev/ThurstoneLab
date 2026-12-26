@@ -6,7 +6,7 @@ dependencies, listed in `DESCRIPTION`.
 
 ## Ace editor, through the npm package `brace`
 
-- Used by `jamovi/js/tfc.events.js` for the texts of several lines.
+- Used by `jamovi/js/text-editor.js` for the texts of several lines.
 - Package: `brace` 0.11.1, a build of the Ace editor for browserify. Copyright 2013
   Thorsten Lorenz. MIT licence.
 - Ace: Ajax.org B.V. BSD-3-Clause licence.

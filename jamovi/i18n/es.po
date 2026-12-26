@@ -7,6 +7,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 "Language: es\n"
 
+#: R/interpretation-helpers.R
+msgid "%.0f%%"
+msgstr "%.0f %%"
+
+#: R/texts.R
+msgid "%.0f%% against %s"
+msgstr "el %.0f %% frente a %s"
+
+#: R/texts.R
+msgid "%.1f in %s (%.2f)"
+msgstr "%.1f en %s (%.2f)"
+
 #: R/tfc.b.R
 msgid "%d (%d between traits)"
 msgstr "%d (%d entre rasgos)"
@@ -15,17 +27,45 @@ msgstr "%d (%d entre rasgos)"
 msgid "%d (%d reverse-keyed)"
 msgstr "%d (%d inversas)"
 
+#: R/tfplan.b.R
+msgid "%d blocks of %d"
+msgstr "%d bloques de %d"
+
+#: R/tfplan.b.R
+msgid "%d blocks of %d, linked"
+msgstr "%d bloques de %d, enlazados"
+
 #: R/tfc.b.R
 msgid "%d of %d"
 msgstr "%d de %d"
+
+#: R/texts.R
+msgid "%d of %d with %d persons"
+msgstr "%d de %d con %d personas"
+
+#: R/texts.R
+msgid "%d of the %d comparisons between traits (%.0f%%) are of opposite direction, so the scores can recover the level of the traits and not only the differences between them."
+msgstr "%d de las %d comparaciones entre rasgos (%.0f %%) son de dirección opuesta, así que las puntuaciones pueden recuperar el nivel de los rasgos y no solo las diferencias entre ellos."
 
 #: R/texts.R
 msgid "%d persons answered %d statements of %d traits in %d blocks of %d; %d statements were reverse-keyed."
 msgstr "%d personas respondieron %d afirmaciones de %d rasgos en %d bloques de %d; %d afirmaciones eran inversas."
 
 #: R/texts.R
+msgid "%d persons are enough: %d of %d samples gave a usable solution and the typical error is %.3f, within the %s that you accept."
+msgstr "%d personas son suficientes: %d de %d muestras dieron una solución utilizable y el error típico es %.3f, dentro del %s que usted acepta."
+
+#: R/texts.R
+msgid "%d persons were not clearly enough, so the size needed is between the two."
+msgstr "%d personas no fueron claramente suficientes, así que el tamaño necesario está entre los dos."
+
+#: R/texts.R
 msgid "%d persons without a valid answer in every block were excluded."
 msgstr "Se excluyó a %d personas sin una respuesta válida en todos los bloques."
+
+#: R/texts.R
+msgid "%d statements are in several blocks and link them."
+msgstr "%d afirmaciones están en varios bloques y los enlazan."
 
 #: R/texts.R
 msgid "%d statements of %d traits are declared, but none of the %d blocks can be used yet. The warnings say what to correct."
@@ -36,16 +76,65 @@ msgid "%d statements of %d traits are declared, but there are no complete blocks
 msgstr "Hay %d afirmaciones de %d rasgos declaradas, pero todavía ningún bloque completo. Pulse Generar bloques en orden o agréguelos a mano."
 
 #: R/texts.R
+msgid "%d statements of %d traits in %d blocks of %d, which give %d comparisons, %d of them of opposite direction."
+msgstr "%d afirmaciones de %d rasgos en %d bloques de %d, que dan %d comparaciones, %d de ellas de dirección opuesta."
+
+#: R/texts.R
 msgid "%d statements of %d traits in %d blocks of %d, which give %d comparisons."
 msgstr "%d afirmaciones de %d rasgos en %d bloques de %d, que dan %d comparaciones."
 
-#: R/tfc.b.R
+#: R/texts.R
+msgid "%s (%.2f, against its declared direction)"
+msgstr "%s (%.2f, contra su dirección declarada)"
+
+#: R/texts.R
+msgid "%s (%.2f, below .30)"
+msgstr "%s (%.2f, menor que 0.30)"
+
+#: R/texts.R
+msgid "%s (%.2f, its interval includes zero)"
+msgstr "%s (%.2f, su intervalo incluye el cero)"
+
+#: R/interpretation-helpers.R
 msgid "%s and %s"
 msgstr "%s y %s"
+
+#: R/texts.R
+msgid "%s and %s are hardly told apart: the interval reaches %.2f. Check whether they are two traits or one."
+msgstr "%s y %s apenas se distinguen: el intervalo llega a %.2f. Compruebe si son dos rasgos o uno."
 
 #: R/tfc.b.R
 msgid "%s classical"
 msgstr "%s, clásica"
+
+#: R/interpretation-helpers.R
+#: R/tfc.b.R
+msgid "%s compared with %s"
+msgstr "%s comparado con %s"
+
+#: R/texts.R
+msgid "%s fits as well as the IRT model, with %d free parameters against %d."
+msgstr "%s: ajusta igual de bien que el modelo IRT, con %d parámetros libres frente a %d."
+
+#: R/texts.R
+msgid "%s fits better (CFI = %.3f against %.3f; RMSEA = %.3f against %.3f)."
+msgstr "%s: ajusta mejor (CFI = %.3f frente a %.3f; RMSEA = %.3f frente a %.3f)."
+
+#: R/texts.R
+msgid "%s fits worse (CFI = %.3f against %.3f; RMSEA = %.3f against %.3f)."
+msgstr "%s: ajusta peor (CFI = %.3f frente a %.3f; RMSEA = %.3f frente a %.3f)."
+
+#: R/texts.R
+msgid "%s higher than %s"
+msgstr "%s más alto que %s"
+
+#: R/texts.R
+msgid "%s is the trait with the weakest statements, and also the one with the least reliable scores."
+msgstr "%s es el rasgo con las afirmaciones más débiles, y también el de puntuaciones menos fiables."
+
+#: R/texts.R
+msgid "%s needs more information along the whole trait: add blocks for it before deciding on single persons."
+msgstr "%s necesita más información en todo el rasgo: añada bloques antes de decidir sobre personas concretas."
 
 #: R/tfc.b.R
 msgid "%s score"
@@ -55,13 +144,205 @@ msgstr "Puntuación %s"
 msgid "%s SE"
 msgstr "EE %s"
 
-#: R/tfc.b.R
-msgid "%s%% confidence interval"
-msgstr "Intervalo de confianza del %s%%"
+#: R/texts.R
+msgid "%s with %s, %.2f (from %.2f to %.2f)"
+msgstr "%s con %s, %.2f (de %.2f a %.2f)"
 
 #: R/texts.R
-msgid "A colored cell: the statements of its row and column are compared in a block (a number says in how many, if more than one). White: never compared. Grey: a statement with itself. The lines separate the traits."
-msgstr "Celda de color: la afirmación de su fila y la de su columna se comparan en un bloque (un número dice en cuántos, si son varios). Blanca: nunca se comparan. Gris: la afirmación consigo misma. Las líneas separan los rasgos."
+msgid "%s with %s, %d (%d of opposite direction)"
+msgstr "%s con %s, %d (%d de dirección opuesta)"
+
+#: R/texts.R
+msgid "%s, %.1f"
+msgstr "%s, %.1f"
+
+#: R/texts.R
+msgid "%s, %.2f (%s, %.2f)"
+msgstr "%s, %.2f (%s, %.2f)"
+
+#: R/texts.R
+msgid "%s, %.2f (from %.2f to %.2f), above %.0f%% of the sample"
+msgstr "%s, %.2f (de %.2f a %.2f), por encima del %.0f %% de la muestra"
+
+#: R/texts.R
+msgid "%s, %.2f higher (from %.2f to %.2f)"
+msgstr "%s, %.2f más alta (de %.2f a %.2f)"
+
+#: R/texts.R
+msgid "%s, %.2f lower (from %.2f to %.2f)"
+msgstr "%s, %.2f más baja (de %.2f a %.2f)"
+
+#: R/texts.R
+msgid "%s, %d (%d reverse-keyed)"
+msgstr "%s, %d (%d inversas)"
+
+#: R/texts.R
+msgid "%s: %d of %d blocks work clearly differently: %s."
+msgstr "%s: bloques que funcionan claramente distinto, %d de %d: %s."
+
+#: R/interpretation-helpers.R
+msgid "%s: at no score"
+msgstr "%s: en ninguna puntuación"
+
+#: R/interpretation-helpers.R
+msgid "%s: from %s to %s"
+msgstr "%s: de %s a %s"
+
+#: R/texts.R
+msgid "%s: no block works clearly differently."
+msgstr "%s: ningún bloque funciona claramente distinto."
+
+#: R/texts.R
+msgid "%s. Equal loadings: %s (p %s). Equal thresholds: %s (p %s)."
+msgstr "%s. Igualdad de cargas: %s (p %s). Igualdad de umbrales: %s (p %s)."
+
+#: R/texts.R
+msgid "%s. Means that clearly differ, in standard deviations of %s: %s."
+msgstr "%s. Medias que difieren claramente, en desviaciones estándar de %s: %s."
+
+#: R/texts.R
+msgid "%s. No difference in means is clearly different from zero."
+msgstr "%s. Ninguna diferencia de medias se distingue claramente de cero."
+
+#: R/tfc.b.R
+msgid "%s%% confidence interval"
+msgstr "Intervalo de confianza del %s %%"
+
+#: tfplan/options/sizes.default
+msgid "200, 400, 800"
+msgstr "200, 400, 800"
+
+#: R/help-texts.R
+msgid "a band almost as wide as the distribution: the scores hardly tell the persons apart."
+msgstr "una banda casi tan ancha como la distribución: las puntuaciones apenas distinguen a las personas."
+
+#: R/help-texts.R
+msgid "a bar beyond a dashed line: the comparison says little about the traits."
+msgstr "una barra más allá de una línea discontinua: la comparación dice poco de los rasgos."
+
+#: R/help-texts.R
+msgid "a bar beyond the dashed line, or much longer than the others."
+msgstr "una barra más allá de la línea discontinua, o mucho más larga que las demás."
+
+#: R/help-texts.R
+msgid "a bar that does not reach it: a score is rarely enough for decisions on single persons."
+msgstr "una barra que no llega a ella: una puntuación rara vez basta para decidir sobre personas concretas."
+
+#: R/help-texts.R
+msgid "A block that works differently does not show a difference in the trait. It shows that something else, such as the wording, changes the choice in one of the groups."
+msgstr "Un bloque que funciona distinto no muestra una diferencia en el rasgo. Muestra que otra cosa, como la redacción, cambia la elección en uno de los grupos."
+
+#: R/help-texts.R
+msgid "a block with statements that were not presented together, or a block that should be linked and is loose."
+msgstr "un bloque con afirmaciones que no se presentaron juntas, o un bloque que debería estar enlazado y está suelto."
+
+#: R/help-texts.R
+msgid "a block with statements that were not presented together, or with a single color."
+msgstr "un bloque con afirmaciones que no se presentaron juntas, o con un solo color."
+
+#: R/help-texts.R
+msgid "a colored cell is a comparison (a number says in how many blocks, if more than one); white, never compared; grey, a statement with itself."
+msgstr "una celda de color es una comparación (un número dice en cuántos bloques, si es más de uno); blanco, nunca comparadas; gris, una afirmación consigo misma."
+
+#: R/help-texts.R
+msgid "A comparison of opposite direction joins a positive and a reverse-keyed statement and informs about the level of the traits. One of the same direction informs mainly about the difference between the two traits."
+msgstr "Una comparación de dirección opuesta une una afirmación positiva y una inversa, e informa sobre el nivel de los rasgos. Una de la misma dirección informa sobre todo de la diferencia entre los dos rasgos."
+
+#: R/help-texts.R
+msgid "A comparison tells persons apart only if they answer it differently, so the extreme ones add little to the scores."
+msgstr "Una comparación solo distingue a las personas si la responden de forma distinta, así que las extremas aportan poco a las puntuaciones."
+
+#: R/help-texts.R
+msgid "a design further right that is hardly higher: the extra time is not paid back."
+msgstr "un diseño más a la derecha que apenas queda más alto: el tiempo adicional no compensa."
+
+#: R/help-texts.R
+msgid "a flat line of reliability below its target: more persons will not raise it."
+msgstr "una línea plana de fiabilidad por debajo de su objetivo: más personas no la subirán."
+
+#: R/help-texts.R
+msgid "A large distance within a block means that one statement tends to win whatever the traits, for example because it sounds better or describes something common."
+msgstr "Una distancia grande dentro de un bloque indica que una afirmación tiende a ganar sean cuales sean los rasgos, por ejemplo porque suena mejor o describe algo frecuente."
+
+#: R/help-texts.R
+msgid "a line above the dashed one where a cut-off point will be placed."
+msgstr "una línea por encima de la discontinua donde se pondrá un punto de corte."
+
+#: R/help-texts.R
+msgid "a line that crosses zero, or a point on the opposite side."
+msgstr "una línea que cruza el cero, o un punto en el lado contrario."
+
+#: R/help-texts.R
+msgid "a line that crosses zero: the difference is not clear."
+msgstr "una línea que cruza el cero: la diferencia no es clara."
+
+#: R/help-texts.R
+msgid "A loading below .30, a rough guideline, or an interval that includes zero marks a statement that says little about its trait in this format."
+msgstr "Una carga menor que 0.30, un valor orientativo, o un intervalo que incluye el cero señalan una afirmación que dice poco de su rasgo en este formato."
+
+#: R/texts.R
+msgid "A model without traits fits no worse, so these answers give little support to the declared traits."
+msgstr "Un modelo sin rasgos no ajusta peor, así que estas respuestas apoyan poco los rasgos declarados."
+
+#: R/texts.R
+msgid "A person with average traits tends to choose %s there, and %s rarely wins."
+msgstr "Ahí, una persona con rasgos medios tiende a elegir %s, y %s gana pocas veces."
+
+#: R/help-texts.R
+msgid "a point far from the others of its scale: it tends to win or to lose always."
+msgstr "un punto alejado de los demás de su escala: tiende a ganar o a perder siempre."
+
+#: R/help-texts.R
+msgid "A single reliability hides that a questionnaire can measure some persons better than others. This table gives the standard error at several scores."
+msgstr "Una sola fiabilidad oculta que un cuestionario puede medir mejor a unas personas que a otras. Esta tabla da el error estándar en varias puntuaciones."
+
+#: R/texts.R
+msgid "A size was enough if at least %s%% of the samples gave a usable solution, the typical error (root mean square) of loadings and correlations did not exceed %s and the coverage of the 95%% intervals was between .91 and .98 (Muthén & Muthén, 2002), taking into account the error of the simulation."
+msgstr "Un tamaño era suficiente si al menos el %s %% de las muestras daba una solución utilizable, el error típico (raíz del error cuadrático medio) de cargas y correlaciones no superaba %s y la cobertura de los intervalos al 95 %% estaba entre .91 y .98 (Muthén y Muthén, 2002), teniendo en cuenta el error de la simulación."
+
+#: R/texts.R
+msgid "A test of equality is rejected, but no block accounts for it on its own: there may be small differences spread over several blocks."
+msgstr "Se rechaza un contraste de igualdad, pero ningún bloque lo explica por sí solo: puede haber diferencias pequeñas repartidas entre varios bloques."
+
+#: R/help-texts.R
+msgid "a triangle far from zero."
+msgstr "un triángulo alejado de cero."
+
+#: R/help-texts.R
+msgid "a triangle marks the blocks with a clear difference."
+msgstr "un triángulo marca los bloques con una diferencia clara."
+
+#: R/help-texts.R
+msgid "a value near 1 or -1: the two traits are hardly told apart."
+msgstr "un valor cercano a 1 o a -1: los dos rasgos apenas se distinguen."
+
+#: R/help-texts.R
+msgid "a wide distribution next to a narrow band."
+msgstr "una distribución ancha frente a una banda estrecha."
+
+#: R/help-texts.R
+msgid "a wide, dark band."
+msgstr "una banda ancha y oscura."
+
+#: R/texts.R
+msgid "About %d blocks like these, %d fewer than now, could still reach the target: the simulation gives an average of %.2f with them and of %.2f with the %d of now. One or two hundredths of difference can be simulation error, so check it before removing blocks."
+msgstr "Unos %d bloques como estos, %d menos que ahora, aún podrían alcanzar el objetivo: la simulación da una media de %.2f con ellos y de %.2f con los %d actuales. Una o dos centésimas de diferencia pueden ser error de simulación, así que compruébelo antes de quitar bloques."
+
+#: R/texts.R
+msgid "About %d blocks like these, %d more than now, would give an average of %.2f."
+msgstr "Unos %d bloques como estos, %d más que ahora, darían una media de %.2f."
+
+#: R/help-texts.R
+msgid "add blocks for that trait, or use its scores only for groups."
+msgstr "añada bloques para ese rasgo, o use sus puntuaciones solo para grupos."
+
+#: R/help-texts.R
+msgid "add blocks that inform about that trait."
+msgstr "añada bloques que informen sobre ese rasgo."
+
+#: R/texts.R
+msgid "Add comparisons between a positive and a reverse-keyed statement, or more traits."
+msgstr "Añada comparaciones entre una afirmación positiva y una inversa, o más rasgos."
 
 #: tfc/ui/blocksBox[0]/blocks.addButton
 msgid "Add New Block"
@@ -70,6 +351,26 @@ msgstr "Agregar bloque"
 #: tfc/ui[1][0]/traits.addButton
 msgid "Add New Trait"
 msgstr "Agregar rasgo"
+
+#: R/texts.R
+msgid "Add reverse-keyed statements before adding blocks: no comparison is of opposite direction now."
+msgstr "Añada afirmaciones inversas antes que bloques: ahora ninguna comparación es de dirección opuesta."
+
+#: R/texts.R
+msgid "Add reverse-keyed statements."
+msgstr "Añadir afirmaciones inversas."
+
+#: R/help-texts.R
+msgid "Adding blocks only to link them all when a trait is measured with much error. Extra linking blocks are a design option, not a proven remedy: what a trait measured poorly needs is blocks that inform about it."
+msgstr "Añadir bloques solo para enlazarlos todos cuando un rasgo se mide con mucho error. Los bloques de enlace son una opción de diseño, no un remedio demostrado: lo que necesita un rasgo mal medido son bloques que informen sobre él."
+
+#: tfc/results/dif.columns.title
+msgid "Adjusted p"
+msgstr "p ajustada"
+
+#: R/texts.R
+msgid "after %d samples with %d persons"
+msgstr "tras %d muestras con %d personas"
 
 #: R/tfc.b.R
 msgid "Against its direction"
@@ -84,6 +385,18 @@ msgid "All"
 msgstr "Todas"
 
 #: R/texts.R
+msgid "All %d statements go in their declared direction, are clearly different from zero and reach .30."
+msgstr "Las %d afirmaciones van en la dirección declarada, son claramente distintas de cero y alcanzan 0.30."
+
+#: R/help-texts.R
+msgid "all the bars short and similar."
+msgstr "todas las barras cortas y parecidas."
+
+#: R/texts.R
+msgid "All the comparisons between traits join statements of the same direction, so the scores can stay partially ipsative even with a good fit, and their reliability is overestimated. Do not use them to rank persons; use them, at most, to describe the order of the traits within a person."
+msgstr "Todas las comparaciones entre rasgos unen afirmaciones de la misma dirección, así que las puntuaciones pueden seguir siendo parcialmente ipsativas aunque el ajuste sea bueno, y su fiabilidad está sobrestimada. No las use para ordenar personas; úselas, como mucho, para describir el orden de los rasgos dentro de una persona."
+
+#: R/texts.R
 msgid "All the comparisons between traits join statements of the same direction. With few traits this can leave the scores close to ipsative (see Interpretation)."
 msgstr "Todas las comparaciones entre rasgos unen afirmaciones de la misma dirección. Con pocos rasgos, esto puede dejar las puntuaciones cerca de lo ipsativo (vea Interpretación)."
 
@@ -91,23 +404,162 @@ msgstr "Todas las comparaciones entre rasgos unen afirmaciones de la misma direc
 msgid "Almost everyone agrees"
 msgstr "Casi todos coinciden"
 
+#: R/help-texts.R
+msgid "An unbalanced block is a block to review, not proof that desirability moved the choices."
+msgstr "Un bloque desequilibrado es un bloque que conviene revisar, no una prueba de que la deseabilidad movió las elecciones."
+
+#: R/texts.R
+msgid "Another design needs less than 10%% more time: %s. Choose between them by what is easier to write and to answer."
+msgstr "Otro diseño necesita menos de un 10 %% más de tiempo: %s. Elija entre ellos según cuál sea más fácil de redactar y de responder."
+
+#: R/texts.R
+msgid "Answers"
+msgstr "Respuestas"
+
+#: R/texts.R
+msgid "Answers in boxes"
+msgstr "Respuestas con cajas"
+
+#: R/texts.R
+msgid "Any claim about validity: the persons are simulated, and they follow the model by construction."
+msgstr "Cualquier afirmación sobre la validez: las personas son simuladas y siguen el modelo por construcción."
+
+#: R/texts.R
+#: tfc/results/designInterp.title
+#: tfc/results/desirabilityInterp.title
+#: tfc/results/choicesInterp.title
+#: tfc/results/fitInterp.title
+#: tfc/results/modelsInterp.title
+#: tfc/results/correlationsInterp.title
+#: tfc/results/loadingsInterp.title
+#: tfc/results/utilitiesInterp.title
+#: tfc/results/thresholdsInterp.title
+#: tfc/results/residualsInterp.title
+#: tfc/results/scoresInterp.title
+#: tfc/results/precisionInterp.title
+#: tfc/results/classicalInterp.title
+#: tfc/results/profileInterp.title
+#: tfc/results/difInterp.title
+#: tfc/results/impactInterp.title
+#: tfplan/results/reachInterp.title
+#: tfplan/results/sizesInterp.title
+#: tfplan/results/recoveryInterp.title
+#: tfplan/results/designsInterp.title
+msgid "Applied interpretation"
+msgstr "Interpretación aplicada"
+
+#: R/texts.R
+msgid "As it is compared here, it takes %.1f minutes and reaches %.2f."
+msgstr "Tal como se compara aquí, ocupa %.1f minutos y llega a %.2f."
+
 #: tfc/options/declare/text.title
 msgid "As text (any format of answers)"
 msgstr "Como texto (cualquier formato de respuesta)"
+
+#: tfplan/options/declare/text.title
+msgid "As text (your own design)"
+msgstr "Como texto (su propio diseño)"
+
+#: tfplan/options/showRecoveryPlot.title
+#: tfplan/results/recoveryPlot.title
+#: tfplan/results/recoveryPlotGuide.title
+msgid "Assumed and estimated loadings"
+msgstr "Cargas supuestas y estimadas"
+
+#: R/tfplan.b.R
+msgid "Assumed loading"
+msgstr "Carga supuesta"
+
+#: R/help-texts.R
+msgid "assumed loading."
+msgstr "carga supuesta."
+
+#: R/texts.R
+msgid "Assumed values"
+msgstr "Valores supuestos"
+
+#: tfplan/ui[3][0].label
+msgid "Assumed Values"
+msgstr "Valores supuestos"
+
+#: R/tfc.b.R
+msgid "At no score"
+msgstr "En ninguna puntuación"
+
+#: tfplan/results/designs.columns.title
+msgid "Average"
+msgstr "Media"
+
+#: R/tfplan.b.R
+msgid "Average reliability"
+msgstr "Fiabilidad media"
+
+#: R/help-texts.R
+msgid "average reliability of the traits, with large samples."
+msgstr "fiabilidad media de los rasgos, con muestras grandes."
+
+#: R/texts.R
+msgid "Average size of the loadings and weakest statement of each trait: %s."
+msgstr "Tamaño medio de las cargas y afirmación más débil de cada rasgo: %s."
 
 #: tfc/options/showBalance.title
 #: tfc/results/balance.title
 msgid "Balance of the statements"
 msgstr "Balance de las afirmaciones"
 
+#: R/help-texts.R
+msgid "balance the block with statements as attractive as each other."
+msgstr "equilibre el bloque con afirmaciones igual de atractivas."
+
+#: R/help-texts.R
+msgid "bands: the middle 50% (dark) and 90% (light) of the persons in this sample; white mark: their median. They are not norms."
+msgstr "bandas: el 50 % (oscura) y el 90 % (clara) central de las personas de esta muestra; marca blanca: su mediana. No son baremos."
+
+#: R/help-texts.R
+msgid "bars beyond the dashed line."
+msgstr "barras más allá de la línea discontinua."
+
+#: R/help-texts.R
+msgid "bars on both sides of 0.50 and within the dashed lines."
+msgstr "barras a ambos lados de 0.50 y dentro de las líneas discontinuas."
+
+#: R/help-texts.R
+msgid "bars that differ: the classical ones depend on the blocks, because comparisons of the same direction push them down and those of opposite direction push them up."
+msgstr "barras que difieren: las clásicas dependen de los bloques, porque las comparaciones de la misma dirección las bajan y las de dirección opuesta las suben."
+
+#: R/texts.R
+msgid "Before collecting more data, consider comparisons between a positive and a reverse-keyed statement, above all in %s, which have none."
+msgstr "Antes de recoger más datos, valore comparaciones entre una afirmación positiva y una inversa, sobre todo en %s, que no tienen ninguna."
+
+#: R/help-texts.R
+msgid "Believing that a good fit guarantees precise scores, or removing blocks until the fit improves. Each change needs a reason in the content of the statements and a new sample that confirms it."
+msgstr "Creer que un buen ajuste garantiza puntuaciones precisas, o quitar bloques hasta que el ajuste mejore. Cada cambio necesita una razón en el contenido de las afirmaciones y una muestra nueva que lo confirme."
+
 #: R/tfc.b.R
 msgid "Below .30"
 msgstr "Menor que 0.30"
 
 #: R/tfc.b.R
+msgid "Between %s and %s"
+msgstr "Entre %s y %s"
+
+#: R/tfc.b.R
 #: tfc/results/blockTable.columns.title
+#: tfplan/results/design.columns.title
 msgid "Between traits"
 msgstr "Entre rasgos"
+
+#: R/texts.R
+msgid "Bias"
+msgstr "Sesgo"
+
+#: tfplan/results/recovery.columns.title
+msgid "Bias (%)"
+msgstr "Sesgo (%)"
+
+#: R/help-texts.R
+msgid "Bias is the part of the error that does not go away by repeating the study: positive, the loadings come out too large; negative, too small. It is a percentage of the assumed loadings."
+msgstr "El sesgo es la parte del error que no desaparece al repetir el estudio: positivo, las cargas salen demasiado grandes; negativo, demasiado pequeñas. Es un porcentaje de las cargas supuestas."
 
 #: R/tfc.b.R
 #: tfc/results/blockTable.columns.title
@@ -115,8 +567,13 @@ msgstr "Entre rasgos"
 #: tfc/results/choices.columns.title
 #: tfc/results/loadings.columns.title
 #: tfc/results/thresholds.columns.title
+#: tfc/results/dif.columns.title
 msgid "Block"
 msgstr "Bloque"
+
+#: R/texts.R
+msgid "Block %d: %s, the most desirable, is preferred by %s."
+msgstr "Bloque %d: %s, la más deseable, es la preferida para %s."
 
 #: R/tfc.b.R
 msgid "Block %s"
@@ -124,13 +581,24 @@ msgstr "Bloque %s"
 
 #: tfc/options/showBlockMap.title
 #: tfc/results/blockMap.title
+#: tfc/results/blockMapGuide.title
 msgid "Block map"
 msgstr "Mapa de bloques"
 
+#: R/tfc.b.R
+msgid "Block that works differently"
+msgstr "Bloque que funciona distinto"
+
+#: R/tfc.b.R
+msgid "Block without a clear difference"
+msgstr "Bloque sin diferencia clara"
+
+#: R/texts.R
 #: tfc/options/blocks.title
 #: tfc/ui/blocksBox.label
 #: tfc/results/blockTable.title
 #: tfc/results/balance.columns.title
+#: tfplan/options/nBlocks.title
 msgid "Blocks"
 msgstr "Bloques"
 
@@ -139,12 +607,45 @@ msgid "Blocks %s"
 msgstr "Bloques %s"
 
 #: R/texts.R
+msgid "Blocks in order"
+msgstr "Bloques en orden"
+
+#: R/texts.R
+msgid "Blocks in which persons with the same traits choose differently: %s."
+msgstr "Bloques en los que personas con los mismos rasgos eligen distinto: %s."
+
+#: R/help-texts.R
+msgid "blocks that match the questionnaire that was administered, with different colors in each one."
+msgstr "bloques que coinciden con el cuestionario que se aplicó, con colores distintos en cada uno."
+
+#: R/tfc.b.R
+#: tfc/results/dif.title
+msgid "Blocks that work differently (DIF)"
+msgstr "Bloques que funcionan distinto (DIF)"
+
+#: R/texts.R
+msgid "Blocks where the most desirable statement beats all the others: %s. That fits an effect of desirability, but also a statement that simply describes most persons."
+msgstr "Bloques donde la afirmación más deseable supera a todas las demás: %s. Eso encaja con un efecto de la deseabilidad, pero también con una afirmación que simplemente describe a la mayoría."
+
+#: R/texts.R
 msgid "Blocks whose statements all measure the same trait: %s. They do not compare traits."
 msgstr "Bloques cuyas afirmaciones miden todas el mismo rasgo: %s. No comparan rasgos."
 
 #: R/texts.R
+msgid "Blocks whose statements do not measure their traits equally well in both groups: %s."
+msgstr "Bloques cuyas afirmaciones no miden sus rasgos igual de bien en ambos grupos: %s."
+
+#: R/texts.R
+msgid "Blocks with a range of declared desirability larger than %s: %s."
+msgstr "Bloques con una amplitud de deseabilidad declarada mayor que %s: %s."
+
+#: R/texts.R
 msgid "Blocks with a statement that is in no trait, left out of the preview: %s. Put the statement in a trait box or change it."
 msgstr "Bloques con una afirmación que no está en ningún rasgo, fuera de la vista previa: %s. Ponga la afirmación en la caja de un rasgo o cámbiela."
+
+#: R/texts.R
+msgid "Blocks with a typical residual above 0.10, a rough guideline: %s. The largest is that of block %d (%.3f)."
+msgstr "Bloques con un residuo típico mayor que 0.10, un valor orientativo: %s. El mayor es el del bloque %d (%.3f)."
 
 #: R/texts.R
 msgid "Blocks with circular answers (A over B, B over C and C over A): %s. They give no order, so those persons are left out."
@@ -163,16 +664,28 @@ msgid "Blocks with ties in the data: %s. Ranks given within a block never tie, s
 msgstr "Bloques con empates en los datos: %s. Los rangos dados dentro de un bloque nunca empatan, así que compruebe que estos son los bloques que se aplicaron. Si los generó en orden, busque una afirmación que falte en las cajas de los rasgos: desplaza todos los bloques siguientes."
 
 #: R/texts.R
-msgid "Blocks with unbalanced desirability: %s. The most desirable statement can win for that reason alone."
-msgstr "Bloques con deseabilidad desequilibrada: %s. La afirmación más deseable puede ganar solo por eso."
-
-#: R/texts.R
 msgid "Blocks with values that the declared format does not have: %s. Those answers are left out; check the columns, their order and the format."
 msgstr "Bloques con valores que el formato declarado no tiene: %s. Esas respuestas quedan fuera; revise las columnas, su orden y el formato."
 
 #: R/texts.R
 msgid "Blocks without any complete row of data: %s."
 msgstr "Bloques sin ninguna fila de datos completa: %s."
+
+#: R/help-texts.R
+msgid "blocks, from the largest to the smallest difference."
+msgstr "bloques, de la mayor a la menor diferencia."
+
+#: R/help-texts.R
+msgid "blocks."
+msgstr "bloques."
+
+#: R/texts.R
+msgid "Borderline"
+msgstr "Dudoso"
+
+#: R/help-texts.R
+msgid "Calling a block biased only because of its range, or clean only because the most desirable statement does not win. Some persons can answer to look good even if most do not."
+msgstr "Dar por sesgado un bloque solo por su amplitud, o por limpio solo porque no gana la afirmación más deseable. Algunas personas pueden responder para dar buena imagen aunque la mayoría no lo haga."
 
 #: R/tfc.b.R
 msgid "Cannot be compared"
@@ -192,20 +705,80 @@ msgstr "Caso V, sin rasgos (simple5)"
 
 #: tfc/results/fit.columns.title
 #: tfc/results/modelsTable.columns.title
+#: tfc/results/groupFit.columns.title
 msgid "CFI"
 msgstr "CFI"
+
+#: R/texts.R
+msgid "CFI is %.3f below .95."
+msgstr "El CFI queda %.3f por debajo de 0.95."
+
+#: tfc/results/dif.columns.title
+msgid "Change"
+msgstr "Cambio"
+
+#: tfc/results/difPlot.title
+#: tfc/results/difPlotGuide.title
+msgid "Change in each comparison"
+msgstr "Cambio en cada comparación"
+
+#: R/tfc.b.R
+msgid "Change in the probability of preferring the first statement"
+msgstr "Cambio en la probabilidad de preferir la primera afirmación"
+
+#: R/help-texts.R
+msgid "change in the probability of preferring the first statement, from the reference to the other group, in persons with the same traits."
+msgstr "cambio en la probabilidad de preferir la primera afirmación, de la referencia al otro grupo, en personas con los mismos rasgos."
+
+#: R/texts.R
+msgid "Change the design before looking for more persons: with these values the solutions fail too often."
+msgstr "Cambie el diseño antes de buscar más personas: con estos valores las soluciones fallan demasiadas veces."
+
+#: R/help-texts.R
+msgid "Changing the block with the longest bar only because it is the longest. There is always one; its size says whether it matters."
+msgstr "Cambiar el bloque de la barra más larga solo por serlo. Siempre hay una; su tamaño dice si importa."
 
 #: tfc/results/blockTable.columns.title
 msgid "Check"
 msgstr "Revisión"
 
+#: R/texts.R
+msgid "Check first the declared direction and the coding of %s."
+msgstr "Compruebe primero la dirección declarada y la codificación de %s."
+
+#: R/help-texts.R
+msgid "check the declared direction; if it is right, reword the statement."
+msgstr "compruebe la dirección declarada; si es correcta, reformule la afirmación."
+
+#: R/texts.R
+msgid "Check the scores for the intended use in another sample, independent of these %d persons."
+msgstr "Compruebe las puntuaciones para el uso previsto en otra muestra, independiente de estas %d personas."
+
+#: R/texts.R
+msgid "Check whether %s sounds better or is more common than %s. If so, reword it or move it to a block with others as attractive."
+msgstr "Compruebe si %s suena mejor o es más frecuente que %s. Si es así, reformúlela o llévela a un bloque con otras igual de atractivas."
+
+#: R/texts.R
+msgid "Check whether one of the two statements is much more desirable, and reword it or move it to another block."
+msgstr "Compruebe si una de las dos afirmaciones es mucho más deseable, y reformúlela o llévela a otro bloque."
+
+#: R/texts.R
+#: tfc/results/choicesGuide.title
 #: tfc/results/choices.title
 msgid "Choices"
 msgstr "Elecciones"
 
-#: R/texts.R
-msgid "Choices. In %d of the %d comparisons almost everyone prefers the same statement. Such a comparison hardly distinguishes persons. Check whether one of the two statements is much more desirable, and reword or move it."
-msgstr "Elecciones. En %d de las %d comparaciones casi todos prefieren la misma afirmación. Una comparación así apenas distingue a las personas. Compruebe si una de las dos afirmaciones es mucho más deseable, y reformúlela o cámbiela de bloque."
+#: R/help-texts.R
+msgid "choose the size by the error, and the number of blocks by the reliability."
+msgstr "elegir el tamaño por el error, y el número de bloques por la fiabilidad."
+
+#: R/help-texts.R
+msgid "Choosing a design by a difference of a few hundredths, or without having timed the blocks."
+msgstr "Elegir un diseño por una diferencia de unas centésimas, o sin haber cronometrado los bloques."
+
+#: R/help-texts.R
+msgid "Choosing a model because its CFI is a few thousandths higher. A difference smaller than the declared rule does not separate two models."
+msgstr "Elegir un modelo porque su CFI es unas milésimas mayor. Una diferencia menor que la regla declarada no separa dos modelos."
 
 #: tfc/results/blockTable.columns.title
 msgid "Circular"
@@ -217,21 +790,19 @@ msgstr "Puntuación clásica (ipsativa) de %s: solo para comparar dentro de una 
 
 #: tfc/options/showContrast.title
 #: tfc/results/contrastPlot.title
+#: tfc/results/contrastPlotGuide.title
 msgid "Classical and Thurstonian correlations"
 msgstr "Correlaciones clásicas y thurstonianas"
 
 #: tfc/options/showClassical.title
 #: tfc/results/classicalPlot.title
+#: tfc/results/classicalPlotGuide.title
 msgid "Classical and Thurstonian scores"
 msgstr "Puntuaciones clásicas y thurstonianas"
 
-#: R/texts.R
-msgid "Classical and Thurstonian scores. The average correlation between traits is %.2f with classical scoring and %.2f in the model. Classical correlations depend on how the blocks were built. A comparison of the same direction (%d here) gives the point to one of the two traits, which pushes their correlation down; one of opposite direction (%d here) gives it to both or to neither, which pushes it up. Use the correlations of the model, and the Thurstonian scores to compare persons."
-msgstr "Puntuaciones clásicas y thurstonianas. La correlación media entre rasgos es %.2f con la puntuación clásica y %.2f en el modelo. Las correlaciones clásicas dependen de cómo se construyeron los bloques. Una comparación de la misma dirección (aquí hay %d) da el punto a uno de los dos rasgos, lo que baja su correlación; una de dirección opuesta (aquí hay %d) lo da a los dos o a ninguno, lo que la sube. Use las correlaciones del modelo, y las puntuaciones thurstonianas para comparar personas."
-
-#: R/texts.R
-msgid "Classical and Thurstonian scores. The average correlation between traits is %.2f with classical scoring and %.2f in the model. In classical scoring the points that one trait wins are lost by another, which pushes the correlations down. Use the classical scores only to describe the order of the traits within a person."
-msgstr "Puntuaciones clásicas y thurstonianas. La correlación media entre rasgos es %.2f con la puntuación clásica y %.2f en el modelo. En la puntuación clásica, los puntos que gana un rasgo los pierde otro, lo que empuja las correlaciones hacia abajo. Use las puntuaciones clásicas solo para describir el orden de los rasgos dentro de una persona."
+#: R/help-texts.R
+msgid "classical bars further left: all the comparisons between traits join statements of the same direction, which pushes them down by construction."
+msgstr "barras clásicas más a la izquierda: todas las comparaciones entre rasgos unen afirmaciones de la misma dirección, lo que las baja por construcción."
 
 #: R/tfc.b.R
 msgid "Classical score (points)"
@@ -241,11 +812,31 @@ msgstr "Puntuación clásica (puntos)"
 msgid "Classical score of %s: points won in the blocks"
 msgstr "Puntuación clásica de %s: puntos ganados en los bloques"
 
+#: R/help-texts.R
+msgid "classical score: points won in the blocks."
+msgstr "puntuación clásica: puntos ganados en los bloques."
+
 #: R/tfc.b.R
 #: tfc/options/classicalOV.title
 #: tfc/results/classicalOV.title
 msgid "Classical scores"
 msgstr "Puntuaciones clásicas"
+
+#: R/texts.R
+msgid "Clearly above the mean: %s. Clearly below it: %s."
+msgstr "Claramente por encima de la media: %s. Claramente por debajo: %s."
+
+#: R/texts.R
+msgid "Collecting data with this design and %d valid persons or more, if the assumed values are reasonable."
+msgstr "Recoger datos con este diseño y %d personas válidas o más, si los valores supuestos son razonables."
+
+#: R/help-texts.R
+msgid "colored cells spread over every pair of traits."
+msgstr "celdas de color repartidas entre todas las parejas de rasgos."
+
+#: R/texts.R
+msgid "Colors and marks"
+msgstr "Colores y marcas"
 
 #: tfc/options/blockOrder/columns.title
 msgid "Column order in the data"
@@ -255,6 +846,22 @@ msgstr "Orden de las columnas en los datos"
 #: tfc/ui[1][1].label
 msgid "Columns of the answers"
 msgstr "Columnas de las respuestas"
+
+#: R/texts.R
+msgid "Common error"
+msgstr "Error común"
+
+#: tfplan/options/compare.title
+msgid "Compare blocks of two, three and four"
+msgstr "Comparar bloques de dos, tres y cuatro"
+
+#: R/help-texts.R
+msgid "compare how precisely each trait is measured."
+msgstr "comparar con qué precisión se mide cada rasgo."
+
+#: R/help-texts.R
+msgid "compare it with the choices of that block, and review it in a new pilot."
+msgstr "compárela con las elecciones de ese bloque, y revíselo en un nuevo piloto."
 
 #: R/tfc.b.R
 msgid "Compare statements by the standardized loading: the raw one depends on the scale fixed in each block."
@@ -269,23 +876,72 @@ msgstr "Comparadas"
 msgid "Compared with"
 msgstr "Comparada con"
 
+#: R/texts.R
+msgid "Comparing persons of different groups with the scores: they include blocks that work differently (%s)."
+msgstr "Comparar a personas de grupos distintos con las puntuaciones: incluyen bloques que funcionan distinto (%s)."
+
+#: R/texts.R
+msgid "Comparing the means of the groups with the table of differences: %s."
+msgstr "Comparar las medias de los grupos con la tabla de diferencias: %s."
+
+#: R/texts.R
+msgid "Comparing the means of these groups: too many blocks work differently (%s)."
+msgstr "Comparar las medias de estos grupos: demasiados bloques funcionan distinto (%s)."
+
+#: R/help-texts.R
+msgid "Comparing utilities of different scales: each scale has its own zero."
+msgstr "Comparar utilidades de escalas distintas: cada escala tiene su propio cero."
+
 #: tfc/options/showPairMatrix.title
 #: tfc/results/pairMatrix.title
+#: tfc/results/pairMatrixGuide.title
 msgid "Comparison matrix"
 msgstr "Matriz de comparaciones"
 
+#: tfplan/ui[6].label
+msgid "Comparison of Designs"
+msgstr "Comparación de diseños"
+
+#: tfplan/results/designsGuide.title
+#: tfplan/results/designs.title
+msgid "Comparison of designs"
+msgstr "Comparación de diseños"
+
+#: tfc/ui[8].label
+msgid "Comparison of Groups"
+msgstr "Comparación de grupos"
+
+#: tfc/results/groupsGuide.title
+msgid "Comparison of groups"
+msgstr "Comparación de grupos"
+
+#: tfc/results/modelsGuide.title
 #: tfc/results/modelsTable.title
 msgid "Comparison of models"
 msgstr "Comparación de modelos"
 
 #: R/tfc.b.R
 #: tfc/results/blockTable.columns.superTitle
+#: tfplan/results/design.columns.superTitle
+#: tfplan/results/designs.columns.title
 msgid "Comparisons"
 msgstr "Comparaciones"
 
 #: R/texts.R
+msgid "Comparisons between traits: %s."
+msgstr "Comparaciones entre rasgos: %s."
+
+#: R/texts.R
 msgid "Comparisons in which almost everyone agrees (95%% or more): %s. They say little about the traits."
 msgstr "Comparaciones en las que casi todos coinciden (95 %% o más): %s. Dicen poco sobre los rasgos."
+
+#: R/texts.R
+msgid "Comparisons in which almost everyone prefers the same statement: %d of %d (%s)."
+msgstr "Comparaciones en las que casi todos prefieren la misma afirmación: %d de %d (%s)."
+
+#: R/help-texts.R
+msgid "comparisons, named block: first > second statement."
+msgstr "comparaciones, con el nombre bloque: primera > segunda afirmación."
 
 #: tfc/results/balance.columns.title
 msgid "Competes with"
@@ -295,10 +951,15 @@ msgstr "Compite con"
 msgid "Complete blocks"
 msgstr "Bloques completos"
 
+#: R/help-texts.R
+msgid "Computing these correlations from the scores in the data. The scores carry error and are pulled toward 0, so their correlations are not those of the traits."
+msgstr "Calcular estas correlaciones con las puntuaciones guardadas en los datos. Las puntuaciones llevan error y se acercan a 0, así que sus correlaciones no son las de los rasgos."
+
 #: tfc/results/correlations.columns.superTitle
 #: tfc/results/loadings.columns.superTitle
 #: tfc/results/utilities.columns.superTitle
 #: tfc/results/thresholds.columns.superTitle
+#: tfc/results/impact.columns.superTitle
 msgid "Confidence interval"
 msgstr "Intervalo de confianza"
 
@@ -306,13 +967,78 @@ msgstr "Intervalo de confianza"
 msgid "Confidence level (%)"
 msgstr "Nivel de confianza (%)"
 
+#: R/texts.R
+msgid "Copy these lines to Design as Text, in Thurstonian Forced-Choice, once the data are collected. The names are provisional: replace them with yours in the lines of the traits and of the blocks. A minus sign marks a reverse-keyed statement."
+msgstr "Copie estas líneas en Diseño como texto, en Elección forzada thurstoniana, cuando tenga los datos. Los nombres son provisionales: cámbielos por los suyos en las líneas de los rasgos y de los bloques. Un signo menos marca una afirmación inversa."
+
 #: R/tfc.b.R
 msgid "Correct"
 msgstr "Correcto"
 
+#: R/help-texts.R
+msgid "correct the list of blocks before reading anything else."
+msgstr "corrija la lista de bloques antes de leer nada más."
+
+#: R/texts.R
+msgid "Corrected values"
+msgstr "Valores corregidos"
+
 #: R/tfc.b.R
 msgid "Correlation"
 msgstr "Correlación"
+
+#: tfplan/options/traitR.title
+msgid "Correlation between traits"
+msgstr "Correlación entre rasgos"
+
+#: R/help-texts.R
+msgid "correlation expected by the model."
+msgstr "correlación esperada por el modelo."
+
+#: R/help-texts.R
+msgid "correlation."
+msgstr "correlación."
+
+#: tfplan/results/sizesTable.columns.superTitle
+msgid "Correlations"
+msgstr "Correlaciones"
+
+#: R/tfplan.b.R
+msgid "Correlations between traits"
+msgstr "Correlaciones entre rasgos"
+
+#: R/texts.R
+msgid "Correlations clearly different from zero: %s."
+msgstr "Correlaciones claramente distintas de cero: %s."
+
+#: tfplan/results/sizesTable.columns.title
+#: tfplan/results/recovery.columns.title
+msgid "Coverage"
+msgstr "Cobertura"
+
+#: R/texts.R
+msgid "Criterion"
+msgstr "Criterio"
+
+#: R/help-texts.R
+msgid "dashed line: 0.10, a rough guideline."
+msgstr "línea discontinua: 0.10, un valor orientativo."
+
+#: R/help-texts.R
+msgid "dashed lines: 0.05 and 0.95."
+msgstr "líneas discontinuas: 0.05 y 0.95."
+
+#: R/texts.R
+msgid "Deciding on single persons: these traits do not reach a reliability of .70: %s."
+msgstr "Decidir sobre personas concretas: estos rasgos no llegan a una fiabilidad de 0.70: %s."
+
+#: R/texts.R
+msgid "Deciding the sample size: %s"
+msgstr "Decidir el tamaño de la muestra: %s"
+
+#: R/texts.R
+msgid "Decisions on single persons: the average reliability would be %.2f, below the target of %.2f."
+msgstr "Decisiones sobre personas concretas: la fiabilidad media sería %.2f, por debajo del objetivo de %.2f."
 
 #: tfc/options/declare.title
 msgid "Declare the design"
@@ -326,48 +1052,95 @@ msgstr "Declare el cuestionario"
 msgid "Declared desirability"
 msgstr "Deseabilidad declarada"
 
+#: R/help-texts.R
+msgid "declared desirability, with the values you entered."
+msgstr "deseabilidad declarada, con los valores que usted escribió."
+
 #: R/tfc.b.R
 #: tfc/results/loadings.columns.title
 msgid "Declared direction"
 msgstr "Dirección declarada"
 
 #: package/analyses/tfc.description
-msgid "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of two, three or four), previews its design and estimates the Thurstonian IRT model and the scores of the persons."
-msgstr "Declara un cuestionario de elección forzada (rasgos, dirección de las afirmaciones y bloques de dos, tres o cuatro), muestra su diseño y estima el modelo IRT thurstoniano y las puntuaciones de las personas."
+msgid "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of two, three or four), previews its design and estimates the Thurstonian IRT model, the scores of the persons and their precision, and compares groups (invariance and DIF)."
+msgstr "Declara un cuestionario de elección forzada (rasgos, dirección de las afirmaciones y bloques de dos, tres o cuatro), muestra su diseño y estima el modelo IRT thurstoniano, las puntuaciones de las personas y su precisión, y compara grupos (invarianza y DIF)."
 
 #: tfc/options.description.main
-msgid "Declares a forced-choice questionnaire (which trait each statement measures, which statements are reverse-keyed and which two, three or four statements form each block), previews the design, describes the choices and estimates the Thurstonian IRT model: fit corrected for redundant comparisons, standardized loadings, trait correlations, and scores with standard errors and reliability that can be saved to the data, with plain-language interpretation. It reads ranks, paired comparisons, most/least and single choices, and linked blocks."
-msgstr "Declara un cuestionario de elección forzada (qué rasgo mide cada afirmación, cuáles son inversas y qué dos, tres o cuatro afirmaciones forman cada bloque), muestra el diseño, describe las elecciones y estima el modelo IRT thurstoniano: ajuste corregido por las comparaciones redundantes, cargas estandarizadas, correlaciones entre rasgos y puntuaciones con error estándar y fiabilidad que se pueden guardar en los datos, con interpretación en lenguaje llano. Lee rangos, comparaciones pareadas, elecciones más/menos y únicas, y bloques enlazados."
+msgid "Declares a forced-choice questionnaire (which trait each statement measures, which statements are reverse-keyed and which two, three or four statements form each block), previews the design, describes the choices and estimates the Thurstonian IRT model: fit corrected for redundant comparisons, standardized loadings, trait correlations, and scores with standard errors and reliability that can be saved to the data, with plain-language interpretation. It reads ranks, paired comparisons, most/least and single choices, and linked blocks. It shows the precision along each trait and compares groups: invariance, blocks that work differently (DIF) and differences in the traits."
+msgstr "Declara un cuestionario de elección forzada (qué rasgo mide cada afirmación, cuáles son inversas y qué dos, tres o cuatro afirmaciones forman cada bloque), muestra el diseño, describe las elecciones y estima el modelo IRT thurstoniano: ajuste corregido por las comparaciones redundantes, cargas estandarizadas, correlaciones entre rasgos y puntuaciones con error estándar y fiabilidad que se pueden guardar en los datos, con interpretación en lenguaje llano. Lee rangos, comparaciones pareadas, elecciones más/menos y únicas, y bloques enlazados. Muestra la precisión a lo largo de cada rasgo y compara grupos: invarianza, bloques que funcionan distinto (DIF) y diferencias en los rasgos."
 
+#: R/texts.R
+msgid "Defensible"
+msgstr "Defendible"
+
+#: R/help-texts.R
+msgid "describe only the differences that are larger than the error."
+msgstr "describa solo las diferencias que superan el error."
+
+#: R/texts.R
+msgid "Describing this sample and studying how the traits relate to each other."
+msgstr "Describir esta muestra y estudiar cómo se relacionan los rasgos."
+
+#: R/texts.R
+msgid "Describing, at most, the order of the traits within a person."
+msgstr "Describir, como mucho, el orden de los rasgos dentro de una persona."
+
+#: R/texts.R
 #: tfc/options/designText.title
 #: tfc/results/designGuide.title
 #: tfc/results/design.title
+#: tfplan/options/declare.title
+#: tfplan/options/designText.title
+#: tfplan/results/designs.columns.title
 msgid "Design"
 msgstr "Diseño"
 
+#: tfplan/results/reachGuide.title
+#: tfplan/results/design.title
+msgid "Design and reachable reliability"
+msgstr "Diseño y fiabilidad alcanzable"
+
+#: R/texts.R
+#: R/tfplan.b.R
+#: tfplan/options/showText.title
+#: tfplan/results/text.title
+msgid "Design as text"
+msgstr "Diseño como texto"
+
 #: tfc/ui/designTextBox.label
+#: tfplan/ui/designTextBox.label
 msgid "Design as Text"
 msgstr "Diseño como texto"
 
-#: tfc/ui[8].label
+#: R/help-texts.R
+msgid "designs up and to the left: more reliability in less time."
+msgstr "diseños arriba y a la izquierda: más fiabilidad en menos tiempo."
+
+#: R/texts.R
+#: tfc/ui[9].label
 msgid "Desirability"
 msgstr "Deseabilidad"
+
+#: R/help-texts.R
+msgid "Desirability is how good it sounds to agree with a statement. If the statements of a block differ much in it, persons who want to look good can choose the one that sounds best."
+msgstr "La deseabilidad es lo bien que suena estar de acuerdo con una afirmación. Si las afirmaciones de un bloque difieren mucho en ella, quien quiera dar buena imagen puede elegir la que mejor suena."
 
 #: tfc/options/desirability.title
 msgid "Desirability of the statements"
 msgstr "Deseabilidad de las afirmaciones"
 
+#: tfc/results/desirabilityGuide.title
 #: tfc/results/desirabilityTable.title
 #: tfc/results/desirabilityPlot.title
+#: tfc/results/desirabilityPlotGuide.title
 msgid "Desirability within the blocks"
 msgstr "Deseabilidad dentro de los bloques"
 
-#: R/texts.R
-msgid "Desirability. The statements of blocks %s differ in declared desirability more than you accept. The choice can then reflect which statement sounds better rather than the traits, and faking is easier. Exchange statements between blocks or reword them."
-msgstr "Deseabilidad. Las afirmaciones de los bloques %s difieren en deseabilidad declarada más de lo que usted acepta. La elección puede reflejar entonces qué afirmación suena mejor y no los rasgos, y es más fácil falsear. Intercambie afirmaciones entre bloques o reformúlelas."
-
 #: tfc/results/fit.columns.title
 #: tfc/results/modelsTable.columns.title
+#: tfc/results/groupFit.columns.title
+#: tfc/results/invariance.columns.title
+#: tfc/results/dif.columns.title
 msgid "df"
 msgstr "gl"
 
@@ -376,22 +1149,40 @@ msgid "df, p, CFI and RMSEA are corrected for the redundant comparisons."
 msgstr "Los gl, p, CFI y RMSEA están corregidos por las comparaciones redundantes."
 
 #: R/tfc.b.R
+#: tfc/results/impact.columns.title
+msgid "Difference in means"
+msgstr "Diferencia de medias"
+
+#: R/help-texts.R
+msgid "difference in means, in standard deviations of the reference group, with its interval."
+msgstr "diferencia de medias, en desviaciones estándar del grupo de referencia, con su intervalo."
+
+#: R/tfc.b.R
+#: tfc/results/impact.title
+#: tfc/results/impactPlot.title
+#: tfc/results/impactPlotGuide.title
+msgid "Differences between groups in the traits"
+msgstr "Diferencias entre grupos en los rasgos"
+
+#: R/texts.R
+#: R/tfc.b.R
 #: tfc/results/balance.columns.title
 msgid "Direction"
 msgstr "Dirección"
 
 #: R/texts.R
-msgid "Direction. %d of the %d comparisons between traits join statements of opposite direction. They help to recover the level of each trait and not only the differences between traits (Brown & Maydeu-Olivares, 2011). Their cost is that a reverse-keyed statement next to positive ones is easier to recognize as undesirable, so check that the block stays balanced in desirability (Bürkner et al., 2019; Jansen & Schulze, 2024; see References)."
-msgstr "Dirección. %d de las %d comparaciones entre rasgos unen afirmaciones de dirección opuesta. Ayudan a recuperar el nivel de cada rasgo y no solo las diferencias entre rasgos (Brown & Maydeu-Olivares, 2011). Su coste es que una afirmación inversa junto a otras positivas se reconoce más fácilmente como indeseable, así que compruebe que el bloque sigue equilibrado en deseabilidad (Bürkner et al., 2019; Jansen & Schulze, 2024; vea Referencias)."
-
-#: R/texts.R
-msgid "Direction. Every comparison between traits joins statements of the same direction. These comparisons inform mainly about the differences between traits, not about their level, so with few traits the scores can stay partially ipsative and be less accurate (Brown & Maydeu-Olivares, 2011; Bürkner et al., 2019; see References). Before collecting data, consider more traits or some comparisons of opposite direction."
-msgstr "Dirección. Todas las comparaciones entre rasgos unen afirmaciones de la misma dirección. Estas comparaciones informan sobre todo de las diferencias entre rasgos, no de su nivel, así que con pocos rasgos las puntuaciones pueden seguir siendo parcialmente ipsativas y menos precisas (Brown & Maydeu-Olivares, 2011; Bürkner et al., 2019; vea Referencias). Antes de recoger datos, considere más rasgos o algunas comparaciones de dirección opuesta."
+msgid "Discussing the design: what it can measure and how many blocks it needs."
+msgstr "Discutir el diseño: qué puede medir y cuántos bloques necesita."
 
 #: tfc/options/showScorePlot.title
 #: tfc/results/scorePlot.title
+#: tfc/results/scorePlotGuide.title
 msgid "Distribution of the scores"
 msgstr "Distribución de las puntuaciones"
+
+#: R/texts.R
+msgid "Do not place a cut-off point outside those ranges in %s."
+msgstr "No ponga un punto de corte fuera de esos intervalos en %s."
 
 #: R/texts.R
 msgid "Drag each statement once, to the box of the trait it measures. Rename the traits in place and add as many as you need."
@@ -405,122 +1196,180 @@ msgstr "arrastre aquí las positivas"
 msgid "drag reverse-keyed statements here"
 msgstr "arrastre aquí las inversas"
 
-#: R/texts.R
-msgid "Each bar counts the persons with that score; 0 is the mean of the trait in the model. Shaded band: one typical standard error to each side of the mean. The wider it is next to the distribution, the less the scores tell the persons apart."
-msgstr "Cada barra cuenta las personas con esa puntuación; 0 es la media del rasgo en el modelo. Banda sombreada: un error estándar típico a cada lado de la media. Cuanto más ancha es frente a la distribución, menos distinguen las puntuaciones a las personas."
-
-#: R/texts.R
-msgid "Each bar is a comparison, named block: first > second statement. Right of 0.50 more persons prefer the first; left of it, the second. Beyond the dashed lines (0.05 and 0.95) almost everyone agrees and the comparison says little about the traits."
-msgstr "Cada barra es una comparación, con el nombre bloque: primera > segunda afirmación. A la derecha de 0.50, más personas prefieren la primera; a la izquierda, la segunda. Más allá de las líneas discontinuas (0.05 y 0.95), casi todas coinciden y la comparación dice poco de los rasgos."
-
-#: R/texts.R
-msgid "Each bar is the reliability of the scores of a trait, from 0 to 1, with their typical standard error (SE) written inside. Dashed line: 0.70, a rough guideline; below it, a score is rarely enough for decisions on single persons."
-msgstr "Cada barra es la fiabilidad de las puntuaciones de un rasgo, de 0 a 1, con su error estándar (EE) típico escrito dentro. Línea discontinua: 0.70, valor orientativo; por debajo, una puntuación rara vez basta para decidir sobre personas concretas."
-
-#: R/texts.R
-msgid "Each bar is the typical difference between the observed and expected correlations of the comparisons of a block. Longer bars: blocks to review first. Dashed line: 0.10, a rough guideline."
-msgstr "Cada barra es la diferencia típica entre las correlaciones observadas y esperadas de las comparaciones de un bloque. Barras más largas: bloques que conviene revisar primero. Línea discontinua: 0.10, valor orientativo."
-
 #: tfc/options/format.title
 msgid "Each block has"
 msgstr "Cada bloque tiene"
 
 #: R/texts.R
-msgid "Each cell is the correlation between two traits estimated by the model. The stronger the color, the further from 0; the two colors are the two signs. Grey: a trait with itself. The table gives the intervals."
-msgstr "Cada celda es la correlación entre dos rasgos estimada por el modelo. Cuanto más intenso el color, más lejos de 0; los dos colores son los dos signos. Gris: un rasgo consigo mismo. La tabla da los intervalos."
+msgid "Each column holds the rank its statement received within its block (for example 1, 2 or 3). Blocks can have two, three or four statements, the same number in all."
+msgstr "Cada columna contiene el rango que recibió su afirmación dentro de su bloque (por ejemplo, 1, 2 o 3). Los bloques pueden tener dos, tres o cuatro afirmaciones, el mismo número en todos."
 
 #: R/texts.R
-msgid "Each line is a block and each point a statement, at the value you entered. The longer the line, the more the statements differ in desirability. Thick line: more than you accept (%s)."
-msgstr "Cada línea es un bloque y cada punto una afirmación, en el valor que usted escribió. Cuanto más larga la línea, más difieren las afirmaciones en deseabilidad. Línea gruesa: más de lo que usted acepta (%s)."
+msgid "Each model"
+msgstr "Cada modelo"
 
-#: R/texts.R
-msgid "Each number is a block, joined to its statements. Color: trait. Triangle: reverse-keyed statement. Dark lines: a statement that appears in several blocks and links them."
-msgstr "Cada número es un bloque, unido a sus afirmaciones. Color: rasgo. Triángulo: afirmación inversa. Líneas oscuras: una afirmación que aparece en varios bloques y los enlaza."
+#: R/help-texts.R
+msgid "each number is a block, joined to its statements; the color is the trait and a triangle, a reverse-keyed statement. Dark lines: a statement that appears in several blocks and links them."
+msgstr "cada número es un bloque, unido a sus afirmaciones; el color es el rasgo y un triángulo, una afirmación inversa. Líneas oscuras: una afirmación que aparece en varios bloques y los enlaza."
 
-#: R/texts.R
-msgid "Each number is a block, joined to its statements. Color: trait. Triangle: reverse-keyed statement. No statement joins two blocks."
-msgstr "Cada número es un bloque, unido a sus afirmaciones. Color: rasgo. Triángulo: afirmación inversa. Ninguna afirmación une dos bloques."
+#: R/help-texts.R
+msgid "each number is a block, joined to its statements; the color is the trait and a triangle, a reverse-keyed statement. No statement joins two blocks."
+msgstr "cada número es un bloque, unido a sus afirmaciones; el color es el rasgo y un triángulo, una afirmación inversa. Ninguna afirmación une dos bloques."
 
-#: R/texts.R
-msgid "Each pair of bars is the correlation between two traits, with classical scoring and in the model. All the comparisons between traits join statements of the same direction, so classical scoring pushes the correlations down by construction."
-msgstr "Cada par de barras es la correlación entre dos rasgos, con la puntuación clásica y en el modelo. Todas las comparaciones entre rasgos unen afirmaciones de la misma dirección, así que la puntuación clásica baja las correlaciones por construcción."
+#: R/help-texts.R
+msgid "each point is a pair of comparisons; the names mark the largest differences, up to three, if they are above 0.10."
+msgstr "cada punto es una pareja de comparaciones; los nombres marcan las mayores diferencias, hasta tres, si pasan de 0.10."
 
-#: R/texts.R
-msgid "Each pair of bars is the correlation between two traits, with classical scoring and in the model. The classical one depends on the blocks: comparisons of the same direction push it down and those of opposite direction push it up."
-msgstr "Cada par de barras es la correlación entre dos rasgos, con la puntuación clásica y en el modelo. La clásica depende de los bloques: las comparaciones de la misma dirección la bajan y las de dirección opuesta la suben."
+#: R/help-texts.R
+msgid "each point is a person; r is the correlation between the two scores."
+msgstr "cada punto es una persona; r es la correlación entre las dos puntuaciones."
 
-#: R/texts.R
-msgid "Each point is a pair of comparisons. On the line, the model reproduces their correlation; the further from it, the worse. The names mark the largest differences, up to three, if they are above 0.10."
-msgstr "Cada punto es un par de comparaciones. Sobre la línea, el modelo reproduce su correlación; cuanto más lejos, peor. Los nombres marcan las diferencias mayores, hasta tres, si pasan de 0.10."
+#: R/help-texts.R
+msgid "each point is a statement, with the color of its trait, and the band goes from the lowest to the highest value of its block; dark band, a block above the range you accept."
+msgstr "cada punto es una afirmación, con el color de su rasgo, y la banda va del valor más bajo al más alto de su bloque; banda oscura, un bloque que supera la amplitud que usted acepta."
 
-#: R/texts.R
-msgid "Each point is a person, and r is the correlation between the two scores. The more the points spread around the line, the more the order of the persons changes from one score to the other."
-msgstr "Cada punto es una persona, y r es la correlación entre las dos puntuaciones. Cuanto más se dispersan los puntos alrededor de la línea, más cambia el orden de las personas de una puntuación a la otra."
+#: R/help-texts.R
+msgid "Each row gives the proportion of persons who prefer the first statement. Near .50 the persons are divided; near 0 or 1 almost everyone chooses the same."
+msgstr "Cada fila da la proporción de personas que prefieren la primera afirmación. Cerca de 0.50 las personas se reparten; cerca de 0 o de 1 casi todas eligen lo mismo."
 
-#: R/texts.R
-msgid "Each point is the loading of a statement, with its %s%% interval. Expected: positive statements right of zero and reverse-keyed ones left. The further from zero, the better the statement measures its trait; if the line crosses zero, its loading is not clear."
-msgstr "Cada punto es la carga de una afirmación, con su intervalo del %s %%. Lo esperado: positivas a la derecha del cero e inversas a la izquierda. Cuanto más lejos del cero, mejor mide la afirmación su rasgo; si la línea cruza el cero, su carga no está clara."
-
-#: R/texts.R
-msgid "Each point is the mean utility of a statement, with its %s%% interval: further right, it attracts more choices whatever the traits. Empty circle: the first statement of each scale, fixed at 0. Compare statements only within one scale."
-msgstr "Cada punto es la utilidad media de una afirmación, con su intervalo del %s %%: más a la derecha, atrae más elecciones sean cuales sean los rasgos. Círculo vacío: la primera afirmación de cada escala, fijada en 0. Compare afirmaciones solo dentro de una misma escala."
-
-#: R/texts.R
-msgid "Each point is the score of this person in a trait, with its 95% interval. Bands: the middle 50% (dark) and 90% (light) of the persons in this sample; white mark: their median. They describe this sample and are not norms."
-msgstr "Cada punto es la puntuación de esta persona en un rasgo, con su intervalo del 95 %. Bandas: el 50 % (oscura) y el 90 % (clara) centrales de las personas de esta muestra; marca blanca: su mediana. Describen esta muestra y no son baremos."
+#: R/help-texts.R
+msgid "Each score places a person in a trait. In the model the mean of each trait is 0 and its standard deviation 1, and the scores are pulled toward 0 when a person's answers give little information."
+msgstr "Cada puntuación sitúa a una persona en un rasgo. En el modelo, la media de cada rasgo es 0 y su desviación estándar 1, y las puntuaciones se acercan a 0 cuando las respuestas de una persona dan poca información."
 
 #: R/texts.R
 msgid "Each trait box has two lists: positive and reverse-keyed statements. A statement is reverse-keyed when agreeing with it means less of the trait."
 msgstr "Cada caja de rasgo tiene dos listas: afirmaciones positivas y afirmaciones inversas. Una afirmación es inversa cuando estar de acuerdo con ella significa menos del rasgo."
 
+#: R/texts.R
+msgid "Effect of linking all the blocks: reliability, %s; minutes to answer, %s."
+msgstr "Efecto de enlazar todos los bloques: fiabilidad, %s; minutos para responder, %s."
+
 #: tfc/results/design.columns.title
 msgid "Element"
 msgstr "Elemento"
+
+#: R/help-texts.R
+msgid "empty circle: the first statement of each scale, fixed at 0. The color is the trait."
+msgstr "círculo vacío: la primera afirmación de cada escala, fijada en 0. El color es el rasgo."
 
 #: R/tfc.b.R
 msgid "Empty: choose the statements"
 msgstr "Vacío: elija las afirmaciones"
 
+#: R/texts.R
+msgid "Enough"
+msgstr "Suficiente"
+
+#: R/tfplan.b.R
+msgid "Enough: at least %s%% of usable solutions, a typical error of %s or less in loadings and correlations, and a coverage of the loadings from .91 to .98. Borderline: the simulated samples are too few to tell."
+msgstr "Suficiente: al menos un %s %% de soluciones utilizables, un error típico de %s o menos en cargas y correlaciones, y una cobertura de las cargas de .91 a .98. Dudoso: las muestras simuladas son pocas para decidir."
+
+#: R/tfc.b.R
+msgid "Equal loadings"
+msgstr "Cargas iguales"
+
+#: R/texts.R
+msgid "Equal loadings: loadings and unique variances are the same in both groups. Equal thresholds: the thresholds are too, once the loadings are taken as equal. Rejected: p below .05. With large samples small differences are rejected too, so look at the size of the change in the table of blocks."
+msgstr "Cargas iguales: las cargas y las varianzas únicas son las mismas en ambos grupos. Umbrales iguales: también lo son los umbrales, una vez que las cargas se toman como iguales. Rechazada: p menor que .05. Con muestras grandes se rechazan también diferencias pequeñas, así que mire el tamaño del cambio en la tabla de bloques."
+
+#: R/tfc.b.R
+msgid "Equal thresholds"
+msgstr "Umbrales iguales"
+
+#: R/tfc.b.R
+#: R/tfplan.b.R
 #: tfc/options/showReport.title
 #: tfc/results/report.title
+#: tfplan/options/showReport.title
+#: tfplan/results/report.title
 msgid "Equivalent R code"
 msgstr "Código R equivalente"
+
+#: tfplan/options/showSizePlot.title
+#: tfplan/results/sizePlot.title
+#: tfplan/results/sizePlotGuide.title
+msgid "Error and reliability by sample size"
+msgstr "Error y fiabilidad por tamaño de muestra"
 
 #: tfc/options/estimate.title
 msgid "Estimate the model and the scores"
 msgstr "Estimar el modelo y las puntuaciones"
 
+#: R/tfplan.b.R
+msgid "Estimated loading (%d persons)"
+msgstr "Carga estimada (%d personas)"
+
+#: R/help-texts.R
+msgid "estimated loading: average of the samples."
+msgstr "carga estimada: media de las muestras."
+
+#: R/texts.R
+msgid "Estimation"
+msgstr "Estimación"
+
 #: tfc/options/estimator.title
 msgid "Estimator"
 msgstr "Estimador"
+
+#: R/texts.R
+msgid "Even the upper end of the interval of RMSEA, %.3f, stays within .06, so a clearly worse fit is unlikely."
+msgstr "Incluso el extremo superior del intervalo del RMSEA, %.3f, queda dentro de 0.06, así que un ajuste claramente peor es poco probable."
+
+#: R/texts.R
+msgid "Everything here comes from simulated persons, never from real ones. It shows what this design can do if the assumed values are right."
+msgstr "Todo lo de aquí sale de personas simuladas, nunca de personas reales. Muestra lo que puede hacer este diseño si los valores supuestos son correctos."
 
 #: R/tfc.b.R
 msgid "Expected by the model"
 msgstr "Esperada por el modelo"
 
+#: R/texts.R
+msgid "Expected pattern"
+msgstr "Patrón esperado"
+
 #: R/tfc.b.R
 msgid "Extra blocks needed to link them all"
 msgstr "Bloques adicionales para enlazarlos todos"
+
+#: tfplan/options/links.title
+msgid "Extra blocks that link the others"
+msgstr "Bloques adicionales que enlazan los demás"
+
+#: R/texts.R
+msgid "Few usable solutions"
+msgstr "Pocas soluciones utilizables"
+
+#: R/texts.R
+msgid "File"
+msgstr "Archivo"
+
+#: R/help-texts.R
+msgid "find the blocks that the model reproduces worst."
+msgstr "encontrar los bloques que el modelo reproduce peor."
+
+#: R/help-texts.R
+msgid "find the comparisons in which almost everyone chooses the same."
+msgstr "encontrar las comparaciones en las que casi todos eligen lo mismo."
+
+#: R/help-texts.R
+msgid "find the comparisons that work differently between the groups."
+msgstr "encontrar las comparaciones que funcionan distinto entre los grupos."
 
 #: R/texts.R
 msgid "Findings"
 msgstr "Hallazgos"
 
 #: R/texts.R
-msgid "Fit. The degrees of freedom, p, CFI and RMSEA are corrected because ranking three or more statements makes some comparisons redundant. The SRMR needs no correction."
-msgstr "Ajuste. Los grados de libertad, p, CFI y RMSEA están corregidos porque ordenar tres o más afirmaciones hace redundantes algunas comparaciones. El SRMR no necesita corrección."
+msgid "Fit"
+msgstr "Ajuste"
 
-#: R/texts.R
-msgid "Fit. The design is too small to test the model: after the correction there are no degrees of freedom left, so the fit says nothing for or against it. More blocks would allow the test."
-msgstr "Ajuste. El diseño es demasiado pequeño para poner a prueba el modelo: tras la corrección no quedan grados de libertad, así que el ajuste no dice nada a favor ni en contra. Con más bloques se podría comprobar."
+#: R/help-texts.R
+msgid "Fit asks whether the model reproduces the choices, that is, whether the comparisons relate to each other as the declared traits predict. A CFI near 1 and an RMSEA and an SRMR near 0 are better."
+msgstr "El ajuste pregunta si el modelo reproduce las elecciones, es decir, si las comparaciones se relacionan entre sí como predicen los rasgos declarados. Es mejor un CFI cercano a 1, y un RMSEA y un SRMR cercanos a 0."
 
-#: R/texts.R
-msgid "Fit. The model does not reproduce the choices closely (CFI below .95 or RMSEA above .06, rough guidelines of Hu & Bentler, 1999; see References). Some statements may not measure only their trait, or may differ much in desirability within their block. Start with the statements marked in the table of loadings, and take the scores with caution."
-msgstr "Ajuste. El modelo no reproduce bien las elecciones (CFI menor que 0.95 o RMSEA mayor que 0.06, valores orientativos de Hu y Bentler, 1999; vea Referencias). Puede que algunas afirmaciones no midan solo su rasgo o que difieran mucho en deseabilidad dentro de su bloque. Empiece por las afirmaciones marcadas en la tabla de cargas y tome las puntuaciones con cautela."
-
-#: R/texts.R
-msgid "Fit. The model reproduces the choices closely (CFI of at least .95 and RMSEA of at most .06, rough guidelines of Hu & Bentler, 1999; see References). This supports the declared structure, but it does not show that the scores compare persons well: that depends on the direction of the statements and on the reliability."
-msgstr "Ajuste. El modelo reproduce bien las elecciones (CFI de al menos 0.95 y RMSEA de 0.06 como máximo, valores orientativos de Hu y Bentler, 1999; vea Referencias). Esto apoya la estructura declarada, pero no demuestra que las puntuaciones comparen bien a las personas: eso depende de la dirección de las afirmaciones y de la fiabilidad."
+#: R/help-texts.R
+msgid "Fit says whether the declared structure is credible. It does not say how precise the scores are."
+msgstr "El ajuste dice si la estructura declarada es creíble. No dice lo precisas que son las puntuaciones."
 
 #: R/tfc.b.R
 msgid "Fits as well"
@@ -538,27 +1387,118 @@ msgstr "Ajusta peor"
 msgid "fixed"
 msgstr "fija"
 
+#: R/texts.R
+msgid "For each sample size (%s) %d samples were simulated from the Thurstonian IRT model (Brown & Maydeu-Olivares, 2011) and estimated with unweighted least squares on tetrachoric correlations, with robust standard errors, the solution of ULSMV; the first seed was %d."
+msgstr "Para cada tamaño de muestra (%s) se simularon %d muestras con el modelo IRT thurstoniano (Brown y Maydeu-Olivares, 2011) y se estimaron por mínimos cuadrados no ponderados sobre correlaciones tetracóricas, con errores estándar robustos, la solución de ULSMV; la primera semilla fue %d."
+
+#: R/help-texts.R
+msgid "For each sample size, many samples are simulated and estimated with the same model and the same checks as in the main analysis. The question is what would happen if the study were repeated."
+msgstr "Para cada tamaño de muestra se simulan muchas muestras, que se estiman con el mismo modelo y las mismas comprobaciones que en el análisis principal. La pregunta es qué pasaría si el estudio se repitiera."
+
 #: package/analyses/tfc.menuSubgroup
+#: package/analyses/tfplan.menuSubgroup
 #: tfc/options.menuSubgroup
+#: tfplan/options.menuSubgroup
 msgid "Forced Choice"
 msgstr "Elección forzada"
+
+#: R/help-texts.R
+msgid "form some block that joins the traits that are never compared."
+msgstr "forme algún bloque que una los rasgos que nunca se comparan."
+
+#: R/texts.R
+msgid "Form some block that joins the traits that are never compared."
+msgstr "Forme algún bloque que una los rasgos que nunca se comparan."
 
 #: tfc/results/fit.columns.title
 #: tfc/results/modelsTable.columns.title
 msgid "Free parameters"
 msgstr "Parámetros libres"
 
+#: R/texts.R
+msgid "From %d to %d persons, the typical error of the loadings goes from %.3f to %.3f and that of the correlations between traits from %.3f to %.3f."
+msgstr "De %d a %d personas, el error típico de las cargas pasa de %.3f a %.3f y el de las correlaciones entre rasgos, de %.3f a %.3f."
+
+#: R/texts.R
+msgid "from %s to %s"
+msgstr "de %s a %s"
+
 #: tfc/options/generateBlocks.title
 msgid "Generate blocks in order"
 msgstr "Generar bloques en orden"
+
+#: tfc/results/groupFit.columns.title
+msgid "Group"
+msgstr "Grupo"
+
+#: R/tfc.b.R
+msgid "Group %s. %s"
+msgstr "Grupo %s. %s"
+
+#: R/texts.R
+#: tfc/results/invariance.columns.title
+#: tfc/results/dif.columns.title
+#: tfc/results/impact.columns.title
+msgid "Groups"
+msgstr "Grupos"
+
+#: tfc/results/groupFit.title
+msgid "Groups compared"
+msgstr "Grupos comparados"
+
+#: tfc/options/group.title
+#: tfc/ui[1][2].label
+msgid "Groups to compare"
+msgstr "Grupos que se comparan"
+
+#: R/texts.R
+msgid "Groups with fewer than 500 persons: %s. The comparison then misses differences that are not large, so finding none is not proof that there are none."
+msgstr "Grupos con menos de 500 personas: %s. La comparación pasa entonces por alto las diferencias que no son grandes, así que no encontrar ninguna no prueba que no las haya."
+
+#: R/texts.R
+msgid "Half or more of the blocks work differently in %s, so too few are left to put the traits of both groups on one scale. Do not compare the means of these groups."
+msgstr "La mitad o más de los bloques funcionan distinto en %s, así que quedan muy pocos para poner los rasgos de ambos grupos en una misma escala. No compare las medias de estos grupos."
+
+#: tfc/options/showGuides.title
+#: tfplan/options/showGuides.title
+msgid "Help (fixed text)"
+msgstr "Ayudas (texto fijo)"
+
+#: R/texts.R
+msgid "Help: %s"
+msgstr "Ayuda: %s"
 
 #: tfc/options/rankOrder/highest.title
 msgid "Highest number"
 msgstr "El número más alto"
 
-#: tfc/ui[8][0][0].label
+#: tfplan/options/loadingHigh.title
+msgid "Highest standardized loading"
+msgstr "Carga estandarizada más alta"
+
+#: tfc/ui[9][0][0].label
 msgid "How good each statement sounds (optional, one per line, as statement: value)"
 msgstr "Lo bien que suena cada afirmación (opcional, una por línea, como afirmación: valor)"
+
+#: R/texts.R
+msgid "How to improve it"
+msgstr "Cómo mejorarla"
+
+#: R/texts.R
+msgid "How to read it"
+msgstr "Cómo se lee"
+
+#: tfc/results/invariance.columns.title
+msgid "Hypothesis"
+msgstr "Hipótesis"
+
+#: R/texts.R
+msgid "If only the error matters, about %d persons would be needed. It is an extrapolation: simulate that size before deciding."
+msgstr "Si solo importara el error, harían falta unas %d personas. Es una extrapolación: simule ese tamaño antes de decidir."
+
+#: R/texts.R
+msgid "If the block map matches the questionnaire that was administered, the design is ready for estimation: tick Estimate the model and the scores."
+msgstr "Si el mapa de bloques coincide con el cuestionario que se aplicó, el diseño está listo para la estimación: marque Estimar el modelo y las puntuaciones."
 
 #: R/texts.R
 msgid "If the columns are not statements, or a statement is in several blocks, choose As text in Declare the design. There you write the traits and the blocks, and the columns can hold ranks, places, paired comparisons, most/least choices or single choices."
@@ -572,6 +1512,62 @@ msgstr "Imposibles"
 msgid "Impossible values: check the columns and the format"
 msgstr "Valores imposibles: revise las columnas y el formato"
 
+#: R/texts.R
+msgid "In %d of the %d blocks the distance is larger than 1."
+msgstr "En %d de los %d bloques la distancia es mayor que 1."
+
+#: R/texts.R
+msgid "In %d of the %d comparisons each statement is chosen by at least 20%% of the persons: they are the ones that tell the most persons apart."
+msgstr "En %d de las %d comparaciones cada afirmación la elige al menos el 20 %% de las personas: son las que distinguen a más personas."
+
+#: R/texts.R
+msgid "In %s, the scores of %s are less spread out."
+msgstr "En %s, las puntuaciones de %s están menos dispersas."
+
+#: R/texts.R
+msgid "In %s, the scores of %s are more spread out."
+msgstr "En %s, las puntuaciones de %s están más dispersas."
+
+#: R/texts.R
+msgid "In all the blocks, most persons chose the more desirable statement in %d of the %d comparisons of statements with different values."
+msgstr "En el conjunto de los bloques, la mayoría eligió la afirmación más deseable en %d de las %d comparaciones entre afirmaciones con valores distintos."
+
+#: R/texts.R
+msgid "In block %d, with the same traits, persons of %s prefer %s to %s %.0f points in 100 more often than those of %s."
+msgstr "En el bloque %d, con los mismos rasgos, las personas de %s prefieren %s a %s %.0f puntos de cada 100 más a menudo que las de %s."
+
+#: R/texts.R
+msgid "In detail"
+msgstr "En detalle"
+
+#: R/texts.R
+msgid "In every block size compared, the linked design needs fewer minutes for the target than the unlinked one: repeating statements pays off, if persons do not notice the repetition."
+msgstr "En todos los tamaños de bloque comparados, el diseño enlazado necesita menos minutos para el objetivo que el diseño sin enlazar: repetir afirmaciones compensa, si las personas no notan la repetición."
+
+#: R/texts.R
+msgid "In every block size compared, the linked design needs more minutes for the target than the unlinked one: the same time is better spent on blocks with new statements."
+msgstr "En todos los tamaños de bloque comparados, el diseño enlazado necesita más minutos para el objetivo que el diseño sin enlazar: el mismo tiempo se aprovecha mejor en bloques con afirmaciones nuevas."
+
+#: R/help-texts.R
+msgid "In forced choice the answers are relative, so these correlations are hard to estimate with few traits or few comparisons of opposite direction. Read the interval before the value."
+msgstr "En la elección forzada las respuestas son relativas, así que estas correlaciones son difíciles de estimar con pocos rasgos o con pocas comparaciones de dirección opuesta. Lea el intervalo antes que el valor."
+
+#: R/texts.R
+msgid "In none of these blocks does the most desirable statement beat all the others, so the choices do not point to desirability as their main cause."
+msgstr "En ninguno de estos bloques la afirmación más deseable supera a todas las demás, así que las elecciones no apuntan a la deseabilidad como causa principal."
+
+#: R/texts.R
+msgid "In real data, do not discard a statement for one estimated loading that is low: differences like that appear here by chance."
+msgstr "Con datos reales, no descarte una afirmación por una sola carga estimada baja: aquí aparecen diferencias así por azar."
+
+#: R/texts.R
+msgid "In some usable solutions a unique variance was kept at 0.05, as the main analysis does: %s."
+msgstr "En algunas soluciones utilizables se mantuvo una varianza única en 0.05, como hace el análisis principal: %s."
+
+#: R/texts.R
+msgid "In standard deviations of %s. Ratio of SD: standard deviation of the group divided by that of the reference. Blocks that work differently are left out, except in With every block."
+msgstr "En desviaciones estándar de %s. Razón de DE: desviación estándar del grupo entre la de la referencia. Los bloques que funcionan distinto quedan fuera, salvo en Con todos los bloques."
+
 #: tfc/results/blockTable.columns.title
 msgid "Incomplete"
 msgstr "Incompletas"
@@ -584,28 +1580,87 @@ msgstr "Bloques incompletos, fuera de la vista previa: %s. Elija las afirmacione
 msgid "Incomplete: choose the missing statements"
 msgstr "Incompleto: elija las afirmaciones que faltan"
 
+#: R/help-texts.R
+msgid "increase the sample, or change the design if the bias stays."
+msgstr "aumentar la muestra, o cambiar el diseño si el sesgo permanece."
+
 #: R/tfc.b.R
 msgid "Informative"
 msgstr "Informativa"
 
-#: tfc/results/interpretation.title
-msgid "Interpretation"
-msgstr "Interpretación"
+#: R/help-texts.R
+msgid "inside each bar, its typical standard error (SE); dashed line: 0.70, a rough guideline."
+msgstr "dentro de cada barra, su error estándar (EE) típico; línea discontinua: 0.70, un valor orientativo."
 
 #: R/tfc.b.R
 msgid "Interval includes zero"
 msgstr "El intervalo incluye el cero"
 
+#: R/help-texts.R
+msgid "intervals that are narrow next to the bands."
+msgstr "intervalos estrechos frente a las bandas."
+
+#: R/help-texts.R
+msgid "intervals that overlap between two traits: the profile does not show clearly which is higher."
+msgstr "intervalos que se solapan entre dos rasgos: el perfil no muestra con claridad cuál es más alto."
+
 #: tfc/results/intro.title
 msgid "Introduction"
 msgstr "Introducción"
 
+#: R/tfc.b.R
+#: tfc/results/invariance.title
+msgid "Invariance between groups"
+msgstr "Invarianza entre grupos"
+
+#: R/help-texts.R
+msgid "It depends on the design (number of blocks, loadings and directions), not on the number of persons."
+msgstr "Depende del diseño (número de bloques, cargas y direcciones), no del número de personas."
+
+#: R/texts.R
+msgid "It has %d persons with a valid answer in every block, and the comparison needs at least 200."
+msgstr "Tiene %d personas con una respuesta válida en todos los bloques, y la comparación necesita al menos 200."
+
+#: R/texts.R
+msgid "it has not been simulated."
+msgstr "no se ha simulado."
+
+#: R/texts.R
+msgid "It is the only size tried: a smaller one could also be enough."
+msgstr "Es el único tamaño probado: uno más pequeño también podría ser suficiente."
+
+#: R/texts.R
+msgid "It is the smallest size tried: a smaller one could also be enough."
+msgstr "Es el menor tamaño probado: uno más pequeño también podría ser suficiente."
+
+#: R/texts.R
+msgid "Its comparison with the reference could not be computed."
+msgstr "No se pudo calcular su comparación con la referencia."
+
+#: R/texts.R
+msgid "Its solution cannot be used, so it is not compared. Usually the group is too small for the number of statements. %s"
+msgstr "Su solución no se puede usar, así que no se compara. Lo habitual es que el grupo sea demasiado pequeño para el número de afirmaciones. %s"
+
+#: R/texts.R
+msgid "Its typical error is %.3f, and you accept %s."
+msgstr "Su error típico es %.3f, y usted acepta %s."
+
+#: R/help-texts.R
+msgid "Justifying a cut-off point with the average reliability, without looking at the error at that point."
+msgstr "Justificar un punto de corte con la fiabilidad media, sin mirar el error en ese punto."
+
+#: R/texts.R
+msgid "Keep in mind"
+msgstr "Qué tener en cuenta"
+
 #: R/texts.R
 #: tfc/results/keySummary.title
+#: tfplan/results/keySummary.title
 msgid "Key findings"
 msgstr "Hallazgos clave"
 
 #: tfc/options/showKeySummary.title
+#: tfplan/options/showKeySummary.title
 msgid "Key findings summary"
 msgstr "Resumen de hallazgos clave"
 
@@ -613,13 +1668,37 @@ msgstr "Resumen de hallazgos clave"
 msgid "Largest acceptable range in a block"
 msgstr "Mayor amplitud aceptable en un bloque"
 
+#: tfc/results/dif.columns.title
+msgid "Largest change in"
+msgstr "Mayor cambio en"
+
+#: tfplan/options/attraction.title
+msgid "Largest distance from the average attractiveness"
+msgstr "Mayor distancia al atractivo medio"
+
+#: tfplan/options/errorTarget.title
+msgid "Largest typical error accepted"
+msgstr "Mayor error típico aceptado"
+
 #: R/tfc.b.R
 msgid "Latent means (lmean)"
 msgstr "Medias latentes (lmean)"
 
+#: R/help-texts.R
+msgid "Latent means (lmean) describes the thresholds with one mean utility per statement. Thurstone's cases II, III and V leave out the traits: if they fit much worse, the traits are needed to explain the choices."
+msgstr "El de medias latentes (lmean) describe los umbrales con una utilidad media por afirmación. Los casos II, III y V de Thurstone prescinden de los rasgos: si ajustan mucho peor, los rasgos son necesarios para explicar las elecciones."
+
 #: tfc/results/desirabilityTable.columns.title
 msgid "Least desirable"
 msgstr "Menos deseable"
+
+#: R/help-texts.R
+msgid "left, typical error of the estimates; right, reliability of the scores."
+msgstr "izquierda, error típico de las estimaciones; derecha, fiabilidad de las puntuaciones."
+
+#: R/help-texts.R
+msgid "lines below the dashed one at the scores that matter for the intended use."
+msgstr "líneas por debajo de la discontinua en las puntuaciones que importan para el uso previsto."
 
 #: R/texts.R
 msgid "Lines of the design that could not be read: %s. A trait line is written as Trait: statement, statement."
@@ -630,56 +1709,74 @@ msgid "Lines that match no statement or have no number: %s."
 msgstr "Líneas que no corresponden a ninguna afirmación o no tienen número: %s."
 
 #: R/tfc.b.R
+#: R/tfplan.b.R
 msgid "Linked blocks"
 msgstr "Bloques enlazados"
+
+#: R/help-texts.R
+msgid "Linked blocks share statements, so comparisons of different blocks inform the same parameters. Unlinked blocks can also be scored with the Thurstonian IRT model; linking adds information, it is not a condition for scores that compare persons."
+msgstr "Los bloques enlazados comparten afirmaciones, así que comparaciones de bloques distintos informan sobre los mismos parámetros. Los bloques sin enlazar también se pueden puntuar con el modelo IRT thurstoniano; enlazar añade información, no es una condición para que las puntuaciones comparen personas."
+
+#: R/help-texts.R
+msgid "Linked designs repeat statements in extra blocks: they add time and comparisons, but no new content."
+msgstr "Los diseños enlazados repiten afirmaciones en bloques adicionales: añaden tiempo y comparaciones, pero no contenido nuevo."
 
 #: R/tfc.b.R
 msgid "Linked groups of blocks"
 msgstr "Grupos de bloques enlazados"
 
 #: R/texts.R
-msgid "Linking. Because the blocks share statements, the comparisons of one block also inform the parameters of the others, and the raw loadings and mean utilities of linked blocks are on one scale. Linking is not what makes the scores comparable between persons: that depends more on the direction of the statements."
-msgstr "Enlace. Como los bloques comparten afirmaciones, las comparaciones de un bloque también informan sobre los parámetros de los demás, y las cargas brutas y las utilidades medias de los bloques enlazados están en una misma escala. El enlace no es lo que hace comparables las puntuaciones entre personas: eso depende más de la dirección de las afirmaciones."
+msgid "Linking"
+msgstr "Enlace"
 
 #: R/texts.R
-msgid "Linking. Each statement appears in one block. The Thurstonian IRT model can give scores that compare persons from unlinked blocks (Brown & Maydeu-Olivares, 2011; see References), so linking is not mandatory. It does add information, which matters most with few blocks and few traits."
-msgstr "Enlace. Cada afirmación aparece en un solo bloque. El modelo IRT thurstoniano puede dar puntuaciones que comparan personas con bloques sin enlazar (Brown & Maydeu-Olivares, 2011; vea Referencias), así que enlazar no es obligatorio. Sí añade información, que importa más con pocos bloques y pocos rasgos."
-
-#: R/texts.R
-msgid "Linking. Some statements are in more than one block. They were answered once in each block, so the data need one column per statement and block, and the boxes read only one column per statement. Choose As text in Declare the design to declare those columns."
-msgstr "Enlace. Algunas afirmaciones están en más de un bloque. Se respondieron una vez en cada bloque, así que los datos necesitan una columna por afirmación y bloque, y las cajas solo leen una columna por afirmación. Elija Como texto en Declarar el diseño para declarar esas columnas."
+msgid "Linking saves minutes for the target only in some block sizes: %s."
+msgstr "Enlazar ahorra minutos para el objetivo solo en algunos tamaños de bloque: %s."
 
 #: tfc/options/listStatements.title
 msgid "List the statements"
 msgstr "Escribir los nombres de las afirmaciones"
 
+#: R/tfc.b.R
+#: R/tfplan.b.R
+#: tfc/results/dif.columns.superTitle
+#: tfplan/results/sizesTable.columns.superTitle
+msgid "Loadings"
+msgstr "Cargas"
+
+#: R/tfc.b.R
+msgid "Loadings and thresholds"
+msgstr "Cargas y umbrales"
+
+#: tfc/results/loadingsGuide.title
 #: tfc/results/loadings.title
 msgid "Loadings of the statements"
 msgstr "Cargas de las afirmaciones"
 
-#: R/texts.R
-msgid "Loadings. Every statement goes in its declared direction, is clearly different from zero and reaches .30. Compare statements by their standardized loadings; the raw ones depend on the scale fixed in each block."
-msgstr "Cargas. Todas las afirmaciones van en la dirección declarada, son claramente distintas de cero y alcanzan 0.30. Compare las afirmaciones por sus cargas estandarizadas; las brutas dependen de la escala fijada en cada bloque."
-
-#: R/texts.R
-msgid "Loadings. Positive statements should have positive loadings and reverse-keyed statements negative ones. Compare the standardized ones."
-msgstr "Cargas. Las afirmaciones positivas deberían tener cargas positivas y las inversas, negativas. Compare las estandarizadas."
-
-#: R/texts.R
-msgid "Loadings. Statements to review: %s. A low or imprecise loading means that choosing the statement says little about its trait in this format, even if it works on a rating scale. Reword or replace it, and keep the block balanced."
-msgstr "Cargas. Afirmaciones por revisar: %s. Una carga baja o imprecisa indica que elegir la afirmación dice poco de su rasgo en este formato, aunque funcione en una escala de valoración. Reescríbala o reemplácela, y mantenga el bloque equilibrado."
+#: R/help-texts.R
+msgid "Looking for one magic number of persons. The size that is enough changes with the design, the assumed values and the error that is accepted."
+msgstr "Buscar un número mágico de personas. El tamaño suficiente cambia con el diseño, los valores supuestos y el error que se acepta."
 
 #: tfc/results/fit.columns.title
 #: tfc/results/correlations.columns.title
 #: tfc/results/loadings.columns.title
 #: tfc/results/utilities.columns.title
 #: tfc/results/thresholds.columns.title
+#: tfc/results/impact.columns.title
 msgid "Lower"
 msgstr "Inferior"
 
 #: tfc/options/rankOrder/lowest.title
 msgid "Lowest number (1 = first choice)"
 msgstr "El número más bajo (1 = primera elección)"
+
+#: tfplan/options/loadingLow.title
+msgid "Lowest standardized loading"
+msgstr "Carga estandarizada más baja"
+
+#: tfplan/results/designs.columns.title
+msgid "Lowest trait"
+msgstr "Rasgo más bajo"
 
 #: tfc/results/scores.columns.title
 msgid "Maximum"
@@ -689,8 +1786,10 @@ msgstr "Máximo"
 msgid "Mean"
 msgstr "Media"
 
+#: tfc/results/utilitiesGuide.title
 #: tfc/results/utilities.title
 #: tfc/results/utilityPlot.title
+#: tfc/results/utilityPlotGuide.title
 msgid "Mean utilities of the statements"
 msgstr "Utilidades medias de las afirmaciones"
 
@@ -703,12 +1802,20 @@ msgstr "Utilidades medias de las afirmaciones (modelo de medias latentes)"
 msgid "Mean utility"
 msgstr "Utilidad media"
 
+#: R/help-texts.R
+msgid "mean utility, with its interval; further right, more attractive."
+msgstr "utilidad media, con su intervalo; más a la derecha, más atractiva."
+
 #: R/texts.R
 msgid "Mean utility: how much a statement attracts choices, whatever the person's traits. It is relative to the first statement of its scale, fixed at 0, so compare only statements of the same scale."
 msgstr "Utilidad media: cuánto atrae una afirmación las elecciones, sean cuales sean los rasgos de la persona. Es relativa a la primera afirmación de su escala, fijada en 0, así que compare solo afirmaciones de la misma escala."
 
+#: R/tfc.b.R
+#: R/tfplan.b.R
 #: tfc/options/showMethods.title
 #: tfc/results/methods.title
+#: tfplan/options/showMethods.title
+#: tfplan/results/methods.title
 msgid "Methods paragraph"
 msgstr "Párrafo de métodos"
 
@@ -716,8 +1823,28 @@ msgstr "Párrafo de métodos"
 msgid "Minimum"
 msgstr "Mínimo"
 
+#: tfplan/results/designs.columns.superTitle
+msgid "Minutes"
+msgstr "Minutos"
+
+#: R/texts.R
+msgid "Minutes needed for a reliability of %.2f: %s."
+msgstr "Minutos necesarios para una fiabilidad de %.2f: %s."
+
+#: R/tfplan.b.R
+msgid "Minutes to answer"
+msgstr "Minutos para responder"
+
+#: R/help-texts.R
+msgid "minutes to answer, with the seconds per block you declared."
+msgstr "minutos para responder, con los segundos por bloque que usted declaró."
+
+#: R/tfplan.b.R
+msgid "Minutes with %s, %s and %s seconds per block of two, three and four. They are the values declared in the panel, not a result."
+msgstr "Minutos con %s, %s y %s segundos por bloque de dos, tres y cuatro. Son los valores declarados en el panel, no un resultado."
+
+#: R/texts.R
 #: tfc/ui[5].label
-#: tfc/results/modelGuide.title
 #: tfc/results/modelsTable.columns.title
 msgid "Model"
 msgstr "Modelo"
@@ -734,6 +1861,7 @@ msgstr "Modelo estimado con %d personas: CFI = %s, RMSEA = %s."
 msgid "Model estimated with %d persons. Its fit cannot be tested."
 msgstr "Modelo estimado con %d personas. Su ajuste no se puede comprobar."
 
+#: tfc/results/fitGuide.title
 #: tfc/results/fit.title
 msgid "Model fit"
 msgstr "Ajuste del modelo"
@@ -750,13 +1878,45 @@ msgstr "Más deseable"
 msgid "Most preferred statement"
 msgstr "Afirmación preferida"
 
-#: R/texts.R
-msgid "Next step. If the block map matches the questionnaire that was administered, the design is ready for estimation: tick Estimate the model and the scores."
-msgstr "Siguiente paso. Si el mapa de bloques coincide con el cuestionario que se aplicó, el diseño está listo para estimar: marque Estimar el modelo y las puntuaciones."
+#: R/help-texts.R
+msgid "move the cut-off point or add blocks that inform there."
+msgstr "mueva el punto de corte o añada bloques que informen ahí."
+
+#: R/help-texts.R
+msgid "narrow bands: statements that sound equally good."
+msgstr "bandas estrechas: afirmaciones que suenan igual de bien."
 
 #: R/texts.R
-msgid "Next step. This design is not ready for estimation. First correct blocks %s: the table of blocks says what is wrong with each one. The R code below declares only the complete blocks, including those with ties."
-msgstr "Siguiente paso. Este diseño todavía no está listo para estimar. Corrija primero los bloques %s: la tabla de bloques dice qué falla en cada uno. El código R de abajo declara solo los bloques completos, incluidos los que tienen empates."
+msgid "Never compared with each other: %s."
+msgstr "Nunca se comparan entre sí: %s."
+
+#: R/texts.R
+msgid "Next steps"
+msgstr "Próximos pasos"
+
+#: R/texts.R
+msgid "No block has a range of declared desirability larger than %s. The widest is block %d, with %.2f."
+msgstr "Ningún bloque tiene una amplitud de deseabilidad declarada mayor que %s. El más amplio es el bloque %d, con %.2f."
+
+#: R/texts.R
+msgid "No block has a typical residual above 0.10, a rough guideline. The largest is that of block %d (%.3f)."
+msgstr "Ningún bloque tiene un residuo típico mayor que 0.10, un valor orientativo. El mayor es el del bloque %d (%.3f)."
+
+#: R/texts.R
+msgid "No block stands out as badly reproduced by the model."
+msgstr "Ningún bloque destaca como mal reproducido por el modelo."
+
+#: R/texts.R
+msgid "No block works clearly differently."
+msgstr "Ningún bloque funciona claramente distinto."
+
+#: R/texts.R
+msgid "No clear difference in %s: the intervals still allow differences of up to %.2f."
+msgstr "Sin diferencia clara en %s: los intervalos aún admiten diferencias de hasta %.2f."
+
+#: R/texts.R
+msgid "No comparison is of opposite direction, so the reliability is lower and each added block helps less."
+msgstr "Ninguna comparación es de dirección opuesta, así que la fiabilidad es menor y cada bloque añadido ayuda menos."
 
 #: R/tfc.b.R
 msgid "No complete blocks yet"
@@ -767,10 +1927,38 @@ msgid "No complete row of data"
 msgstr "Ninguna fila de datos completa"
 
 #: R/texts.R
+msgid "No correlation between traits is clearly different from zero: every interval includes it."
+msgstr "Ninguna correlación entre rasgos se distingue claramente de cero: todos los intervalos lo incluyen."
+
+#: R/texts.R
+msgid "No design is declared yet. Write it in Design as Text, or choose Regular."
+msgstr "Todavía no hay un diseño declarado. Escríbalo en Diseño como texto, o elija Regular."
+
+#: R/texts.R
+msgid "No difference between its traits exceeds the error, so this profile does not show which trait stands out."
+msgstr "Ninguna diferencia entre sus rasgos supera el error, así que este perfil no muestra qué rasgo destaca."
+
+#: R/texts.R
 msgid "No problem was found in the declaration."
 msgstr "No se encontró ningún problema en la declaración."
 
-#: jamovi/js/tfc.events.js:205
+#: R/texts.R
+msgid "No problem was found in the plan."
+msgstr "No se encontró ningún problema en el plan."
+
+#: R/tfc.b.R
+msgid "No row has ties, missing answers or impossible values."
+msgstr "Ninguna fila tiene empates, respuestas que faltan ni valores imposibles."
+
+#: R/texts.R
+msgid "no size tried is enough."
+msgstr "ningún tamaño probado es suficiente."
+
+#: R/texts.R
+msgid "No size tried met it."
+msgstr "Ningún tamaño probado lo cumplió."
+
+#: jamovi/js/tfc.events.js:162
 msgid "no trait"
 msgstr "sin rasgo"
 
@@ -791,6 +1979,34 @@ msgid "No value for %s"
 msgstr "Sin valor para %s"
 
 #: R/texts.R
+msgid "none"
+msgstr "ninguno"
+
+#: R/texts.R
+msgid "None of its traits is clearly above or below the mean."
+msgstr "Ninguno de sus rasgos está claramente por encima o por debajo de la media."
+
+#: R/texts.R
+msgid "None of the %d comparisons between traits is of opposite direction. They inform about the differences between traits and hardly about their level, so the scores can stay partially ipsative."
+msgstr "Ninguna de las %d comparaciones entre rasgos es de dirección opuesta. Informan sobre las diferencias entre rasgos y apenas sobre su nivel, así que las puntuaciones pueden quedar parcialmente ipsativas."
+
+#: R/texts.R
+msgid "None of the %d comparisons is extreme: the proportions go from %.2f to %.2f."
+msgstr "Ninguna de las %d comparaciones es extrema: las proporciones van de %.2f a %.2f."
+
+#: R/texts.R
+msgid "None of the sample sizes tried is enough."
+msgstr "Ninguno de los tamaños de muestra probados es suficiente."
+
+#: R/texts.R
+msgid "None of the sizes tried is clearly enough. The largest, %d persons, gave %d usable solutions of %d samples."
+msgstr "Ninguno de los tamaños probados es claramente suficiente. El mayor, %d personas, dio %d soluciones utilizables en %d muestras."
+
+#: R/help-texts.R
+msgid "none; the position has no meaning."
+msgstr "ninguno; la posición no tiene significado."
+
+#: R/texts.R
 msgid "not available, because the answers leave comparisons unknown."
 msgstr "no disponible, porque las respuestas dejan comparaciones sin conocer."
 
@@ -799,8 +2015,16 @@ msgid "Not computable"
 msgstr "No calculable"
 
 #: R/texts.R
+msgid "Not defensible yet"
+msgstr "No defendible todavía"
+
+#: R/texts.R
 msgid "not estimated: with more than 15 statements it has too many covariances."
 msgstr "no se estimó: con más de 15 afirmaciones tiene demasiadas covarianzas."
+
+#: R/texts.R
+msgid "Not even 100 blocks like these reach the target: use statements with higher loadings, or more comparisons of opposite direction."
+msgstr "Ni con 100 bloques como estos se alcanza el objetivo: use afirmaciones con cargas más altas, o más comparaciones de dirección opuesta."
 
 #: R/texts.R
 msgid "not identified with blocks of two."
@@ -810,31 +2034,98 @@ msgstr "no está identificado con bloques de dos."
 msgid "not identified, because it needs all the blocks linked by shared statements."
 msgstr "no está identificado, porque necesita todos los bloques enlazados por afirmaciones compartidas."
 
+#: R/texts.R
+msgid "not rejected"
+msgstr "no rechazada"
+
+#: R/tfc.b.R
+msgid "Not rejected"
+msgstr "No rechazada"
+
+#: R/texts.R
+msgid "Nothing needs correcting. To improve the questionnaire, start with %s."
+msgstr "No hay nada que corregir. Para mejorar el cuestionario, empiece por %s."
+
+#: R/help-texts.R
+msgid "number of persons."
+msgstr "número de personas."
+
+#: R/texts.R
+msgid "Numbers"
+msgstr "Números"
+
+#: R/texts.R
+msgid "Numbers of the statements in the names: %s."
+msgstr "Números de las afirmaciones en los nombres: %s."
+
+#: R/texts.R
+msgid "Objective"
+msgstr "Objetivo"
+
 #: R/tfc.b.R
 msgid "Observed"
 msgstr "Observada"
 
 #: tfc/results/residualPlot.title
+#: tfc/results/residualPlotGuide.title
 msgid "Observed and expected correlations of the comparisons"
 msgstr "Correlaciones observadas y esperadas de las comparaciones"
 
+#: R/help-texts.R
+msgid "observed correlation."
+msgstr "correlación observada."
+
+#: R/texts.R
+msgid "Of the sample sizes tried, the smallest that is enough is %d persons."
+msgstr "De los tamaños de muestra probados, el menor que es suficiente es %d personas."
+
+#: R/help-texts.R
+msgid "one color for classical scoring and another for the model."
+msgstr "un color para la puntuación clásica y otro para el modelo."
+
+#: R/help-texts.R
+msgid "one line per result; dashed lines, your targets."
+msgstr "una línea por resultado; líneas discontinuas, sus objetivos."
+
 #: tfc/ui/designTextBox[0][0].label
+#: tfplan/ui/designTextBox[0][0].label
 msgid "One line per trait, one line per block, \"-\" before a reverse-keyed statement"
 msgstr "Una línea por rasgo, una línea por bloque, \"-\" antes de una afirmación inversa"
+
+#: R/help-texts.R
+msgid "one line per trait; dashed line: a reliability of 0.70, a rough guideline."
+msgstr "una línea por rasgo; línea discontinua: una fiabilidad de 0.70, un valor orientativo."
+
+#: R/texts.R
+msgid "One mean utility per statement is enough to describe the thresholds."
+msgstr "Una utilidad media por afirmación basta para describir los umbrales."
+
+#: R/texts.R
+msgid "One mean utility per statement is not enough to describe the thresholds."
+msgstr "Una utilidad media por afirmación no basta para describir los umbrales."
 
 #: tfc/options/blockOrder/turns.title
 msgid "One statement per trait in turn"
 msgstr "Una afirmación de cada rasgo por turno"
 
 #: R/texts.R
+msgid "Only %d of the %d comparisons between traits (%.0f%%) are of opposite direction, so the level of the traits rests on few comparisons."
+msgstr "Solo %d de las %d comparaciones entre rasgos (%.0f %%) son de dirección opuesta, así que el nivel de los rasgos se apoya en pocas comparaciones."
+
+#: R/texts.R
 msgid "Only one trait has statements. Comparisons between traits need at least two."
 msgstr "Solo un rasgo tiene afirmaciones. Las comparaciones entre rasgos necesitan al menos dos."
+
+#: R/texts.R
+msgid "Only the first %d sample sizes are used."
+msgstr "Solo se usan los primeros %d tamaños de muestra."
 
 #: tfc/options/format/best.title
 msgid "Only the most preferred"
 msgstr "Solo la más preferida"
 
 #: tfc/results/blockTable.columns.title
+#: tfplan/results/design.columns.title
 msgid "Opposite direction"
 msgstr "Dirección opuesta"
 
@@ -846,24 +2137,52 @@ msgstr "Dirección opuesta cuenta las comparaciones entre rasgos que unen una af
 msgid "Order"
 msgstr "Orden"
 
-#: tfc/ui[9].label
-msgid "Output"
-msgstr "Salida"
+#: R/texts.R
+msgid "p adjusted with Holm's method over all the tests of each pair of groups. Change: for persons with the same traits, how much the probability of preferring one statement to the other changes between the groups, on average and without its sign (0.10 is 10 points in 100). The difference belongs to the block: the data cannot tell which of its statements causes it."
+msgstr "p ajustada con el método de Holm sobre todos los contrastes de cada pareja de grupos. Cambio: en personas con los mismos rasgos, cuánto cambia entre los grupos la probabilidad de preferir una afirmación a la otra, en promedio y sin su signo (0.10 son 10 puntos de cada 100). La diferencia es del bloque: los datos no pueden decir cuál de sus afirmaciones la causa."
 
 #: tfc/options/format/pairs.title
 msgid "Paired comparisons (1 = first preferred, 0 or 2 = second)"
 msgstr "Comparaciones pareadas (1 = se prefirió la primera, 0 o 2 = la segunda)"
 
+#: R/help-texts.R
+msgid "pairs of traits."
+msgstr "parejas de rasgos."
+
 #: R/tfc.b.R
 msgid "Partially linked blocks"
 msgstr "Bloques parcialmente enlazados"
 
+#: R/texts.R
+msgid "Participants and questionnaire"
+msgstr "Participantes y cuestionario"
+
+#: R/texts.R
 #: R/tfc.b.R
+#: R/tfplan.b.R
 #: tfc/results/choices.columns.title
 #: tfc/results/fit.columns.title
 #: tfc/results/scores.columns.title
+#: tfc/results/groupFit.columns.title
+#: tfplan/results/sizesTable.columns.title
 msgid "Persons"
 msgstr "Personas"
+
+#: R/help-texts.R
+msgid "persons in each sample; each step to the right multiplies the size."
+msgstr "personas de cada muestra; cada paso a la derecha multiplica el tamaño."
+
+#: R/texts.R
+msgid "Persons of this sample with a score in that range: %s. The others are measured with more error."
+msgstr "Personas de esta muestra con una puntuación en ese rango: %s. Las demás se miden con más error."
+
+#: R/texts.R
+msgid "Persons whose 95%% interval leaves out the mean, that is, clearly high or low: %s. Of the others the questionnaire cannot say on which side of the mean they are."
+msgstr "Personas cuyo intervalo del 95 %% deja fuera la media, es decir, claramente altas o bajas: %s. De las demás, el cuestionario no puede decir a qué lado de la media están."
+
+#: R/texts.R
+msgid "Persons without a group, left out of the comparison: %d."
+msgstr "Personas sin grupo, fuera de la comparación: %d."
 
 #: R/texts.R
 msgid "Persons without a valid answer in every block, left out of the estimation and of the scores: %d of %d."
@@ -873,6 +2192,66 @@ msgstr "Personas sin una respuesta válida en todos los bloques, fuera de la est
 msgid "Persons: those whose answer tells this comparison. They are not a random part of the sample, so the proportion does not describe all of it."
 msgstr "Personas: aquellas cuya respuesta dice esta comparación. No son una parte al azar de la muestra, así que la proporción no la describe entera."
 
+#: R/texts.R
+msgid "Pilot new blocks that inform about the least precise traits, and check whether their error falls where it matters for the intended use: %s."
+msgstr "Pilote bloques nuevos que informen sobre los rasgos menos precisos, y compruebe si su error baja donde importa para el uso previsto: %s."
+
+#: R/texts.R
+msgid "Pilot the statements, and repeat the plan with the loadings that the pilot gives."
+msgstr "Haga un piloto de las afirmaciones y repita el plan con las cargas que dé."
+
+#: R/texts.R
+msgid "Plan for %d valid persons, and collect more to make up for incomplete answers."
+msgstr "Cuente con %d personas válidas, y recoja más para compensar las respuestas incompletas."
+
+#: tfplan/options.description.main
+msgid "Plans a forced-choice questionnaire before collecting data, with simulated persons only. For a design and some assumed loadings it gives the reliability that the scores can reach, the sample size that recovers the parameters with the error you accept, and a comparison of blocks of two, three and four, linked or not, by the minutes they take."
+msgstr "Planifica un cuestionario de elección forzada antes de recoger datos, solo con personas simuladas. Para un diseño y unas cargas supuestas da la fiabilidad que pueden alcanzar las puntuaciones, el tamaño de muestra que recupera los parámetros con el error que usted acepta, y una comparación de bloques de dos, tres y cuatro, enlazados o no, por los minutos que ocupan."
+
+#: package/analyses/tfplan.description
+msgid "Plans a forced-choice questionnaire with simulated persons: reliability that a design can reach, sample size and comparison of block sizes."
+msgstr "Planifica un cuestionario de elección forzada con personas simuladas: fiabilidad que puede alcanzar un diseño, tamaño de muestra y comparación de tamaños de bloque."
+
+#: tfc/options/showDifPlot.title
+msgid "Plot of the differences by comparison"
+msgstr "Gráfico de las diferencias por comparación"
+
+#: tfc/options/showImpactPlot.title
+msgid "Plot of the differences in the traits"
+msgstr "Gráfico de las diferencias en los rasgos"
+
+#: R/help-texts.R
+msgid "points close to the diagonal line."
+msgstr "puntos cercanos a la línea diagonal."
+
+#: R/help-texts.R
+msgid "points close to the line."
+msgstr "puntos cercanos a la línea."
+
+#: R/help-texts.R
+msgid "points close to zero."
+msgstr "puntos cercanos a cero."
+
+#: R/help-texts.R
+msgid "points close together within each scale."
+msgstr "puntos cercanos entre sí dentro de cada escala."
+
+#: R/help-texts.R
+msgid "points far from the line, above all if several share a block."
+msgstr "puntos alejados de la línea, sobre todo si varios comparten un bloque."
+
+#: R/help-texts.R
+msgid "points on the dashed line, with short bars."
+msgstr "puntos sobre la línea discontinua, con barras cortas."
+
+#: R/help-texts.R
+msgid "points spread around the line: some persons change place depending on the score."
+msgstr "puntos dispersos alrededor de la línea: algunas personas cambian de lugar según la puntuación."
+
+#: R/help-texts.R
+msgid "points that leave the line, or bars that cross zero."
+msgstr "puntos que se separan de la línea, o barras que cruzan el cero."
+
 #: R/tfc.b.R
 msgid "Positive"
 msgstr "Positiva"
@@ -881,8 +2260,33 @@ msgstr "Positiva"
 msgid "Positive statements"
 msgstr "Afirmaciones positivas"
 
+#: R/help-texts.R
+msgid "positive statements right of zero, reverse-keyed ones left, and short lines."
+msgstr "positivas a la derecha del cero, inversas a la izquierda, y líneas cortas."
+
+#: R/help-texts.R
+msgid "Positive statements should have positive loadings and reverse-keyed statements negative ones. A sign against the declared direction must be explained before using the scores."
+msgstr "Las afirmaciones positivas deben tener cargas positivas y las inversas, negativas. Un signo contrario a la dirección declarada debe explicarse antes de usar las puntuaciones."
+
+#: R/texts.R
+msgid "Possible decision"
+msgstr "Decisión posible"
+
+#: R/texts.R
+msgid "Precision"
+msgstr "Precisión"
+
+#: tfc/options/showPrecisionCurve.title
+#: tfc/results/precisionGuide.title
+#: tfc/results/precisionTable.title
+#: tfc/results/curvePlot.title
+#: tfc/results/curvePlotGuide.title
+msgid "Precision along the trait"
+msgstr "Precisión a lo largo del rasgo"
+
 #: tfc/options/showPrecision.title
 #: tfc/results/precisionPlot.title
+#: tfc/results/precisionPlotGuide.title
 msgid "Precision of each trait"
 msgstr "Precisión de cada rasgo"
 
@@ -891,12 +2295,17 @@ msgid "Press Generate blocks in order, then review the list. Each block has one 
 msgstr "Pulse Generar bloques en orden y revise la lista. Cada bloque tiene un desplegable por afirmación, que solo ofrece afirmaciones declaradas."
 
 #: tfc/results/profilePlot.title
+#: tfc/results/profilePlotGuide.title
 msgid "Profile of one person"
 msgstr "Perfil de una persona"
 
 #: tfc/options/person.title
 msgid "Profile of the person in row"
 msgstr "Perfil de la persona de la fila"
+
+#: R/help-texts.R
+msgid "proportion of persons who prefer the first statement."
+msgstr "proporción de personas que prefieren la primera afirmación."
 
 #: tfc/results/choices.columns.title
 #: tfc/results/thresholds.columns.title
@@ -909,8 +2318,13 @@ msgstr "Proporción que prefiere la primera afirmación"
 
 #: tfc/options/showChoices.title
 #: tfc/results/choicePlot.title
+#: tfc/results/choicePlotGuide.title
 msgid "Proportions of the choices"
 msgstr "Proporciones de las elecciones"
+
+#: R/texts.R
+msgid "R code that declares the design, simulates one sample and estimates it with ThurMod and lavaan. The random numbers are not those of the module, so the values differ, as between two samples. The last line of the simulation saves the synthetic data to a file that jamovi opens."
+msgstr "Código R que declara el diseño, simula una muestra y la estima con ThurMod y lavaan. Los números aleatorios no son los del módulo, así que los valores difieren, como entre dos muestras. La última línea de la simulación guarda los datos sintéticos en un archivo que jamovi abre."
 
 #: R/texts.R
 msgid "R code that declares this design and repeats the estimation with ThurMod and lavaan. The data must be in an object called data. The scores are not included: ThurstoneLab computes them with its own code, because get.scores() of ThurMod 1.1.20 reads the thresholds and the unique variances differently from the estimated model."
@@ -924,40 +2338,164 @@ msgstr "Código R que declara este diseño para ThurMod (probado con la versión
 msgid "R code that declares this design for ThurMod. The estimation is not included, because the comparisons that the answers leave unknown were completed by multiple imputation with the module's own code."
 msgstr "Código R que declara este diseño para ThurMod. No incluye la estimación, porque las comparaciones que las respuestas dejan sin conocer se completaron por imputación múltiple con código propio del módulo."
 
+#: R/texts.R
+msgid "R code that writes that file:"
+msgstr "Código R que escribe ese archivo:"
+
 #: tfc/results/desirabilityTable.columns.title
 msgid "Range"
 msgstr "Amplitud"
+
+#: R/help-texts.R
+msgid "Ranking persons by differences of tenths, or taking one standard error as enough to separate two of them. It takes about 2.8."
+msgstr "Ordenar a las personas por diferencias de décimas, o creer que un error estándar basta para separar a dos de ellas. Hacen falta unos 2.8."
+
+#: R/texts.R
+msgid "Ranking persons or comparing them with each other: all the comparisons join statements of the same direction, and the scores can be partially ipsative."
+msgstr "Ordenar personas o compararlas entre sí: todas las comparaciones unen afirmaciones de la misma dirección y las puntuaciones pueden ser parcialmente ipsativas."
+
+#: tfc/results/impact.columns.title
+msgid "Ratio of SD"
+msgstr "Razón de DE"
 
 #: tfc/results/loadings.columns.title
 msgid "Raw loading"
 msgstr "Carga bruta"
 
-#: R/texts.R
-msgid "Read the type of design first. Linked blocks share statements, so comparisons of different blocks inform the same parameters. Unlinked blocks can also be scored with the Thurstonian IRT model; linking adds information, it is not a condition for scores that compare persons."
-msgstr "Lea primero el tipo de diseño. Los bloques enlazados comparten afirmaciones, así que comparaciones de bloques distintos informan sobre los mismos parámetros. Los bloques sin enlazar también se pueden puntuar con el modelo IRT thurstoniano; enlazar añade información, no es una condición para obtener puntuaciones que comparen personas."
+#: R/help-texts.R
+msgid "read the interval in the table before interpreting a color."
+msgstr "lea el intervalo en la tabla antes de interpretar un color."
 
-#: tfc/options/showGuides.title
-msgid "Reading guides"
-msgstr "Guías de lectura"
+#: R/help-texts.R
+msgid "Read the results in this order: the fit in each group, the tests of equality, the blocks that work differently (DIF) and, last, the differences in the traits."
+msgstr "Lea los resultados en este orden: el ajuste en cada grupo, los contrastes de igualdad, los bloques que funcionan distinto (DIF) y, al final, las diferencias en los rasgos."
+
+#: R/texts.R
+msgid "Reading order"
+msgstr "Orden de lectura"
+
+#: tfplan/results/sizesTable.columns.title
+#: tfplan/results/recovery.columns.title
+msgid "Real"
+msgstr "Real"
+
+#: R/help-texts.R
+msgid "Real is the reliability of the scores when the parameters are estimated in the same sample; reported is what the analysis would show. With few persons it promises more than it gives."
+msgstr "Real es la fiabilidad de las puntuaciones cuando los parámetros se estiman en la misma muestra; informada es la que mostraría el análisis. Con pocas personas promete más de lo que da."
+
+#: R/tfplan.b.R
+msgid "Real reliability"
+msgstr "Fiabilidad real"
+
+#: tfplan/results/recoveryGuide.title
+#: tfplan/results/recovery.title
+msgid "Recovery of the loadings"
+msgstr "Recuperación de las cargas"
+
+#: R/texts.R
+msgid "Reference values"
+msgstr "Valores orientativos"
+
+#: tfplan/options/declare/regular.title
+msgid "Regular (built by the module)"
+msgstr "Regular (lo construye el módulo)"
+
+#: tfplan/ui[1][0].label
+msgid "Regular Design"
+msgstr "Diseño regular"
+
+#: R/texts.R
+msgid "rejected"
+msgstr "rechazada"
 
 #: R/tfc.b.R
-msgid "Reading the design"
-msgstr "Cómo leer el diseño"
+msgid "Rejected"
+msgstr "Rechazada"
+
+#: R/help-texts.R
+msgid "Rejecting the whole questionnaire because a test of equality is significant, blaming one statement when the data only point to the block, or taking the absence of marked blocks as proof that they work the same. For the means, use the table of differences and not the scores in the data, which take every block as equal in all the groups."
+msgstr "Descartar todo el cuestionario porque un contraste de igualdad es significativo, culpar a una afirmación cuando los datos solo señalan el bloque, o tomar la ausencia de bloques marcados como prueba de que funcionan igual. Para las medias, use la tabla de diferencias y no las puntuaciones guardadas en los datos, que toman todos los bloques como iguales en todos los grupos."
 
 #: R/texts.R
-msgid "Reading the model"
-msgstr "Cómo leer el modelo"
-
 #: R/tfc.b.R
 #: tfc/results/scores.columns.title
+#: tfplan/results/design.columns.title
+#: tfplan/results/sizesTable.columns.superTitle
+#: tfplan/results/recovery.columns.superTitle
+#: tfplan/results/designs.columns.superTitle
 msgid "Reliability"
 msgstr "Fiabilidad"
+
+#: tfplan/options/showDesignPlot.title
+#: tfplan/results/designPlot.title
+#: tfplan/results/designPlotGuide.title
+msgid "Reliability and time of each design"
+msgstr "Fiabilidad y tiempo de cada diseño"
+
+#: R/help-texts.R
+msgid "Reliability here is the squared correlation between the scores and the true traits, which only a simulation can know. It is computed with the assumed values, as if the statements were already calibrated."
+msgstr "La fiabilidad es aquí la correlación al cuadrado entre las puntuaciones y los rasgos verdaderos, que solo una simulación puede conocer. Se calcula con los valores supuestos, como si las afirmaciones ya estuvieran calibradas."
+
+#: tfc/results/precisionTable.columns.title
+msgid "Reliability of .70 or more"
+msgstr "Fiabilidad de .70 o más"
+
+#: R/tfplan.b.R
+msgid "Reliability of the scores"
+msgstr "Fiabilidad de las puntuaciones"
+
+#: R/tfplan.b.R
+msgid "Reliability of the scores of 1000 simulated persons, with the assumed values; simulation error of about %.2f."
+msgstr "Fiabilidad de las puntuaciones de 1000 personas simuladas, con los valores supuestos; error de simulación de cerca de %.2f."
+
+#: R/help-texts.R
+msgid "reliability of the scores, from 0 to 1."
+msgstr "fiabilidad de las puntuaciones, de 0 a 1."
 
 #: R/texts.R
 msgid "Reliability of the scores: %s."
 msgstr "Fiabilidad de las puntuaciones: %s."
 
+#: R/texts.R
+msgid "Reliability of the scores: %s. The least precise trait is %s, with a typical standard error of %.2f."
+msgstr "Fiabilidad de las puntuaciones: %s. El rasgo menos preciso es %s, con un error estándar típico de %.2f."
+
+#: tfplan/options/reliabilityTarget.title
+msgid "Reliability wanted"
+msgstr "Fiabilidad deseada"
+
+#: R/help-texts.R
+msgid "Removing a statement only because it has the lowest loading. Its whole block changes with it, and so do the comparisons of the other statements."
+msgstr "Eliminar una afirmación solo porque tiene la carga más baja. Con ella cambia todo su bloque, y también las comparaciones de las demás."
+
+#: R/texts.R
+msgid "Repeat the plan with worse values, for example loadings from %.2f to %.2f: if the decision holds, it is safer."
+msgstr "Repita el plan con valores peores, por ejemplo cargas de %.2f a %.2f: si la decisión se mantiene, es más segura."
+
+#: tfc/ui[10].label
+#: tfplan/ui[7].label
+msgid "Report Content"
+msgstr "Contenido del reporte"
+
+#: R/help-texts.R
+msgid "report the correlations of the model."
+msgstr "informe las correlaciones del modelo."
+
+#: R/help-texts.R
+msgid "report the difference with its interval, not only whether it is significant."
+msgstr "informe la diferencia con su intervalo, no solo si es significativa."
+
+#: tfplan/results/sizesTable.columns.title
+#: tfplan/results/recovery.columns.title
+msgid "Reported"
+msgstr "Informada"
+
+#: R/tfplan.b.R
+msgid "Reported reliability"
+msgstr "Fiabilidad informada"
+
 #: tfc/results/blockResidualPlot.title
+#: tfc/results/blockResidualPlotGuide.title
 msgid "Residuals of each block"
 msgstr "Residuos de cada bloque"
 
@@ -965,28 +2503,105 @@ msgstr "Residuos de cada bloque"
 msgid "Residuals of the comparisons and blocks"
 msgstr "Residuos de las comparaciones y de los bloques"
 
+#: R/texts.R
+#: tfc/results/invariance.columns.title
+#: tfplan/results/sizesTable.columns.title
+msgid "Result"
+msgstr "Resultado"
+
+#: tfplan/results/sizesGuide.title
+#: tfplan/results/sizesTable.title
+msgid "Results by sample size"
+msgstr "Resultados por tamaño de muestra"
+
 #: R/tfc.b.R
 msgid "Reverse"
 msgstr "Inversa"
+
+#: tfplan/results/design.columns.title
+msgid "Reverse-keyed"
+msgstr "Inversas"
 
 #: tfc/ui[1][0]/traits.template[3].label
 msgid "Reverse-keyed statements"
 msgstr "Afirmaciones inversas"
 
+#: tfplan/options/reversePct.title
+msgid "Reverse-keyed statements (%)"
+msgstr "Afirmaciones inversas (%)"
+
 #: tfc/results/desirabilityTable.columns.title
 #: tfc/results/choices.columns.title
 #: tfc/results/loadings.columns.title
+#: tfc/results/dif.columns.title
 msgid "Review"
 msgstr "Revisión"
 
+#: R/help-texts.R
+msgid "review that block first."
+msgstr "revise primero ese bloque."
+
+#: R/help-texts.R
+msgid "review the statements of that block before comparing persons of different groups."
+msgstr "revise las afirmaciones de ese bloque antes de comparar a personas de grupos distintos."
+
+#: R/help-texts.R
+msgid "review the statements of the named comparisons."
+msgstr "revise las afirmaciones de las comparaciones con nombre."
+
+#: R/texts.R
+msgid "Review the wording of the blocks that work differently between groups: %s."
+msgstr "Revise la redacción de los bloques que funcionan distinto entre grupos: %s."
+
+#: R/texts.R
+msgid "Review the wording of these blocks (%s) and try them in a new pilot, above all if the questionnaire will be used for selection."
+msgstr "Revise la redacción de estos bloques (%s) y pruébelos en un nuevo piloto, sobre todo si el cuestionario se usará en selección."
+
+#: R/texts.R
+msgid "Review the wording of these blocks (%s), and whether one statement means something else or is more desirable in one of the groups. The scores include them, so do not compare persons of different groups with the scores."
+msgstr "Revise la redacción de estos bloques (%s), y si alguna afirmación significa otra cosa o es más deseable en uno de los grupos. Las puntuaciones los incluyen, así que no compare con ellas a personas de grupos distintos."
+
+#: R/texts.R
+msgid "Review these blocks, of unequal declared desirability, in a new pilot: %s."
+msgstr "Revise estos bloques, de deseabilidad declarada desigual, en un nuevo piloto: %s."
+
+#: R/texts.R
+msgid "Review these statements: %s."
+msgstr "Revise estas afirmaciones: %s."
+
+#: R/texts.R
+msgid "Review whether the statements of these blocks (%s) overlap in content or measure more than one trait."
+msgstr "Revise si las afirmaciones de estos bloques (%s) se solapan en contenido o miden más de un rasgo."
+
+#: R/texts.R
+msgid "Reviewing and piloting the questionnaire. With this fit, any other use would be premature."
+msgstr "Revisar y pilotar el cuestionario. Con este ajuste, cualquier otro uso sería prematuro."
+
+#: R/help-texts.R
+msgid "reword one of the two statements or move it to another block."
+msgstr "reformule una de las dos afirmaciones o llévela a otro bloque."
+
+#: R/texts.R
+msgid "Reword or move the statements of the comparisons in which almost everyone agrees."
+msgstr "Reformule o cambie de bloque las afirmaciones de las comparaciones en las que casi todos coinciden."
+
+#: R/texts.R
+msgid "Reword or replace %s, and keep the block balanced."
+msgstr "Reformule o sustituya %s, y mantenga el bloque equilibrado."
+
 #: tfc/results/fit.columns.title
 #: tfc/results/modelsTable.columns.title
+#: tfc/results/groupFit.columns.title
 msgid "RMSEA"
 msgstr "RMSEA"
 
 #: tfc/results/fit.columns.superTitle
 msgid "RMSEA 90% CI"
 msgstr "IC 90 % del RMSEA"
+
+#: R/texts.R
+msgid "RMSEA is %.3f above .06."
+msgstr "El RMSEA queda %.3f por encima de 0.06."
 
 #: R/tfc.b.R
 msgid "Root mean square residual"
@@ -999,6 +2614,10 @@ msgstr "Fila %d"
 #: R/texts.R
 msgid "Row %d has no scores, so its profile cannot be drawn."
 msgstr "La fila %d no tiene puntuaciones, así que no se puede dibujar su perfil."
+
+#: R/texts.R
+msgid "Row %d: %s."
+msgstr "Fila %d: %s."
 
 #: tfc/results/blockTable.columns.superTitle
 msgid "Rows of data"
@@ -1016,7 +2635,27 @@ msgstr "Misma afirmación dos veces: cambie una"
 msgid "Same trait in the whole block"
 msgstr "El mismo rasgo en todo el bloque"
 
-#: tfc/ui[7][0][5].label
+#: R/texts.R
+msgid "Sample size"
+msgstr "Tamaño de muestra"
+
+#: tfplan/ui[5].label
+msgid "Sample Size"
+msgstr "Tamaño de la muestra"
+
+#: tfplan/options/sizes.title
+msgid "Sample sizes to try"
+msgstr "Tamaños de muestra a probar"
+
+#: R/tfplan.b.R
+msgid "Samples of %d persons."
+msgstr "Muestras de %d personas."
+
+#: tfplan/options/samples.title
+msgid "Samples of each size"
+msgstr "Muestras de cada tamaño"
+
+#: tfc/ui[7][0][6].label
 msgid "Save to the data"
 msgstr "Guardar en los datos"
 
@@ -1028,7 +2667,21 @@ msgstr "Escala"
 msgid "Score"
 msgstr "Puntuación"
 
+#: R/help-texts.R
+msgid "score, between the lowest and the highest of this sample."
+msgstr "puntuación, entre la más baja y la más alta de esta muestra."
+
+#: R/help-texts.R
+msgid "score, with its 95% interval."
+msgstr "puntuación, con su intervalo del 95 %."
+
+#: R/help-texts.R
+msgid "score; 0 is the mean of the trait in the model."
+msgstr "puntuación; 0 es la media del rasgo en el modelo."
+
+#: R/texts.R
 #: tfc/ui[7].label
+#: tfc/results/scoresGuide.title
 #: tfc/results/scores.title
 msgid "Scores"
 msgstr "Puntuaciones"
@@ -1039,12 +2692,8 @@ msgid "Scores and standard errors"
 msgstr "Puntuaciones y errores estándar"
 
 #: R/texts.R
-msgid "Scores. The mean of each trait is 0 and its standard deviation 1 in the model, and the scores are pulled toward 0 when a person's answers give little information. The least reliable trait is %s (%.2f). The standard error belongs to each person: a decision on one person should not rest on a difference smaller than its error."
-msgstr "Puntuaciones. En el modelo, la media de cada rasgo es 0 y su desviación estándar 1, y las puntuaciones se acercan a 0 cuando las respuestas de una persona dan poca información. El rasgo menos fiable es %s (%.2f). El error estándar es de cada persona: una decisión sobre una persona no debería apoyarse en una diferencia menor que su error."
-
-#: R/texts.R
-msgid "Scores. Typical SE is the root mean square of the standard errors. Reliability is the part of the variance that is not error: near 1 is precise, and below about .70 it is seldom enough to report single persons."
-msgstr "Puntuaciones. El EE típico es la raíz de la media de los errores estándar al cuadrado. La fiabilidad es la parte de la varianza que no es error: cerca de 1 es precisa, y por debajo de 0.70 aproximadamente rara vez basta para informar sobre personas concretas."
+msgid "Scores with a reliability of at least .70, a rough guideline: %s."
+msgstr "Puntuaciones con una fiabilidad de al menos 0.70, un valor orientativo: %s."
 
 #: tfc/results/scores.columns.title
 msgid "SD"
@@ -1054,12 +2703,139 @@ msgstr "DE"
 #: tfc/results/loadings.columns.title
 #: tfc/results/utilities.columns.title
 #: tfc/results/thresholds.columns.title
+#: tfc/results/impact.columns.title
 msgid "SE"
 msgstr "EE"
+
+#: tfplan/options/seconds4.title
+msgid "Seconds per block of four"
+msgstr "Segundos por bloque de cuatro"
+
+#: tfplan/options/seconds3.title
+msgid "Seconds per block of three"
+msgstr "Segundos por bloque de tres"
+
+#: tfplan/options/seconds2.title
+msgid "Seconds per block of two"
+msgstr "Segundos por bloque de dos"
+
+#: R/help-texts.R
+msgid "see at a glance which traits go together and which are opposed."
+msgstr "ver de un vistazo qué rasgos van juntos y cuáles se oponen."
+
+#: R/help-texts.R
+msgid "see at which scores the questionnaire measures best and worst."
+msgstr "ver en qué puntuaciones mide mejor y peor el cuestionario."
+
+#: R/help-texts.R
+msgid "see how much classical scoring changes the correlations between traits."
+msgstr "ver cuánto cambia la puntuación clásica las correlaciones entre rasgos."
+
+#: R/help-texts.R
+msgid "see how much the order of the persons changes from one score to the other."
+msgstr "ver cuánto cambia el orden de las personas de una puntuación a la otra."
+
+#: R/help-texts.R
+msgid "see how one person stands in each trait next to the rest of the sample."
+msgstr "ver cómo está una persona en cada rasgo frente al resto de la muestra."
+
+#: R/help-texts.R
+msgid "see how the persons are spread in each trait and how large the error is next to that spread."
+msgstr "ver cómo se reparten las personas en cada rasgo y lo grande que es el error frente a ese reparto."
+
+#: R/help-texts.R
+msgid "see in which blocks some statements sound much better than others."
+msgstr "ver en qué bloques unas afirmaciones suenan mucho mejor que otras."
+
+#: R/help-texts.R
+msgid "see in which traits the groups differ and by how much."
+msgstr "ver en qué rasgos difieren los grupos y cuánto."
+
+#: R/help-texts.R
+msgid "see what is gained with more persons and what is not."
+msgstr "ver qué se gana con más personas y qué no."
+
+#: R/help-texts.R
+msgid "see whether each statement measures its trait and in the declared direction."
+msgstr "ver si cada afirmación mide su rasgo y en la dirección declarada."
+
+#: R/help-texts.R
+msgid "see whether the model reproduces how the comparisons relate to each other."
+msgstr "ver si el modelo reproduce cómo se relacionan las comparaciones entre sí."
+
+#: R/help-texts.R
+msgid "see whether the simulated samples give back the loadings that were assumed."
+msgstr "ver si las muestras simuladas devuelven las cargas que se supusieron."
+
+#: R/help-texts.R
+msgid "see which design gives more precision for the time it takes."
+msgstr "ver qué diseño da más precisión para el tiempo que ocupa."
+
+#: R/help-texts.R
+msgid "see which statements are compared with each other and which never are."
+msgstr "ver qué afirmaciones se comparan entre sí y cuáles nunca."
+
+#: R/help-texts.R
+msgid "see which statements attract more choices whatever the traits."
+msgstr "ver qué afirmaciones atraen más elecciones sean cuales sean los rasgos."
+
+#: R/help-texts.R
+msgid "see which statements form each block and which ones link blocks."
+msgstr "ver qué afirmaciones forman cada bloque y cuáles enlazan bloques."
+
+#: R/help-texts.R
+msgid "see which statements form each block and which traits it compares."
+msgstr "ver qué afirmaciones forman cada bloque y qué rasgos compara."
+
+#: tfplan/options/seed.title
+msgid "Seed"
+msgstr "Semilla"
+
+#: R/texts.R
+msgid "Selecting or classifying persons: these %d persons are not external norms, and nothing here relates the scores to an outside criterion."
+msgstr "Seleccionar o clasificar personas: estas %d personas no son un baremo externo, y nada de este análisis relaciona las puntuaciones con un criterio externo."
+
+#: R/help-texts.R
+msgid "shaded band: one typical standard error to each side of the mean."
+msgstr "banda sombreada: un error estándar típico a cada lado de la media."
+
+#: R/help-texts.R
+msgid "short intervals; which side they are on depends on the question of the study."
+msgstr "intervalos cortos; de qué lado están depende de la pregunta del estudio."
+
+#: tfc/options/showGuides.description
+#: tfplan/options/showGuides.description
+msgid "Show the help: the text that explains each section and each plot and does not change with the data. The interpretations of your own results and the suggested decision are always shown."
+msgstr "Muestra las ayudas: el texto que explica cada sección y cada gráfico y no cambia con los datos. Las interpretaciones de sus propios resultados y la decisión sugerida se muestran siempre."
+
+#: R/texts.R
+msgid "Simulate larger samples, or a design with more comparisons of opposite direction."
+msgstr "Simule muestras mayores, o un diseño con más comparaciones de dirección opuesta."
+
+#: tfplan/options/simulate.title
+msgid "Simulate samples (takes minutes)"
+msgstr "Simular muestras (tarda minutos)"
+
+#: package/datasets/Simulatedforced-choiceblocksintwogroups(n=1200).name
+msgid "Simulated forced-choice blocks in two groups (n=1200)"
+msgstr "Bloques de elección forzada simulados en dos grupos (n=1200)"
 
 #: package/datasets/Simulatedforced-choiceblocksofthree(n=1000).name
 msgid "Simulated forced-choice blocks of three (n=1000)"
 msgstr "Bloques de tres de elección forzada, simulados (n=1000)"
+
+#: R/texts.R
+msgid "Simulation"
+msgstr "Simulación"
+
+#: package/analyses/tfplan.title
+#: package/analyses/tfplan.menuTitle
+#: tfplan/options.title
+#: tfplan/options.menuTitle
+#: tfplan/ui.title
+#: tfplan/results.title
+msgid "Simulation and Sample Size"
+msgstr "Simulación y tamaño muestral"
 
 #: R/tfc.b.R
 msgid "Single block"
@@ -1077,10 +2853,23 @@ msgstr "Algunas afirmaciones tienen una carga cercana a 1, como si no tuvieran e
 msgid "Some statements have a unique variance of zero or less, which is impossible: %s."
 msgstr "Algunas afirmaciones tienen una varianza única de cero o menos, lo que es imposible: %s."
 
+#: R/texts.R
+msgid "Something in the declared structure does not match the answers. Some statements may measure more than their trait, or differ much in desirability within their block."
+msgstr "Algo de la estructura declarada no encaja con las respuestas. Algunas afirmaciones pueden medir más que su rasgo, o diferir mucho en deseabilidad dentro de su bloque."
+
 #: tfc/results/fit.columns.title
 #: tfc/results/modelsTable.columns.title
 msgid "SRMR"
 msgstr "SRMR"
+
+#: R/tfc.b.R
+#: tfplan/results/design.columns.title
+msgid "Standard error"
+msgstr "Error estándar"
+
+#: tfc/results/precisionTable.columns.superTitle
+msgid "Standard error at a score of"
+msgstr "Error estándar en la puntuación"
 
 #: R/tfc.b.R
 msgid "Standard error of the score of %s"
@@ -1094,9 +2883,18 @@ msgstr "Estandarizada"
 msgid "Standardized loading"
 msgstr "Carga estandarizada"
 
+#: R/help-texts.R
+msgid "standardized loading, with its interval."
+msgstr "carga estandarizada, con su intervalo."
+
 #: tfc/results/loadingPlot.title
+#: tfc/results/loadingPlotGuide.title
 msgid "Standardized loadings"
 msgstr "Cargas estandarizadas"
+
+#: R/texts.R
+msgid "Standardized loadings from %.2f to %.2f in absolute value, correlations of %s between traits, unique variances of 1 and mean utilities from %s to %s were assumed."
+msgstr "Se supusieron cargas estandarizadas de %.2f a %.2f en valor absoluto, correlaciones de %s entre rasgos, varianzas únicas de 1 y utilidades medias de %s a %s."
 
 #: tfc/options/showLoadingPlot.title
 msgid "Standardized loadings plot"
@@ -1105,6 +2903,14 @@ msgstr "Gráfico de cargas estandarizadas"
 #: R/texts.R
 msgid "Standardized loadings ranged from %.2f to %.2f in absolute value."
 msgstr "Las cargas estandarizadas fueron de %.2f a %.2f en valor absoluto."
+
+#: R/texts.R
+msgid "Start with the statements marked in the table of loadings, and take the scores with caution."
+msgstr "Empiece por las afirmaciones marcadas en la tabla de cargas, y tome las puntuaciones con cautela."
+
+#: R/texts.R
+msgid "Starting values"
+msgstr "Valores iniciales"
 
 #: tfc/results/balance.columns.title
 #: tfc/results/choices.columns.title
@@ -1134,8 +2940,10 @@ msgstr "Afirmación 4"
 msgid "Statement in no trait: declare or change it"
 msgstr "Afirmación sin rasgo: declárela o cámbiela"
 
+#: R/texts.R
 #: R/tfc.b.R
 #: tfc/results/blockTable.columns.title
+#: tfplan/results/design.columns.title
 msgid "Statements"
 msgstr "Afirmaciones"
 
@@ -1152,20 +2960,112 @@ msgid "Statements of Each Trait"
 msgstr "Afirmaciones de cada rasgo"
 
 #: tfc/options/blockSize.title
+#: tfplan/options/blockSize.title
 msgid "Statements per block"
 msgstr "Afirmaciones por bloque"
+
+#: R/texts.R
+msgid "Statements per trait: %s."
+msgstr "Afirmaciones por rasgo: %s."
 
 #: R/texts.R
 msgid "Statements placed in more than one list: %s. Only the first one is used; remove the statement from the others."
 msgstr "Afirmaciones puestas en más de una lista: %s. Solo se usa la primera; quite la afirmación de las demás."
 
 #: R/texts.R
+msgid "Statements to review: %s."
+msgstr "Afirmaciones que conviene revisar: %s."
+
+#: R/help-texts.R
+msgid "statements, grouped by scale."
+msgstr "afirmaciones, agrupadas por escala."
+
+#: R/help-texts.R
+msgid "statements, grouped by trait."
+msgstr "afirmaciones, agrupadas por rasgo."
+
+#: R/help-texts.R
+msgid "statements, ordered by trait; the lines separate the traits."
+msgstr "afirmaciones, ordenadas por rasgo; las líneas separan los rasgos."
+
+#: R/texts.R
+#: tfc/results/decision.title
+#: tfplan/results/decision.title
+msgid "Suggested decision"
+msgstr "Decisión sugerida"
+
+#: R/tfc.b.R
+#: tfc/results/mplus.title
+msgid "Syntax for Mplus"
+msgstr "Sintaxis de Mplus"
+
+#: tfc/options/showMplus.title
+msgid "Syntax for Mplus (text only)"
+msgstr "Sintaxis de Mplus (solo texto)"
+
+#: R/help-texts.R
+msgid "Taking a good recovery as proof that the questionnaire is valid. The simulated persons follow the model by construction."
+msgstr "Tomar una buena recuperación como prueba de que el cuestionario es válido. Las personas simuladas siguen el modelo por construcción."
+
+#: R/help-texts.R
+msgid "Taking a proportion far from .50 as a fault. It is one only when almost nobody chooses the other statement."
+msgstr "Tomar una proporción alejada de 0.50 como un defecto. Solo lo es cuando casi nadie elige la otra afirmación."
+
+#: R/help-texts.R
+msgid "Taking a threshold far from 0 as a fault. It only says that one statement attracts more; it is a problem when almost everyone chooses the same one."
+msgstr "Tomar un umbral alejado de 0 como un defecto. Solo dice que una afirmación atrae más; es un problema cuando casi todos eligen la misma."
+
+#: R/help-texts.R
+msgid "Taking this reliability as that of the future questionnaire. It is the one it would have if the assumed values were true."
+msgstr "Tomar esta fiabilidad como la del futuro cuestionario. Es la que tendría si los valores supuestos fueran ciertos."
+
+#: tfplan/ui[3][1].label
+msgid "Target"
+msgstr "Objetivo"
+
+#: R/texts.R
+msgid "The %d comparisons are of the same direction: the points that one trait wins are lost by another, which pushes the classical correlations down."
+msgstr "Las %d comparaciones son de la misma dirección: los puntos que gana un rasgo los pierde otro, lo que baja las correlaciones clásicas."
+
+#: R/texts.R
+msgid "The %d comparisons of opposite direction push the classical correlations up and the %d of the same direction push them down."
+msgstr "Las %d comparaciones de dirección opuesta suben las correlaciones clásicas y las %d de la misma dirección las bajan."
+
+#: R/texts.R
+msgid "The %d traits reach .70, a rough guideline. Decisions on single persons still need norms and evidence of validity."
+msgstr "Los %d rasgos alcanzan 0.70, un valor orientativo. Decidir sobre personas concretas exige además baremos y pruebas de validez."
+
+#: R/texts.R
+msgid "The 95%% intervals contain the assumed value %.0f%% of the time, on average."
+msgstr "Los intervalos al 95 %% contienen el valor supuesto el %.0f %% de las veces, en promedio."
+
+#: R/texts.R
 msgid "The answers leave some comparisons unknown. They were completed %d times by multiple imputation from the model, and the results were pooled. The fit is an average and is optimistic, because the completed part comes from the model itself."
 msgstr "Las respuestas dejan algunas comparaciones sin conocer. Se completaron %d veces por imputación múltiple a partir del modelo y se combinaron los resultados. El ajuste es un promedio y es optimista, porque la parte completada viene del propio modelo."
 
 #: R/texts.R
+msgid "The answers of this format leave comparisons unknown, and the module completes them by multiple imputation. Mplus would treat them in another way, so the results can differ."
+msgstr "Las respuestas de este formato dejan comparaciones sin conocer, y el módulo las completa por imputación múltiple. Mplus las trataría de otra manera, así que los resultados pueden diferir."
+
+#: R/texts.R
 msgid "The answers were recoded as %d paired comparisons and a Thurstonian IRT model (Brown & Maydeu-Olivares, 2011) was estimated with %s and theta parameterization in lavaan %s (Rosseel, 2012), with syntax generated by ThurMod %s (Jansen, 2026). The starting values of the loadings followed the declared direction of the statements."
 msgstr "Las respuestas se recodificaron como %d comparaciones pareadas y se estimó un modelo IRT thurstoniano (Brown y Maydeu-Olivares, 2011) con %s y parametrización theta en lavaan %s (Rosseel, 2012), con la sintaxis generada por ThurMod %s (Jansen, 2026). Los valores iniciales de las cargas siguieron la dirección declarada de las afirmaciones."
+
+#: R/help-texts.R
+msgid "The assumed values decide the result. Take them from a pilot or from similar questionnaires, and repeat the plan with worse ones."
+msgstr "Los valores supuestos deciden el resultado. Tómelos de un piloto o de cuestionarios parecidos, y repita el plan con otros peores."
+
+#: R/texts.R
+msgid "The average correlation between traits is %.2f with classical scoring and %.2f in the model."
+msgstr "La correlación media entre rasgos es %.2f con la puntuación clásica y %.2f en el modelo."
+
+#: R/texts.R
+msgid "The average is %.2f below the target of %.2f. More persons will not change it: this is what the design gives when its parameters are known without error."
+msgstr "La media queda %.2f por debajo del objetivo de %.2f. Más personas no la cambiarán: es lo que da el diseño cuando sus parámetros se conocen sin error."
+
+#: R/texts.R
+msgid "The average reaches the target of %.2f."
+msgstr "La media alcanza el objetivo de %.2f."
 
 #: R/texts.R
 msgid "The blocks are linked: every block reaches every other through shared statements."
@@ -1176,8 +3076,28 @@ msgid "The blocks are partially linked: they form %d separate groups. Extra bloc
 msgstr "Los bloques están parcialmente enlazados: forman %d grupos separados. Bloques adicionales para enlazarlos todos: %d."
 
 #: R/texts.R
-msgid "The blocks are unlinked: no statement appears in more than one block. Extra blocks needed to link them all: %d."
-msgstr "Los bloques no están enlazados: ninguna afirmación aparece en más de un bloque. Bloques adicionales para enlazarlos todos: %d."
+msgid "The blocks are unlinked: no statement appears in more than one block. That does not prevent comparing persons."
+msgstr "Los bloques no están enlazados: ninguna afirmación aparece en más de un bloque. Eso no impide comparar personas."
+
+#: R/help-texts.R
+msgid "the blocks that work differently are not used."
+msgstr "no se usan los bloques que funcionan distinto."
+
+#: R/texts.R
+msgid "The choices do not follow the declared desirability in general."
+msgstr "En general, las elecciones no siguen la deseabilidad declarada."
+
+#: R/texts.R
+msgid "The choices tend to follow the declared desirability. That fits its effect, although a desirable statement can also describe more persons."
+msgstr "Las elecciones tienden a seguir la deseabilidad declarada. Eso encaja con un efecto suyo, aunque una afirmación deseable también puede describir a más personas."
+
+#: R/help-texts.R
+msgid "the color and the shape are the trait; the bar holds 95% of the estimates of that statement; dashed line, perfect recovery."
+msgstr "el color y la forma son el rasgo; la barra contiene el 95 % de las estimaciones de esa afirmación; línea discontinua, recuperación perfecta."
+
+#: R/help-texts.R
+msgid "the color and the shape tell linked and unlinked designs apart; the name gives the size and the number of blocks; dashed line, your target."
+msgstr "el color y la forma distinguen los diseños enlazados de los demás; el nombre da el número de bloques y su tamaño; línea discontinua, su objetivo."
 
 #: R/texts.R
 msgid "The comparisons that the answers left unknown were completed %d times by multiple imputation from the model, with parameters drawn from their sampling distribution, and the results were pooled with Rubin's rules; the fit measures are averages."
@@ -1196,12 +3116,84 @@ msgid "the data do not identify it."
 msgstr "los datos no lo identifican."
 
 #: R/texts.R
+msgid "The data do not settle even the sign in %s."
+msgstr "Los datos no aclaran ni siquiera el signo en %s."
+
+#: R/texts.R
+msgid "The data show no clear difference in how well the statements measure their traits, but in these blocks the choice also depends on the group."
+msgstr "Los datos no muestran una diferencia clara en lo bien que miden las afirmaciones, pero en estos bloques la elección depende también del grupo."
+
+#: R/help-texts.R
+msgid "The declared values are a judgment made before the answers; the choices show what persons did. They are two different things, so compare them."
+msgstr "Los valores declarados son un juicio anterior a las respuestas; las elecciones muestran lo que hicieron las personas. Son dos cosas distintas, así que compárelas."
+
+#: R/help-texts.R
+msgid "The degrees of freedom, p, CFI and RMSEA are corrected because ranking three or more statements makes some comparisons redundant. The SRMR needs no correction."
+msgstr "Los grados de libertad, p, CFI y RMSEA están corregidos porque ordenar tres o más afirmaciones hace redundantes algunas comparaciones. El SRMR no necesita corrección."
+
+#: R/texts.R
+msgid "The design cannot be simulated. Each trait needs at least two statements in the blocks. Traits with only one: %s."
+msgstr "No se puede simular el diseño. Cada rasgo necesita al menos dos afirmaciones en los bloques. Rasgos con una sola: %s."
+
+#: R/texts.R
+msgid "The design cannot be simulated. First correct blocks %s: every block needs %d different statements, all of them declared in a trait, and of more than one trait."
+msgstr "No se puede simular el diseño. Corrija antes los bloques %s: cada bloque necesita %d afirmaciones distintas, todas declaradas en un rasgo, y de más de un rasgo."
+
+#: R/texts.R
+msgid "The design cannot be simulated. It has more parameters than its comparisons can determine. It needs more blocks."
+msgstr "No se puede simular el diseño. Tiene más parámetros de los que sus comparaciones pueden determinar. Necesita más bloques."
+
+#: R/texts.R
+msgid "The design cannot be simulated. It needs statements of at least two traits."
+msgstr "No se puede simular el diseño. Necesita afirmaciones de al menos dos rasgos."
+
+#: R/texts.R
+msgid "The design cannot be simulated. These pairs of statements are together in more than one block: %s. With fewer extra blocks, or more blocks, it does not happen."
+msgstr "No se puede simular el diseño. Estos pares de afirmaciones están juntos en más de un bloque: %s. Con menos bloques adicionales, o con más bloques, no ocurre."
+
+#: R/texts.R
+msgid "The design cannot be simulated. With blocks of two and only two traits the loadings cannot be told apart (Brown & Maydeu-Olivares, 2011). Use blocks of three or four, or a third trait."
+msgstr "No se puede simular el diseño. Con bloques de dos y solo dos rasgos las cargas no se pueden distinguir (Brown y Maydeu-Olivares, 2011). Use bloques de tres o cuatro, o un tercer rasgo."
+
+#: R/help-texts.R
+msgid "The design decides what the scores can say. The model only sees the comparisons between the statements of each block, never a rating of each statement."
+msgstr "El diseño decide qué pueden decir las puntuaciones. El modelo solo ve las comparaciones entre las afirmaciones de cada bloque, nunca una valoración de cada afirmación."
+
+#: R/texts.R
+msgid "The design has %d comparisons. The simulation admits up to %d, because larger ones take too long."
+msgstr "El diseño tiene %d comparaciones. La simulación admite hasta %d, porque los mayores tardan demasiado."
+
+#: R/texts.R
 msgid "The design is declared, but not its data. Put the columns of the answers in their box, block after block: this design and format need %d."
 msgstr "El diseño está declarado, pero no sus datos. Ponga las columnas de las respuestas en su caja, bloque tras bloque: este diseño y este formato necesitan %d."
 
 #: R/texts.R
 msgid "The design is previewed first. When the blocks are right, tick Estimate the model and the scores to fit the Thurstonian IRT model."
 msgstr "Primero se muestra el diseño. Cuando los bloques estén bien, marque Estimar el modelo y las puntuaciones para ajustar el modelo IRT thurstoniano."
+
+#: R/texts.R
+msgid "The design is too small to test the model: after the correction there are no degrees of freedom left, so the fit says nothing for or against it. More blocks would allow the test."
+msgstr "El diseño es demasiado pequeño para poner a prueba el modelo: tras la corrección no quedan grados de libertad, así que el ajuste no dice nada a favor ni en contra. Con más bloques sí se podría."
+
+#: R/texts.R
+msgid "The design that needs the fewest minutes for the target reliability: %s."
+msgstr "El diseño que necesita menos minutos para la fiabilidad objetivo: %s."
+
+#: R/texts.R
+msgid "The difference between the model and the data is significant, but with %d persons it can be small: judge it by the CFI and the RMSEA."
+msgstr "La diferencia entre el modelo y los datos es significativa, pero con %d personas puede ser pequeña: júzguela por el CFI y el RMSEA."
+
+#: R/texts.R
+msgid "The differences in the traits can be interpreted."
+msgstr "Las diferencias en los rasgos se pueden interpretar."
+
+#: R/help-texts.R
+msgid "the error falls below its dashed line, and the reliability is above its own."
+msgstr "el error cae por debajo de su línea discontinua, y la fiabilidad queda por encima de la suya."
+
+#: R/texts.R
+msgid "The error is largest at these scores: %s."
+msgstr "El error es mayor en estas puntuaciones: %s."
 
 #: R/texts.R
 msgid "The estimated unique variance of these statements was slightly negative, which is impossible but can come from sampling error alone: %s. It was kept at 0.05 and the model was estimated again. Interpret them with care: a loading so close to 1 is rarely real."
@@ -1220,16 +3212,84 @@ msgid "The fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3
 msgstr "El ajuste fue χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, IC 90 %% [%.3f, %.3f], SRMR = %.3f."
 
 #: R/texts.R
+msgid "The groups %s were compared with %s as the reference. The model was estimated in each group separately (free baseline; Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests adjusted with Holm's method, with the remaining blocks as anchors."
+msgstr "Se compararon los grupos %s, con %s como referencia. El modelo se estimó en cada grupo por separado (línea base libre; Lee et al., 2021) y los parámetros se compararon dejando que difirieran las medias y las desviaciones estándar de los rasgos. La igualdad de cargas y la de umbrales se contrastaron con estadísticos escalados y desplazados (Asparouhov y Muthén, 2010), y cada bloque con contrastes de Wald ajustados con el método de Holm, con los demás bloques como anclas."
+
+#: R/texts.R
+msgid "The groups were not compared. The comparison needs the complete order of each block, and these answers leave comparisons unknown."
+msgstr "No se compararon los grupos. La comparación necesita el orden completo de cada bloque, y estas respuestas dejan comparaciones sin conocer."
+
+#: R/texts.R
+msgid "The groups were not compared. The variable has a single group."
+msgstr "No se compararon los grupos. La variable tiene un solo grupo."
+
+#: R/texts.R
+msgid "The groups were not compared. The variable has more than ten groups; use one with fewer."
+msgstr "No se compararon los grupos. La variable tiene más de diez grupos; use una con menos."
+
+#: R/texts.R
 msgid "The highest number marked the most preferred statement."
 msgstr "El número más alto indicaba la afirmación preferida."
+
+#: R/texts.R
+msgid "The interval of RMSEA reaches %.3f, above .06, so a worse fit than the one estimated is not ruled out."
+msgstr "El intervalo del RMSEA llega a %.3f, por encima de 0.06, así que no se descarta un ajuste peor que el estimado."
+
+#: R/texts.R
+msgid "The intervals still allow correlations from %.2f to %.2f, so this does not prove that the traits are independent."
+msgstr "Los intervalos aún admiten correlaciones de %.2f a %.2f, así que esto no prueba que los rasgos sean independientes."
+
+#: R/texts.R
+msgid "The largest change is in %s with %s: %.2f with classical scoring and %.2f in the model."
+msgstr "El mayor cambio está en %s con %s: %.2f con la puntuación clásica y %.2f en el modelo."
+
+#: R/texts.R
+msgid "The largest distance within a block is in block %d: %s attracts more choices than %s (%.2f)."
+msgstr "La mayor distancia dentro de un bloque está en el bloque %d: %s atrae más elecciones que %s (%.2f)."
+
+#: R/texts.R
+msgid "The least stable statement is %s: assumed %.2f, and in 95%% of the samples it was estimated between %.2f and %.2f."
+msgstr "La afirmación menos estable es %s: se supuso %.2f, y en el 95 %% de las muestras se estimó entre %.2f y %.2f."
+
+#: R/texts.R
+msgid "The loadings of %s come out systematically wrong by more than 10%%: more persons or another design are needed."
+msgstr "Las cargas de %s salen sistemáticamente mal en más de un 10 %%: hacen falta más personas u otro diseño."
+
+#: R/texts.R
+msgid "The lowest loading (%s) must be smaller than the highest (%s)."
+msgstr "La carga más baja (%s) debe ser menor que la más alta (%s)."
 
 #: R/texts.R
 msgid "The lowest number marked the most preferred statement."
 msgstr "El número más bajo indicaba la afirmación preferida."
 
+#: R/help-texts.R
+msgid "The mean utility is how much a statement attracts choices apart from the traits of the person. It is not a measure of quality."
+msgstr "La utilidad media es cuánto atrae elecciones una afirmación, aparte de los rasgos de la persona. No es una medida de calidad."
+
+#: R/help-texts.R
+msgid "The minutes to the target reliability assume that adding similar blocks makes the reliability grow as the Spearman-Brown formula says."
+msgstr "Los minutos hasta la fiabilidad objetivo suponen que añadir bloques parecidos hace crecer la fiabilidad como dice la fórmula de Spearman-Brown."
+
 #: R/texts.R
 msgid "The model could not be estimated. lavaan stopped with this message: %s"
 msgstr "No se pudo estimar el modelo. lavaan se detuvo con este mensaje: %s"
+
+#: R/texts.R
+msgid "The model does not reproduce the choices closely: %s."
+msgstr "El modelo no reproduce bien las elecciones: %s."
+
+#: R/texts.R
+msgid "The model does not reproduce well how the comparisons of these blocks relate to the others."
+msgstr "El modelo no reproduce bien cómo se relacionan las comparaciones de estos bloques con las demás."
+
+#: R/help-texts.R
+msgid "The model needs the thresholds to compute the scores, but they do not say how well a statement measures: the loadings do."
+msgstr "El modelo necesita los umbrales para calcular las puntuaciones, pero no dicen lo bien que mide una afirmación: eso lo dicen las cargas."
+
+#: R/texts.R
+msgid "The model reproduces the choices closely: %s."
+msgstr "El modelo reproduce bien las elecciones: %s."
 
 #: R/texts.R
 msgid "The model was not estimated. Each trait needs at least two statements in the blocks. Traits with only one: %s."
@@ -1275,21 +3335,113 @@ msgstr "No se estimó el modelo. Estas afirmaciones están en más de un bloque:
 msgid "The model was not estimated. With blocks of two and only two traits the loadings cannot be told apart (Brown & Maydeu-Olivares, 2011). Use blocks of three or four, or a third trait."
 msgstr "No se estimó el modelo. Con bloques de dos y solo dos rasgos no se pueden distinguir las cargas (Brown y Maydeu-Olivares, 2011). Use bloques de tres o cuatro, o un tercer rasgo."
 
+#: R/texts.R
+msgid "The models without traits fit worse, so the traits are needed to explain the choices."
+msgstr "Los modelos sin rasgos ajustan peor, así que los rasgos son necesarios para explicar las elecciones."
+
+#: R/texts.R
+msgid "The module kept the unique variance of these statements at 0.05, and this syntax does not: %s."
+msgstr "El módulo mantuvo en 0.05 la varianza única de estas afirmaciones, y esta sintaxis no: %s."
+
 #: tfc/options/format/best_worst.title
 msgid "The most and the least preferred"
 msgstr "La más y la menos preferida"
+
+#: R/texts.R
+msgid "The most even choice is %s – %s (%.0f%% prefer the first) and the most one-sided, %s – %s (%.0f%%)."
+msgstr "La elección más repartida es %s – %s (el %.0f %% prefiere la primera) y la más desigual, %s – %s (el %.0f %%)."
+
+#: R/texts.R
+msgid "The only sample size tried, %d persons, is enough."
+msgstr "El único tamaño de muestra probado, %d personas, es suficiente."
+
+#: R/texts.R
+msgid "The only size tried, %d persons, met it."
+msgstr "El único tamaño probado, %d personas, lo cumplió."
+
+#: R/texts.R
+msgid "The order depends on the %s, %s and %s seconds declared for a block of two, three and four. Replace them with the times of your pilot."
+msgstr "El orden depende de los %s, %s y %s segundos declarados para un bloque de dos, tres y cuatro. Cámbielos por los tiempos de su piloto."
+
+#: R/texts.R
+msgid "The precision along each trait was computed from the information of the complete answer to each block (Frick, 2023) and of the prior."
+msgstr "La precisión a lo largo de cada rasgo se calculó con la información de la respuesta completa a cada bloque (Frick, 2023) y la de la distribución previa."
+
+#: R/help-texts.R
+msgid "The proportion mixes how attractive each statement is with the traits of the persons. It does not say which statement measures better: the loadings do."
+msgstr "La proporción mezcla lo atractiva que es cada afirmación con los rasgos de las personas. No dice qué afirmación mide mejor: eso lo dicen las cargas."
+
+#: R/texts.R
+msgid "The questionnaire would have to be about %.1f times as long, with blocks like these."
+msgstr "El cuestionario tendría que ser unas %.1f veces más largo, con bloques como estos."
 
 #: tfc/options/format/ranks.title
 msgid "The rank of each statement"
 msgstr "El rango de cada afirmación"
 
+#: R/texts.R
+msgid "The reference is %s, the first level of the variable. To change it, reorder the levels in the data. The fit is that of the model estimated in each group on its own."
+msgstr "La referencia es %s, el primer nivel de la variable. Para cambiarla, reordene los niveles en los datos. El ajuste es el del modelo estimado en cada grupo por separado."
+
+#: R/texts.R
+msgid "The reliability would be about %.2f in every trait."
+msgstr "La fiabilidad sería de cerca de %.2f en todos los rasgos."
+
+#: R/texts.R
+msgid "The reliability would go from %.2f (%s) to %.2f (%s), with an average of %.2f."
+msgstr "La fiabilidad iría de %.2f (%s) a %.2f (%s), con una media de %.2f."
+
+#: R/texts.R
+msgid "The same model for Mplus, a commercial program that the module does not run. Save it as model.inp, next to a file answers.dat with one row per person and the %d comparisons in the order of NAMES, without names of columns: 1 if the first statement was preferred, 0 if not. The equivalent R code leaves them in y."
+msgstr "El mismo modelo para Mplus, un programa comercial que el módulo no ejecuta. Guárdelo como model.inp, junto a un archivo answers.dat con una fila por persona y las %d comparaciones en el orden de NAMES, sin nombres de columnas: 1 si se prefirió la primera afirmación, 0 si no. El código R equivalente las deja en y."
+
 #: R/tfc.b.R
 msgid "The same model written in another way"
 msgstr "El mismo modelo escrito de otra manera"
 
+#: R/help-texts.R
+msgid "The same number of statements can be grouped in several ways. Larger blocks give more comparisons with the same statements, but each block takes longer to answer."
+msgstr "Las mismas afirmaciones se pueden agrupar de varias maneras. Los bloques mayores dan más comparaciones con las mismas afirmaciones, pero cada bloque tarda más en responderse."
+
 #: R/texts.R
 msgid "The same statement brings the same error to all its blocks, so the standard errors were corrected by simulation (multiplied by up to %.2f)."
 msgstr "Una misma afirmación lleva el mismo error a todos sus bloques, así que los errores estándar se corrigieron por simulación (multiplicados por hasta %.2f)."
+
+#: R/help-texts.R
+msgid "the same statements."
+msgstr "las mismas afirmaciones."
+
+#: package/datasets/Simulatedforced-choiceblocksintwogroups(n=1200).description
+msgid "The same thirty statements ranked by two groups of 600 simulated persons, with one block that works differently in the second group - see data/README.md"
+msgstr "Las mismas treinta afirmaciones ordenadas por dos grupos de 600 personas simuladas, con un bloque que funciona distinto en el segundo grupo; véase data/README.md"
+
+#: R/texts.R
+msgid "The sample size has not been simulated yet: tick Simulate samples."
+msgstr "El tamaño de la muestra aún no se ha simulado: marque Simular muestras."
+
+#: R/texts.R
+msgid "The sample size was planned with a Monte Carlo simulation of a questionnaire of %d statements of %d traits in %d blocks of %d, %d of them reverse-keyed."
+msgstr "El tamaño de la muestra se planificó con una simulación de Monte Carlo de un cuestionario de %d afirmaciones de %d rasgos en %d bloques de %d, %d de ellas inversas."
+
+#: R/texts.R
+msgid "The scores also gain: their reliability goes from %.2f to %.2f."
+msgstr "Las puntuaciones también ganan: su fiabilidad pasa de %.2f a %.2f."
+
+#: R/texts.R
+msgid "The scores are less convincing than the fit: their reliability goes from %.2f to %.2f."
+msgstr "Las puntuaciones convencen menos que el ajuste: su fiabilidad va de %.2f a %.2f."
+
+#: R/help-texts.R
+msgid "The scores are relative to this sample. The module gives no norms or cut-off points."
+msgstr "Las puntuaciones son relativas a esta muestra. El módulo no da baremos ni puntos de corte."
+
+#: R/texts.R
+msgid "The scores hardly gain: their reliability goes from %.2f to %.2f. To measure each person better, change the design, not the sample."
+msgstr "Las puntuaciones apenas ganan: su fiabilidad pasa de %.2f a %.2f. Para medir mejor a cada persona, cambie el diseño, no la muestra."
+
+#: R/texts.R
+msgid "The scores include blocks that work differently between groups: %s. The table of differences in the traits leaves them out, but the scores do not: do not compare persons of different groups with them."
+msgstr "Las puntuaciones incluyen bloques que funcionan distinto entre grupos: %s. La tabla de diferencias en los rasgos los deja fuera, pero las puntuaciones no: no compare con ellas a personas de grupos distintos."
 
 #: R/texts.R
 msgid "The scores take the highest number of each block as the most preferred statement. Check it: with the opposite coding the fit is the same, but every score changes its sign."
@@ -1299,17 +3451,73 @@ msgstr "Las puntuaciones toman el número más alto de cada bloque como la afirm
 msgid "The scores take the lowest number of each block as the most preferred statement. Check it: with the opposite coding the fit is the same, but every score changes its sign."
 msgstr "Las puntuaciones toman el número más bajo de cada bloque como la afirmación preferida. Compruébelo: con la codificación opuesta el ajuste es el mismo, pero todas las puntuaciones cambian de signo."
 
+#: R/help-texts.R
+msgid "the shape of the point is the declared direction."
+msgstr "la forma del punto es la dirección declarada."
+
+#: R/texts.R
+msgid "The simulation stopped early when less than half of the solutions could be usable: %s."
+msgstr "La simulación se detuvo antes cuando ya no podía ser utilizable ni la mitad de las soluciones: %s."
+
+#: R/texts.R
+msgid "The sizes with too few usable solutions were stopped before the last sample."
+msgstr "Los tamaños con muy pocas soluciones utilizables se detuvieron antes de la última muestra."
+
+#: R/texts.R
+msgid "The smallest size tried that met it was %d persons."
+msgstr "El menor tamaño probado que lo cumplió fue de %d personas."
+
 #: R/texts.R
 msgid "The solution cannot be used, so no scores are given. %s"
 msgstr "La solución no se puede usar, así que no se dan puntuaciones. %s"
+
+#: R/help-texts.R
+msgid "The standard error (SE) is the uncertainty of a score; the typical SE is the root mean square of those of all the persons. Reliability is the part of the variance that is not error: near 1 is precise, and below about .70 it is seldom enough to report single persons."
+msgstr "El error estándar (EE) es la incertidumbre de una puntuación; el EE típico es la raíz de la media cuadrática de los de todas las personas. La fiabilidad es la parte de la varianza que no es error: cerca de 1 es precisa, y por debajo de 0.70, aproximadamente, rara vez basta para informar sobre personas concretas."
 
 #: R/texts.R
 msgid "The standard errors of some statements could not be computed, a sign that the data do not identify the model: %s."
 msgstr "No se pudieron calcular los errores estándar de algunas afirmaciones, señal de que los datos no identifican el modelo: %s."
 
+#: R/help-texts.R
+msgid "The standardized loading says how strongly a statement depends on its trait, from -1 to 1. Its square is the part of the differences between persons in the appeal of the statement that comes from the trait."
+msgstr "La carga estandarizada dice con qué fuerza depende una afirmación de su rasgo, de -1 a 1. Su cuadrado es la parte de las diferencias entre personas en el atractivo de la afirmación que se debe al rasgo."
+
+#: R/texts.R
+msgid "The starting values of the loadings follow the declared directions, as in the module."
+msgstr "Los valores iniciales de las cargas siguen las direcciones declaradas, como en el módulo."
+
 #: tfc/options/format/places.title
 msgid "The statement in each place"
 msgstr "La afirmación en cada puesto"
+
+#: R/help-texts.R
+msgid "the stronger the color, the further from 0; the two colors are the two signs. Grey: a trait with itself."
+msgstr "cuanto más intenso el color, más lejos de 0; los dos colores son los dos signos. Gris: un rasgo consigo mismo."
+
+#: R/texts.R
+msgid "The strongest, %s with %s, means that these traits share about %.0f%% of their variance."
+msgstr "La más fuerte, %s con %s, indica que estos rasgos comparten cerca del %.0f %% de su varianza."
+
+#: R/texts.R
+msgid "The systematic error of the loadings is small in every trait (up to 10% is acceptable; Muthén & Muthén, 2002; see References)."
+msgstr "El error sistemático de las cargas es pequeño en todos los rasgos (se acepta hasta un 10 %; Muthén y Muthén, 2002; véase Referencias)."
+
+#: R/help-texts.R
+msgid "The threshold says what a person with average traits tends to prefer: the first statement if it is below 0, the second if it is above 0, and neither if it is near 0."
+msgstr "El umbral dice qué tiende a preferir una persona con rasgos medios: la primera afirmación si es menor que 0, la segunda si es mayor que 0 y ninguna de las dos si está cerca de 0."
+
+#: R/texts.R
+msgid "The trait accounts for about %.0f%% of the differences between persons in the appeal of %s, and %.0f%% in that of %s."
+msgstr "El rasgo da cuenta de cerca del %.0f %% de las diferencias entre personas en el atractivo de %s, y del %.0f %% en el de %s."
+
+#: R/help-texts.R
+msgid "The typical error includes the bias and the change from one sample to another."
+msgstr "El error típico incluye el sesgo y el cambio de una muestra a otra."
+
+#: R/help-texts.R
+msgid "The typical error is the distance between an estimate and the assumed value. Coverage is how often the 95% intervals contain that value; it should be near 0.95."
+msgstr "El error típico es la distancia entre una estimación y el valor supuesto. La cobertura es la frecuencia con que los intervalos al 95 % contienen ese valor; debe estar cerca de 0.95."
 
 #: R/tfc.b.R
 msgid "The values are the ones you entered; the module does not compute them. A block is unbalanced when its range is larger than %s."
@@ -1320,6 +3528,10 @@ msgid "Their standard errors were multiplied by a factor obtained by simulation,
 msgstr "Sus errores estándar se multiplicaron por un factor obtenido por simulación, porque las afirmaciones repetidas llevan el mismo error a varios bloques."
 
 #: R/texts.R
+msgid "There are %.1f persons per free parameter."
+msgstr "Hay %.1f personas por parámetro libre."
+
+#: R/texts.R
 msgid "There are %.1f persons per free parameter. With fewer than 5, a rough guideline, the estimates are unstable."
 msgstr "Hay %.1f personas por parámetro libre. Con menos de 5, un valor orientativo, las estimaciones son inestables."
 
@@ -1328,12 +3540,48 @@ msgid "There are %d columns of answers, but this design and format need %d. Chec
 msgstr "Hay %d columnas de respuestas, pero este diseño y este formato necesitan %d. Revise el formato, el tamaño de bloque y las columnas; no se lee nada hasta que coincidan."
 
 #: R/texts.R
+msgid "There are %d pairs of traits, compared from %d to %d times."
+msgstr "Hay %d parejas de rasgos, comparadas de %d a %d veces."
+
+#: R/texts.R
+msgid "There are only %.1f persons per free parameter: take these results as provisional."
+msgstr "Solo hay %.1f personas por parámetro libre: tome estos resultados como provisionales."
+
+#: R/texts.R
 msgid "There is a single block."
 msgstr "Hay un solo bloque."
+
+#: R/help-texts.R
+msgid "These are the correlations between the traits themselves, estimated by the model without the error of the scores."
+msgstr "Son las correlaciones entre los propios rasgos, estimadas por el modelo sin el error de las puntuaciones."
+
+#: R/texts.R
+msgid "These comparisons hardly tell persons apart, so they add little to the scores."
+msgstr "Estas comparaciones apenas distinguen a las personas, así que aportan poco a las puntuaciones."
+
+#: R/texts.R
+msgid "These differences leave out the blocks that work differently. With them, the difference in %s would be %.2f instead of %.2f."
+msgstr "Estas diferencias dejan fuera los bloques que funcionan distinto. Con ellos, la diferencia en %s sería %.2f en lugar de %.2f."
+
+#: R/help-texts.R
+msgid "These models put more or fewer conditions on the same choices. Comparing them shows which conditions the data accept."
+msgstr "Estos modelos ponen más o menos condiciones a las mismas elecciones. Compararlos muestra qué condiciones aceptan los datos."
+
+#: R/texts.R
+msgid "These sample sizes cannot be used: %s. Write whole numbers from 50 to 5000, separated by commas."
+msgstr "Estos tamaños de muestra no se pueden usar: %s. Escriba números enteros de 50 a 5000, separados por comas."
+
+#: R/texts.R
+msgid "These statements are in more than one block: %s. They were answered once in each block, and the boxes read only one column per statement. Choose As text in Declare the design to declare one column per statement and block."
+msgstr "Estas afirmaciones están en más de un bloque: %s. Se respondieron una vez en cada bloque, y las cajas solo leen una columna por afirmación. Elija Como texto en Declarar el diseño para declarar una columna por afirmación y bloque."
 
 #: R/texts.R
 msgid "These statements clearly go against their declared direction: %s. Check whether they are in the right list, positive or reverse-keyed."
 msgstr "Estas afirmaciones van claramente en contra de su dirección declarada: %s. Compruebe si están en la lista correcta, positivas o inversas."
+
+#: R/texts.R
+msgid "These traits stay below it: %s."
+msgstr "Estos rasgos quedan por debajo: %s."
 
 #: R/texts.R
 msgid "They chose one statement in every pair of each block."
@@ -1359,24 +3607,40 @@ msgstr "Dieron un rango a cada afirmación de cada bloque."
 msgid "Thirty statements of three traits in ten blocks of three, one of them reverse-keyed in each block, ranked by 1000 simulated persons - see data/README.md"
 msgstr "Treinta afirmaciones de tres rasgos en diez bloques de tres, con una inversa en cada bloque, ordenadas por 1000 personas simuladas - vea data/README.md"
 
+#: R/texts.R
+msgid "This design is not ready for estimation. First correct these blocks: %s. The table of blocks says what is wrong with each one. The R code below declares only the complete blocks, including those with ties."
+msgstr "Este diseño no está listo para la estimación. Corrija antes estos bloques: %s. La tabla de bloques dice qué le pasa a cada uno. El código R de abajo declara solo los bloques completos, incluidos los que tienen empates."
+
 #: tfc/results/thresholds.columns.title
 msgid "Threshold"
 msgstr "Umbral"
 
+#: R/tfc.b.R
+#: tfc/results/dif.columns.superTitle
+msgid "Thresholds"
+msgstr "Umbrales"
+
+#: R/texts.R
+msgid "Thresholds clearly different from zero: %d of %d. The furthest is that of %s – %s (%.2f): a person with average traits tends to prefer %s."
+msgstr "Umbrales claramente distintos de cero: %d de %d. El más alejado es el de %s – %s (%.2f): una persona con rasgos medios tiende a preferir %s."
+
 #: tfc/options/showThresholds.title
+#: tfc/results/thresholdsGuide.title
 #: tfc/results/thresholds.title
 msgid "Thresholds of the comparisons"
 msgstr "Umbrales de las comparaciones"
 
 #: package.title
 #: package/analyses/tfc.menuGroup
+#: package/analyses/tfplan.menuGroup
 #: tfc/options.menuGroup
+#: tfplan/options.menuGroup
 msgid "Thurstone Lab"
 msgstr "Thurstone Lab"
 
 #: package.description
-msgid "ThurstoneLab is a jamovi module for forced-choice questionnaires. It declares and previews the design (traits, direction of the statements and blocks of two, three or four, also linked), reads ranks, paired comparisons, most/least and single choices, estimates the Thurstonian IRT model with fit corrected for redundant comparisons, compares it with other models of Thurstone, and gives trait scores with their standard errors and reliability, which can be saved to the data."
-msgstr "ThurstoneLab es un módulo de jamovi para cuestionarios de elección forzada. Declara y muestra el diseño (rasgos, dirección de las afirmaciones y bloques de dos, tres o cuatro, también enlazados), lee rangos, comparaciones pareadas, elecciones más/menos y únicas, estima el modelo IRT thurstoniano con el ajuste corregido por las comparaciones redundantes, lo compara con otros modelos de Thurstone y da puntuaciones por rasgo con su error estándar y su fiabilidad, que se pueden guardar en los datos."
+msgid "ThurstoneLab is a jamovi module for forced-choice questionnaires. It declares and previews the design (traits, direction of the statements and blocks of two, three or four, also linked), reads ranks, paired comparisons, most/least and single choices, estimates the Thurstonian IRT model with fit corrected for redundant comparisons, compares it with other models of Thurstone, and gives trait scores with their standard errors and reliability, which can be saved to the data. It also plans a questionnaire before collecting data: reachable reliability, sample size and comparison of designs, by simulation."
+msgstr "ThurstoneLab es un módulo de jamovi para cuestionarios de elección forzada. Declara y muestra el diseño (rasgos, dirección de las afirmaciones y bloques de dos, tres o cuatro, también enlazados), lee rangos, comparaciones pareadas, elecciones más/menos y únicas, estima el modelo IRT thurstoniano con el ajuste corregido por las comparaciones redundantes, lo compara con otros modelos de Thurstone y da puntuaciones por rasgo con su error estándar y su fiabilidad, que se pueden guardar en los datos. También planifica un cuestionario antes de recoger datos: fiabilidad alcanzable, tamaño de la muestra y comparación de diseños, por simulación."
 
 #: package/analyses/tfc.title
 #: package/analyses/tfc.menuTitle
@@ -1403,25 +3667,67 @@ msgstr "Modelo thurstoniano"
 msgid "Thurstonian score"
 msgstr "Puntuación thurstoniana"
 
+#: R/help-texts.R
+msgid "Thurstonian score."
+msgstr "puntuación thurstoniana."
+
+#: R/texts.R
+msgid "Tick Simulate samples."
+msgstr "Marque Simular muestras."
+
 #: R/tfc.b.R
 msgid "Ties: check these statements"
 msgstr "Empates: revise estas afirmaciones"
 
+#: R/texts.R
+msgid "Time"
+msgstr "Tiempo"
+
+#: R/help-texts.R
+msgid "time real blocks in a pilot before deciding between close designs."
+msgstr "cronometrar bloques reales en un piloto antes de decidir entre diseños parecidos."
+
+#: tfplan/results/designs.columns.title
+msgid "To answer it"
+msgstr "Responderlo"
+
+#: R/help-texts.R
+msgid "To compare groups, the blocks must work in the same way in all of them: persons with the same traits should have the same probability of each choice. This is called invariance."
+msgstr "Para comparar grupos, los bloques deben funcionar igual en todos: personas con los mismos rasgos deben tener la misma probabilidad de cada elección. Esto se llama invarianza."
+
+#: R/help-texts.R
+msgid "To gain precision at one end, add blocks whose choices are still in doubt for persons at that end, and check in a new pilot whether the error falls there."
+msgstr "Para ganar precisión en un extremo, añada bloques cuya elección siga en duda para las personas de ese extremo, y compruebe en un nuevo piloto si el error baja ahí."
+
+#: tfplan/results/designs.columns.title
+msgid "To the target"
+msgstr "Hasta el objetivo"
+
+#: R/texts.R
+msgid "Too much error"
+msgstr "Demasiado error"
+
 #: R/tfc.b.R
+#: R/tfplan.b.R
 #: tfc/results/balance.columns.title
 #: tfc/results/correlations.columns.title
 #: tfc/results/loadings.columns.title
 #: tfc/results/utilities.columns.title
 #: tfc/results/scores.columns.title
+#: tfc/results/precisionTable.columns.title
+#: tfc/results/impact.columns.title
+#: tfplan/results/design.columns.title
+#: tfplan/results/recovery.columns.title
 msgid "Trait"
 msgstr "Rasgo"
 
-#: jamovi/js/tfc.events.js:175
-#: jamovi/js/tfc.events.js:342
+#: jamovi/js/tfc.events.js:299
+#: jamovi/js/tfc.events.js:87
 msgid "Trait {0}"
 msgstr "Rasgo {0}"
 
 #: R/tfc.b.R
+#: R/tfplan.b.R
 msgid "Trait %d"
 msgstr "Rasgo %d"
 
@@ -1437,8 +3743,10 @@ msgstr "Rasgo 2"
 msgid "Trait 3"
 msgstr "Rasgo 3"
 
+#: tfc/results/correlationsGuide.title
 #: tfc/results/correlations.title
 #: tfc/results/correlationPlot.title
+#: tfc/results/correlationPlotGuide.title
 msgid "Trait correlations"
 msgstr "Correlaciones entre rasgos"
 
@@ -1447,20 +3755,14 @@ msgid "Trait correlations plot"
 msgstr "Gráfico de correlaciones entre rasgos"
 
 #: R/texts.R
-msgid "Trait correlations. No correlation between traits is clearly different from zero: every confidence interval includes it. This does not prove that the traits are independent; the width of the intervals shows how large a correlation could still be. These are estimates for the traits, not for the scores."
-msgstr "Correlaciones entre rasgos. Ninguna correlación entre rasgos se distingue claramente de cero: todos los intervalos de confianza lo incluyen. Esto no prueba que los rasgos sean independientes; la amplitud de los intervalos indica qué correlación sería aún posible. Son estimaciones de los rasgos, no de las puntuaciones."
-
-#: R/texts.R
-msgid "Trait correlations. The strongest one is between %s and %s (r = %.2f). These are estimates for the traits, not for the scores, so they are free of the distortion that classical forced-choice scoring adds. Values near 1 or -1 suggest traits that are hard to separate."
-msgstr "Correlaciones entre rasgos. La más fuerte es la de %s y %s (r = %.2f). Son estimaciones de los rasgos, no de las puntuaciones, así que están libres de la distorsión que añade la puntuación clásica de elección forzada. Los valores cercanos a 1 o -1 indican rasgos difíciles de separar."
-
-#: R/texts.R
 msgid "Trait scores were the mode of the posterior distribution, with the likelihood of the complete answer to each block (Yousfi, 2020) and a normal prior with the estimated trait correlations. Their empirical reliability was %s."
 msgstr "Las puntuaciones fueron la moda de la distribución posterior, con la verosimilitud de la respuesta completa a cada bloque (Yousfi, 2020) y una distribución previa normal con las correlaciones estimadas entre rasgos. Su fiabilidad empírica fue %s."
 
+#: R/texts.R
 #: R/tfc.b.R
 #: tfc/options/traits.title
 #: tfc/results/blockTable.columns.title
+#: tfplan/options/nTraits.title
 msgid "Traits"
 msgstr "Rasgos"
 
@@ -1468,9 +3770,44 @@ msgstr "Rasgos"
 msgid "Traits that are never compared with each other: %s."
 msgstr "Rasgos que nunca se comparan entre sí: %s."
 
+#: R/texts.R
+msgid "Traits that differ from each other beyond the error, approximately: %s."
+msgstr "Rasgos que difieren entre sí más que el error, aproximadamente: %s."
+
+#: R/texts.R
+msgid "Traits that reach a reliability of .70 at no score: %s. Decisions on single persons in them would carry too much error."
+msgstr "Rasgos que no alcanzan una fiabilidad de 0.70 en ninguna puntuación: %s. Decidir sobre personas concretas en ellos tendría demasiado error."
+
+#: R/help-texts.R
+msgid "traits."
+msgstr "rasgos."
+
+#: R/texts.R
+msgid "Try larger sizes, or change the design first."
+msgstr "Pruebe tamaños mayores, o cambie antes el diseño."
+
+#: R/help-texts.R
+msgid "two bars of opposite sign: classical scoring would change the conclusion."
+msgstr "dos barras de signo contrario: la puntuación clásica cambiaría la conclusión."
+
+#: R/help-texts.R
+msgid "two traits with no colored cell between them: they are never compared."
+msgstr "dos rasgos sin ninguna celda de color entre ellos: nunca se comparan."
+
 #: R/tfc.b.R
 msgid "Type of design"
 msgstr "Tipo de diseño"
+
+#: R/help-texts.R
+msgid "typical difference between the observed and expected correlations of the block."
+msgstr "diferencia típica entre las correlaciones observadas y esperadas del bloque."
+
+#: R/texts.R
+#: R/tfplan.b.R
+#: tfplan/results/sizesTable.columns.title
+#: tfplan/results/recovery.columns.title
+msgid "Typical error"
+msgstr "Error típico"
 
 #: tfc/results/scores.columns.title
 msgid "Typical SE"
@@ -1480,6 +3817,14 @@ msgstr "EE típico"
 msgid "Typical SE %.2f"
 msgstr "EE típico %.2f"
 
+#: R/texts.R
+msgid "Typical standard error of the persons with each score; empty where nobody in this sample has that score. The reliability at a score is 1 minus the square of its error, and .70 is a rough guideline."
+msgstr "Error estándar típico de las personas con cada puntuación; vacío donde nadie de esta muestra tiene esa puntuación. La fiabilidad en una puntuación es 1 menos el cuadrado de su error, y 0.70 es un valor orientativo."
+
+#: R/help-texts.R
+msgid "typical standard error of the persons with that score."
+msgstr "error estándar típico de las personas con esa puntuación."
+
 #: tfc/options/estimator/ULSMV.title
 msgid "ULSMV"
 msgstr "ULSMV"
@@ -1488,9 +3833,26 @@ msgstr "ULSMV"
 msgid "Unbalanced"
 msgstr "Desequilibrado"
 
+#: R/texts.R
+msgid "Unequal declared desirability in these blocks: %s. Review them in a new pilot; it does not show that desirability moved the choices."
+msgstr "Deseabilidad declarada desigual en estos bloques: %s. Revíselos en un nuevo piloto; esto no demuestra que la deseabilidad haya movido las elecciones."
+
+#: R/texts.R
+msgid "Unknown comparisons"
+msgstr "Comparaciones sin conocer"
+
 #: R/tfc.b.R
+#: R/tfplan.b.R
 msgid "Unlinked blocks"
 msgstr "Bloques sin enlazar"
+
+#: R/help-texts.R
+msgid "Unlinked blocks can give scores that compare persons (Brown & Maydeu-Olivares, 2011). What helps most to recover the level of the traits, and not only the differences between them, is the comparisons of opposite direction. Their cost is that a reverse-keyed statement next to positive ones is easier to recognize as undesirable (Bürkner et al., 2019; Jansen & Schulze, 2024; see References)."
+msgstr "Los bloques sin enlazar pueden dar puntuaciones que comparan personas (Brown y Maydeu-Olivares, 2011). Lo que más ayuda a recuperar el nivel de los rasgos, y no solo las diferencias entre ellos, son las comparaciones de dirección opuesta. Su costo es que una afirmación inversa junto a otras positivas se reconoce más fácilmente como indeseable (Bürkner et al., 2019; Jansen y Schulze, 2024; véase Referencias)."
+
+#: R/texts.R
+msgid "Unreliable intervals"
+msgstr "Intervalos no fiables"
 
 #: R/tfc.b.R
 #: tfc/options/modelUc.title
@@ -1502,16 +3864,53 @@ msgstr "Umbrales sin restricción (uc)"
 #: tfc/results/loadings.columns.title
 #: tfc/results/utilities.columns.title
 #: tfc/results/thresholds.columns.title
+#: tfc/results/impact.columns.title
 msgid "Upper"
 msgstr "Superior"
 
-#: R/texts.R
-msgid "Use of the scores. All the comparisons between traits join statements of the same direction, so the scores can stay partially ipsative even with a good fit, and their reliability is overestimated. Do not use them to rank persons; use them, at most, to describe the order of the traits within a person."
-msgstr "Uso de las puntuaciones. Todas las comparaciones entre rasgos unen afirmaciones de la misma dirección, así que las puntuaciones pueden seguir siendo parcialmente ipsativas aunque el ajuste sea bueno, y su fiabilidad está sobrestimada. No las use para ordenar personas; úselas, como mucho, para describir el orden de los rasgos dentro de una persona."
+#: tfplan/results/sizesTable.columns.title
+msgid "Usable (%)"
+msgstr "Utilizables (%)"
+
+#: R/help-texts.R
+msgid "Usable is the percentage of samples whose solution would give scores. The note under the table gives its uncertainty, because the number of simulated samples is limited."
+msgstr "Utilizables es el porcentaje de muestras cuya solución daría puntuaciones. La nota bajo la tabla da su incertidumbre, porque el número de muestras simuladas es limitado."
 
 #: R/texts.R
-msgid "Use of the scores. They are relative to this sample. The module gives no norms or cut-off points; selecting persons with these scores needs external norms and validity evidence."
-msgstr "Uso de las puntuaciones. Son relativas a esta muestra. El módulo no da baremos ni puntos de corte; seleccionar personas con estas puntuaciones exige baremos externos y pruebas de validez."
+msgid "Usable solutions"
+msgstr "Soluciones utilizables"
+
+#: tfplan/options/usableTarget.title
+msgid "Usable solutions wanted (%)"
+msgstr "Soluciones utilizables deseadas (%)"
+
+#: R/texts.R
+msgid "Use about %d blocks, or statements with higher loadings."
+msgstr "Use unos %d bloques, o afirmaciones con cargas más altas."
+
+#: R/texts.R
+msgid "Use the classical scores only to describe the order of the traits within a person."
+msgstr "Use las puntuaciones clásicas solo para describir el orden de los rasgos dentro de una persona."
+
+#: R/texts.R
+msgid "Use the correlations of the model, and the Thurstonian scores to compare persons."
+msgstr "Use las correlaciones del modelo, y las puntuaciones thurstonianas para comparar personas."
+
+#: R/help-texts.R
+msgid "use the Thurstonian score, which comes with a standard error."
+msgstr "use la puntuación thurstoniana, que trae error estándar."
+
+#: R/texts.R
+msgid "Use these scores to study groups. For decisions on single persons, first add blocks that inform about the traits below .70: %s."
+msgstr "Use estas puntuaciones para estudiar grupos. Para decidir sobre personas concretas, añada antes bloques que informen sobre los rasgos que no llegan a 0.70: %s."
+
+#: R/texts.R
+msgid "Using any result of the model: there is no usable solution. The notice above the table of fit says why."
+msgstr "Usar algún resultado del modelo: no hay una solución utilizable. El aviso sobre la tabla de ajuste dice por qué."
+
+#: R/help-texts.R
+msgid "Using the classical scores because they order the persons almost like those of the model. They come without a standard error, and their correlations are partly a product of the design."
+msgstr "Usar las puntuaciones clásicas porque ordenan a las personas casi igual que las del modelo. No traen error estándar, y sus correlaciones son en parte producto del diseño."
 
 #: tfc/results/blockTable.columns.title
 msgid "Valid"
@@ -1521,25 +3920,117 @@ msgstr "Válidas"
 msgid "Value"
 msgstr "Valor"
 
+#: R/help-texts.R
+msgid "Values near 1 or -1 mean that the questionnaire hardly tells the two traits apart."
+msgstr "Valores cercanos a 1 o a -1 indican que el cuestionario apenas distingue los dos rasgos."
+
+#: R/help-texts.R
+msgid "values that agree with the theory of the traits, and none near 1 or -1."
+msgstr "valores acordes con la teoría de los rasgos, y ninguno cercano a 1 o a -1."
+
+#: R/texts.R
+msgid "Warning sign"
+msgstr "Señal de alerta"
+
 #: R/texts.R
 msgid "Warnings"
 msgstr "Advertencias"
 
+#: R/texts.R
+msgid "What it does not say"
+msgstr "Qué no dice"
+
+#: R/texts.R
+msgid "What it is"
+msgstr "Qué es"
+
+#: R/texts.R
+msgid "What it means"
+msgstr "Qué significa"
+
+#: R/help-texts.R
+msgid "What matters is the precision where decisions are made. If you are going to use a cut-off point, look at the error there."
+msgstr "Lo que importa es la precisión donde se toman las decisiones. Si va a usar un punto de corte, mire el error en ese punto."
+
+#: R/texts.R
+msgid "What research says"
+msgstr "Qué dice la investigación"
+
+#: R/texts.R
+msgid "What the choices say"
+msgstr "Qué dicen las elecciones"
+
+#: R/texts.R
+msgid "What to do"
+msgstr "Qué hacer"
+
 #: tfc/results/correlations.columns.title
 msgid "With"
 msgstr "Con"
+
+#: R/texts.R
+msgid "With %d persons in the smallest group, small changes can go unnoticed."
+msgstr "Con %d personas en el grupo más pequeño, los cambios pequeños pueden pasar inadvertidos."
+
+#: R/texts.R
+msgid "With %d persons only %d of %d samples gave a usable solution, so its error is not computed."
+msgstr "Con %d personas solo %d de %d muestras dieron una solución utilizable, así que no se calcula su error."
+
+#: R/texts.R
+msgid "With %d persons the analysis would report a reliability of %.2f, but the real one would be %.2f."
+msgstr "Con %d personas el análisis informaría de una fiabilidad de %.2f, pero la real sería %.2f."
+
+#: R/texts.R
+msgid "With %d persons, an estimated loading is within ±%.2f of the true one in about 95%% of the cases."
+msgstr "Con %d personas, una carga estimada está a menos de %.2f de la verdadera en cerca del 95 %% de los casos."
+
+#: R/texts.R
+msgid "With %d persons, the largest average bias of a trait is %.1f%% (%s)."
+msgstr "Con %d personas, el mayor sesgo medio de un rasgo es %.1f %% (%s)."
+
+#: R/tfplan.b.R
+msgid "With %d samples of each size, the percentage of usable solutions can be off by up to %.0f points."
+msgstr "Con %d muestras de cada tamaño, el porcentaje de soluciones utilizables puede desviarse hasta %.0f puntos."
+
+#: R/texts.R
+msgid "With %d samples, a percentage of usable solutions carries an error of up to %.0f points. Use at least 100 for a decision."
+msgstr "Con %d muestras, un porcentaje de soluciones utilizables lleva un error de hasta %.0f puntos. Use al menos 100 para decidir."
+
+#: R/texts.R
+msgid "With %d traits, no questionnaire can have a correlation of %s between all of them. The lowest possible is above %.2f."
+msgstr "Con %d rasgos, ningún cuestionario puede tener una correlación de %s entre todos ellos. La menor posible está por encima de %.2f."
+
+#: R/texts.R
+msgid "With about %d statements, the design that needs the fewest minutes for a reliability of %.2f is %s: %.1f minutes."
+msgstr "Con unas %d afirmaciones, el diseño que necesita menos minutos para una fiabilidad de %.2f es este: %s (%.1f minutos)."
 
 #: tfc/options/declare/boxes.title
 msgid "With boxes (one column of ranks per statement)"
 msgstr "Con cajas (una columna de rangos por afirmación)"
 
 #: R/texts.R
-msgid "With boxes, each column holds the rank its statement received within its block (for example 1, 2 or 3). Blocks can have two, three or four statements, the same number in all."
-msgstr "Con cajas, cada columna contiene el rango que recibió su afirmación dentro de su bloque (por ejemplo, 1, 2 o 3). Los bloques pueden tener dos, tres o cuatro afirmaciones, el mismo número en todos."
-
-#: R/texts.R
 msgid "With degrees of freedom corrected for redundant comparisons (Jansen & Schulze, 2024), the fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f."
 msgstr "Con los grados de libertad corregidos por las comparaciones redundantes (Jansen & Schulze, 2024), el ajuste fue χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, IC 90 %% [%.3f, %.3f], SRMR = %.3f."
+
+#: tfc/results/impact.columns.title
+msgid "With every block"
+msgstr "Con todos los bloques"
+
+#: R/texts.R
+msgid "With known parameters, the squared correlation between scores and true traits was %.2f on average."
+msgstr "Con parámetros conocidos, la correlación al cuadrado entre puntuaciones y rasgos verdaderos fue de %.2f en promedio."
+
+#: R/help-texts.R
+msgid "With large samples p also marks mismatches of no importance; with small ones it can miss real ones. CFI of .95 or more and RMSEA of .06 or less are rough guidelines (Hu & Bentler, 1999)."
+msgstr "Con muestras grandes, p señala también desajustes sin importancia; con muestras pequeñas puede pasar por alto los reales. Un CFI de 0.95 o más y un RMSEA de 0.06 o menos son valores orientativos (Hu y Bentler, 1999)."
+
+#: R/texts.R
+msgid "With large samples, the scores would reach an average reliability of %.2f (target, %.2f)."
+msgstr "Con muestras grandes, las puntuaciones alcanzarían una fiabilidad media de %.2f (objetivo, %.2f)."
+
+#: R/texts.R
+msgid "With that error, a score of 0 in %s is compatible with values from %.1f to %.1f. To say with 95%% confidence that two persons differ, their scores must be about this far apart: %s."
+msgstr "Con ese error, una puntuación de 0 en %s es compatible con valores de %.1f a %.1f. Para afirmar con un 95 %% de confianza que dos personas difieren, sus puntuaciones deben separarse aproximadamente: %s."
 
 #: tfc/results/blockTable.columns.title
 msgid "With ties"
@@ -1549,6 +4040,38 @@ msgstr "Con empates"
 msgid "Within one trait"
 msgstr "Dentro de un rasgo"
 
+#: R/texts.R
+msgid "Without a clear preference in a person with average traits, so the choice depends most on the traits: %s."
+msgstr "Sin preferencia clara en una persona con rasgos medios, así que la elección depende sobre todo de los rasgos: %s."
+
+#: R/texts.R
+msgid "Without comparisons of opposite direction, a longer questionnaire gains less than this calculation says."
+msgstr "Sin comparaciones de dirección opuesta, un cuestionario más largo gana menos de lo que dice este cálculo."
+
 #: tfc/options/estimator/WLSMV.title
 msgid "WLSMV"
 msgstr "WLSMV"
+
+#: R/texts.R
+msgid "X axis"
+msgstr "Eje X"
+
+#: R/texts.R
+msgid "Y axis"
+msgstr "Eje Y"
+
+#: R/texts.R
+msgid "You can report the latent means model as the simplest description of these data. The scores still come from the IRT model."
+msgstr "Puede informar el modelo de medias latentes como la descripción más sencilla de estos datos. Las puntuaciones siguen viniendo del modelo IRT."
+
+#: R/tfplan.b.R
+msgid "Your design"
+msgstr "Su diseño"
+
+#: R/tfplan.b.R
+msgid "Your design (%d blocks of %d)"
+msgstr "Su diseño (%d bloques de %d)"
+
+#: R/texts.R
+msgid "χ²(%d) = %.1f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f, with %d persons"
+msgstr "χ²(%d) = %.1f, p %s, CFI = %.3f, RMSEA = %.3f, IC 90 %% [%.3f, %.3f], SRMR = %.3f, con %d personas"

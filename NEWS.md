@@ -1,3 +1,24 @@
+# ThurstoneLab 1.1.0 (unreleased)
+
+Planning a questionnaire before collecting data.
+
+* **Simulation and Sample Size**, a second analysis that needs no data. For a design,
+  regular or written as text, and the loadings that you assume, it gives:
+  * the **reliability** that the scores can reach, and the blocks needed for a target;
+  * the **sample size**: usable solutions, error, bias and coverage in 100 simulated
+    samples of each size, with a verdict under your own targets;
+  * a **comparison of blocks** of two, three and four, linked or not, by the minutes
+    that they take.
+* Three plots, help, interpretations of your own numbers, a methods paragraph, the
+  design as text for the main analysis and R code that simulates a synthetic sample.
+* **Syntax for Mplus**, as text and off by default, in the main analysis. The module
+  never runs Mplus.
+* Scores of blocks of four are computed about three times faster, with the same result.
+* The standard errors are the same with lavaan 0.6 and 0.7, which changed how it computes
+  them. jamovi 28.21 has 0.6-21, so nothing changes there.
+
+Analyses saved with 1.0.0 keep their options: none changed its name.
+
 # ThurstoneLab 1.0.0 (unreleased)
 
 All block sizes and answer formats, comparison of models and a manual.
@@ -13,8 +34,18 @@ All block sizes and answer formats, comparison of models and a manual.
   statements.
 * **New results**: proportions of the choices, desirability within the blocks,
   trait correlations, residuals by comparison and block, precision, profile of a
-  person, and classical scores against the Thurstonian ones. Every plot has its
-  explanation underneath.
+  person, and classical scores against the Thurstonian ones.
+* **Interpretations that depend on the data.** After each table, what your own numbers say
+  by trait, statement, block, group and person, what they mean and what to do; at the end,
+  a suggested decision with every reason found.
+* **Help, the fixed text**, apart from them: what each section and plot is, how to read it
+  and its common error. It is on by default; untick *Help (fixed text)* for a compact report.
+* **A title for every text**: each finding, warning, point of the help and part of the
+  methods text starts with a short title in bold.
+* **How far apart two persons must be** to be told apart with 95% confidence, about 2.8
+  standard errors, is given for each trait. The previous text asked for only one.
+* **First page**: warns that the scores include the blocks that work differently between
+  groups, and names the traits that are not precise enough at any score.
 * **Linked blocks**: the standard errors of the scores are corrected for the error
   that a repeated statement brings to all its blocks.
 * **More reliable estimation.** Several starting points avoid the local solutions
@@ -22,9 +53,17 @@ All block sizes and answer formats, comparison of models and a manual.
   at 0.05, with a warning, instead of withholding every score. A solution that the
   data do not determine gives no scores, even if it fits well.
 * **Faster**: about four times with the example, and the same solution.
+* **Precision along the trait**: typical standard error at each score, and the scores
+  that reach a reliability of .70.
+* **Comparison between groups**: invariance of loadings and thresholds, blocks that
+  work differently (DIF) with the size of the change, and differences in the means and
+  standard deviations of the traits without those blocks. It needs 200 persons per
+  group and the complete order of each block. A second example has two groups.
 * **Editor with line numbers** for the design as text and for the desirability of the
   statements, and a button that writes the names of the statements.
 * The list of blocks shows only the columns of the block size, and all fit in the panel.
+* **Tables and plots that fit the page**: short names do not break, columns that say
+  nothing are hidden, and the names in the plots do not overlap.
 * The drop-downs of the blocks are filled when a saved analysis is opened.
 * **Manual** in English and Spanish, in `docs/manual/`.
 

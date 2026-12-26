@@ -462,7 +462,7 @@ Graphics (state = plain data frames only)
 
 ↓
 
-Interpretation (texts.R, four questions)
+Interpretation (interpretation-helpers.R, texts.R) and help (help-texts.R)
 
 ↓
 
@@ -872,7 +872,7 @@ sido completados.
 # 18. Future Development
 
 Future work follows the phase order in ARCHITECTURE.md §14: simulation of
-designs, comparison between groups and precision along the trait.
+designs.
 
 Every new analysis should integrate seamlessly with the existing project.
 

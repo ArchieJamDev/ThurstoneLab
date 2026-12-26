@@ -677,6 +677,9 @@
             "No problem was found in the declaration.": [
                 ""
             ],
+            "No row has ties, missing answers or impossible values.": [
+                ""
+            ],
             "no trait": [
                 ""
             ],

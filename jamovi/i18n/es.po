@@ -61,7 +61,7 @@ msgstr "EE %s"
 
 #: R/texts.R
 msgid "%s: %d of %d blocks work clearly differently: %s."
-msgstr "%s: %d de %d bloques funcionan claramente distinto: %s."
+msgstr "%s: bloques que funcionan claramente distinto, %d de %d: %s."
 
 #: R/tfc.b.R
 msgid "%s: at no score"
@@ -77,7 +77,7 @@ msgstr "%s: ningún bloque funciona claramente distinto."
 
 #: R/tfc.b.R
 msgid "%s%% confidence interval"
-msgstr "Intervalo de confianza del %s%%"
+msgstr "Intervalo de confianza del %s %%"
 
 #: R/texts.R
 msgid "A colored cell: the statements of its row and column are compared in a block (a number says in how many, if more than one). White: never compared. Grey: a statement with itself. The lines separate the traits."
@@ -179,6 +179,7 @@ msgstr "Bloques"
 msgid "Blocks %s"
 msgstr "Bloques %s"
 
+#: R/tfc.b.R
 #: tfc/results/dif.title
 msgid "Blocks that work differently (DIF)"
 msgstr "Bloques que funcionan distinto (DIF)"
@@ -454,6 +455,7 @@ msgstr "Los gl, p, CFI y RMSEA están corregidos por las comparaciones redundant
 msgid "Difference in means"
 msgstr "Diferencia de medias"
 
+#: R/tfc.b.R
 #: tfc/results/impact.title
 #: tfc/results/impactPlot.title
 msgid "Differences between groups in the traits"
@@ -555,7 +557,7 @@ msgstr "Cada punto es una persona, y r es la correlación entre las dos puntuaci
 
 #: R/texts.R
 msgid "Each point is how far the mean of a group is from that of %s, in standard deviations of the reference, with its %s%% interval. If the line crosses zero, the difference is not clear. Blocks that work differently are not used."
-msgstr "Cada punto es la distancia entre la media de un grupo y la de %s, en desviaciones estándar de la referencia, con su intervalo del %s%%. Si la línea cruza el cero, la diferencia no es clara. No se usan los bloques que funcionan distinto."
+msgstr "Cada punto es la distancia entre la media de un grupo y la de %s, en desviaciones estándar de la referencia, con su intervalo del %s %%. Si la línea cruza el cero, la diferencia no es clara. No se usan los bloques que funcionan distinto."
 
 #: R/texts.R
 msgid "Each point is how much the probability of preferring the first statement changes from %s to the other group, in persons with the same traits. At zero, the comparison works the same in both. A triangle marks the blocks with a clear difference: review their statements first."
@@ -755,6 +757,7 @@ msgstr "El intervalo incluye el cero"
 msgid "Introduction"
 msgstr "Introducción"
 
+#: R/tfc.b.R
 #: tfc/results/invariance.title
 msgid "Invariance between groups"
 msgstr "Invarianza entre grupos"
@@ -954,6 +957,10 @@ msgstr "Ninguna fila de datos completa"
 #: R/texts.R
 msgid "No problem was found in the declaration."
 msgstr "No se encontró ningún problema en la declaración."
+
+#: R/tfc.b.R
+msgid "No row has ties, missing answers or impossible values."
+msgstr "Ninguna fila tiene empates, respuestas que faltan ni valores imposibles."
 
 #: jamovi/js/tfc.events.js:254
 msgid "no trait"

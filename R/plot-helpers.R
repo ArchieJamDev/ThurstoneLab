@@ -208,7 +208,7 @@
         axis.text.x = ggplot2::element_text(angle = 60, hjust = 1, vjust = 1,
                                              size = text_size),
         axis.text.y = ggplot2::element_text(size = text_size),
-        legend.position = "bottom", plot.caption = ggplot2::element_text(hjust = 0),
+        legend.position = "bottom", plot.caption = .tl_caption(),
         plot.caption.position = "plot")
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_fill_manual(
@@ -245,8 +245,8 @@
     if (!is.null(ggtheme))
         plot <- plot + ggtheme
     plot <- plot + ggplot2::theme(
-        legend.position = "bottom", plot.caption = ggplot2::element_text(hjust = 0),
-        plot.caption.position = "plot", axis.text.y = ggplot2::element_text(size = 9)) +
+        legend.position = "bottom", plot.caption = .tl_caption(),
+        plot.caption.position = "plot", axis.text.y = .tl_names()) +
         ggplot2::guides(colour = "none")
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_colour_manual(
@@ -282,12 +282,21 @@
     if (!is.null(ggtheme))
         plot <- plot + ggtheme
     plot <- plot + ggplot2::theme(legend.position = "none",
-                                  plot.caption = ggplot2::element_text(hjust = 0),
+                                  plot.caption = .tl_caption(),
+                                  panel.spacing.x = ggplot2::unit(1.4, "lines"),
                                   plot.caption.position = "plot")
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_fill_manual(values = rep_len(palette, n_traits), drop = FALSE)
     plot
 }
+
+# The explanation, apart from the title of the axis above it, and the names of an
+# axis, apart from its marks.
+# ES: La explicación, separada del título del eje que tiene encima, y los nombres de un
+# eje, separados de sus marcas.
+.tl_caption <- function() ggplot2::element_text(hjust = 0, lineheight = 1.05,
+                                                margin = ggplot2::margin(t = 12))
+.tl_names <- function() ggplot2::element_text(size = 10, margin = ggplot2::margin(r = 4))
 
 # Texts to the left under the plot, legend below, and jamovi's theme if there is
 # one. The own adjustments go after ggtheme, which would undo them.
@@ -297,7 +306,7 @@
     if (!is.null(ggtheme))
         plot <- plot + ggtheme
     plot + ggplot2::theme(legend.position = "bottom",
-                          plot.caption = ggplot2::element_text(hjust = 0),
+                          plot.caption = .tl_caption(),
                           plot.caption.position = "plot", ...)
 }
 
@@ -336,7 +345,7 @@
         ggplot2::scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25)) +
         ggplot2::scale_y_discrete(labels = function(i) d$label[as.integer(i)]) +
         ggplot2::labs(x = state$labels$x, y = NULL, colour = NULL, caption = state$labels$caption)
-    .tl_finish(plot, ggtheme, axis.text.y = ggplot2::element_text(size = 9)) +
+    .tl_finish(plot, ggtheme, axis.text.y = .tl_names()) +
         ggplot2::scale_colour_manual(values = stats::setNames(.tl_two(palette), levels(d$kind)),
                                      drop = TRUE)
 }
@@ -366,7 +375,7 @@
                               linewidth = ifelse(line$wide, 2.2, 0.6),
                               colour = ifelse(line$wide, "grey35", "grey65")) +
         ggplot2::geom_point(ggplot2::aes(x = value, colour = trait), size = 3) +
-        ggplot2::geom_text(ggplot2::aes(x = value, label = label), nudge_y = d$side, size = 3,
+        ggplot2::geom_text(ggplot2::aes(x = value, label = label), nudge_y = d$side, size = 3.4,
                            colour = "grey20") +
         ggplot2::labs(x = state$labels$x, y = state$labels$y, colour = state$labels$trait,
                       caption = state$labels$caption)
@@ -391,6 +400,7 @@
     d <- data.frame(x = c(a, b, seq_len(n)), y = c(b, a, seq_len(n)),
                     r = c(state$r$r, state$r$r, rep(NA, n)))
     labels <- .tl_short(state$traits, 16)
+    level <- n <= 5 && max(nchar(labels)) <= 10
     colors <- .tl_two(palette)
     plot <- ggplot2::ggplot(d, ggplot2::aes(x = x, y = y)) +
         ggplot2::geom_tile(ggplot2::aes(fill = r), colour = "white", linewidth = 0.8) +
@@ -400,7 +410,8 @@
         ggplot2::coord_equal() +
         ggplot2::labs(x = NULL, y = NULL, fill = state$labels$fill, caption = state$labels$caption)
     .tl_finish(plot, ggtheme,
-               axis.text.x = ggplot2::element_text(angle = 40, hjust = 1, vjust = 1)) +
+               axis.text.x = if (level) ggplot2::element_text(angle = 0, hjust = 0.5)
+                   else ggplot2::element_text(angle = 40, hjust = 1, vjust = 1)) +
         ggplot2::theme(legend.position = "right") +
         ggplot2::scale_fill_gradient2(low = colors[2], mid = "white", high = colors[1], midpoint = 0,
                                       limits = c(-1, 1), na.value = "grey85")
@@ -429,8 +440,8 @@
                       caption = state$labels$caption)
     if (nlevels(d$scale) > 1)
         plot <- plot + ggplot2::facet_grid(scale ~ ., scales = "free_y", space = "free_y")
-    plot <- .tl_finish(plot, ggtheme, axis.text.y = ggplot2::element_text(size = 9),
-                       strip.text.y = ggplot2::element_text(angle = 0, size = 9))
+    plot <- .tl_finish(plot, ggtheme, axis.text.y = .tl_names(),
+                       strip.text.y = ggplot2::element_text(angle = 0, size = 10))
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_colour_manual(
             values = rep_len(palette, length(state$traits)), drop = FALSE)
@@ -452,18 +463,55 @@
     plot <- ggplot2::ggplot(d, ggplot2::aes(x = expected, y = observed)) +
         ggplot2::geom_abline(slope = 1, intercept = 0, colour = "grey40", linewidth = 0.5) +
         ggplot2::geom_point(alpha = 0.5, size = 1.6, colour = colors[1]) +
-        ggplot2::coord_equal(xlim = limit, ylim = limit) +
+        ggplot2::coord_equal(xlim = limit, ylim = limit, clip = "off") +
         ggplot2::labs(x = state$labels$x, y = state$labels$y, caption = state$labels$caption)
     if (nrow(state$worst) > 0) {
-        worst <- state$worst
-        worst$hjust <- ifelse(worst$x > mean(limit), 1.05, -0.05)
-        plot <- plot + ggplot2::geom_point(data = worst, ggplot2::aes(x = x, y = y), size = 2.4,
-                                           colour = colors[2]) +
+        worst <- .tl_place_names(state$worst, limit)
+        plot <- plot +
+            ggplot2::geom_segment(data = worst, ggplot2::aes(x = x, y = y, xend = at, yend = row),
+                                  colour = "grey55", linewidth = 0.4) +
+            ggplot2::geom_point(data = worst, ggplot2::aes(x = x, y = y), size = 2.4,
+                                colour = colors[2]) +
             ggplot2::geom_label(data = worst,
-                                ggplot2::aes(x = x, y = y, label = label, hjust = hjust),
-                                size = 2.9, colour = "grey20", fill = "#FFFFFFCC", linewidth = 0)
+                                ggplot2::aes(x = at, y = row, label = label, hjust = hjust),
+                                size = 3.4, colour = "grey20", fill = "white", linewidth = 0)
     }
     .tl_finish(plot, ggtheme)
+}
+
+# -----------------------------------------------------------------------------
+# .tl_place_names()
+#
+# Places of the names of the worst points: `at`, `row` and `hjust`. The points follow
+# the diagonal, so a name goes to the free side: right of a point below the diagonal,
+# left of one above it. Names that would touch, or that do not fit beside their point,
+# move away from the diagonal.
+# ES: Lugar de los nombres de los peores puntos: `at`, `row` y `hjust`. Los puntos
+# siguen la diagonal, así que un nombre va al lado libre: a la derecha de un punto que
+# está debajo de la diagonal, a la izquierda de uno que está encima. Los nombres que se
+# tocarían, o que no caben junto a su punto, se apartan de la diagonal.
+# -----------------------------------------------------------------------------
+.tl_place_names <- function(worst, limit) {
+    side <- ifelse(worst$y > worst$x, 1, -1)
+    span <- diff(limit)
+    worst$at <- worst$x - side * 0.03 * span
+    worst$hjust <- ifelse(side > 0, 1, 0)
+    worst$row <- worst$y
+    end <- worst$at - side * 0.0125 * span * nchar(worst$label)
+    # The right margin is free, so a name can pass that edge a little.
+    # ES: El margen derecho está libre: un nombre puede pasar un poco de ese borde.
+    out <- end > limit[2] + 0.15 * span | end < limit[1]
+    worst$at[out] <- ifelse(side[out] > 0, limit[1], limit[2])
+    worst$hjust[out] <- 1 - worst$hjust[out]
+    worst$row[out] <- worst$y[out] + side[out] * 0.07 * span
+    for (s in unique(side)) {
+        rows <- which(side == s)
+        rows <- rows[order(s * worst$row[rows])]
+        for (k in seq_along(rows)[-1])
+            worst$row[rows[k]] <- s * max(s * worst$row[rows[k]],
+                                          s * worst$row[rows[k - 1]] + 0.06 * span)
+    }
+    worst
 }
 
 # -----------------------------------------------------------------------------
@@ -591,7 +639,7 @@
                       caption = state$labels$caption)
     if (nlevels(d$pair) > 1)
         plot <- plot + ggplot2::facet_wrap(~pair, ncol = min(3, nlevels(d$pair)))
-    .tl_finish(plot, ggtheme, axis.text.y = ggplot2::element_text(size = 9))
+    .tl_finish(plot, ggtheme, axis.text.y = .tl_names())
 }
 
 # -----------------------------------------------------------------------------
@@ -618,7 +666,8 @@
                              linewidth = 0.6) +
         ggplot2::facet_wrap(~trait, ncol = min(3, n_traits)) +
         ggplot2::labs(x = state$labels$x, y = state$labels$y, caption = state$labels$caption)
-    plot <- .tl_finish(plot, ggtheme) + ggplot2::theme(legend.position = "none")
+    plot <- .tl_finish(plot, ggtheme, panel.spacing.x = ggplot2::unit(1.4, "lines")) +
+        ggplot2::theme(legend.position = "none")
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_colour_manual(values = rep_len(palette, n_traits),
                                                     drop = FALSE)

@@ -179,6 +179,7 @@ msgstr ""
 msgid "Blocks %s"
 msgstr ""
 
+#: R/tfc.b.R
 #: tfc/results/dif.title
 msgid "Blocks that work differently (DIF)"
 msgstr ""
@@ -454,6 +455,7 @@ msgstr ""
 msgid "Difference in means"
 msgstr ""
 
+#: R/tfc.b.R
 #: tfc/results/impact.title
 #: tfc/results/impactPlot.title
 msgid "Differences between groups in the traits"
@@ -755,6 +757,7 @@ msgstr ""
 msgid "Introduction"
 msgstr ""
 
+#: R/tfc.b.R
 #: tfc/results/invariance.title
 msgid "Invariance between groups"
 msgstr ""
@@ -953,6 +956,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "No problem was found in the declaration."
+msgstr ""
+
+#: R/tfc.b.R
+msgid "No row has ties, missing answers or impossible values."
 msgstr ""
 
 #: jamovi/js/tfc.events.js:254

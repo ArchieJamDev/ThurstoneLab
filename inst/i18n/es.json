@@ -48,7 +48,7 @@
                 "EE %s"
             ],
             "%s: %d of %d blocks work clearly differently: %s.": [
-                "%s: %d de %d bloques funcionan claramente distinto: %s."
+                "%s: bloques que funcionan claramente distinto, %d de %d: %s."
             ],
             "%s: at no score": [
                 "%s: en ninguna puntuación"
@@ -60,7 +60,7 @@
                 "%s: ningún bloque funciona claramente distinto."
             ],
             "%s%% confidence interval": [
-                "Intervalo de confianza del %s%%"
+                "Intervalo de confianza del %s %%"
             ],
             "A colored cell: the statements of its row and column are compared in a block (a number says in how many, if more than one). White: never compared. Grey: a statement with itself. The lines separate the traits.": [
                 "Celda de color: la afirmación de su fila y la de su columna se comparan en un bloque (un número dice en cuántos, si son varios). Blanca: nunca se comparan. Gris: la afirmación consigo misma. Las líneas separan los rasgos."
@@ -390,7 +390,7 @@
                 "Cada punto es una persona, y r es la correlación entre las dos puntuaciones. Cuanto más se dispersan los puntos alrededor de la línea, más cambia el orden de las personas de una puntuación a la otra."
             ],
             "Each point is how far the mean of a group is from that of %s, in standard deviations of the reference, with its %s%% interval. If the line crosses zero, the difference is not clear. Blocks that work differently are not used.": [
-                "Cada punto es la distancia entre la media de un grupo y la de %s, en desviaciones estándar de la referencia, con su intervalo del %s%%. Si la línea cruza el cero, la diferencia no es clara. No se usan los bloques que funcionan distinto."
+                "Cada punto es la distancia entre la media de un grupo y la de %s, en desviaciones estándar de la referencia, con su intervalo del %s %%. Si la línea cruza el cero, la diferencia no es clara. No se usan los bloques que funcionan distinto."
             ],
             "Each point is how much the probability of preferring the first statement changes from %s to the other group, in persons with the same traits. At zero, the comparison works the same in both. A triangle marks the blocks with a clear difference: review their statements first.": [
                 "Cada punto es cuánto cambia la probabilidad de preferir la primera afirmación al pasar de %s al otro grupo, en personas con los mismos rasgos. En cero, la comparación funciona igual en ambos. Un triángulo marca los bloques con una diferencia clara: revise primero sus afirmaciones."
@@ -676,6 +676,9 @@
             ],
             "No problem was found in the declaration.": [
                 "No se encontró ningún problema en la declaración."
+            ],
+            "No row has ties, missing answers or impossible values.": [
+                "Ninguna fila tiene empates, respuestas que faltan ni valores imposibles."
             ],
             "no trait": [
                 "sin rasgo"

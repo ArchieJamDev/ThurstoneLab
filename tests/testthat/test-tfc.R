@@ -123,7 +123,7 @@ test_that("names with spaces, accents, quotes and HTML are kept and escaped", {
     data <- stats::setNames(data.frame(1:3, c(2, 3, 1), c(3, 1, 2)), names)
     res <- runTfc(data = data, reversed = "ñandú", blocks = list(block(names[1], names[2], names[3])),
                   traits = list(trait("Á & B", names[1]), trait("<i>", names[2]), trait("C", names[3])))
-    expect_identical(as.character(res$balance$asDF$statement), names)
+    expect_identical(gsub("\u00a0", " ", as.character(res$balance$asDF$statement)), names)
     expect_false(grepl("<b>\"", res$report$content, fixed = TRUE))
     expect_match(res$report$content, "&lt;b&gt;", fixed = TRUE)
 })
@@ -172,4 +172,10 @@ test_that("the bundled example is read as declared in its names", {
                   blocks = lapply(1:10, function(i) block(s[3 * i - 2], s[3 * i - 1], s[3 * i])))
     expect_equal(as.numeric(res$blockTable$asDF$ordered), rep(1000, 10))
     expect_match(res$keySummary$content, "No problem was found")
+})
+
+test_that("short names do not break in the tables, and long ones can", {
+    keep <- ThurstoneLab:::.tl_keep
+    expect_identical(keep("Trait 1"), "Trait\u00a01")
+    expect_identical(keep("Openness to every experience"), "Openness to every experience")
 })

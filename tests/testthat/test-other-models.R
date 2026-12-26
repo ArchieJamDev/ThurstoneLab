@@ -171,3 +171,12 @@ test_that("every plot has its explanation", {
         expect_lte(length(lines), 6)
     }
 })
+
+test_that("the names of the worst residuals do not overlap and stay inside the plot", {
+    worst <- data.frame(x = c(0.14, 0.12, 0.55, -0.5), y = c(0.01, -0.01, 0.4, -0.3),
+                        label = strrep("x", 35))
+    placed <- ThurstoneLab:::.tl_place_names(worst, c(-0.6, 0.6))
+    expect_true(min(diff(sort(placed$row[1:3]))) > 0.06)
+    end <- placed$at + ifelse(placed$hjust == 0, 1, -1) * 0.0125 * 1.2 * 35
+    expect_true(all(end >= -0.6 & end <= 0.8))
+})

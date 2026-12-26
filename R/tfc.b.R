@@ -226,8 +226,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 usable <- i %in% design$usable
                 self$results$blockTable$addRow(rowKey = i, values = list(
                     block = i,
-                    statements = paste(ifelse(is.na(b), "–", b), collapse = ", "),
-                    traits = paste(ifelse(is.na(trait), "–", trait), collapse = ", "),
+                    statements = paste(.tl_keep(ifelse(is.na(b), "–", b)), collapse = ", "),
+                    traits = paste(.tl_keep(ifelse(is.na(trait), "–", trait)), collapse = ", "),
                     between = if (usable) sum(pairs$between) else "",
                     opposite = if (usable) sum(pairs$between & pairs$opposite) else "",
                     status = status[[design$status[i]]],
@@ -238,9 +238,11 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         .fillBalance = function(design) {
             s <- design$statements
+            for (name in design$traits)
+                s$rivals <- gsub(name, .tl_keep(name), s$rivals, fixed = TRUE)
             for (i in seq_len(nrow(s)))
                 self$results$balance$addRow(rowKey = s$statement[i], values = list(
-                    statement = s$statement[i], trait = s$trait[i],
+                    statement = .tl_keep(s$statement[i]), trait = .tl_keep(s$trait[i]),
                     direction = if (s$direction[i] < 0) .("Reverse") else .("Positive"),
                     times = s$times[i], rivals = if (nzchar(s$rivals[i])) s$rivals[i] else "–"))
         },
@@ -283,7 +285,24 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 self$results$blockTable$setRow(rowNo = design$usable[k], values = values)
                 data.frame(block = design$usable[k], found)
             })
-            do.call(rbind, counts)
+            counts <- do.call(rbind, counts)
+            # Kinds of rows that no block has leave the table to the rest.
+            # ES: Las clases de filas que ningún bloque tiene dejan la tabla al resto.
+            none <- vapply(counts[c("tied", "incomplete", "impossible")], sum, 0) == 0
+            for (name in names(none)[none])
+                self$results$blockTable$getColumn(name)$setVisible(FALSE)
+            if (all(none))
+                self$results$blockTable$setNote("rows", .("No row has ties, missing answers or impossible values."))
+            counts
+        },
+
+        # A column is shown only if some row says something in it.
+        # ES: Una columna solo se muestra si alguna fila dice algo en ella.
+        .showIfAny = function(table, column) {
+            table <- self$results[[table]]
+            said <- vapply(table$getColumn(column)$cells, function(cell)
+                nzchar(paste(cell$value)), NA)
+            table$getColumn(column)$setVisible(any(said))
         },
 
         .fillChoices = function(design, answers) {
@@ -294,6 +313,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 self$results$choices$setRow(rowNo = i, values = list(
                     n = found$n[i], p = if (is.na(found$p[i])) "" else found$p[i],
                     review = if (found$extreme[i]) .("Almost everyone agrees") else ""))
+            private$.showIfAny("choices", "review")
             if (.tl_untold(answers$format, design$size) > 0)
                 self$results$choices$setNote("partial", .tl_text(self, "choices", "partial"))
             self$results$choicePlot$setState(list(
@@ -316,7 +336,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 p <- found$points[found$points$block == found$range$block[i], ]
                 missing <- p$statement[is.na(p$value)]
                 complete <- length(missing) == 0
-                name <- function(at) sprintf("%s (%s)", p$statement[at], format(p$value[at]))
+                name <- function(at)
+                    .tl_keep(sprintf("%s (%s)", p$statement[at], format(p$value[at])))
                 r$desirabilityTable$addRow(rowKey = i, values = list(
                     block = found$range$block[i],
                     lowest = if (complete) name(which.min(p$value)) else "",
@@ -326,6 +347,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                         sprintf(.("No value for %s"), private$.list(missing))
                         else if (found$range$wide[i]) .("Unbalanced") else ""))
             }
+            private$.showIfAny("desirabilityTable", "review")
             unknown <- setdiff(names(read$values), design$statements$statement)
             if (length(c(read$unread, unknown)) > 0)
                 r$desirabilityTable$setNote("unread", sprintf(
@@ -334,7 +356,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             r$desirabilityTable$setNote("source", sprintf(
                 .("The values are the ones you entered; the module does not compute them. A block is unbalanced when its range is larger than %s."),
                 format(self$options$desirabilityGap)))
-            r$desirabilityPlot$setSize(640, max(280, 36 * nrow(found$range) + 150))
+            r$desirabilityPlot$setSize(640, max(300, 44 * nrow(found$range) + 160))
             points <- found$points[!is.na(found$points$value), ]
             points$trait <- design$statements$trait[match(points$statement, design$statements$statement)]
             r$desirabilityPlot$setState(list(
@@ -506,7 +528,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             for (i in seq_along(used)) {
                 at <- match(used[i], s$statement)
                 r$loadings$addRow(rowKey = i, values = list(
-                    block = which(rowSums(design$blocks == used[i]) > 0)[1], statement = used[i], trait = s$trait[at],
+                    block = which(rowSums(design$blocks == used[i]) > 0)[1],
+                    statement = .tl_keep(used[i]), trait = .tl_keep(s$trait[at]),
                     direction = if (s$direction[at] < 0) .("Reverse") else .("Positive")))
             }
             for (i in seq_len(nrow(design$pairs)))
@@ -516,11 +539,12 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (o$modelLmean)
                 for (i in seq_along(used))
                     r$utilities$addRow(rowKey = i, values = list(
-                        statement = used[i], trait = s$trait[match(used[i], s$statement)]))
+                        statement = .tl_keep(used[i]),
+                        trait = .tl_keep(s$trait[match(used[i], s$statement)])))
             traits <- design$traits[design$traits %in% s$trait[s$times > 0]]
             for (trait in traits) {
-                r$scores$addRow(rowKey = trait, values = list(trait = trait))
-                r$precisionTable$addRow(rowKey = trait, values = list(trait = trait))
+                r$scores$addRow(rowKey = trait, values = list(trait = .tl_keep(trait)))
+                r$precisionTable$addRow(rowKey = trait, values = list(trait = .tl_keep(trait)))
             }
             if (!is.null(o$group))
                 private$.layOutGroups(design, traits)
@@ -528,7 +552,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 combos <- utils::combn(traits, 2)
                 for (i in seq_len(ncol(combos)))
                     r$correlations$addRow(rowKey = i, values = list(
-                        first = combos[1, i], second = combos[2, i]))
+                        first = .tl_keep(combos[1, i]), second = .tl_keep(combos[2, i])))
             }
             level <- sprintf(.("%s%% confidence interval"), format(o$ciWidth))
             for (name in c("correlations", "loadings", "thresholds", "utilities", "impact"))
@@ -783,19 +807,21 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     std = l$std[i], stdSe = l$std_se[i], lower = l$lower[i], upper = l$upper[i],
                     p = l$p[i], raw = l$loading[i],
                     review = if (nzchar(flags[i])) review[[flags[i]]] else "")))
+            private$.showIfAny("loadings", "review")
             if (any(design$statements$times > 1))
                 r$loadings$setNote("linked", .("Statements in several blocks are listed once, with their first block."))
             r$loadings$setNote("raw", .("Compare statements by the standardized loading: the raw one depends on the scale fixed in each block."))
 
             cor <- model$correlations
             for (i in seq_len(nrow(cor)))
-                r$correlations$setRow(rowNo = i, values = shown(
-                    as.list(cor[i, c("first", "second", "r", "se", "lower", "upper", "p")])))
+                r$correlations$setRow(rowNo = i, values = shown(c(
+                    lapply(cor[i, c("first", "second")], .tl_keep),
+                    as.list(cor[i, c("r", "se", "lower", "upper", "p")]))))
             t <- model$thresholds
             for (i in seq_len(nrow(t)))
-                r$thresholds$setRow(rowNo = i, values = shown(
-                    as.list(t[i, c("first", "second", "preferred", "threshold", "se", "lower",
-                                   "upper")])))
+                r$thresholds$setRow(rowNo = i, values = shown(c(
+                    lapply(t[i, c("first", "second")], .tl_keep),
+                    as.list(t[i, c("preferred", "threshold", "se", "lower", "upper")]))))
             cl <- list(r = cor, traits = model$traits, labels = list(
                 fill = "r", caption = .tl_text(self, "plot", "correlations")))
             r$correlationPlot$setState(cl)
@@ -979,9 +1005,21 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     group = pair, level = .("Equal thresholds")))
                 for (trait in traits)
                     r$impact$addRow(rowKey = paste(g, trait), values = list(
-                        group = pair, trait = trait))
+                        group = pair, trait = .tl_keep(trait)))
                 for (b in design$usable)
                     r$dif$addRow(rowKey = paste(g, b), values = list(group = pair, block = b))
+            }
+            # With two groups the pair goes in the title, not in every row.
+            # ES: Con dos grupos la pareja va en el título, no en cada fila.
+            if (length(groups) == 2) {
+                titles <- list(invariance = .("Invariance between groups"),
+                               impact = .("Differences between groups in the traits"),
+                               dif = .("Blocks that work differently (DIF)"))
+                for (name in names(titles)) {
+                    r[[name]]$setTitle(sprintf("%s: %s", titles[[name]],
+                                               private$.pairName(groups[2], groups[1])))
+                    r[[name]]$getColumn("group")$setVisible(FALSE)
+                }
             }
             n_pairs <- length(groups) - 1
             r$impactPlot$setSize(640, max(250, 34 * length(traits) * n_pairs + 170))
@@ -1082,6 +1120,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             r$invariance$setNote("levels", .tl_text(self, "groups", "levels"))
             r$impact$setNote("scale", sprintf(.tl_text(self, "groups", "scale"), groups[1]))
             r$dif$setNote("size", .tl_text(self, "groups", "size"))
+            private$.showIfAny("dif", "review")
             private$.groupPlots(found, groups, model)
             found$reference <- groups[1]
             found
@@ -1111,7 +1150,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     chisqLoading = b$chisq_loading, dfLoading = b$df_loading,
                     pLoading = b$adj_loading, chisqThreshold = b$chisq_threshold,
                     dfThreshold = b$df_threshold, pThreshold = b$adj_threshold,
-                    comparison = sprintf("%s – %s", top$first, top$second), size = top$size,
+                    comparison = .tl_keep(sprintf("%s > %s", top$first, top$second), 26),
+                    size = top$size,
                     review = review))
             }
         },

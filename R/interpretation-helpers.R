@@ -59,11 +59,29 @@
     parts <- parts[lengths(parts) > 0]
     if (length(parts) == 0)
         return("")
-    items <- vapply(names(parts), function(key) sprintf(
-        "<b>%s:</b> %s", .tl_html_escape(.tl_text(self, "label", key)),
-        .tl_html_escape(paste(parts[[key]], collapse = " "))), character(1))
-    .tl_html_block(title, .tl_html_list(items, escape = FALSE), raw = TRUE)
+    .tl_html_block(title, .tl_html_list(.tl_titled(self, parts), escape = FALSE), raw = TRUE)
 }
+
+# Texts with their title in bold, already escaped. The names of `parts` are keys
+# of the section "label"; a name can be repeated. No long text of the report goes
+# without a title.
+# ES: Textos con su título en negrita, ya escapados. Los nombres de `parts` son
+# claves de la sección "label"; un nombre se puede repetir. Ningún texto largo del
+# informe va sin título.
+.tl_titled <- function(self, parts) vapply(seq_along(parts), function(i) sprintf(
+    "<b>%s:</b> %s", .tl_html_escape(.tl_text(self, "label", names(parts)[i])),
+    .tl_html_escape(paste(parts[[i]], collapse = " "))), character(1))
+
+# The same texts as paragraphs, for those that are read in a row.
+# ES: Los mismos textos como párrafos, para los que se leen seguidos.
+.tl_titled_paragraphs <- function(self, title, parts) {
+    parts <- lapply(parts, .tl_clean_text)
+    .tl_html_block(title, .tl_titled(self, parts[lengths(parts) > 0]), escape = FALSE)
+}
+
+# Gives every text the title of its topic.
+# ES: Da a cada texto el título de su tema.
+.tl_about <- function(topic, text) stats::setNames(as.character(text), rep(topic, length(text)))
 
 .tl_applied <- function(self, parts)
     .tl_labeled(self, .tl_text(self, "label", "applied"), parts)

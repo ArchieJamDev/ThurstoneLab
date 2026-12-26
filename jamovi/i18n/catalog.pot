@@ -345,6 +345,10 @@ msgid "An unbalanced block is a block to review, not proof that desirability mov
 msgstr ""
 
 #: R/texts.R
+msgid "Answers"
+msgstr ""
+
+#: R/texts.R
 #: tfc/results/designInterp.title
 #: tfc/results/desirabilityInterp.title
 #: tfc/results/choicesInterp.title
@@ -362,6 +366,10 @@ msgstr ""
 #: tfc/results/difInterp.title
 #: tfc/results/impactInterp.title
 msgid "Applied interpretation"
+msgstr ""
+
+#: R/texts.R
+msgid "As text"
 msgstr ""
 
 #: tfc/options/declare/text.title
@@ -454,6 +462,7 @@ msgstr ""
 msgid "Block without a clear difference"
 msgstr ""
 
+#: R/texts.R
 #: tfc/options/blocks.title
 #: tfc/ui/blocksBox.label
 #: tfc/results/blockTable.title
@@ -609,6 +618,7 @@ msgstr ""
 msgid "Check whether one of the two statements is much more desirable, and reword it or move it to another block."
 msgstr ""
 
+#: R/texts.R
 #: tfc/results/choicesGuide.title
 #: tfc/results/choices.title
 msgid "Choices"
@@ -794,6 +804,10 @@ msgstr ""
 msgid "correct the list of blocks before reading anything else."
 msgstr ""
 
+#: R/texts.R
+msgid "Corrected values"
+msgstr ""
+
 #: R/tfc.b.R
 msgid "Correlation"
 msgstr ""
@@ -867,6 +881,7 @@ msgstr ""
 msgid "Describing, at most, the order of the traits within a person."
 msgstr ""
 
+#: R/texts.R
 #: tfc/options/designText.title
 #: tfc/results/designGuide.title
 #: tfc/results/design.title
@@ -877,6 +892,7 @@ msgstr ""
 msgid "Design as Text"
 msgstr ""
 
+#: R/texts.R
 #: tfc/ui[9].label
 msgid "Desirability"
 msgstr ""
@@ -924,6 +940,7 @@ msgstr ""
 msgid "Differences between groups in the traits"
 msgstr ""
 
+#: R/texts.R
 #: R/tfc.b.R
 #: tfc/results/balance.columns.title
 msgid "Direction"
@@ -953,6 +970,10 @@ msgstr ""
 
 #: tfc/options/format.title
 msgid "Each block has"
+msgstr ""
+
+#: R/texts.R
+msgid "Each model"
 msgstr ""
 
 #: R/help-texts.R
@@ -1021,6 +1042,10 @@ msgstr ""
 msgid "Estimate the model and the scores"
 msgstr ""
 
+#: R/texts.R
+msgid "Estimation"
+msgstr ""
+
 #: tfc/options/estimator.title
 msgid "Estimator"
 msgstr ""
@@ -1055,6 +1080,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Findings"
+msgstr ""
+
+#: R/texts.R
+msgid "Fit"
 msgstr ""
 
 #: R/help-texts.R
@@ -1111,6 +1140,7 @@ msgstr ""
 msgid "Group %s. %s"
 msgstr ""
 
+#: R/texts.R
 #: tfc/results/invariance.columns.title
 #: tfc/results/dif.columns.title
 #: tfc/results/impact.columns.title
@@ -1148,6 +1178,14 @@ msgstr ""
 
 #: tfc/ui[9][0][0].label
 msgid "How good each statement sounds (optional, one per line, as statement: value)"
+msgstr ""
+
+#: R/texts.R
+msgid "How to improve it"
+msgstr ""
+
+#: R/texts.R
+msgid "How to read it"
 msgstr ""
 
 #: tfc/results/invariance.columns.title
@@ -1268,6 +1306,10 @@ msgid "Justifying a cut-off point with the average reliability, without looking 
 msgstr ""
 
 #: R/texts.R
+msgid "Keep in mind"
+msgstr ""
+
+#: R/texts.R
 #: tfc/results/keySummary.title
 msgid "Key findings"
 msgstr ""
@@ -1318,6 +1360,10 @@ msgstr ""
 
 #: R/tfc.b.R
 msgid "Linked groups of blocks"
+msgstr ""
+
+#: R/texts.R
+msgid "Linking"
 msgstr ""
 
 #: tfc/options/listStatements.title
@@ -1393,6 +1439,7 @@ msgstr ""
 msgid "Minimum"
 msgstr ""
 
+#: R/texts.R
 #: tfc/ui[5].label
 #: tfc/results/modelsTable.columns.title
 msgid "Model"
@@ -1648,6 +1695,11 @@ msgstr ""
 msgid "Partially linked blocks"
 msgstr ""
 
+#: R/texts.R
+msgid "Participants and questionnaire"
+msgstr ""
+
+#: R/texts.R
 #: R/tfc.b.R
 #: tfc/results/choices.columns.title
 #: tfc/results/fit.columns.title
@@ -1730,6 +1782,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Possible decision"
+msgstr ""
+
+#: R/texts.R
+msgid "Precision"
 msgstr ""
 
 #: tfc/options/showPrecisionCurve.title
@@ -1816,6 +1872,14 @@ msgstr ""
 
 #: R/help-texts.R
 msgid "Read the results in this order: the fit in each group, the tests of equality, the blocks that work differently (DIF) and, last, the differences in the traits."
+msgstr ""
+
+#: R/texts.R
+msgid "Reading order"
+msgstr ""
+
+#: R/texts.R
+msgid "Reference values"
 msgstr ""
 
 #: R/texts.R
@@ -2022,6 +2086,7 @@ msgstr ""
 msgid "score; 0 is the mean of the trait in the model."
 msgstr ""
 
+#: R/texts.R
 #: tfc/ui[7].label
 #: tfc/results/scoresGuide.title
 #: tfc/results/scores.title
@@ -2223,6 +2288,7 @@ msgstr ""
 msgid "Statement in no trait: declare or change it"
 msgstr ""
 
+#: R/texts.R
 #: R/tfc.b.R
 #: tfc/results/blockTable.columns.title
 msgid "Statements"
@@ -2626,6 +2692,10 @@ msgid "Their standard errors were multiplied by a factor obtained by simulation,
 msgstr ""
 
 #: R/texts.R
+msgid "Then"
+msgstr ""
+
+#: R/texts.R
 msgid "There are %.1f persons per free parameter."
 msgstr ""
 
@@ -2818,6 +2888,7 @@ msgstr ""
 msgid "Trait scores were the mode of the posterior distribution, with the likelihood of the complete answer to each block (Yousfi, 2020) and a normal prior with the estimated trait correlations. Their empirical reliability was %s."
 msgstr ""
 
+#: R/texts.R
 #: R/tfc.b.R
 #: tfc/options/traits.title
 #: tfc/results/blockTable.columns.title
@@ -2882,6 +2953,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Unequal declared desirability in these blocks: %s. Review them in a new pilot; it does not show that desirability moved the choices."
+msgstr ""
+
+#: R/texts.R
+msgid "Unknown comparisons"
 msgstr ""
 
 #: R/tfc.b.R
@@ -2955,11 +3030,23 @@ msgid "Warnings"
 msgstr ""
 
 #: R/texts.R
+msgid "What it does not say"
+msgstr ""
+
+#: R/texts.R
+msgid "What it is"
+msgstr ""
+
+#: R/texts.R
 msgid "What it means"
 msgstr ""
 
 #: R/help-texts.R
 msgid "What matters is the precision where decisions are made. If you are going to use a cut-off point, look at the error there."
+msgstr ""
+
+#: R/texts.R
+msgid "What research says"
 msgstr ""
 
 #: R/texts.R
@@ -2976,6 +3063,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "With %d persons in the smallest group, small changes can go unnoticed."
+msgstr ""
+
+#: R/texts.R
+msgid "With boxes"
 msgstr ""
 
 #: tfc/options/declare/boxes.title

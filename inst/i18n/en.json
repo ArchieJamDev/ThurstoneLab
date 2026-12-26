@@ -260,7 +260,13 @@
             "An unbalanced block is a block to review, not proof that desirability moved the choices.": [
                 ""
             ],
+            "Answers": [
+                ""
+            ],
             "Applied interpretation": [
+                ""
+            ],
+            "As text": [
                 ""
             ],
             "As text (any format of answers)": [
@@ -560,6 +566,9 @@
             "correct the list of blocks before reading anything else.": [
                 ""
             ],
+            "Corrected values": [
+                ""
+            ],
             "Correlation": [
                 ""
             ],
@@ -668,6 +677,9 @@
             "Each block has": [
                 ""
             ],
+            "Each model": [
+                ""
+            ],
             "each number is a block, joined to its statements; the color is the trait and a triangle, a reverse-keyed statement. Dark lines: a statement that appears in several blocks and links them.": [
                 ""
             ],
@@ -716,6 +728,9 @@
             "Estimate the model and the scores": [
                 ""
             ],
+            "Estimation": [
+                ""
+            ],
             "Estimator": [
                 ""
             ],
@@ -741,6 +756,9 @@
                 ""
             ],
             "Findings": [
+                ""
+            ],
+            "Fit": [
                 ""
             ],
             "Fit asks whether the model reproduces the choices, that is, whether the comparisons relate to each other as the declared traits predict. A CFI near 1 and an RMSEA and an SRMR near 0 are better.": [
@@ -807,6 +825,12 @@
                 ""
             ],
             "How good each statement sounds (optional, one per line, as statement: value)": [
+                ""
+            ],
+            "How to improve it": [
+                ""
+            ],
+            "How to read it": [
                 ""
             ],
             "Hypothesis": [
@@ -896,6 +920,9 @@
             "Justifying a cut-off point with the average reliability, without looking at the error at that point.": [
                 ""
             ],
+            "Keep in mind": [
+                ""
+            ],
             "Key findings": [
                 ""
             ],
@@ -933,6 +960,9 @@
                 ""
             ],
             "Linked groups of blocks": [
+                ""
+            ],
+            "Linking": [
                 ""
             ],
             "List the statements": [
@@ -1169,6 +1199,9 @@
             "Partially linked blocks": [
                 ""
             ],
+            "Participants and questionnaire": [
+                ""
+            ],
             "Persons": [
                 ""
             ],
@@ -1229,6 +1262,9 @@
             "Possible decision": [
                 ""
             ],
+            "Precision": [
+                ""
+            ],
             "Precision along the trait": [
                 ""
             ],
@@ -1284,6 +1320,12 @@
                 ""
             ],
             "Read the results in this order: the fit in each group, the tests of equality, the blocks that work differently (DIF) and, last, the differences in the traits.": [
+                ""
+            ],
+            "Reading order": [
+                ""
+            ],
+            "Reference values": [
                 ""
             ],
             "rejected": [
@@ -1874,6 +1916,9 @@
             "Their standard errors were multiplied by a factor obtained by simulation, because repeated statements bring the same error to several blocks.": [
                 ""
             ],
+            "Then": [
+                ""
+            ],
             "There are %.1f persons per free parameter.": [
                 ""
             ],
@@ -2051,6 +2096,9 @@
             "Unequal declared desirability in these blocks: %s. Review them in a new pilot; it does not show that desirability moved the choices.": [
                 ""
             ],
+            "Unknown comparisons": [
+                ""
+            ],
             "Unlinked blocks": [
                 ""
             ],
@@ -2099,10 +2147,19 @@
             "Warnings": [
                 ""
             ],
+            "What it does not say": [
+                ""
+            ],
+            "What it is": [
+                ""
+            ],
             "What it means": [
                 ""
             ],
             "What matters is the precision where decisions are made. If you are going to use a cut-off point, look at the error there.": [
+                ""
+            ],
+            "What research says": [
                 ""
             ],
             "What the choices say": [
@@ -2115,6 +2172,9 @@
                 ""
             ],
             "With %d persons in the smallest group, small changes can go unnoticed.": [
+                ""
+            ],
+            "With boxes": [
                 ""
             ],
             "With boxes (one column of ranks per statement)": [

@@ -173,6 +173,16 @@ test_that("every plot has its explanation", {
     for (image in images)
         expect_equal(match(paste0(image$name, "Guide"), names), match(image$name, names) + 1)
 
+    # No paragraph or point goes without a title in bold.
+    # ES: Ningún párrafo ni punto va sin un título en negrita.
+    for (item in Filter(function(item) inherits(item, "Html") && item$visible, res$items)) {
+        if (item$name == "report")
+            next
+        texts <- regmatches(item$content, gregexpr("<(p|li) [^>]*>[^\n]*", item$content))[[1]]
+        expect_equal(texts[!grepl("^<[^>]*>[[:space:]]*<b>|font-weight: bold", texts)], character(0),
+                     info = item$name)
+    }
+
     brief <- runText(sim, "ranks", estimate = TRUE, showGuides = FALSE)
     guides <- Filter(function(item) grepl("Guide$", item$name), brief$items)
     expect_false(any(vapply(guides, function(item) item$visible, logical(1))))

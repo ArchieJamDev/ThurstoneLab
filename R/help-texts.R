@@ -36,9 +36,11 @@
 # necesita un valor de esta ejecución, o que solo es cierta con algunos
 # resultados, va en texts.R.
 #
-# guide - before a table; plot - under a plot, seven points in the order of
+# guide - before a table, each sentence with the name of its title, a key of the
+#   section "label" of texts.R; plot - under a plot, seven points in the order of
 #   .tl_plot_help(); error - the common error of either, "" if there is none.
-# ES: guide - antes de una tabla; plot - bajo un gráfico, siete puntos en el orden
+# ES: guide - antes de una tabla, cada texto con el nombre de su título, una clave
+#   de la sección "label" de texts.R; plot - bajo un gráfico, siete puntos en el orden
 #   de .tl_plot_help(); error - el error común de cualquiera, "" si no hay.
 # -----------------------------------------------------------------------------
 
@@ -46,52 +48,52 @@
     value <- switch(section,
         guide = switch(key,
             design = c(
-                .("The design decides what the scores can say. The model only sees the comparisons between the statements of each block, never a rating of each statement."),
-                .("Linked blocks share statements, so comparisons of different blocks inform the same parameters. Unlinked blocks can also be scored with the Thurstonian IRT model; linking adds information, it is not a condition for scores that compare persons."),
-                .("A comparison of opposite direction joins a positive and a reverse-keyed statement and informs about the level of the traits. One of the same direction informs mainly about the difference between the two traits."),
-                .("Unlinked blocks can give scores that compare persons (Brown & Maydeu-Olivares, 2011). What helps most to recover the level of the traits, and not only the differences between them, is the comparisons of opposite direction. Their cost is that a reverse-keyed statement next to positive ones is easier to recognize as undesirable (Bürkner et al., 2019; Jansen & Schulze, 2024; see References).")),
+                what = .("The design decides what the scores can say. The model only sees the comparisons between the statements of each block, never a rating of each statement."),
+                linking = .("Linked blocks share statements, so comparisons of different blocks inform the same parameters. Unlinked blocks can also be scored with the Thurstonian IRT model; linking adds information, it is not a condition for scores that compare persons."),
+                direction = .("A comparison of opposite direction joins a positive and a reverse-keyed statement and informs about the level of the traits. One of the same direction informs mainly about the difference between the two traits."),
+                evidence = .("Unlinked blocks can give scores that compare persons (Brown & Maydeu-Olivares, 2011). What helps most to recover the level of the traits, and not only the differences between them, is the comparisons of opposite direction. Their cost is that a reverse-keyed statement next to positive ones is easier to recognize as undesirable (Bürkner et al., 2019; Jansen & Schulze, 2024; see References).")),
             desirability = c(
-                .("Desirability is how good it sounds to agree with a statement. If the statements of a block differ much in it, persons who want to look good can choose the one that sounds best."),
-                .("The declared values are a judgment made before the answers; the choices show what persons did. They are two different things, so compare them."),
-                .("An unbalanced block is a block to review, not proof that desirability moved the choices.")),
+                what = .("Desirability is how good it sounds to agree with a statement. If the statements of a block differ much in it, persons who want to look good can choose the one that sounds best."),
+                read = .("The declared values are a judgment made before the answers; the choices show what persons did. They are two different things, so compare them."),
+                limits = .("An unbalanced block is a block to review, not proof that desirability moved the choices.")),
             choices = c(
-                .("Each row gives the proportion of persons who prefer the first statement. Near .50 the persons are divided; near 0 or 1 almost everyone chooses the same."),
-                .("A comparison tells persons apart only if they answer it differently, so the extreme ones add little to the scores."),
-                .("The proportion mixes how attractive each statement is with the traits of the persons. It does not say which statement measures better: the loadings do.")),
+                read = .("Each row gives the proportion of persons who prefer the first statement. Near .50 the persons are divided; near 0 or 1 almost everyone chooses the same."),
+                care = .("A comparison tells persons apart only if they answer it differently, so the extreme ones add little to the scores."),
+                limits = .("The proportion mixes how attractive each statement is with the traits of the persons. It does not say which statement measures better: the loadings do.")),
             fit = c(
-                .("Fit asks whether the model reproduces the choices, that is, whether the comparisons relate to each other as the declared traits predict. A CFI near 1 and an RMSEA and an SRMR near 0 are better."),
-                .("The degrees of freedom, p, CFI and RMSEA are corrected because ranking three or more statements makes some comparisons redundant. The SRMR needs no correction."),
-                .("Fit says whether the declared structure is credible. It does not say how precise the scores are."),
-                .("With large samples p also marks mismatches of no importance; with small ones it can miss real ones. CFI of .95 or more and RMSEA of .06 or less are rough guidelines (Hu & Bentler, 1999).")),
+                what = .("Fit asks whether the model reproduces the choices, that is, whether the comparisons relate to each other as the declared traits predict. A CFI near 1 and an RMSEA and an SRMR near 0 are better."),
+                corrected = .("The degrees of freedom, p, CFI and RMSEA are corrected because ranking three or more statements makes some comparisons redundant. The SRMR needs no correction."),
+                limits = .("Fit says whether the declared structure is credible. It does not say how precise the scores are."),
+                reference = .("With large samples p also marks mismatches of no importance; with small ones it can miss real ones. CFI of .95 or more and RMSEA of .06 or less are rough guidelines (Hu & Bentler, 1999).")),
             models = c(
-                .("These models put more or fewer conditions on the same choices. Comparing them shows which conditions the data accept."),
-                .("Latent means (lmean) describes the thresholds with one mean utility per statement. Thurstone's cases II, III and V leave out the traits: if they fit much worse, the traits are needed to explain the choices.")),
+                what = .("These models put more or fewer conditions on the same choices. Comparing them shows which conditions the data accept."),
+                each_model = .("Latent means (lmean) describes the thresholds with one mean utility per statement. Thurstone's cases II, III and V leave out the traits: if they fit much worse, the traits are needed to explain the choices.")),
             correlations = c(
-                .("These are the correlations between the traits themselves, estimated by the model without the error of the scores."),
-                .("In forced choice the answers are relative, so these correlations are hard to estimate with few traits or few comparisons of opposite direction. Read the interval before the value."),
-                .("Values near 1 or -1 mean that the questionnaire hardly tells the two traits apart.")),
+                what = .("These are the correlations between the traits themselves, estimated by the model without the error of the scores."),
+                care = .("In forced choice the answers are relative, so these correlations are hard to estimate with few traits or few comparisons of opposite direction. Read the interval before the value."),
+                read = .("Values near 1 or -1 mean that the questionnaire hardly tells the two traits apart.")),
             loadings = c(
-                .("The standardized loading says how strongly a statement depends on its trait, from -1 to 1. Its square is the part of the differences between persons in the appeal of the statement that comes from the trait."),
-                .("Positive statements should have positive loadings and reverse-keyed statements negative ones. A sign against the declared direction must be explained before using the scores."),
-                .("A loading below .30, a rough guideline, or an interval that includes zero marks a statement that says little about its trait in this format.")),
+                what = .("The standardized loading says how strongly a statement depends on its trait, from -1 to 1. Its square is the part of the differences between persons in the appeal of the statement that comes from the trait."),
+                direction = .("Positive statements should have positive loadings and reverse-keyed statements negative ones. A sign against the declared direction must be explained before using the scores."),
+                reference = .("A loading below .30, a rough guideline, or an interval that includes zero marks a statement that says little about its trait in this format.")),
             utilities = c(
-                .("The mean utility is how much a statement attracts choices apart from the traits of the person. It is not a measure of quality."),
-                .("A large distance within a block means that one statement tends to win whatever the traits, for example because it sounds better or describes something common.")),
+                what = .("The mean utility is how much a statement attracts choices apart from the traits of the person. It is not a measure of quality."),
+                read = .("A large distance within a block means that one statement tends to win whatever the traits, for example because it sounds better or describes something common.")),
             thresholds = c(
-                .("The threshold says what a person with average traits tends to prefer: the first statement if it is below 0, the second if it is above 0, and neither if it is near 0."),
-                .("The model needs the thresholds to compute the scores, but they do not say how well a statement measures: the loadings do.")),
+                read = .("The threshold says what a person with average traits tends to prefer: the first statement if it is below 0, the second if it is above 0, and neither if it is near 0."),
+                limits = .("The model needs the thresholds to compute the scores, but they do not say how well a statement measures: the loadings do.")),
             scores = c(
-                .("Each score places a person in a trait. In the model the mean of each trait is 0 and its standard deviation 1, and the scores are pulled toward 0 when a person's answers give little information."),
-                .("The standard error (SE) is the uncertainty of a score; the typical SE is the root mean square of those of all the persons. Reliability is the part of the variance that is not error: near 1 is precise, and below about .70 it is seldom enough to report single persons."),
-                .("The scores are relative to this sample. The module gives no norms or cut-off points.")),
+                what = .("Each score places a person in a trait. In the model the mean of each trait is 0 and its standard deviation 1, and the scores are pulled toward 0 when a person's answers give little information."),
+                precision = .("The standard error (SE) is the uncertainty of a score; the typical SE is the root mean square of those of all the persons. Reliability is the part of the variance that is not error: near 1 is precise, and below about .70 it is seldom enough to report single persons."),
+                limits = .("The scores are relative to this sample. The module gives no norms or cut-off points.")),
             precision = c(
-                .("A single reliability hides that a questionnaire can measure some persons better than others. This table gives the standard error at several scores."),
-                .("What matters is the precision where decisions are made. If you are going to use a cut-off point, look at the error there."),
-                .("To gain precision at one end, add blocks whose choices are still in doubt for persons at that end, and check in a new pilot whether the error falls there.")),
+                what = .("A single reliability hides that a questionnaire can measure some persons better than others. This table gives the standard error at several scores."),
+                care = .("What matters is the precision where decisions are made. If you are going to use a cut-off point, look at the error there."),
+                improve = .("To gain precision at one end, add blocks whose choices are still in doubt for persons at that end, and check in a new pilot whether the error falls there.")),
             groups = c(
-                .("To compare groups, the blocks must work in the same way in all of them: persons with the same traits should have the same probability of each choice. This is called invariance."),
-                .("Read the results in this order: the fit in each group, the tests of equality, the blocks that work differently (DIF) and, last, the differences in the traits."),
-                .("A block that works differently does not show a difference in the trait. It shows that something else, such as the wording, changes the choice in one of the groups."))),
+                what = .("To compare groups, the blocks must work in the same way in all of them: persons with the same traits should have the same probability of each choice. This is called invariance."),
+                order = .("Read the results in this order: the fit in each group, the tests of equality, the blocks that work differently (DIF) and, last, the differences in the traits."),
+                limits = .("A block that works differently does not show a difference in the trait. It shows that something else, such as the wording, changes the choice in one of the groups."))),
         error = switch(key,
             design = .("Adding blocks only to link them all when a trait is measured with much error. Extra linking blocks are a design option, not a proven remedy: what a trait measured poorly needs is blocks that inform about it."),
             desirability = .("Calling a block biased only because of its range, or clean only because the most desirable statement does not win. Some persons can answer to look good even if most do not."),
@@ -267,17 +269,12 @@
     value
 }
 
-# Help of a section, before its table.
-# ES: Ayuda de una sección, antes de su tabla.
-.tl_help <- function(self, title, key) {
-    items <- .tl_html_escape(.tl_help_text(self, "guide", key))
-    error <- .tl_help_text(self, "error", key)
-    if (nzchar(error))
-        items <- c(items, sprintf("<b>%s:</b> %s", .tl_html_escape(.tl_text(self, "label", "error")),
-                                  .tl_html_escape(error)))
-    .tl_html_block(sprintf(.tl_text(self, "label", "help"), title),
-                   .tl_html_list(items, escape = FALSE), raw = TRUE)
-}
+# Help of a section, before its table: every point has its title.
+# ES: Ayuda de una sección, antes de su tabla: cada punto lleva su título.
+.tl_help <- function(self, title, key)
+    .tl_labeled(self, sprintf(.tl_text(self, "label", "help"), title),
+                c(as.list(.tl_help_text(self, "guide", key)),
+                  error = .tl_help_text(self, "error", key)))
 
 # Help of a plot: its six points, the marks and the common error if there is one.
 # ES: Ayuda de un gráfico: sus seis puntos, las marcas y el error común si lo hay.

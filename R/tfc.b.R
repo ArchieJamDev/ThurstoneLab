@@ -232,7 +232,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             txt <- function(key) .tl_text(self, "intro", key)
             self$results$intro$setContent(.tl_html_block(txt("title"), raw = TRUE, text = c(
                 .tl_html_list(c(txt("step1"), txt("step2"), txt("step3")), ordered = TRUE),
-                .tl_html_block(NULL, c(txt("data"), txt("text"), txt("scope"))))))
+                .tl_titled_paragraphs(self, NULL, list(
+                    by_boxes = txt("data"), as_text = txt("text"), after = txt("scope"))))))
         },
 
         # ---------------------------------------------------------------------
@@ -428,61 +429,61 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             n_usable <- length(design$usable)
 
             findings <- if (n_usable == 0 && length(status) > 0)
-                sprintf(txt("no_usable"), nrow(s), length(design$traits), length(status))
+                c(design = sprintf(txt("no_usable"), nrow(s), length(design$traits), length(status)))
             else if (n_usable == 0)
-                sprintf(txt("no_blocks"), nrow(s), length(design$traits))
+                c(design = sprintf(txt("no_blocks"), nrow(s), length(design$traits)))
             else c(
-                sprintf(txt("size"), sum(s$times > 0), length(unique(s$trait[s$times > 0])), n_usable,
+                design = sprintf(txt("size"), sum(s$times > 0), length(unique(s$trait[s$times > 0])), n_usable,
                         design$size, nrow(design$pairs)),
-                switch(design$type,
+                linking = switch(design$type,
                     one = txt("type_one"),
                     linked = txt("type_linked"),
                     partial = sprintf(txt("type_partial"), design$n_groups, design$links_needed),
                     unlinked = txt("type_unlinked")))
 
             warnings <- character(0)
-            warn <- function(key, items) if (length(items) > 0)
-                warnings <<- c(warnings, sprintf(txt(key), list_of(items)))
-            warn("unread", private$.unread)
-            warn("short", which(status %in% c("empty", "short")))
+            warn <- function(topic, key, items) if (length(items) > 0)
+                warnings <<- c(warnings, .tl_about(topic, sprintf(txt(key), list_of(items))))
+            warn("design", "unread", private$.unread)
+            warn("blocks", "short", which(status %in% c("empty", "short")))
             if (any(status == "long"))
-                warnings <- c(warnings, sprintf(txt("long"), list_of(which(status == "long")),
+                warnings <- c(warnings, blocks = sprintf(txt("long"), list_of(which(status == "long")),
                                                 design$size))
             if (private$.asText() && n_usable > 0) {
                 if (length(self$options$answers) == 0)
-                    warnings <- c(warnings, sprintf(txt("no_columns"), .tl_format_width(
+                    warnings <- c(warnings, answers = sprintf(txt("no_columns"), .tl_format_width(
                         private$.format(), design$size) * nrow(design$blocks)))
                 else if (!is.null(answers$expected))
-                    warnings <- c(warnings, sprintf(txt("columns"), as.integer(answers$found),
+                    warnings <- c(warnings, answers = sprintf(txt("columns"), as.integer(answers$found),
                                                     as.integer(answers$expected)))
             }
-            warn("repeated_block", which(status == "repeated"))
+            warn("blocks", "repeated_block", which(status == "repeated"))
             declared <- function(b) b %in% s$statement
-            warn("undeclared", vapply(which(status == "undeclared"), function(i) {
+            warn("blocks", "undeclared", vapply(which(status == "undeclared"), function(i) {
                 b <- design$blocks[i, ]
                 paste0(i, " (", list_of(b[!declared(b)]), ")")
             }, character(1)))
-            warn("single", which(status == "single"))
-            warn("repeated_trait", design$repeated)
+            warn("blocks", "single", which(status == "single"))
+            warn("statements", "repeated_trait", design$repeated)
             if (length(design$traits) == 1)
-                warnings <- c(warnings, txt("one_trait"))
+                warnings <- c(warnings, traits = txt("one_trait"))
             if (n_usable > 0) {
-                warn("unused", s$statement[s$times == 0])
-                warn("never", design$never)
-                warn("ties", checks$block[which(checks$tied > 0)])
-                warn("impossible", checks$block[which(checks$impossible > 0)])
-                warn("circular", checks$block[which(checks$circular > 0)])
-                warn("no_ranks", checks$block[which(checks$ordered + checks$tied +
+                warn("statements", "unused", s$statement[s$times == 0])
+                warn("traits", "never", design$never)
+                warn("answers", "ties", checks$block[which(checks$tied > 0)])
+                warn("answers", "impossible", checks$block[which(checks$impossible > 0)])
+                warn("answers", "circular", checks$block[which(checks$circular > 0)])
+                warn("answers", "no_ranks", checks$block[which(checks$ordered + checks$tied +
                                                         checks$impossible + checks$circular == 0)])
-                warn("wide", private$.wide)
+                warn("desirability", "wide", private$.wide)
                 if (!is.null(answers$status)) {
                     agreed <- .tl_choices(design, answers)
                     agreed <- agreed[agreed$extreme, ]
-                    warn("extreme", paste(agreed$a, agreed$b, sep = " – "))
+                    warn("proportions", "extreme", paste(agreed$a, agreed$b, sep = " – "))
                 }
                 between <- design$pairs[design$pairs$between, , drop = FALSE]
                 if (nrow(between) > 0 && !any(between$opposite))
-                    warnings <- c(warnings, txt("all_positive"))
+                    warnings <- c(warnings, direction = txt("all_positive"))
             }
 
             if (!is.null(model)) {
@@ -498,9 +499,9 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 "<p style=\"margin: 0.65em 0 0.20em 0; font-weight: bold;\">",
                 .tl_html_escape(text), "</p>")
             .tl_html_block(txt("title"), raw = TRUE, text = c(
-                heading(txt("h_findings")), .tl_html_list(findings),
+                heading(txt("h_findings")), .tl_html_list(.tl_titled(self, findings), escape = FALSE),
                 heading(txt("h_warnings")),
-                if (length(warnings) > 0) .tl_html_list(warnings)
+                if (length(warnings) > 0) .tl_html_list(.tl_titled(self, warnings), escape = FALSE)
                 else .tl_html_block(NULL, txt("none_warnings"))))
         },
 
@@ -511,8 +512,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             dif <- private$.flaggedBlocks(model$groups)
             precise <- .tl_precise_scores(model)
             never <- precise$trait[is.na(precise$from)]
-            c(if (length(dif) > 0) sprintf(txt("dif_scores"), private$.list(dif)),
-              if (length(never) > 0) sprintf(txt("imprecise"), private$.list(never)))
+            c(groups = if (length(dif) > 0) sprintf(txt("dif_scores"), private$.list(dif)),
+              precision = if (length(never) > 0) sprintf(txt("imprecise"), private$.list(never)))
         },
 
         # Blocks that work differently in some pair of groups.
@@ -1315,27 +1316,31 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             version <- function(package) as.character(utils::packageVersion(package))
             f <- model$fit
             left_out <- model$n_total - length(model$used)
-            self$results$methods$setContent(.tl_html_block(.("Methods paragraph"), paragraphs = FALSE, text = c(
-                sprintf(txt("design"), as.integer(model$n), nrow(model$loadings),
-                        length(model$traits), length(design$usable), design$size,
-                        sum(model$loadings$direction < 0)),
-                txt(paste0("format_", private$.format())),
-                if (private$.format() == "ranks")
-                    txt(if (private$.highest()) "coding_high" else "coding_low"),
-                if (any(design$statements$times > 1)) txt("linked"),
-                if (left_out > 0) sprintf(txt("excluded"), as.integer(left_out)),
-                sprintf(txt("model"), nrow(model$thresholds), self$options$estimator,
-                        version("lavaan"), version("ThurMod")),
-                if (isTRUE(model$partial)) sprintf(txt("imputed"), model$imputations),
-                if (is.finite(f$rmsea))
-                    sprintf(txt(if (design$size > 2) "fit" else "fit_pairs"), as.integer(f$df), f$chisq,
-                            if (f$p < 0.001) "< .001" else sprintf("= %.3f", f$p),
-                            f$cfi, f$rmsea, f$lower, f$upper, f$srmr),
-                sprintf(txt("loadings"), min(abs(model$loadings$std)), max(abs(model$loadings$std))),
-                sprintf(txt("scores"), private$.reliabilities(model)),
-                if (!is.null(model$factor)) txt("linked_se"),
-                if (self$options$showPrecisionCurve && !is.null(model$curve)) txt("curve"),
-                if (length(model$groups$comparisons) > 0) sprintf(
+            self$results$methods$setContent(.tl_titled_paragraphs(self, .("Methods paragraph"), list(
+                instrument = c(
+                    sprintf(txt("design"), as.integer(model$n), nrow(model$loadings),
+                            length(model$traits), length(design$usable), design$size,
+                            sum(model$loadings$direction < 0)),
+                    txt(paste0("format_", private$.format())),
+                    if (private$.format() == "ranks")
+                        txt(if (private$.highest()) "coding_high" else "coding_low"),
+                    if (any(design$statements$times > 1)) txt("linked"),
+                    if (left_out > 0) sprintf(txt("excluded"), as.integer(left_out))),
+                model = c(
+                    sprintf(txt("model"), nrow(model$thresholds), self$options$estimator,
+                            version("lavaan"), version("ThurMod")),
+                    if (isTRUE(model$partial)) sprintf(txt("imputed"), model$imputations)),
+                fit = c(
+                    if (is.finite(f$rmsea))
+                        sprintf(txt(if (design$size > 2) "fit" else "fit_pairs"), as.integer(f$df), f$chisq,
+                                if (f$p < 0.001) "< .001" else sprintf("= %.3f", f$p),
+                                f$cfi, f$rmsea, f$lower, f$upper, f$srmr),
+                    sprintf(txt("loadings"), min(abs(model$loadings$std)), max(abs(model$loadings$std)))),
+                scores = c(
+                    sprintf(txt("scores"), private$.reliabilities(model)),
+                    if (!is.null(model$factor)) txt("linked_se"),
+                    if (self$options$showPrecisionCurve && !is.null(model$curve)) txt("curve")),
+                groups = if (length(model$groups$comparisons) > 0) sprintf(
                     txt("groups"), private$.list(names(model$groups$fits)),
                     model$groups$reference))))
         },
@@ -1347,28 +1352,28 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             txt <- function(key) .tl_text(self, "model", key)
             problem <- private$.modelProblem(model)
             if (is.null(model$loadings))
-                return(list(warnings = problem))
+                return(list(warnings = .tl_about("estimation", problem)))
             groups <- if (!is.null(model$groups)) private$.groupFindings(model$groups)
             left_out <- model$n_total - length(model$used)
             per_parameter <- model$n / model$n_free
             list(
                 findings = c(
-                    if (is.finite(model$fit$rmsea))
+                    fit = if (is.finite(model$fit$rmsea))
                         sprintf(txt("found"), as.integer(model$n), sprintf("%.3f", model$fit$cfi),
                                 sprintf("%.3f", model$fit$rmsea))
                     else sprintf(txt("found_nofit"), as.integer(model$n)),
-                    if (isTRUE(model$partial)) sprintf(txt("imputed"), model$imputations),
-                    if (!is.null(model$scores))
+                    unknown = if (isTRUE(model$partial)) sprintf(txt("imputed"), model$imputations),
+                    scores = if (!is.null(model$scores))
                         sprintf(txt("found_scores"), private$.reliabilities(model)),
-                    groups$findings),
+                    .tl_about("groups", groups$findings)),
                 warnings = c(
-                    problem,
-                    if (length(model$held) > 0)
+                    .tl_about("estimation", problem),
+                    estimation = if (length(model$held) > 0)
                         sprintf(txt("held"), private$.list(model$loadings$statement[model$held])),
-                    if (left_out > 0) sprintf(txt("rows"), as.integer(left_out),
+                    persons = if (left_out > 0) sprintf(txt("rows"), as.integer(left_out),
                                               as.integer(model$n_total)),
-                    if (per_parameter < 5) sprintf(txt("sample"), per_parameter),
-                    groups$warnings))
+                    persons = if (per_parameter < 5) sprintf(txt("sample"), per_parameter),
+                    .tl_about("groups", groups$warnings)))
         },
 
 

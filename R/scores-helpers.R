@@ -114,11 +114,10 @@
         rule <- .tl_gauss_legendre(nodes)
         upper <- pmin(x[, 1], 8)
         half <- (pmax(upper, -8) + 9) / 2
-        total <- numeric(n)
-        for (k in seq_along(rule$node)) {
-            z <- upper - half * (1 - rule$node[k])
-            total <- total + rule$weight[k] * stats::dnorm(z) * others(1, z)
-        }
+        # All the nodes at once, one column each.
+        # ES: Todos los nodos a la vez, uno por columna.
+        z <- as.vector(upper - outer(half, 1 - rule$node))
+        total <- as.vector(matrix(stats::dnorm(z) * others(1, z), n) %*% rule$weight)
         total * half
     }
     list(p = p, gradient = gradient, hessian = hessian)
@@ -214,7 +213,7 @@
 # ES: Logaritmo de la posterior de cada persona en `theta` (personas x rasgos),
 # con su gradiente y su matriz de segundas derivadas, ambos exactos.
 # -----------------------------------------------------------------------------
-.tl_posterior <- function(theta, terms, prior_inverse) {
+.tl_posterior <- function(theta, terms, prior_inverse, nodes = 40) {
 
     n <- nrow(theta)
     n_traits <- ncol(theta)
@@ -230,7 +229,7 @@
         for (region in term$regions) {
             b <- region$slope
             x <- sweep(theta[i, , drop = FALSE] %*% t(b), 2, region$mean, `+`)
-            one <- .tl_orthant(x, region$r)
+            one <- .tl_orthant(x, region$r, nodes)
             p <- p + one$p
             slope <- slope + one$gradient %*% b
             second <- matrix(one$hessian, length(i)) %*% kronecker(b, b)
@@ -268,19 +267,24 @@
 #   convergida quedan en NA en ambas.
 #
 # checkpoint - function called at each iteration, so jamovi can stop the run.
+# tolerance, nodes - how exact the scores are; the simulations need less.
 # ES: checkpoint - función que se llama en cada iteración, para que jamovi pueda
-#   detener el cálculo.
+#   detener el cálculo. tolerance, nodes - exactitud de las puntuaciones; las
+#   simulaciones necesitan menos.
 # -----------------------------------------------------------------------------
 .tl_scores <- function(y, blocks, pars, correlation, checkpoint = function() NULL,
-                       max_iter = 50, tolerance = 1e-8) {
+                       max_iter = 50, tolerance = 1e-8, nodes = 40) {
 
     n <- nrow(y)
     n_traits <- ncol(correlation)
     terms <- .tl_order_terms(y, blocks, pars)
     prior_inverse <- solve(correlation)
     theta <- matrix(0, n, n_traits)
-    now <- .tl_posterior(theta, terms, prior_inverse)
+    now <- .tl_posterior(theta, terms, prior_inverse, nodes)
     done <- rep(FALSE, n)
+    # Rounding error of the probabilities, larger with fewer nodes.
+    # ES: Error de redondeo de las probabilidades, mayor con menos nodos.
+    slack <- max(1e-10, tolerance^2)
 
     solve_each <- function(posterior, persons)
         t(vapply(persons, function(i) tryCatch(
@@ -293,15 +297,15 @@
         step[!done, ] <- matrix(solve_each(now, which(!done)), ncol = n_traits)
         step[!is.finite(step)] <- 0
         for (halving in 0:20) {
-            trial <- .tl_posterior(theta + step, terms, prior_inverse)
-            worse <- !(trial$value >= now$value - 1e-10)
+            trial <- .tl_posterior(theta + step, terms, prior_inverse, nodes)
+            worse <- !(trial$value >= now$value - slack)
             if (!any(worse))
                 break
             step[worse, ] <- step[worse, ] / 2
         }
         step[worse, ] <- 0
         theta <- theta + step
-        now <- if (any(worse)) .tl_posterior(theta, terms, prior_inverse) else trial
+        now <- if (any(worse)) .tl_posterior(theta, terms, prior_inverse, nodes) else trial
         done <- apply(abs(now$gradient), 1, max) < tolerance
         if (all(done))
             break
@@ -314,7 +318,7 @@
     # A gradient this small leaves the score exact to more than four decimals.
     # ES: Un gradiente así de pequeño deja la puntuación exacta a más de cuatro
     # decimales.
-    failed <- apply(abs(now$gradient), 1, max) > 1e-5 | rowSums(!is.finite(se)) > 0
+    failed <- apply(abs(now$gradient), 1, max) > max(1e-5, tolerance) | rowSums(!is.finite(se)) > 0
     theta[failed, ] <- NA
     se[failed, ] <- NA
     list(score = theta, se = se)

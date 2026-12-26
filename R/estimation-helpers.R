@@ -249,9 +249,13 @@
 # Input: r - correlations between the comparisons; input - .tl_model_input();
 #   from - a previous solution to start from; held - unique variances to keep
 #   fixed, NA for the others.
-# Output: list(loading, unique, correlation, usable).
+#   slopes - whether to add the derivatives of the correlations at the solution.
+# ES: slopes - si se añaden las derivadas de las correlaciones en la solución.
+# Output: list(loading, unique, correlation, usable), and with `slopes` also
+#   `slopes` (one column per loading, free unique variance and correlation) and
+#   `free` (the statements of those variances).
 # -----------------------------------------------------------------------------
-.tl_start <- function(r, input, from = NULL, max_iter = 200, held = NULL) {
+.tl_start <- function(r, input, from = NULL, max_iter = 200, held = NULL, slopes = FALSE) {
 
     n <- length(input$statements)
     n_traits <- length(input$traits)
@@ -345,7 +349,8 @@
     admissible <- all(p$unique > 0) &&
         min(eigen(p$correlation, symmetric = TRUE, only.values = TRUE)$values) > 0
     c(p, list(usable = converged && admissible, converged = converged,
-              distance = sum(residual^2)))
+              distance = sum(residual^2)),
+      if (slopes) list(slopes = jacobian(now), free = free))
 }
 
 # -----------------------------------------------------------------------------

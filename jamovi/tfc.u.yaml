@@ -339,3 +339,6 @@ children:
             enable: (estimate)
           - type: CheckBox
             name: showReport
+          - type: CheckBox
+            name: showMplus
+            enable: (estimate)

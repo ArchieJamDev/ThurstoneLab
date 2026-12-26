@@ -11,6 +11,7 @@ implementation.
 | `formats_equivalence.R` | Blocks of two, three and four, linked or not, in every complete format: the tables against the R code of the report; the other models against `fit.lavaan()`; and the probabilities of the orders against mvtnorm |
 | `partial_formats.R` | Bias and coverage in simulated data where the module uses its own methods: unknown comparisons and repeated statements |
 | `group_comparison.R` | The differences between groups against a joint model in lavaan; false alarms, detections and coverage in simulated groups; and the precision along the trait against the real error of simulated persons |
+| `simulation_equivalence.R` | The fast estimation of the simulation against lavaan, with 100, 300 and 1000 persons; the R code of the plan; and the number of blocks that it advises, with other persons |
 | `scores_equivalence.R` | The scores against a corrected copy of `get.scores()`, and against the traits that generated the example |
 
 Run from the repository root after installing the module as an R package, with
@@ -24,6 +25,7 @@ Rscript validation/scores_equivalence.R
 Rscript validation/formats_equivalence.R
 Rscript validation/partial_formats.R
 Rscript validation/group_comparison.R
+Rscript validation/simulation_equivalence.R
 ```
 
 They also run in the `Validate jamovi module` workflow on every push and pull
@@ -97,6 +99,26 @@ change together bias the comparison.
   group, 60 statements), 4 of 8 pairs could be compared and no block was flagged, which
   is right, because the halves do not differ. The other 4 were withheld because one
   group had no usable solution. There was no real group variable to try.
+
+## Simulation and sample size, 2026-12-26
+
+Five samples of each of 12 combinations of design (blocks of two, three and four, and
+linked) and size (100, 300 and 1000 persons):
+
+- **Estimation.** Loadings and correlations equal lavaan's (largest difference 9e-07), and
+  so do the standard errors (6e-07), from 7 to more than 100 times faster. If nobody gave
+  one of the joint answers to two comparisons, lavaan replaces that zero by a half and its
+  errors differ: up to 24% with 100 persons and 3% with 300.
+- **Usable solutions.** The same decision as the main analysis in 59 of 60 samples.
+- **R code.** It runs with blocks of two, three and four, and its loadings correlate .97 to
+  .996 with the assumed ones.
+- **Blocks advised for a reliability of .75.** 10 with a third of reverse-keyed statements
+  and 26 without any; with 4000 other persons they gave .756 and .763.
+
+The syntax for Mplus was only checked as text (order of the comparisons and signs of the
+starting values): Mplus was not available to run it.
+
+## What this shows
 
 The example was simulated with the same model that is fitted, so this shows that
 the estimation works, not that the model suits real questionnaires.

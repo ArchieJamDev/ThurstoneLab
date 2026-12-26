@@ -1,3 +1,22 @@
+# ThurstoneLab 1.1.0 (unreleased)
+
+Planning a questionnaire before collecting data.
+
+* **Simulation and Sample Size**, a second analysis that needs no data. For a design,
+  regular or written as text, and the loadings that you assume, it gives:
+  * the **reliability** that the scores can reach, and the blocks needed for a target;
+  * the **sample size**: usable solutions, error, bias and coverage in 100 simulated
+    samples of each size, with a verdict under your own targets;
+  * a **comparison of blocks** of two, three and four, linked or not, by the minutes
+    that they take.
+* Three plots, help, interpretations of your own numbers, a methods paragraph, the
+  design as text for the main analysis and R code that simulates a synthetic sample.
+* **Syntax for Mplus**, as text and off by default, in the main analysis. The module
+  never runs Mplus.
+* Scores of blocks of four are computed about three times faster, with the same result.
+
+Analyses saved with 1.0.0 keep their options: none changed its name.
+
 # ThurstoneLab 1.0.0 (unreleased)
 
 All block sizes and answer formats, comparison of models and a manual.

@@ -1,10 +1,12 @@
 # ThurstoneLab manual
 
-**Version 1.0.0** · [Versión en español](ThurstoneLab-manual-es.md)
+**Version 1.1.0** · [Versión en español](ThurstoneLab-manual-es.md)
 
-ThurstoneLab adds one analysis to jamovi, **Thurstone Lab › Forced Choice ›
-Thurstonian Forced-Choice**. It is for questionnaires in which the person ranks or
-chooses among the statements of a block instead of rating each one.
+ThurstoneLab adds two analyses to jamovi, in **Thurstone Lab › Forced Choice**:
+**Thurstonian Forced-Choice**, which analyzes your answers, and **Simulation and Sample
+Size**, which plans a questionnaire before you have any. They are for questionnaires in
+which the person ranks or chooses among the statements of a block instead of rating each
+one.
 
 1. [What it does and what it does not do](#1-what-it-does-and-what-it-does-not-do)
 2. [Preparing the data](#2-preparing-the-data)
@@ -15,7 +17,8 @@ chooses among the statements of a block instead of rating each one.
 7. [Options](#7-options)
 8. [Warnings and what to do](#8-warnings-and-what-to-do)
 9. [Time and size](#9-time-and-size)
-10. [References](#10-references)
+10. [Simulation and sample size](#10-simulation-and-sample-size)
+11. [References](#11-references)
 
 ## 1. What it does and what it does not do
 
@@ -32,6 +35,9 @@ chooses among the statements of a block instead of rating each one.
 - Compare groups: whether the blocks work the same in all of them (invariance and
   DIF) and how much their traits differ.
 - Compare the model with others of the same family and give mean utilities.
+- Plan a questionnaire with simulated persons: the reliability that a design can reach,
+  the sample size and the comparison of block sizes.
+- Write the model for Mplus, as text. It never runs Mplus.
 - Say in plain words what the results mean and what to review.
 
 **It does not**
@@ -301,6 +307,7 @@ paragraph includes it.
 | Desirability of the statements | Empty | One line per statement, as `name: value` |
 | Largest acceptable range | 1 | From which a block is called unbalanced |
 | Help (fixed text) | On | Text that explains each section and plot and does not change with the data |
+| Syntax for Mplus (text only) | Off | The same model as an Mplus input file, once it has been estimated here |
 
 The model without traits with free covariances (case II) is estimated only with
 linked blocks and up to 15 statements. Those of cases II and III are not identified
@@ -369,7 +376,79 @@ apart. The comparison between groups gives the same differences as a joint model
 lavaan, but it has only been tried with simulated groups and with random halves of real
 data, not with real groups that differ. The details are in [`validation/`](../../validation/README.md).
 
-## 10. References
+## 10. Simulation and sample size
+
+**Thurstone Lab › Forced Choice › Simulation and Sample Size** needs no data. You declare
+a design and the values that you assume, and it simulates persons who follow the model.
+It answers three questions:
+
+1. **What reliability can this design reach?** It appears at once. It depends on the
+   blocks, the loadings and the directions, and more persons will not raise it.
+2. **How many persons do I need?** Tick **Simulate samples**. For each size it simulates
+   100 samples, estimates them as the main analysis does and says whether the size is
+   enough.
+3. **Blocks of two, three or four?** Tick **Compare blocks of two, three and four**. It
+   compares the same number of statements in each size, linked or not, by the minutes
+   that they take.
+
+**The design.** *Regular* builds it from the number of traits, blocks and reverse-keyed
+statements, with the traits balanced. *As text* reads yours, written as in
+[section 4](#4-design-as-text-other-formats-and-linked-blocks). A regular design is also
+given as text, to paste it in the main analysis when you have the answers.
+
+**The assumed values decide the result.** Take the loadings from a pilot or from a
+similar questionnaire, and repeat the plan with lower ones. The largest distance from the
+average attractiveness says how unequal the statements are: with 0 all are equally
+attractive, and with 1, the default, the mean utilities go from -1 to 1.
+
+**When a size is enough.** Three conditions, and the first two are yours: at least 95% of
+the samples give a usable solution, the typical error of loadings and correlations is 0.10
+or less, and the 95% intervals of the loadings hold the true value between 91% and 98% of
+the time (Muthén & Muthén, 2002). *Borderline* means that the simulated samples are too few
+to tell: raise **Samples of each size**.
+
+With the default values (30 statements of three traits in ten blocks of three, loadings
+from 0.45 to 0.85) the average reliability is .74, 200 persons are not enough and 400 are.
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| Traits, blocks, reverse-keyed statements, extra blocks | 3, 10, 33%, 0 | Regular design |
+| Lowest and highest standardized loading | 0.45 and 0.85 | Assumed loadings, spread between both |
+| Correlation between traits | 0 | The same for every pair |
+| Reliability wanted | 0.70 | Target of the design |
+| Sample sizes to try | 200, 400, 800 | Up to six, from 50 to 5000 |
+| Samples of each size | 100 | With fewer, the result is less certain |
+| Usable solutions wanted; largest typical error | 95%; 0.10 | Targets of the sample size |
+| Seed | 2026 | The same seed gives the same result |
+| Seconds per block of two, three and four | 10, 17, 26 | Time to answer. They are assumptions, not data from a study: write those of your pilot |
+
+**What to expect.** These patterns came out in the simulations made to build it:
+
+- With reverse-keyed statements mixed in the blocks and 300 persons or more, the loadings
+  come out without bias. With 150 persons many samples gave no usable solution.
+- With only positive statements the correlations between traits come out biased even with
+  1000 persons, the reliability is lower and each added block helps less.
+- With few persons the analysis reports a higher reliability than the real one.
+
+**What it cannot say**
+
+- Nothing about validity. The simulated persons follow the model by construction, and
+  real persons may answer carelessly or by desirability.
+- Nothing about incomplete formats (most/least with four, single choice), missing answers
+  or groups. It assumes complete ranks, so those designs need more persons.
+- The synthetic persons are not saved in jamovi. The equivalent R code writes a file with
+  a sample like them.
+- Designs of more than 120 comparisons (40 blocks of three, 20 of four) are not simulated, because they would take too
+  long.
+
+**Time.** The three default sizes and the comparison took 40 s on the Linux server; count
+on two or three minutes on an ordinary computer. It grows quickly with the design: each
+size of 100 samples took about one minute on the server with 60 statements in blocks of
+three, and from two to eleven minutes with 120. Few persons take the longest, and a size is
+stopped early when less than half of its solutions can be usable. Each size appears as soon as it is ready, and
+changing a target does not simulate again.
+
+## 11. References
 
 Asparouhov, T., & Muthén, B. (2010). *Simple second order chi-square correction* [Mplus Technical Appendix]. https://www.statmodel.com/download/WLSMV_new_chi21.pdf
 
@@ -386,6 +465,8 @@ Jansen, M. T., & Schulze, R. (2024). Linear factor analytic Thurstonian forced-c
 Lee, P., Joo, S.-H., & Stark, S. (2021). Detecting DIF in multidimensional forced choice measures using the Thurstonian item response theory model. *Organizational Research Methods, 24*(4), 739–771. https://doi.org/10.1177/1094428120959822
 
 Li, M., Zhang, B., Li, L., Sun, T., & Brown, A. (2025). Mixed-keying or desirability-matching in the construction of forced-choice measures? *Organizational Research Methods, 28*(2), 296–329. https://doi.org/10.1177/10944281241229784
+
+Muthén, L. K., & Muthén, B. O. (2002). How to use a Monte Carlo study to decide on sample size and determine power. *Structural Equation Modeling, 9*(4), 599–620. https://doi.org/10.1207/S15328007SEM0904_8
 
 Rosseel, Y. (2012). lavaan: An R package for structural equation modeling. *Journal of Statistical Software, 48*(2), 1–36. https://doi.org/10.18637/jss.v048.i02
 

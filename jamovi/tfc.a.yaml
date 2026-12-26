@@ -28,7 +28,7 @@ title: Thurstonian Forced-Choice
 menuGroup: Thurstone Lab
 menuSubgroup: Forced Choice
 menuTitle: Thurstonian Forced-Choice
-version: '1.0.0'
+version: '1.1.0'
 jas: '1.2'
 
 description:
@@ -421,4 +421,11 @@ options:
     title: Equivalent R code
     type: Bool
     default: true
+
+  # Text for another program. The module never runs it.
+  # ES: Texto para otro programa. El módulo nunca lo ejecuta.
+  - name: showMplus
+    title: Syntax for Mplus (text only)
+    type: Bool
+    default: false
 ...

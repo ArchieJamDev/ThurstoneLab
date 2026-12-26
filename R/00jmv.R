@@ -109,6 +109,16 @@
         `issue`="3", 
         `pages`="285-304", 
         `url`="https://doi.org/10.1037/1082-989X.10.3.285"), 
+    `muthen_2002`=list(
+        `type`="article", 
+        `author`="Muth\u00E9n, L. K., & Muth\u00E9n, B. O.", 
+        `year`=2002, 
+        `title`="How to use a Monte Carlo study to decide on sample size and determine power", 
+        `publisher`="Structural Equation Modeling", 
+        `volume`="9", 
+        `issue`="4", 
+        `pages`="599-620", 
+        `url`="https://doi.org/10.1207/S15328007SEM0904_8"), 
     `thurmod`=list(
         `type`="software", 
         `author`="Jansen, M. T.", 

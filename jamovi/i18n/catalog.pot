@@ -27,8 +27,20 @@ msgstr ""
 msgid "%d (%d reverse-keyed)"
 msgstr ""
 
+#: R/tfplan.b.R
+msgid "%d blocks of %d"
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "%d blocks of %d, linked"
+msgstr ""
+
 #: R/tfc.b.R
 msgid "%d of %d"
+msgstr ""
+
+#: R/texts.R
+msgid "%d of %d with %d persons"
 msgstr ""
 
 #: R/texts.R
@@ -37,6 +49,14 @@ msgstr ""
 
 #: R/texts.R
 msgid "%d persons answered %d statements of %d traits in %d blocks of %d; %d statements were reverse-keyed."
+msgstr ""
+
+#: R/texts.R
+msgid "%d persons are enough: %d of %d samples gave a usable solution and the typical error is %.3f, within the %s that you accept."
+msgstr ""
+
+#: R/texts.R
+msgid "%d persons were not clearly enough, so the size needed is between the two."
 msgstr ""
 
 #: R/texts.R
@@ -53,6 +73,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "%d statements of %d traits are declared, but there are no complete blocks yet. Press Generate blocks in order or add them by hand."
+msgstr ""
+
+#: R/texts.R
+msgid "%d statements of %d traits in %d blocks of %d, which give %d comparisons, %d of them of opposite direction."
 msgstr ""
 
 #: R/texts.R
@@ -129,6 +153,10 @@ msgid "%s with %s, %d (%d of opposite direction)"
 msgstr ""
 
 #: R/texts.R
+msgid "%s, %.1f"
+msgstr ""
+
+#: R/texts.R
 msgid "%s, %.2f (%s, %.2f)"
 msgstr ""
 
@@ -180,6 +208,10 @@ msgstr ""
 msgid "%s%% confidence interval"
 msgstr ""
 
+#: tfplan/options/sizes.default
+msgid "200, 400, 800"
+msgstr ""
+
 #: R/help-texts.R
 msgid "a band almost as wide as the distribution: the scores hardly tell the persons apart."
 msgstr ""
@@ -221,6 +253,14 @@ msgid "A comparison tells persons apart only if they answer it differently, so t
 msgstr ""
 
 #: R/help-texts.R
+msgid "a design further right that is hardly higher: the extra time is not paid back."
+msgstr ""
+
+#: R/help-texts.R
+msgid "a flat line of reliability below its target: more persons will not raise it."
+msgstr ""
+
+#: R/help-texts.R
 msgid "A large distance within a block means that one statement tends to win whatever the traits, for example because it sounds better or describes something common."
 msgstr ""
 
@@ -257,6 +297,10 @@ msgid "A single reliability hides that a questionnaire can measure some persons 
 msgstr ""
 
 #: R/texts.R
+msgid "A size was enough if at least %s%% of the samples gave a usable solution, the typical error (root mean square) of loadings and correlations did not exceed %s and the coverage of the 95%% intervals was between .91 and .98 (Muthén & Muthén, 2002), taking into account the error of the simulation."
+msgstr ""
+
+#: R/texts.R
 msgid "A test of equality is rejected, but no block accounts for it on its own: there may be small differences spread over several blocks."
 msgstr ""
 
@@ -280,6 +324,14 @@ msgstr ""
 msgid "a wide, dark band."
 msgstr ""
 
+#: R/texts.R
+msgid "About %d blocks like these would be enough for the target (average of %.2f), %d fewer than now."
+msgstr ""
+
+#: R/texts.R
+msgid "About %d blocks like these, %d more than now, would give an average of %.2f."
+msgstr ""
+
 #: R/help-texts.R
 msgid "add blocks for that trait, or use its scores only for groups."
 msgstr ""
@@ -300,12 +352,24 @@ msgstr ""
 msgid "Add New Trait"
 msgstr ""
 
+#: R/texts.R
+msgid "Add reverse-keyed statements before adding blocks: no comparison is of opposite direction now."
+msgstr ""
+
+#: R/texts.R
+msgid "Add reverse-keyed statements."
+msgstr ""
+
 #: R/help-texts.R
 msgid "Adding blocks only to link them all when a trait is measured with much error. Extra linking blocks are a design option, not a proven remedy: what a trait measured poorly needs is blocks that inform about it."
 msgstr ""
 
 #: tfc/results/dif.columns.title
 msgid "Adjusted p"
+msgstr ""
+
+#: R/texts.R
+msgid "after %d samples with %d persons"
 msgstr ""
 
 #: R/tfc.b.R
@@ -345,6 +409,14 @@ msgid "An unbalanced block is a block to review, not proof that desirability mov
 msgstr ""
 
 #: R/texts.R
+msgid "Another design needs less than 10%% more time: %s. Choose between them by what is easier to write and to answer."
+msgstr ""
+
+#: R/texts.R
+msgid "Any claim about validity: the persons are simulated, and they follow the model by construction."
+msgstr ""
+
+#: R/texts.R
 #: tfc/results/designInterp.title
 #: tfc/results/desirabilityInterp.title
 #: tfc/results/choicesInterp.title
@@ -361,6 +433,10 @@ msgstr ""
 #: tfc/results/profileInterp.title
 #: tfc/results/difInterp.title
 #: tfc/results/impactInterp.title
+#: tfplan/results/reachInterp.title
+#: tfplan/results/sizesInterp.title
+#: tfplan/results/recoveryInterp.title
+#: tfplan/results/designsInterp.title
 msgid "Applied interpretation"
 msgstr ""
 
@@ -368,8 +444,42 @@ msgstr ""
 msgid "As text (any format of answers)"
 msgstr ""
 
+#: tfplan/options/declare/text.title
+msgid "As text (your own design)"
+msgstr ""
+
+#: tfplan/options/showRecoveryPlot.title
+#: tfplan/results/recoveryPlot.title
+#: tfplan/results/recoveryPlotGuide.title
+msgid "Assumed and estimated loadings"
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "Assumed loading"
+msgstr ""
+
+#: R/help-texts.R
+msgid "assumed loading."
+msgstr ""
+
+#: tfplan/ui[3][0].label
+msgid "Assumed Values"
+msgstr ""
+
 #: R/tfc.b.R
 msgid "At no score"
+msgstr ""
+
+#: tfplan/results/designs.columns.title
+msgid "Average"
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "Average reliability"
+msgstr ""
+
+#: R/help-texts.R
+msgid "average reliability of the traits, with large samples."
 msgstr ""
 
 #: R/texts.R
@@ -419,7 +529,16 @@ msgstr ""
 
 #: R/tfc.b.R
 #: tfc/results/blockTable.columns.title
+#: tfplan/results/design.columns.title
 msgid "Between traits"
+msgstr ""
+
+#: tfplan/results/recovery.columns.title
+msgid "Bias (%)"
+msgstr ""
+
+#: R/help-texts.R
+msgid "Bias is the part of the error that does not go away by repeating the study: positive, the loadings come out too large; negative, too small. It is a percentage of the assumed loadings."
 msgstr ""
 
 #: R/tfc.b.R
@@ -458,6 +577,7 @@ msgstr ""
 #: tfc/ui/blocksBox.label
 #: tfc/results/blockTable.title
 #: tfc/results/balance.columns.title
+#: tfplan/options/nBlocks.title
 msgid "Blocks"
 msgstr ""
 
@@ -534,6 +654,10 @@ msgstr ""
 msgid "blocks."
 msgstr ""
 
+#: R/texts.R
+msgid "Borderline"
+msgstr ""
+
 #: R/help-texts.R
 msgid "Calling a block biased only because of its range, or clean only because the most desirable statement does not win. Some persons can answer to look good even if most do not."
 msgstr ""
@@ -581,6 +705,10 @@ msgstr ""
 msgid "change in the probability of preferring the first statement, from the reference to the other group, in persons with the same traits."
 msgstr ""
 
+#: R/texts.R
+msgid "Change the design before looking for more persons: with these values the solutions fail too often."
+msgstr ""
+
 #: R/help-texts.R
 msgid "Changing the block with the longest bar only because it is the longest. There is always one; its size says whether it matters."
 msgstr ""
@@ -612,6 +740,14 @@ msgstr ""
 #: tfc/results/choicesGuide.title
 #: tfc/results/choices.title
 msgid "Choices"
+msgstr ""
+
+#: R/help-texts.R
+msgid "choose the size by the error, and the number of blocks by the reliability."
+msgstr ""
+
+#: R/help-texts.R
+msgid "Choosing a design by a difference of a few hundredths, or without having timed the blocks."
 msgstr ""
 
 #: R/help-texts.R
@@ -664,6 +800,10 @@ msgstr ""
 msgid "Clearly above the mean: %s. Clearly below it: %s."
 msgstr ""
 
+#: R/texts.R
+msgid "Collecting data with this design and %d valid persons or more, if the assumed values are reasonable."
+msgstr ""
+
 #: R/help-texts.R
 msgid "colored cells spread over every pair of traits."
 msgstr ""
@@ -683,6 +823,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Common error"
+msgstr ""
+
+#: tfplan/options/compare.title
+msgid "Compare blocks of two, three and four"
 msgstr ""
 
 #: R/help-texts.R
@@ -728,6 +872,15 @@ msgstr ""
 msgid "Comparison matrix"
 msgstr ""
 
+#: tfplan/ui[6].label
+msgid "Comparison of Designs"
+msgstr ""
+
+#: tfplan/results/designsGuide.title
+#: tfplan/results/designs.title
+msgid "Comparison of designs"
+msgstr ""
+
 #: tfc/ui[8].label
 msgid "Comparison of Groups"
 msgstr ""
@@ -743,6 +896,8 @@ msgstr ""
 
 #: R/tfc.b.R
 #: tfc/results/blockTable.columns.superTitle
+#: tfplan/results/design.columns.superTitle
+#: tfplan/results/designs.columns.title
 msgid "Comparisons"
 msgstr ""
 
@@ -786,6 +941,10 @@ msgstr ""
 msgid "Confidence level (%)"
 msgstr ""
 
+#: R/texts.R
+msgid "Copy these lines to Design as Text, in Thurstonian Forced-Choice, once the data are collected. The names are provisional: replace them with yours in the lines of the traits and of the blocks. A minus sign marks a reverse-keyed statement."
+msgstr ""
+
 #: R/tfc.b.R
 msgid "Correct"
 msgstr ""
@@ -798,6 +957,10 @@ msgstr ""
 msgid "Correlation"
 msgstr ""
 
+#: tfplan/options/traitR.title
+msgid "Correlation between traits"
+msgstr ""
+
 #: R/help-texts.R
 msgid "correlation expected by the model."
 msgstr ""
@@ -806,8 +969,21 @@ msgstr ""
 msgid "correlation."
 msgstr ""
 
+#: tfplan/results/sizesTable.columns.superTitle
+msgid "Correlations"
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "Correlations between traits"
+msgstr ""
+
 #: R/texts.R
 msgid "Correlations clearly different from zero: %s."
+msgstr ""
+
+#: tfplan/results/sizesTable.columns.title
+#: tfplan/results/recovery.columns.title
+msgid "Coverage"
 msgstr ""
 
 #: R/help-texts.R
@@ -820,6 +996,14 @@ msgstr ""
 
 #: R/texts.R
 msgid "Deciding on single persons: these traits do not reach a reliability of .70: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "Deciding the sample size: %s"
+msgstr ""
+
+#: R/texts.R
+msgid "Decisions on single persons: the average reliability would be %.2f, below the target of %.2f."
 msgstr ""
 
 #: tfc/options/declare.title
@@ -870,11 +1054,30 @@ msgstr ""
 #: tfc/options/designText.title
 #: tfc/results/designGuide.title
 #: tfc/results/design.title
+#: tfplan/options/declare.title
+#: tfplan/options/designText.title
+#: tfplan/results/designs.columns.title
 msgid "Design"
 msgstr ""
 
+#: tfplan/results/reachGuide.title
+#: tfplan/results/design.title
+msgid "Design and reachable reliability"
+msgstr ""
+
+#: R/tfplan.b.R
+#: tfplan/options/showText.title
+#: tfplan/results/text.title
+msgid "Design as text"
+msgstr ""
+
 #: tfc/ui/designTextBox.label
+#: tfplan/ui/designTextBox.label
 msgid "Design as Text"
+msgstr ""
+
+#: R/help-texts.R
+msgid "designs up and to the left: more reliability in less time."
 msgstr ""
 
 #: tfc/ui[9].label
@@ -927,6 +1130,10 @@ msgstr ""
 #: R/tfc.b.R
 #: tfc/results/balance.columns.title
 msgid "Direction"
+msgstr ""
+
+#: R/texts.R
+msgid "Discussing the design: what it can measure and how many blocks it needs."
 msgstr ""
 
 #: tfc/options/showScorePlot.title
@@ -999,6 +1206,14 @@ msgstr ""
 msgid "Empty: choose the statements"
 msgstr ""
 
+#: R/texts.R
+msgid "Enough"
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "Enough: at least %s%% of usable solutions, a typical error of %s or less in loadings and correlations, and a coverage of the loadings from .91 to .98. Borderline: the simulated samples are too few to tell."
+msgstr ""
+
 #: R/tfc.b.R
 msgid "Equal loadings"
 msgstr ""
@@ -1012,13 +1227,30 @@ msgid "Equal thresholds"
 msgstr ""
 
 #: R/tfc.b.R
+#: R/tfplan.b.R
 #: tfc/options/showReport.title
 #: tfc/results/report.title
+#: tfplan/options/showReport.title
+#: tfplan/results/report.title
 msgid "Equivalent R code"
+msgstr ""
+
+#: tfplan/options/showSizePlot.title
+#: tfplan/results/sizePlot.title
+#: tfplan/results/sizePlotGuide.title
+msgid "Error and reliability by sample size"
 msgstr ""
 
 #: tfc/options/estimate.title
 msgid "Estimate the model and the scores"
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "Estimated loading (%d persons)"
+msgstr ""
+
+#: R/help-texts.R
+msgid "estimated loading: average of the samples."
 msgstr ""
 
 #: tfc/options/estimator.title
@@ -1027,6 +1259,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Even the upper end of the interval of RMSEA, %.3f, stays within .06, so a clearly worse fit is unlikely."
+msgstr ""
+
+#: R/texts.R
+msgid "Everything here comes from simulated persons, never from real ones. It shows what this design can do if the assumed values are right."
 msgstr ""
 
 #: R/tfc.b.R
@@ -1039,6 +1275,14 @@ msgstr ""
 
 #: R/tfc.b.R
 msgid "Extra blocks needed to link them all"
+msgstr ""
+
+#: tfplan/options/links.title
+msgid "Extra blocks that link the others"
+msgstr ""
+
+#: R/texts.R
+msgid "Few usable solutions"
 msgstr ""
 
 #: R/help-texts.R
@@ -1081,8 +1325,18 @@ msgstr ""
 msgid "fixed"
 msgstr ""
 
+#: R/texts.R
+msgid "For each sample size (%s) %d samples were simulated from the Thurstonian IRT model (Brown & Maydeu-Olivares, 2011) and estimated with unweighted least squares on tetrachoric correlations, with robust standard errors, the solution of ULSMV; the first seed was %d."
+msgstr ""
+
+#: R/help-texts.R
+msgid "For each sample size, many samples are simulated and estimated with the same model and the same checks as in the main analysis. The question is what would happen if the study were repeated."
+msgstr ""
+
 #: package/analyses/tfc.menuSubgroup
+#: package/analyses/tfplan.menuSubgroup
 #: tfc/options.menuSubgroup
+#: tfplan/options.menuSubgroup
 msgid "Forced Choice"
 msgstr ""
 
@@ -1097,6 +1351,10 @@ msgstr ""
 #: tfc/results/fit.columns.title
 #: tfc/results/modelsTable.columns.title
 msgid "Free parameters"
+msgstr ""
+
+#: R/texts.R
+msgid "From %d to %d persons, the typical error of the loadings goes from %.3f to %.3f and that of the correlations between traits from %.3f to %.3f."
 msgstr ""
 
 #: tfc/options/generateBlocks.title
@@ -1135,6 +1393,7 @@ msgid "Half or more of the blocks work differently in %s, so too few are left to
 msgstr ""
 
 #: tfc/options/showGuides.title
+#: tfplan/options/showGuides.title
 msgid "Help (fixed text)"
 msgstr ""
 
@@ -1142,8 +1401,16 @@ msgstr ""
 msgid "Help: %s"
 msgstr ""
 
+#: R/texts.R
+msgid "Here the design that needs the fewest minutes is linked: repeating statements pays off, if persons do not notice the repetition."
+msgstr ""
+
 #: tfc/options/rankOrder/highest.title
 msgid "Highest number"
+msgstr ""
+
+#: tfplan/options/loadingHigh.title
+msgid "Highest standardized loading"
 msgstr ""
 
 #: tfc/ui[9][0][0].label
@@ -1152,6 +1419,10 @@ msgstr ""
 
 #: tfc/results/invariance.columns.title
 msgid "Hypothesis"
+msgstr ""
+
+#: R/texts.R
+msgid "If only the error matters, about %d persons would be needed. It is an extrapolation: simulate that size before deciding."
 msgstr ""
 
 #: R/texts.R
@@ -1207,6 +1478,14 @@ msgid "In none of these blocks does the most desirable statement beat all the ot
 msgstr ""
 
 #: R/texts.R
+msgid "In real data, do not discard a statement for one estimated loading that is low: differences like that appear here by chance."
+msgstr ""
+
+#: R/texts.R
+msgid "In some usable solutions a unique variance was kept at 0.05, as the main analysis does: %s."
+msgstr ""
+
+#: R/texts.R
 msgid "In standard deviations of %s. Ratio of SD: standard deviation of the group divided by that of the reference. Blocks that work differently are left out, except in With every block."
 msgstr ""
 
@@ -1220,6 +1499,10 @@ msgstr ""
 
 #: R/tfc.b.R
 msgid "Incomplete: choose the missing statements"
+msgstr ""
+
+#: R/help-texts.R
+msgid "increase the sample, or change the design if the bias stays."
 msgstr ""
 
 #: R/tfc.b.R
@@ -1251,8 +1534,20 @@ msgstr ""
 msgid "Invariance between groups"
 msgstr ""
 
+#: R/help-texts.R
+msgid "It depends on the design (number of blocks, loadings and directions), not on the number of persons."
+msgstr ""
+
 #: R/texts.R
 msgid "It has %d persons with a valid answer in every block, and the comparison needs at least 200."
+msgstr ""
+
+#: R/texts.R
+msgid "it has not been simulated."
+msgstr ""
+
+#: R/texts.R
+msgid "It is the smallest size tried: a smaller one could also be enough."
 msgstr ""
 
 #: R/texts.R
@@ -1263,16 +1558,22 @@ msgstr ""
 msgid "Its solution cannot be used, so it is not compared. Usually the group is too small for the number of statements. %s"
 msgstr ""
 
+#: R/texts.R
+msgid "Its typical error is %.3f, and you accept %s."
+msgstr ""
+
 #: R/help-texts.R
 msgid "Justifying a cut-off point with the average reliability, without looking at the error at that point."
 msgstr ""
 
 #: R/texts.R
 #: tfc/results/keySummary.title
+#: tfplan/results/keySummary.title
 msgid "Key findings"
 msgstr ""
 
 #: tfc/options/showKeySummary.title
+#: tfplan/options/showKeySummary.title
 msgid "Key findings summary"
 msgstr ""
 
@@ -1282,6 +1583,14 @@ msgstr ""
 
 #: tfc/results/dif.columns.title
 msgid "Largest change in"
+msgstr ""
+
+#: tfplan/options/attraction.title
+msgid "Largest distance from the average attractiveness"
+msgstr ""
+
+#: tfplan/options/errorTarget.title
+msgid "Largest typical error accepted"
 msgstr ""
 
 #: R/tfc.b.R
@@ -1297,6 +1606,10 @@ msgid "Least desirable"
 msgstr ""
 
 #: R/help-texts.R
+msgid "left, typical error of the estimates; right, reliability of the scores."
+msgstr ""
+
+#: R/help-texts.R
 msgid "lines below the dashed one at the scores that matter for the intended use."
 msgstr ""
 
@@ -1309,6 +1622,7 @@ msgid "Lines that match no statement or have no number: %s."
 msgstr ""
 
 #: R/tfc.b.R
+#: R/tfplan.b.R
 msgid "Linked blocks"
 msgstr ""
 
@@ -1316,8 +1630,20 @@ msgstr ""
 msgid "Linked blocks share statements, so comparisons of different blocks inform the same parameters. Unlinked blocks can also be scored with the Thurstonian IRT model; linking adds information, it is not a condition for scores that compare persons."
 msgstr ""
 
+#: R/help-texts.R
+msgid "Linked designs repeat statements in extra blocks: they add time and comparisons, but no new content."
+msgstr ""
+
 #: R/tfc.b.R
 msgid "Linked groups of blocks"
+msgstr ""
+
+#: R/texts.R
+msgid "Linked or not, the design that needs the fewest minutes is unlinked: the same time is better spent on blocks with new statements."
+msgstr ""
+
+#: R/texts.R
+msgid "Linking all the blocks changes the reliability by %s and the time by %s minutes."
 msgstr ""
 
 #: tfc/options/listStatements.title
@@ -1325,7 +1651,9 @@ msgid "List the statements"
 msgstr ""
 
 #: R/tfc.b.R
+#: R/tfplan.b.R
 #: tfc/results/dif.columns.superTitle
+#: tfplan/results/sizesTable.columns.superTitle
 msgid "Loadings"
 msgstr ""
 
@@ -1336,6 +1664,10 @@ msgstr ""
 #: tfc/results/loadingsGuide.title
 #: tfc/results/loadings.title
 msgid "Loadings of the statements"
+msgstr ""
+
+#: R/help-texts.R
+msgid "Looking for one magic number of persons. The size that is enough changes with the design, the assumed values and the error that is accepted."
 msgstr ""
 
 #: tfc/results/fit.columns.title
@@ -1349,6 +1681,14 @@ msgstr ""
 
 #: tfc/options/rankOrder/lowest.title
 msgid "Lowest number (1 = first choice)"
+msgstr ""
+
+#: tfplan/options/loadingLow.title
+msgid "Lowest standardized loading"
+msgstr ""
+
+#: tfplan/results/designs.columns.title
+msgid "Lowest trait"
 msgstr ""
 
 #: tfc/results/scores.columns.title
@@ -1384,13 +1724,36 @@ msgid "Mean utility: how much a statement attracts choices, whatever the person'
 msgstr ""
 
 #: R/tfc.b.R
+#: R/tfplan.b.R
 #: tfc/options/showMethods.title
 #: tfc/results/methods.title
+#: tfplan/options/showMethods.title
+#: tfplan/results/methods.title
 msgid "Methods paragraph"
 msgstr ""
 
 #: tfc/results/scores.columns.title
 msgid "Minimum"
+msgstr ""
+
+#: tfplan/results/designs.columns.superTitle
+msgid "Minutes"
+msgstr ""
+
+#: R/texts.R
+msgid "Minutes needed for a reliability of %.2f: %s."
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "Minutes to answer"
+msgstr ""
+
+#: R/help-texts.R
+msgid "minutes to answer, with the seconds per block you declared."
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "Minutes with %s, %s and %s seconds per block of two, three and four. They are the values declared in the panel, not a result."
 msgstr ""
 
 #: tfc/ui[5].label
@@ -1463,6 +1826,10 @@ msgstr ""
 msgid "No clear difference in %s: the intervals still allow differences of up to %.2f."
 msgstr ""
 
+#: R/texts.R
+msgid "No comparison is of opposite direction, so the reliability is lower and each added block helps less."
+msgstr ""
+
 #: R/tfc.b.R
 msgid "No complete blocks yet"
 msgstr ""
@@ -1476,6 +1843,10 @@ msgid "No correlation between traits is clearly different from zero: every inter
 msgstr ""
 
 #: R/texts.R
+msgid "No design is declared yet. Write it in Design as Text, or choose Regular."
+msgstr ""
+
+#: R/texts.R
 msgid "No difference between its traits exceeds the error, so this profile does not show which trait stands out."
 msgstr ""
 
@@ -1483,11 +1854,23 @@ msgstr ""
 msgid "No problem was found in the declaration."
 msgstr ""
 
+#: R/texts.R
+msgid "No problem was found in the plan."
+msgstr ""
+
 #: R/tfc.b.R
 msgid "No row has ties, missing answers or impossible values."
 msgstr ""
 
-#: jamovi/js/tfc.events.js:254
+#: R/texts.R
+msgid "no size tried is enough."
+msgstr ""
+
+#: R/texts.R
+msgid "No size tried met it."
+msgstr ""
+
+#: jamovi/js/tfc.events.js:162
 msgid "no trait"
 msgstr ""
 
@@ -1523,6 +1906,14 @@ msgstr ""
 msgid "None of the %d comparisons is extreme: the proportions go from %.2f to %.2f."
 msgstr ""
 
+#: R/texts.R
+msgid "None of the sample sizes tried is enough."
+msgstr ""
+
+#: R/texts.R
+msgid "None of the sizes tried is clearly enough. The largest, %d persons, gave %d usable solutions of %d samples."
+msgstr ""
+
 #: R/help-texts.R
 msgid "none; the position has no meaning."
 msgstr ""
@@ -1541,6 +1932,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "not estimated: with more than 15 statements it has too many covariances."
+msgstr ""
+
+#: R/texts.R
+msgid "Not even 100 blocks like these reach the target: use statements with higher loadings, or more comparisons of opposite direction."
 msgstr ""
 
 #: R/texts.R
@@ -1568,6 +1963,10 @@ msgid "number of persons."
 msgstr ""
 
 #: R/texts.R
+msgid "Numbers of the statements in the names: %s."
+msgstr ""
+
+#: R/texts.R
 msgid "Objective"
 msgstr ""
 
@@ -1584,11 +1983,20 @@ msgstr ""
 msgid "observed correlation."
 msgstr ""
 
+#: R/texts.R
+msgid "Of the sample sizes tried, the smallest that is enough is %d persons."
+msgstr ""
+
 #: R/help-texts.R
 msgid "one color for classical scoring and another for the model."
 msgstr ""
 
+#: R/help-texts.R
+msgid "one line per result; dashed lines, your targets."
+msgstr ""
+
 #: tfc/ui/designTextBox[0][0].label
+#: tfplan/ui/designTextBox[0][0].label
 msgid "One line per trait, one line per block, \"-\" before a reverse-keyed statement"
 msgstr ""
 
@@ -1616,11 +2024,16 @@ msgstr ""
 msgid "Only one trait has statements. Comparisons between traits need at least two."
 msgstr ""
 
+#: R/texts.R
+msgid "Only the first %d sample sizes are used."
+msgstr ""
+
 #: tfc/options/format/best.title
 msgid "Only the most preferred"
 msgstr ""
 
 #: tfc/results/blockTable.columns.title
+#: tfplan/results/design.columns.title
 msgid "Opposite direction"
 msgstr ""
 
@@ -1649,11 +2062,17 @@ msgid "Partially linked blocks"
 msgstr ""
 
 #: R/tfc.b.R
+#: R/tfplan.b.R
 #: tfc/results/choices.columns.title
 #: tfc/results/fit.columns.title
 #: tfc/results/scores.columns.title
 #: tfc/results/groupFit.columns.title
+#: tfplan/results/sizesTable.columns.title
 msgid "Persons"
+msgstr ""
+
+#: R/help-texts.R
+msgid "persons in each sample; each step to the right multiplies the size."
 msgstr ""
 
 #: R/texts.R
@@ -1678,6 +2097,22 @@ msgstr ""
 
 #: R/texts.R
 msgid "Pilot new blocks that inform about the least precise traits, and check whether their error falls where it matters for the intended use: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "Pilot the statements, and repeat the plan with the loadings that the pilot gives."
+msgstr ""
+
+#: R/texts.R
+msgid "Plan for %d valid persons, and collect more to make up for incomplete answers."
+msgstr ""
+
+#: tfplan/options.description.main
+msgid "Plans a forced-choice questionnaire before collecting data, with simulated persons only. For a design and some assumed loadings it gives the reliability that the scores can reach, the sample size that recovers the parameters with the error you accept, and a comparison of blocks of two, three and four, linked or not, by the minutes they take."
+msgstr ""
+
+#: package/analyses/tfplan.description
+msgid "Plans a forced-choice questionnaire with simulated persons: reliability that a design can reach, sample size and comparison of block sizes."
 msgstr ""
 
 #: tfc/options/showDifPlot.title
@@ -1709,7 +2144,15 @@ msgid "points far from the line, above all if several share a block."
 msgstr ""
 
 #: R/help-texts.R
+msgid "points on the dashed line, with short bars."
+msgstr ""
+
+#: R/help-texts.R
 msgid "points spread around the line: some persons change place depending on the score."
+msgstr ""
+
+#: R/help-texts.R
+msgid "points that leave the line, or bars that cross zero."
 msgstr ""
 
 #: R/tfc.b.R
@@ -1779,6 +2222,10 @@ msgid "Proportions of the choices"
 msgstr ""
 
 #: R/texts.R
+msgid "R code that declares the design, simulates one sample and estimates it with ThurMod and lavaan. The random numbers are not those of the module, so the values differ, as between two samples. The last line of the simulation saves the synthetic data to a file that jamovi opens."
+msgstr ""
+
+#: R/texts.R
 msgid "R code that declares this design and repeats the estimation with ThurMod and lavaan. The data must be in an object called data. The scores are not included: ThurstoneLab computes them with its own code, because get.scores() of ThurMod 1.1.20 reads the thresholds and the unique variances differently from the estimated model."
 msgstr ""
 
@@ -1788,6 +2235,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "R code that declares this design for ThurMod. The estimation is not included, because the comparisons that the answers leave unknown were completed by multiple imputation with the module's own code."
+msgstr ""
+
+#: R/texts.R
+msgid "R code that writes that file:"
 msgstr ""
 
 #: tfc/results/desirabilityTable.columns.title
@@ -1818,6 +2269,32 @@ msgstr ""
 msgid "Read the results in this order: the fit in each group, the tests of equality, the blocks that work differently (DIF) and, last, the differences in the traits."
 msgstr ""
 
+#: tfplan/results/sizesTable.columns.title
+#: tfplan/results/recovery.columns.title
+msgid "Real"
+msgstr ""
+
+#: R/help-texts.R
+msgid "Real is the reliability of the scores when the parameters are estimated in the same sample; reported is what the analysis would show. With few persons it promises more than it gives."
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "Real reliability"
+msgstr ""
+
+#: tfplan/results/recoveryGuide.title
+#: tfplan/results/recovery.title
+msgid "Recovery of the loadings"
+msgstr ""
+
+#: tfplan/options/declare/regular.title
+msgid "Regular (built by the module)"
+msgstr ""
+
+#: tfplan/ui[1][0].label
+msgid "Regular Design"
+msgstr ""
+
 #: R/texts.R
 msgid "rejected"
 msgstr ""
@@ -1832,11 +2309,33 @@ msgstr ""
 
 #: R/tfc.b.R
 #: tfc/results/scores.columns.title
+#: tfplan/results/design.columns.title
+#: tfplan/results/sizesTable.columns.superTitle
+#: tfplan/results/recovery.columns.superTitle
+#: tfplan/results/designs.columns.superTitle
 msgid "Reliability"
+msgstr ""
+
+#: tfplan/options/showDesignPlot.title
+#: tfplan/results/designPlot.title
+#: tfplan/results/designPlotGuide.title
+msgid "Reliability and time of each design"
+msgstr ""
+
+#: R/help-texts.R
+msgid "Reliability here is the squared correlation between the scores and the true traits, which only a simulation can know. It is computed with the assumed values, as if the statements were already calibrated."
 msgstr ""
 
 #: tfc/results/precisionTable.columns.title
 msgid "Reliability of .70 or more"
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "Reliability of the scores"
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "Reliability of the scores of 1000 simulated persons, with the assumed values; simulation error of about %.2f."
 msgstr ""
 
 #: R/help-texts.R
@@ -1851,11 +2350,20 @@ msgstr ""
 msgid "Reliability of the scores: %s. The least precise trait is %s, with a typical standard error of %.2f."
 msgstr ""
 
+#: tfplan/options/reliabilityTarget.title
+msgid "Reliability wanted"
+msgstr ""
+
 #: R/help-texts.R
 msgid "Removing a statement only because it has the lowest loading. Its whole block changes with it, and so do the comparisons of the other statements."
 msgstr ""
 
+#: R/texts.R
+msgid "Repeat the plan with worse values, for example loadings from %.2f to %.2f: if the decision holds, it is safer."
+msgstr ""
+
 #: tfc/ui[10].label
+#: tfplan/ui[7].label
 msgid "Report Content"
 msgstr ""
 
@@ -1865,6 +2373,15 @@ msgstr ""
 
 #: R/help-texts.R
 msgid "report the difference with its interval, not only whether it is significant."
+msgstr ""
+
+#: tfplan/results/sizesTable.columns.title
+#: tfplan/results/recovery.columns.title
+msgid "Reported"
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "Reported reliability"
 msgstr ""
 
 #: tfc/results/blockResidualPlot.title
@@ -1878,15 +2395,29 @@ msgstr ""
 
 #: R/texts.R
 #: tfc/results/invariance.columns.title
+#: tfplan/results/sizesTable.columns.title
 msgid "Result"
+msgstr ""
+
+#: tfplan/results/sizesGuide.title
+#: tfplan/results/sizesTable.title
+msgid "Results by sample size"
 msgstr ""
 
 #: R/tfc.b.R
 msgid "Reverse"
 msgstr ""
 
+#: tfplan/results/design.columns.title
+msgid "Reverse-keyed"
+msgstr ""
+
 #: tfc/ui[1][0]/traits.template[3].label
 msgid "Reverse-keyed statements"
+msgstr ""
+
+#: tfplan/options/reversePct.title
+msgid "Reverse-keyed statements (%)"
 msgstr ""
 
 #: tfc/results/desirabilityTable.columns.title
@@ -1998,6 +2529,22 @@ msgstr ""
 msgid "Sample size"
 msgstr ""
 
+#: tfplan/ui[5].label
+msgid "Sample Size"
+msgstr ""
+
+#: tfplan/options/sizes.title
+msgid "Sample sizes to try"
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "Samples of %d persons."
+msgstr ""
+
+#: tfplan/options/samples.title
+msgid "Samples of each size"
+msgstr ""
+
 #: tfc/ui[7][0][6].label
 msgid "Save to the data"
 msgstr ""
@@ -2049,6 +2596,18 @@ msgstr ""
 msgid "SE"
 msgstr ""
 
+#: tfplan/options/seconds4.title
+msgid "Seconds per block of four"
+msgstr ""
+
+#: tfplan/options/seconds3.title
+msgid "Seconds per block of three"
+msgstr ""
+
+#: tfplan/options/seconds2.title
+msgid "Seconds per block of two"
+msgstr ""
+
 #: R/help-texts.R
 msgid "see at a glance which traits go together and which are opposed."
 msgstr ""
@@ -2082,11 +2641,23 @@ msgid "see in which traits the groups differ and by how much."
 msgstr ""
 
 #: R/help-texts.R
+msgid "see what is gained with more persons and what is not."
+msgstr ""
+
+#: R/help-texts.R
 msgid "see whether each statement measures its trait and in the declared direction."
 msgstr ""
 
 #: R/help-texts.R
 msgid "see whether the model reproduces how the comparisons relate to each other."
+msgstr ""
+
+#: R/help-texts.R
+msgid "see whether the simulated samples give back the loadings that were assumed."
+msgstr ""
+
+#: R/help-texts.R
+msgid "see which design gives more precision for the time it takes."
 msgstr ""
 
 #: R/help-texts.R
@@ -2105,6 +2676,10 @@ msgstr ""
 msgid "see which statements form each block and which traits it compares."
 msgstr ""
 
+#: tfplan/options/seed.title
+msgid "Seed"
+msgstr ""
+
 #: R/texts.R
 msgid "Selecting or classifying persons: these %d persons are not external norms, and nothing here relates the scores to an outside criterion."
 msgstr ""
@@ -2118,7 +2693,16 @@ msgid "short intervals; which side they are on depends on the question of the st
 msgstr ""
 
 #: tfc/options/showGuides.description
+#: tfplan/options/showGuides.description
 msgid "Show the help: the text that explains each section and each plot and does not change with the data. The interpretations of your own results and the suggested decision are always shown."
+msgstr ""
+
+#: R/texts.R
+msgid "Simulate larger samples, or a design with more comparisons of opposite direction."
+msgstr ""
+
+#: tfplan/options/simulate.title
+msgid "Simulate samples (takes minutes)"
 msgstr ""
 
 #: package/datasets/Simulatedforced-choiceblocksintwogroups(n=1200).name
@@ -2127,6 +2711,15 @@ msgstr ""
 
 #: package/datasets/Simulatedforced-choiceblocksofthree(n=1000).name
 msgid "Simulated forced-choice blocks of three (n=1000)"
+msgstr ""
+
+#: package/analyses/tfplan.title
+#: package/analyses/tfplan.menuTitle
+#: tfplan/options.title
+#: tfplan/options.menuTitle
+#: tfplan/ui.title
+#: tfplan/results.title
+msgid "Simulation and Sample Size"
 msgstr ""
 
 #: R/tfc.b.R
@@ -2155,6 +2748,7 @@ msgid "SRMR"
 msgstr ""
 
 #: R/tfc.b.R
+#: tfplan/results/design.columns.title
 msgid "Standard error"
 msgstr ""
 
@@ -2181,6 +2775,10 @@ msgstr ""
 #: tfc/results/loadingPlot.title
 #: tfc/results/loadingPlotGuide.title
 msgid "Standardized loadings"
+msgstr ""
+
+#: R/texts.R
+msgid "Standardized loadings from %.2f to %.2f in absolute value, correlations of %s between traits, unique variances of 1 and mean utilities from %s to %s were assumed."
 msgstr ""
 
 #: tfc/options/showLoadingPlot.title
@@ -2225,6 +2823,7 @@ msgstr ""
 
 #: R/tfc.b.R
 #: tfc/results/blockTable.columns.title
+#: tfplan/results/design.columns.title
 msgid "Statements"
 msgstr ""
 
@@ -2241,6 +2840,7 @@ msgid "Statements of Each Trait"
 msgstr ""
 
 #: tfc/options/blockSize.title
+#: tfplan/options/blockSize.title
 msgid "Statements per block"
 msgstr ""
 
@@ -2270,7 +2870,21 @@ msgstr ""
 
 #: R/texts.R
 #: tfc/results/decision.title
+#: tfplan/results/decision.title
 msgid "Suggested decision"
+msgstr ""
+
+#: R/tfc.b.R
+#: tfc/results/mplus.title
+msgid "Syntax for Mplus"
+msgstr ""
+
+#: tfc/options/showMplus.title
+msgid "Syntax for Mplus (text only)"
+msgstr ""
+
+#: R/help-texts.R
+msgid "Taking a good recovery as proof that the questionnaire is valid. The simulated persons follow the model by construction."
 msgstr ""
 
 #: R/help-texts.R
@@ -2279,6 +2893,14 @@ msgstr ""
 
 #: R/help-texts.R
 msgid "Taking a threshold far from 0 as a fault. It only says that one statement attracts more; it is a problem when almost everyone chooses the same one."
+msgstr ""
+
+#: R/help-texts.R
+msgid "Taking this reliability as that of the future questionnaire. It is the one it would have if the assumed values were true."
+msgstr ""
+
+#: tfplan/ui[3][1].label
+msgid "Target"
 msgstr ""
 
 #: R/texts.R
@@ -2294,15 +2916,35 @@ msgid "The %d traits reach .70, a rough guideline. Decisions on single persons s
 msgstr ""
 
 #: R/texts.R
+msgid "The 95%% intervals contain the assumed value %.0f%% of the time, on average."
+msgstr ""
+
+#: R/texts.R
 msgid "The answers leave some comparisons unknown. They were completed %d times by multiple imputation from the model, and the results were pooled. The fit is an average and is optimistic, because the completed part comes from the model itself."
+msgstr ""
+
+#: R/texts.R
+msgid "The answers of this format leave comparisons unknown, and the module completes them by multiple imputation. Mplus would treat them in another way, so the results can differ."
 msgstr ""
 
 #: R/texts.R
 msgid "The answers were recoded as %d paired comparisons and a Thurstonian IRT model (Brown & Maydeu-Olivares, 2011) was estimated with %s and theta parameterization in lavaan %s (Rosseel, 2012), with syntax generated by ThurMod %s (Jansen, 2026). The starting values of the loadings followed the declared direction of the statements."
 msgstr ""
 
+#: R/help-texts.R
+msgid "The assumed values decide the result. Take them from a pilot or from similar questionnaires, and repeat the plan with worse ones."
+msgstr ""
+
 #: R/texts.R
 msgid "The average correlation between traits is %.2f with classical scoring and %.2f in the model."
+msgstr ""
+
+#: R/texts.R
+msgid "The average is %.2f below the target of %.2f. More persons will not change it: this is what the design gives when its parameters are known without error."
+msgstr ""
+
+#: R/texts.R
+msgid "The average reaches the target of %.2f."
 msgstr ""
 
 #: R/texts.R
@@ -2327,6 +2969,14 @@ msgstr ""
 
 #: R/texts.R
 msgid "The choices tend to follow the declared desirability. That fits its effect, although a desirable statement can also describe more persons."
+msgstr ""
+
+#: R/help-texts.R
+msgid "the color and the shape are the trait; the bar holds 95% of the estimates of that statement; dashed line, perfect recovery."
+msgstr ""
+
+#: R/help-texts.R
+msgid "the color and the shape tell linked and unlinked designs apart; the name gives the size and the number of blocks; dashed line, your target."
 msgstr ""
 
 #: R/texts.R
@@ -2361,8 +3011,36 @@ msgstr ""
 msgid "The degrees of freedom, p, CFI and RMSEA are corrected because ranking three or more statements makes some comparisons redundant. The SRMR needs no correction."
 msgstr ""
 
+#: R/texts.R
+msgid "The design cannot be simulated. Each trait needs at least two statements in the blocks. Traits with only one: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "The design cannot be simulated. First correct blocks %s: every block needs %d different statements, all of them declared in a trait, and of more than one trait."
+msgstr ""
+
+#: R/texts.R
+msgid "The design cannot be simulated. It has more parameters than its comparisons can determine. It needs more blocks."
+msgstr ""
+
+#: R/texts.R
+msgid "The design cannot be simulated. It needs statements of at least two traits."
+msgstr ""
+
+#: R/texts.R
+msgid "The design cannot be simulated. These pairs of statements are together in more than one block: %s. With fewer extra blocks, or more blocks, it does not happen."
+msgstr ""
+
+#: R/texts.R
+msgid "The design cannot be simulated. With blocks of two and only two traits the loadings cannot be told apart (Brown & Maydeu-Olivares, 2011). Use blocks of three or four, or a third trait."
+msgstr ""
+
 #: R/help-texts.R
 msgid "The design decides what the scores can say. The model only sees the comparisons between the statements of each block, never a rating of each statement."
+msgstr ""
+
+#: R/texts.R
+msgid "The design has %d comparisons. The simulation admits up to %d, because larger ones take too long."
 msgstr ""
 
 #: R/texts.R
@@ -2378,11 +3056,23 @@ msgid "The design is too small to test the model: after the correction there are
 msgstr ""
 
 #: R/texts.R
+msgid "The design recovers the loadings without a systematic error (up to 10% is acceptable; Muthén & Muthén, 2002; see References)."
+msgstr ""
+
+#: R/texts.R
+msgid "The design that needs the fewest minutes for the target reliability: %s."
+msgstr ""
+
+#: R/texts.R
 msgid "The difference between the model and the data is significant, but with %d persons it can be small: judge it by the CFI and the RMSEA."
 msgstr ""
 
 #: R/texts.R
 msgid "The differences in the traits can be interpreted."
+msgstr ""
+
+#: R/help-texts.R
+msgid "the error falls below its dashed line, and the reliability is above its own."
 msgstr ""
 
 #: R/texts.R
@@ -2442,11 +3132,27 @@ msgid "The largest distance within a block is in block %d: %s attracts more choi
 msgstr ""
 
 #: R/texts.R
+msgid "The least stable statement is %s: assumed %.2f, and in 95%% of the samples it was estimated between %.2f and %.2f."
+msgstr ""
+
+#: R/texts.R
+msgid "The loadings of %s come out systematically wrong by more than 10%%: more persons or another design are needed."
+msgstr ""
+
+#: R/texts.R
+msgid "The lowest loading (%s) must be smaller than the highest (%s)."
+msgstr ""
+
+#: R/texts.R
 msgid "The lowest number marked the most preferred statement."
 msgstr ""
 
 #: R/help-texts.R
 msgid "The mean utility is how much a statement attracts choices apart from the traits of the person. It is not a measure of quality."
+msgstr ""
+
+#: R/help-texts.R
+msgid "The minutes to the target reliability assume that adding similar blocks makes the reliability grow as the Spearman-Brown formula says."
 msgstr ""
 
 #: R/texts.R
@@ -2517,12 +3223,20 @@ msgstr ""
 msgid "The models without traits fit worse, so the traits are needed to explain the choices."
 msgstr ""
 
+#: R/texts.R
+msgid "The module kept the unique variance of these statements at 0.05, and this syntax does not: %s."
+msgstr ""
+
 #: tfc/options/format/best_worst.title
 msgid "The most and the least preferred"
 msgstr ""
 
 #: R/texts.R
 msgid "The most even choice is %s – %s (%.0f%% prefer the first) and the most one-sided, %s – %s (%.0f%%)."
+msgstr ""
+
+#: R/texts.R
+msgid "The order depends on the %s, %s and %s seconds declared for a block of two, three and four. Replace them with the times of your pilot."
 msgstr ""
 
 #: R/texts.R
@@ -2533,6 +3247,10 @@ msgstr ""
 msgid "The proportion mixes how attractive each statement is with the traits of the persons. It does not say which statement measures better: the loadings do."
 msgstr ""
 
+#: R/texts.R
+msgid "The questionnaire would have to be about %.1f times as long, with blocks like these."
+msgstr ""
+
 #: tfc/options/format/ranks.title
 msgid "The rank of each statement"
 msgstr ""
@@ -2541,8 +3259,24 @@ msgstr ""
 msgid "The reference is %s, the first level of the variable. To change it, reorder the levels in the data. The fit is that of the model estimated in each group on its own."
 msgstr ""
 
+#: R/texts.R
+msgid "The reliability would be about %.2f in every trait."
+msgstr ""
+
+#: R/texts.R
+msgid "The reliability would go from %.2f (%s) to %.2f (%s), with an average of %.2f."
+msgstr ""
+
+#: R/texts.R
+msgid "The same model for Mplus, a commercial program that the module does not run. Save it as model.inp, next to a file answers.dat with one row per person and the %d comparisons in the order of NAMES, without names of columns: 1 if the first statement was preferred, 0 if not. The equivalent R code leaves them in y."
+msgstr ""
+
 #: R/tfc.b.R
 msgid "The same model written in another way"
+msgstr ""
+
+#: R/help-texts.R
+msgid "The same number of statements can be grouped in several ways. Larger blocks give more comparisons with the same statements, but each block takes longer to answer."
 msgstr ""
 
 #: R/texts.R
@@ -2558,11 +3292,27 @@ msgid "The same thirty statements ranked by two groups of 600 simulated persons,
 msgstr ""
 
 #: R/texts.R
+msgid "The sample size has not been simulated yet: tick Simulate samples."
+msgstr ""
+
+#: R/texts.R
+msgid "The sample size was planned with a Monte Carlo simulation of a questionnaire of %d statements of %d traits in %d blocks of %d, %d of them reverse-keyed."
+msgstr ""
+
+#: R/texts.R
+msgid "The scores also gain: their reliability goes from %.2f to %.2f."
+msgstr ""
+
+#: R/texts.R
 msgid "The scores are less convincing than the fit: their reliability goes from %.2f to %.2f."
 msgstr ""
 
 #: R/help-texts.R
 msgid "The scores are relative to this sample. The module gives no norms or cut-off points."
+msgstr ""
+
+#: R/texts.R
+msgid "The scores hardly gain: their reliability goes from %.2f to %.2f. To measure each person better, change the design, not the sample."
 msgstr ""
 
 #: R/texts.R
@@ -2582,6 +3332,18 @@ msgid "the shape of the point is the declared direction."
 msgstr ""
 
 #: R/texts.R
+msgid "The simulation stopped early when less than half of the solutions could be usable: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "The sizes with too few usable solutions were stopped before the last sample."
+msgstr ""
+
+#: R/texts.R
+msgid "The smallest size tried that met it was %d persons."
+msgstr ""
+
+#: R/texts.R
 msgid "The solution cannot be used, so no scores are given. %s"
 msgstr ""
 
@@ -2595,6 +3357,10 @@ msgstr ""
 
 #: R/help-texts.R
 msgid "The standardized loading says how strongly a statement depends on its trait, from -1 to 1. Its square is the part of the differences between persons in the appeal of the statement that comes from the trait."
+msgstr ""
+
+#: R/texts.R
+msgid "The starting values of the loadings follow the declared directions, as in the module."
 msgstr ""
 
 #: tfc/options/format/places.title
@@ -2615,6 +3381,14 @@ msgstr ""
 
 #: R/texts.R
 msgid "The trait accounts for about %.0f%% of the differences between persons in the appeal of %s, and %.0f%% in that of %s."
+msgstr ""
+
+#: R/help-texts.R
+msgid "The typical error includes the bias and the change from one sample to another."
+msgstr ""
+
+#: R/help-texts.R
+msgid "The typical error is the distance between an estimate and the assumed value. Coverage is how often the 95% intervals contain that value; it should be near 0.95."
 msgstr ""
 
 #: R/tfc.b.R
@@ -2666,11 +3440,19 @@ msgid "These models put more or fewer conditions on the same choices. Comparing 
 msgstr ""
 
 #: R/texts.R
+msgid "These sample sizes cannot be used: %s. Write whole numbers from 50 to 5000, separated by commas."
+msgstr ""
+
+#: R/texts.R
 msgid "These statements are in more than one block: %s. They were answered once in each block, and the boxes read only one column per statement. Choose As text in Declare the design to declare one column per statement and block."
 msgstr ""
 
 #: R/texts.R
 msgid "These statements clearly go against their declared direction: %s. Check whether they are in the right list, positive or reverse-keyed."
+msgstr ""
+
+#: R/texts.R
+msgid "These traits stay below it: %s."
 msgstr ""
 
 #: R/texts.R
@@ -2722,12 +3504,14 @@ msgstr ""
 
 #: package.title
 #: package/analyses/tfc.menuGroup
+#: package/analyses/tfplan.menuGroup
 #: tfc/options.menuGroup
+#: tfplan/options.menuGroup
 msgid "Thurstone Lab"
 msgstr ""
 
 #: package.description
-msgid "ThurstoneLab is a jamovi module for forced-choice questionnaires. It declares and previews the design (traits, direction of the statements and blocks of two, three or four, also linked), reads ranks, paired comparisons, most/least and single choices, estimates the Thurstonian IRT model with fit corrected for redundant comparisons, compares it with other models of Thurstone, and gives trait scores with their standard errors and reliability, which can be saved to the data."
+msgid "ThurstoneLab is a jamovi module for forced-choice questionnaires. It declares and previews the design (traits, direction of the statements and blocks of two, three or four, also linked), reads ranks, paired comparisons, most/least and single choices, estimates the Thurstonian IRT model with fit corrected for redundant comparisons, compares it with other models of Thurstone, and gives trait scores with their standard errors and reliability, which can be saved to the data. It also plans a questionnaire before collecting data: reachable reliability, sample size and comparison of designs, by simulation."
 msgstr ""
 
 #: package/analyses/tfc.title
@@ -2759,8 +3543,20 @@ msgstr ""
 msgid "Thurstonian score."
 msgstr ""
 
+#: R/texts.R
+msgid "Tick Simulate samples."
+msgstr ""
+
 #: R/tfc.b.R
 msgid "Ties: check these statements"
+msgstr ""
+
+#: R/help-texts.R
+msgid "time real blocks in a pilot before deciding between close designs."
+msgstr ""
+
+#: tfplan/results/designs.columns.title
+msgid "To answer it"
 msgstr ""
 
 #: R/help-texts.R
@@ -2771,7 +3567,16 @@ msgstr ""
 msgid "To gain precision at one end, add blocks whose choices are still in doubt for persons at that end, and check in a new pilot whether the error falls there."
 msgstr ""
 
+#: tfplan/results/designs.columns.title
+msgid "To the target"
+msgstr ""
+
+#: R/texts.R
+msgid "Too much error"
+msgstr ""
+
 #: R/tfc.b.R
+#: R/tfplan.b.R
 #: tfc/results/balance.columns.title
 #: tfc/results/correlations.columns.title
 #: tfc/results/loadings.columns.title
@@ -2779,15 +3584,18 @@ msgstr ""
 #: tfc/results/scores.columns.title
 #: tfc/results/precisionTable.columns.title
 #: tfc/results/impact.columns.title
+#: tfplan/results/design.columns.title
+#: tfplan/results/recovery.columns.title
 msgid "Trait"
 msgstr ""
 
-#: jamovi/js/tfc.events.js:179
-#: jamovi/js/tfc.events.js:391
+#: jamovi/js/tfc.events.js:299
+#: jamovi/js/tfc.events.js:87
 msgid "Trait {0}"
 msgstr ""
 
 #: R/tfc.b.R
+#: R/tfplan.b.R
 msgid "Trait %d"
 msgstr ""
 
@@ -2821,6 +3629,7 @@ msgstr ""
 #: R/tfc.b.R
 #: tfc/options/traits.title
 #: tfc/results/blockTable.columns.title
+#: tfplan/options/nTraits.title
 msgid "Traits"
 msgstr ""
 
@@ -2840,6 +3649,10 @@ msgstr ""
 msgid "traits."
 msgstr ""
 
+#: R/texts.R
+msgid "Try larger sizes, or change the design first."
+msgstr ""
+
 #: R/help-texts.R
 msgid "two bars of opposite sign: classical scoring would change the conclusion."
 msgstr ""
@@ -2854,6 +3667,12 @@ msgstr ""
 
 #: R/help-texts.R
 msgid "typical difference between the observed and expected correlations of the block."
+msgstr ""
+
+#: R/tfplan.b.R
+#: tfplan/results/sizesTable.columns.title
+#: tfplan/results/recovery.columns.title
+msgid "Typical error"
 msgstr ""
 
 #: tfc/results/scores.columns.title
@@ -2885,11 +3704,16 @@ msgid "Unequal declared desirability in these blocks: %s. Review them in a new p
 msgstr ""
 
 #: R/tfc.b.R
+#: R/tfplan.b.R
 msgid "Unlinked blocks"
 msgstr ""
 
 #: R/help-texts.R
 msgid "Unlinked blocks can give scores that compare persons (Brown & Maydeu-Olivares, 2011). What helps most to recover the level of the traits, and not only the differences between them, is the comparisons of opposite direction. Their cost is that a reverse-keyed statement next to positive ones is easier to recognize as undesirable (Bürkner et al., 2019; Jansen & Schulze, 2024; see References)."
+msgstr ""
+
+#: R/texts.R
+msgid "Unreliable intervals"
 msgstr ""
 
 #: R/tfc.b.R
@@ -2904,6 +3728,22 @@ msgstr ""
 #: tfc/results/thresholds.columns.title
 #: tfc/results/impact.columns.title
 msgid "Upper"
+msgstr ""
+
+#: tfplan/results/sizesTable.columns.title
+msgid "Usable (%)"
+msgstr ""
+
+#: R/help-texts.R
+msgid "Usable is the percentage of samples whose solution would give scores. The note under the table gives its uncertainty, because the number of simulated samples is limited."
+msgstr ""
+
+#: tfplan/options/usableTarget.title
+msgid "Usable solutions wanted (%)"
+msgstr ""
+
+#: R/texts.R
+msgid "Use about %d blocks, or statements with higher loadings."
 msgstr ""
 
 #: R/texts.R
@@ -2978,6 +3818,38 @@ msgstr ""
 msgid "With %d persons in the smallest group, small changes can go unnoticed."
 msgstr ""
 
+#: R/texts.R
+msgid "With %d persons only %d of %d samples gave a usable solution, so its error is not computed."
+msgstr ""
+
+#: R/texts.R
+msgid "With %d persons the analysis would report a reliability of %.2f, but the real one would be %.2f."
+msgstr ""
+
+#: R/texts.R
+msgid "With %d persons, an estimated loading is within ±%.2f of the true one in about 95%% of the cases."
+msgstr ""
+
+#: R/texts.R
+msgid "With %d persons, the largest average bias of a trait is %.1f%% (%s)."
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "With %d samples of each size, the percentage of usable solutions can be off by up to %.0f points."
+msgstr ""
+
+#: R/texts.R
+msgid "With %d samples, a percentage of usable solutions carries an error of up to %.0f points. Use at least 100 for a decision."
+msgstr ""
+
+#: R/texts.R
+msgid "With %d traits, no questionnaire can have a correlation of %s between all of them. The lowest possible is above %.2f."
+msgstr ""
+
+#: R/texts.R
+msgid "With about %d statements, the highest reliability per minute is that of %s: %.2f in %.1f minutes."
+msgstr ""
+
 #: tfc/options/declare/boxes.title
 msgid "With boxes (one column of ranks per statement)"
 msgstr ""
@@ -2994,8 +3866,16 @@ msgstr ""
 msgid "With every block"
 msgstr ""
 
+#: R/texts.R
+msgid "With known parameters, the squared correlation between scores and true traits was %.2f on average."
+msgstr ""
+
 #: R/help-texts.R
 msgid "With large samples p also marks mismatches of no importance; with small ones it can miss real ones. CFI of .95 or more and RMSEA of .06 or less are rough guidelines (Hu & Bentler, 1999)."
+msgstr ""
+
+#: R/texts.R
+msgid "With large samples, the scores would reach an average reliability of %.2f (target, %.2f)."
 msgstr ""
 
 #: R/texts.R
@@ -3014,6 +3894,10 @@ msgstr ""
 msgid "Without a clear preference in a person with average traits, so the choice depends most on the traits: %s."
 msgstr ""
 
+#: R/texts.R
+msgid "Without comparisons of opposite direction, a longer questionnaire gains less than this calculation says."
+msgstr ""
+
 #: tfc/options/estimator/WLSMV.title
 msgid "WLSMV"
 msgstr ""
@@ -3028,6 +3912,14 @@ msgstr ""
 
 #: R/texts.R
 msgid "You can report the latent means model as the simplest description of these data. The scores still come from the IRT model."
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "Your design"
+msgstr ""
+
+#: R/tfplan.b.R
+msgid "Your design (%d blocks of %d)"
 msgstr ""
 
 #: R/texts.R

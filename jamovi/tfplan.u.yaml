@@ -1,0 +1,188 @@
+# -----------------------------------------------------------------------------
+# ThurstoneLab
+# A jamovi module for Thurstonian forced-choice measurement and evidence-based
+# methodological decision support on block design.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of ThurstoneLab.
+#
+# ThurstoneLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# ThurstoneLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with ThurstoneLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+title: Simulation and Sample Size
+name: tfplan
+jus: '3.0'
+stage: 0
+compilerMode: tame
+events:
+  loaded: './tfplan.events::loaded'
+  update: './tfplan.events::update'
+children:
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: ComboBox
+        name: declare
+        events:
+          change: './tfplan.events::onDeclareChanged'
+      - type: ComboBox
+        name: blockSize
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: Label
+        label: Regular Design
+        children:
+          - type: TextBox
+            name: nTraits
+            format: number
+            enable: (declare:regular)
+          - type: TextBox
+            name: nBlocks
+            format: number
+            enable: (declare:regular)
+          - type: TextBox
+            name: reversePct
+            format: number
+            enable: (declare:regular)
+          - type: TextBox
+            name: links
+            format: number
+            enable: (declare:regular)
+  - type: CollapseBox
+    label: Design as Text
+    name: designTextBox
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: Label
+            label: One line per trait, one line per block, "-" before a reverse-keyed statement
+            stretchFactor: 1
+            children:
+              - type: CustomControl
+                name: designEditor
+                stretchFactor: 1
+                events:
+                  creating: './tfplan.events::creatingDesign'
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: Label
+        label: Assumed Values
+        children:
+          - type: TextBox
+            name: loadingLow
+            format: number
+          - type: TextBox
+            name: loadingHigh
+            format: number
+          - type: TextBox
+            name: traitR
+            format: number
+          - type: TextBox
+            name: attraction
+            format: number
+      - type: Label
+        label: Target
+        children:
+          - type: TextBox
+            name: reliabilityTarget
+            format: number
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: CheckBox
+        name: simulate
+      - type: CheckBox
+        name: compare
+  - type: CollapseBox
+    label: Sample Size
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: TextBox
+            name: sizes
+            format: string
+            width: large
+            enable: (simulate)
+          - type: TextBox
+            name: samples
+            format: number
+            enable: (simulate)
+          - type: TextBox
+            name: usableTarget
+            format: number
+            enable: (simulate)
+          - type: TextBox
+            name: errorTarget
+            format: number
+            enable: (simulate)
+          - type: TextBox
+            name: seed
+            format: number
+          - type: CheckBox
+            name: showSizePlot
+            enable: (simulate)
+          - type: CheckBox
+            name: showRecoveryPlot
+            enable: (simulate)
+  - type: CollapseBox
+    label: Comparison of Designs
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: TextBox
+            name: seconds2
+            format: number
+            enable: (compare)
+          - type: TextBox
+            name: seconds3
+            format: number
+            enable: (compare)
+          - type: TextBox
+            name: seconds4
+            format: number
+            enable: (compare)
+          - type: CheckBox
+            name: showDesignPlot
+            enable: (compare)
+  - type: CollapseBox
+    label: Report Content
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: CheckBox
+            name: showKeySummary
+          - type: CheckBox
+            name: showGuides
+          - type: CheckBox
+            name: showText
+          - type: CheckBox
+            name: showMethods
+            enable: (simulate)
+          - type: CheckBox
+            name: showReport

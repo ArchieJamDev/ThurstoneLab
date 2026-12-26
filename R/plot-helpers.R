@@ -714,3 +714,117 @@
     x[long] <- paste0(substr(x[long], 1, width - 1), "\u2026")
     x
 }
+
+# -----------------------------------------------------------------------------
+# .tl_plot_recovery()
+#
+# Assumed against estimated loadings of the simulated samples (G16). The bar holds
+# 95% of the estimates of each statement; on the diagonal, the design recovers what
+# was assumed.
+# ES: Cargas supuestas frente a las estimadas en las muestras simuladas (G16). La
+# barra contiene el 95 % de las estimaciones de cada afirmación; sobre la diagonal, el
+# diseño recupera lo supuesto.
+# -----------------------------------------------------------------------------
+.tl_plot_recovery <- function(state, ggtheme = NULL, palette = NULL) {
+    d <- state$statement
+    d$trait <- factor(d$trait, levels = state$traits)
+    plot <- ggplot2::ggplot(d, ggplot2::aes(x = true, y = mean, colour = trait, shape = trait)) +
+        ggplot2::geom_abline(slope = 1, intercept = 0, colour = "grey40", linetype = "dashed") +
+        ggplot2::geom_linerange(ggplot2::aes(ymin = lower, ymax = upper), linewidth = 0.6,
+                                alpha = 0.7) +
+        ggplot2::geom_point(size = 2.6) +
+        ggplot2::scale_shape_manual(values = rep_len(c(16, 17, 15, 18, 8, 3, 4),
+                                                     length(state$traits)), drop = FALSE) +
+        ggplot2::labs(x = state$labels$x, y = state$labels$y, colour = state$labels$trait,
+                      shape = state$labels$trait)
+    plot <- .tl_finish(plot, ggtheme)
+    if (!is.null(palette))
+        plot <- plot + ggplot2::scale_colour_manual(
+            values = rep_len(palette, length(state$traits)), drop = FALSE)
+    plot
+}
+
+# -----------------------------------------------------------------------------
+# .tl_plot_sizes()
+#
+# What more persons change and what they do not (G17): the error of the estimates and
+# the reliability of the scores by sample size, each with the target of the user.
+# ES: Qué cambian más personas y qué no (G17): el error de las estimaciones y la
+# fiabilidad de las puntuaciones según el tamaño de la muestra, con el objetivo del
+# usuario.
+# -----------------------------------------------------------------------------
+.tl_plot_sizes <- function(state, ggtheme = NULL, palette = NULL) {
+    d <- state$lines
+    d$panel <- factor(d$panel, levels = state$panels)
+    d$line <- factor(d$line, levels = unique(d$line))
+    target <- data.frame(panel = factor(state$panels, levels = state$panels), y = state$targets)
+    # Both panels start at zero, so a small change does not look large.
+    # ES: Ambos paneles empiezan en cero, para que un cambio pequeño no parezca grande.
+    ends <- data.frame(panel = rep(target$panel, 2), n = min(d$n),
+                       y = c(0, 0, max(state$targets[1] * 1.2, d$value[d$panel == state$panels[1]]), 1))
+    plot <- ggplot2::ggplot(d, ggplot2::aes(x = n, y = value, colour = line, linetype = line,
+                                            shape = line)) +
+        ggplot2::geom_blank(data = ends, ggplot2::aes(x = n, y = y), inherit.aes = FALSE) +
+        ggplot2::geom_hline(data = target, ggplot2::aes(yintercept = y), colour = "grey40",
+                            linetype = "dashed", linewidth = 0.5) +
+        ggplot2::geom_line(linewidth = 1) +
+        ggplot2::geom_point(size = 2.6) +
+        ggplot2::facet_wrap(~ panel, scales = "free_y") +
+        ggplot2::scale_x_continuous(breaks = sort(unique(d$n)), trans = "log10",
+                                    guide = ggplot2::guide_axis(check.overlap = TRUE)) +
+        ggplot2::scale_linetype_manual(values = c("solid", "longdash", "solid", "longdash")) +
+        ggplot2::scale_shape_manual(values = c(16, 17, 15, 18)) +
+        ggplot2::labs(x = state$labels$x, y = NULL, colour = NULL, linetype = NULL, shape = NULL)
+    plot <- .tl_finish(plot, ggtheme, legend.key.width = ggplot2::unit(2.2, "lines"),
+                       panel.spacing.x = ggplot2::unit(1.4, "lines"),
+                       strip.text = ggplot2::element_text(size = 11)) +
+        ggplot2::guides(colour = ggplot2::guide_legend(nrow = 2),
+                        linetype = ggplot2::guide_legend(nrow = 2),
+                        shape = ggplot2::guide_legend(nrow = 2))
+    if (!is.null(palette))
+        plot <- plot + ggplot2::scale_colour_manual(values = rep_len(palette, 4))
+    plot
+}
+
+# -----------------------------------------------------------------------------
+# .tl_plot_designs()
+#
+# Average reliability of each design against the minutes that it takes (G18): up and
+# to the left, more precision for the same time.
+# ES: Fiabilidad media de cada diseño frente a los minutos que ocupa (G18): arriba y a
+# la izquierda, más precisión en el mismo tiempo.
+# -----------------------------------------------------------------------------
+.tl_plot_designs <- function(state, ggtheme = NULL, palette = NULL) {
+    d <- state$designs
+    d$kind <- factor(d$kind, levels = state$kinds)
+    room <- diff(range(d$minutes))
+    room <- if (room > 0) room else max(d$minutes, 1)
+    # Names of points that nearly touch go one above and the other below.
+    # ES: Los nombres de puntos que casi se tocan van uno arriba y otro abajo.
+    order <- order(d$minutes)
+    d$side <- -1.1
+    for (k in seq_along(order)[-1]) {
+        i <- order[k]
+        j <- order[k - 1]
+        if (d$minutes[i] - d$minutes[j] < 0.22 * room &&
+                abs(d$reliability[i] - d$reliability[j]) < 0.07)
+            d$side[c(i, j)[order(d$reliability[c(i, j)])][1]] <- 2.1
+    }
+    plot <- ggplot2::ggplot(d, ggplot2::aes(x = minutes, y = reliability)) +
+        ggplot2::geom_hline(yintercept = state$target, colour = "grey40", linetype = "dashed",
+                            linewidth = 0.5) +
+        ggplot2::geom_point(ggplot2::aes(colour = kind, shape = kind), size = 3.6) +
+        ggplot2::geom_text(ggplot2::aes(label = name, vjust = side), size = 3.5,
+                           show.legend = FALSE) +
+        ggplot2::scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.2),
+                                    expand = c(0, 0, 0, 0.02)) +
+        ggplot2::scale_x_continuous(limits = c(min(d$minutes) - 0.15 * room,
+                                               max(d$minutes) + 0.15 * room)) +
+        ggplot2::scale_shape_manual(values = c(16, 17, 15), drop = TRUE) +
+        ggplot2::labs(x = state$labels$x, y = state$labels$y, colour = NULL, shape = NULL)
+    plot <- .tl_finish(plot, ggtheme)
+    if (!is.null(palette))
+        plot <- plot + ggplot2::scale_colour_manual(
+            values = stats::setNames(rep_len(palette, 3), state$kinds), drop = TRUE)
+    plot
+}

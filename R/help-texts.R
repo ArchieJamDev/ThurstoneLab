@@ -91,8 +91,28 @@
             groups = c(
                 .("To compare groups, the blocks must work in the same way in all of them: persons with the same traits should have the same probability of each choice. This is called invariance."),
                 .("Read the results in this order: the fit in each group, the tests of equality, the blocks that work differently (DIF) and, last, the differences in the traits."),
-                .("A block that works differently does not show a difference in the trait. It shows that something else, such as the wording, changes the choice in one of the groups."))),
+                .("A block that works differently does not show a difference in the trait. It shows that something else, such as the wording, changes the choice in one of the groups.")),
+            plan_reach = c(
+                .("Reliability here is the squared correlation between the scores and the true traits, which only a simulation can know. It is computed with the assumed values, as if the statements were already calibrated."),
+                .("It depends on the design (number of blocks, loadings and directions), not on the number of persons."),
+                .("The assumed values decide the result. Take them from a pilot or from similar questionnaires, and repeat the plan with worse ones.")),
+            plan_sizes = c(
+                .("For each sample size, many samples are simulated and estimated with the same model and the same checks as in the main analysis. The question is what would happen if the study were repeated."),
+                .("Usable is the percentage of samples whose solution would give scores. The note under the table gives its uncertainty, because the number of simulated samples is limited."),
+                .("The typical error is the distance between an estimate and the assumed value. Coverage is how often the 95% intervals contain that value; it should be near 0.95."),
+                .("Real is the reliability of the scores when the parameters are estimated in the same sample; reported is what the analysis would show. With few persons it promises more than it gives.")),
+            plan_recovery = c(
+                .("Bias is the part of the error that does not go away by repeating the study: positive, the loadings come out too large; negative, too small. It is a percentage of the assumed loadings."),
+                .("The typical error includes the bias and the change from one sample to another.")),
+            plan_designs = c(
+                .("The same number of statements can be grouped in several ways. Larger blocks give more comparisons with the same statements, but each block takes longer to answer."),
+                .("The minutes to the target reliability assume that adding similar blocks makes the reliability grow as the Spearman-Brown formula says."),
+                .("Linked designs repeat statements in extra blocks: they add time and comparisons, but no new content."))),
         error = switch(key,
+            plan_reach = .("Taking this reliability as that of the future questionnaire. It is the one it would have if the assumed values were true."),
+            plan_sizes = .("Looking for one magic number of persons. The size that is enough changes with the design, the assumed values and the error that is accepted."),
+            plan_recovery = .("Taking a good recovery as proof that the questionnaire is valid. The simulated persons follow the model by construction."),
+            plan_designs = .("Choosing a design by a difference of a few hundredths, or without having timed the blocks."),
             design = .("Adding blocks only to link them all when a trait is measured with much error. Extra linking blocks are a design option, not a proven remedy: what a trait measured poorly needs is blocks that inform about it."),
             desirability = .("Calling a block biased only because of its range, or clean only because the most desirable statement does not win. Some persons can answer to look good even if most do not."),
             choices = .("Taking a proportion far from .50 as a fault. It is one only when almost nobody chooses the other statement."),
@@ -260,7 +280,31 @@
                 .("bands: the middle 50% (dark) and 90% (light) of the persons in this sample; white mark: their median. They are not norms."),
                 .("intervals that are narrow next to the bands."),
                 .("intervals that overlap between two traits: the profile does not show clearly which is higher."),
-                .("describe only the differences that are larger than the error."))),
+                .("describe only the differences that are larger than the error.")),
+            plan_recovery = c(
+                .("see whether the simulated samples give back the loadings that were assumed."),
+                .("assumed loading."),
+                .("estimated loading: average of the samples."),
+                .("the color and the shape are the trait; the bar holds 95% of the estimates of that statement; dashed line, perfect recovery."),
+                .("points on the dashed line, with short bars."),
+                .("points that leave the line, or bars that cross zero."),
+                .("increase the sample, or change the design if the bias stays.")),
+            plan_sizes = c(
+                .("see what is gained with more persons and what is not."),
+                .("persons in each sample; each step to the right multiplies the size."),
+                .("left, typical error of the estimates; right, reliability of the scores."),
+                .("one line per result; dashed lines, your targets."),
+                .("the error falls below its dashed line, and the reliability is above its own."),
+                .("a flat line of reliability below its target: more persons will not raise it."),
+                .("choose the size by the error, and the number of blocks by the reliability.")),
+            plan_designs = c(
+                .("see which design gives more precision for the time it takes."),
+                .("minutes to answer, with the seconds per block you declared."),
+                .("average reliability of the traits, with large samples."),
+                .("the color and the shape tell linked and unlinked designs apart; the name gives the size and the number of blocks; dashed line, your target."),
+                .("designs up and to the left: more reliability in less time."),
+                .("a design further right that is hardly higher: the extra time is not paid back."),
+                .("time real blocks in a pilot before deciding between close designs."))),
         NULL)
     if (is.null(value))
         stop("Unknown help: ", section, "/", key)

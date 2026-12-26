@@ -50,7 +50,8 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showBlockMap = TRUE,
             showPairMatrix = TRUE,
             showMethods = TRUE,
-            showReport = TRUE, ...) {
+            showReport = TRUE,
+            showMplus = FALSE, ...) {
 
             super$initialize(
                 package="ThurstoneLab",
@@ -312,6 +313,10 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showReport",
                 showReport,
                 default=TRUE)
+            private$..showMplus <- jmvcore::OptionBool$new(
+                "showMplus",
+                showMplus,
+                default=FALSE)
 
             self$.addOption(private$..declare)
             self$.addOption(private$..blockSize)
@@ -357,6 +362,7 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showPairMatrix)
             self$.addOption(private$..showMethods)
             self$.addOption(private$..showReport)
+            self$.addOption(private$..showMplus)
         }),
     active = list(
         declare = function() private$..declare$value,
@@ -402,7 +408,8 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showBlockMap = function() private$..showBlockMap$value,
         showPairMatrix = function() private$..showPairMatrix$value,
         showMethods = function() private$..showMethods$value,
-        showReport = function() private$..showReport$value),
+        showReport = function() private$..showReport$value,
+        showMplus = function() private$..showMplus$value),
     private = list(
         ..declare = NA,
         ..blockSize = NA,
@@ -447,7 +454,8 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showBlockMap = NA,
         ..showPairMatrix = NA,
         ..showMethods = NA,
-        ..showReport = NA)
+        ..showReport = NA,
+        ..showMplus = NA)
 )
 
 tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -539,7 +547,8 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         classicalOV = function() private$.items[["classicalOV"]],
         decision = function() private$.items[["decision"]],
         methods = function() private$.items[["methods"]],
-        report = function() private$.items[["report"]]),
+        report = function() private$.items[["report"]],
+        mplus = function() private$.items[["mplus"]]),
     private = list(),
     public=list(
         initialize=function(options) {
@@ -2066,6 +2075,11 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="report",
                 title="Equivalent R code",
+                visible=FALSE))
+            self$add(jmvcore::Html$new(
+                options=options,
+                name="mplus",
+                title="Syntax for Mplus",
                 visible=FALSE))}))
 
 tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -2076,7 +2090,7 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "ThurstoneLab",
                 name = "tfc",
-                version = c(1,0,0),
+                version = c(1,1,0),
                 options = options,
                 results = tfcResults$new(options=options),
                 data = data,
@@ -2147,6 +2161,7 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showPairMatrix .
 #' @param showMethods .
 #' @param showReport .
+#' @param showMplus .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$intro} \tab \tab \tab \tab \tab a html \cr
@@ -2235,6 +2250,7 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$decision} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$methods} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$report} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$mplus} \tab \tab \tab \tab \tab a html \cr
 #' }
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:
@@ -2290,7 +2306,8 @@ tfc <- function(
     showBlockMap = TRUE,
     showPairMatrix = TRUE,
     showMethods = TRUE,
-    showReport = TRUE) {
+    showReport = TRUE,
+    showMplus = FALSE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("tfc requires jmvcore to be installed (restart may be required)")
@@ -2347,7 +2364,8 @@ tfc <- function(
         showBlockMap = showBlockMap,
         showPairMatrix = showPairMatrix,
         showMethods = showMethods,
-        showReport = showReport)
+        showReport = showReport,
+        showMplus = showMplus)
 
     analysis <- tfcClass$new(
         options = options,

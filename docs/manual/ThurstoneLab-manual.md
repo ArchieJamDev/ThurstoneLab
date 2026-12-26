@@ -328,7 +328,8 @@ take about four times as long.
 | 10 blocks of three, two groups of 600 | 1200 | 11 s |
 | 20 blocks of three, six traits, two groups of 270 (real data) | 540 | 1 to 3.5 min |
 
-After that, showing or hiding a result does not estimate again. The Windows module
+After that, showing or hiding a result does not estimate again, except in a saved file
+that was opened again. The Windows module
 (`.jmo`) weighs about 0.95 MB.
 
 **What has been checked.** Loadings, correlations and fit equal those of ThurMod

@@ -333,7 +333,8 @@ puede tardar unas cuatro veces más.
 | 10 bloques de tres, dos grupos de 600 | 1200 | 11 s |
 | 20 bloques de tres, seis rasgos, dos grupos de 270 (datos reales) | 540 | 1 a 3.5 min |
 
-Después, mostrar u ocultar un resultado no vuelve a estimar. El módulo para Windows
+Después, mostrar u ocultar un resultado no vuelve a estimar, salvo en un archivo guardado
+que se abrió de nuevo. El módulo para Windows
 (`.jmo`) pesa unos 0.95 MB.
 
 **Qué se ha comprobado.** Las cargas, las correlaciones y el ajuste son iguales a los

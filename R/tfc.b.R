@@ -119,7 +119,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             }
             r$choicePlot$setVisible(declared && usable && o$showChoices)
             r$choices$setVisible(declared && usable && o$showChoices)
-            wished <- declared && usable && nzchar(trimws(o$desirability))
+            wished <- declared && usable && length(unlist(.tl_read_values(o$desirability))) > 0
             r$desirabilityTable$setVisible(wished)
             r$desirabilityPlot$setVisible(wished)
             if (wished)

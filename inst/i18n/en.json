@@ -497,6 +497,9 @@
             "Highest number": [
                 ""
             ],
+            "How good each statement sounds (optional, one per line, as statement: value)": [
+                ""
+            ],
             "Hypothesis": [
                 ""
             ],
@@ -582,6 +585,9 @@
                 ""
             ],
             "Linking. Some statements are in more than one block. They were answered once in each block, so the data need one column per statement and block, and the boxes read only one column per statement. Choose As text in Declare the design to declare those columns.": [
+                ""
+            ],
+            "List the statements": [
                 ""
             ],
             "Loadings": [
@@ -708,9 +714,6 @@
                 ""
             ],
             "Observed and expected correlations of the comparisons": [
-                ""
-            ],
-            "One line per statement: statement, value": [
                 ""
             ],
             "One line per trait, one line per block, \"-\" before a reverse-keyed statement": [

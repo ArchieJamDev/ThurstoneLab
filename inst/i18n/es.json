@@ -497,6 +497,9 @@
             "Highest number": [
                 "El número más alto"
             ],
+            "How good each statement sounds (optional, one per line, as statement: value)": [
+                "Lo bien que suena cada afirmación (opcional, una por línea, como afirmación: valor)"
+            ],
             "Hypothesis": [
                 "Hipótesis"
             ],
@@ -583,6 +586,9 @@
             ],
             "Linking. Some statements are in more than one block. They were answered once in each block, so the data need one column per statement and block, and the boxes read only one column per statement. Choose As text in Declare the design to declare those columns.": [
                 "Enlace. Algunas afirmaciones están en más de un bloque. Se respondieron una vez en cada bloque, así que los datos necesitan una columna por afirmación y bloque, y las cajas solo leen una columna por afirmación. Elija Como texto en Declarar el diseño para declarar esas columnas."
+            ],
+            "List the statements": [
+                "Escribir los nombres de las afirmaciones"
             ],
             "Loadings": [
                 "Cargas"
@@ -709,9 +715,6 @@
             ],
             "Observed and expected correlations of the comparisons": [
                 "Correlaciones observadas y esperadas de las comparaciones"
-            ],
-            "One line per statement: statement, value": [
-                "Una línea por afirmación: afirmación, valor"
             ],
             "One line per trait, one line per block, \"-\" before a reverse-keyed statement": [
                 "Una línea por rasgo, una línea por bloque, \"-\" antes de una afirmación inversa"

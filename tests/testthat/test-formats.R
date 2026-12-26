@@ -149,3 +149,10 @@ test_that("almost unanimous comparisons and unbalanced desirability are named", 
     expect_match(as.character(d$review[3]), "No value for a3, b3 and c3")
     expect_match(res$interpretation$content, "blocks 1 differ")
 })
+
+test_that("names without a value, as the button writes them, declare nothing yet", {
+    expect_length(unlist(ThurstoneLab:::.tl_read_values("a1: \nb1:\nc1: ")), 0)
+    read <- ThurstoneLab:::.tl_read_values("a1: 4\nb1: \nc1: 3")
+    expect_equal(unname(unlist(read$values)), c(4, 3))
+    expect_length(read$unread, 0)
+})

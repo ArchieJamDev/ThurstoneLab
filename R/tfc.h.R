@@ -40,6 +40,7 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             group = NULL,
             showDifPlot = TRUE,
             showImpactPlot = TRUE,
+            listStatements = FALSE,
             desirability = "",
             desirabilityGap = 1,
             showChoices = TRUE,
@@ -107,6 +108,7 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..designText <- jmvcore::OptionString$new(
                 "designText",
                 designText,
+                hidden=TRUE,
                 default="")
             private$..answers <- jmvcore::OptionVariables$new(
                 "answers",
@@ -264,9 +266,14 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showImpactPlot",
                 showImpactPlot,
                 default=TRUE)
+            private$..listStatements <- jmvcore::OptionAction$new(
+                "listStatements",
+                listStatements,
+                default=FALSE)
             private$..desirability <- jmvcore::OptionString$new(
                 "desirability",
                 desirability,
+                hidden=TRUE,
                 default="")
             private$..desirabilityGap <- jmvcore::OptionNumber$new(
                 "desirabilityGap",
@@ -339,6 +346,7 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..group)
             self$.addOption(private$..showDifPlot)
             self$.addOption(private$..showImpactPlot)
+            self$.addOption(private$..listStatements)
             self$.addOption(private$..desirability)
             self$.addOption(private$..desirabilityGap)
             self$.addOption(private$..showChoices)
@@ -384,6 +392,7 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         group = function() private$..group$value,
         showDifPlot = function() private$..showDifPlot$value,
         showImpactPlot = function() private$..showImpactPlot$value,
+        listStatements = function() private$..listStatements$value,
         desirability = function() private$..desirability$value,
         desirabilityGap = function() private$..desirabilityGap$value,
         showChoices = function() private$..showChoices$value,
@@ -428,6 +437,7 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..group = NA,
         ..showDifPlot = NA,
         ..showImpactPlot = NA,
+        ..listStatements = NA,
         ..desirability = NA,
         ..desirabilityGap = NA,
         ..showChoices = NA,
@@ -1866,6 +1876,7 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param group .
 #' @param showDifPlot .
 #' @param showImpactPlot .
+#' @param listStatements .
 #' @param desirability .
 #' @param desirabilityGap .
 #' @param showChoices .
@@ -1966,6 +1977,7 @@ tfc <- function(
     group = NULL,
     showDifPlot = TRUE,
     showImpactPlot = TRUE,
+    listStatements = FALSE,
     desirability = "",
     desirabilityGap = 1,
     showChoices = TRUE,
@@ -2022,6 +2034,7 @@ tfc <- function(
         group = group,
         showDifPlot = showDifPlot,
         showImpactPlot = showImpactPlot,
+        listStatements = listStatements,
         desirability = desirability,
         desirabilityGap = desirabilityGap,
         showChoices = showChoices,

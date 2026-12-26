@@ -703,6 +703,10 @@ msgstr "La mitad o más de los bloques funcionan distinto en %s, así que quedan
 msgid "Highest number"
 msgstr "El número más alto"
 
+#: tfc/ui[9][0][0].label
+msgid "How good each statement sounds (optional, one per line, as statement: value)"
+msgstr "Lo bien que suena cada afirmación (opcional, una por línea, como afirmación: valor)"
+
 #: tfc/results/invariance.columns.title
 msgid "Hypothesis"
 msgstr "Hipótesis"
@@ -819,6 +823,10 @@ msgstr "Enlace. Cada afirmación aparece en un solo bloque. El modelo IRT thurst
 #: R/texts.R
 msgid "Linking. Some statements are in more than one block. They were answered once in each block, so the data need one column per statement and block, and the boxes read only one column per statement. Choose As text in Declare the design to declare those columns."
 msgstr "Enlace. Algunas afirmaciones están en más de un bloque. Se respondieron una vez en cada bloque, así que los datos necesitan una columna por afirmación y bloque, y las cajas solo leen una columna por afirmación. Elija Como texto en Declarar el diseño para declarar esas columnas."
+
+#: tfc/options/listStatements.title
+msgid "List the statements"
+msgstr "Escribir los nombres de las afirmaciones"
 
 #: R/tfc.b.R
 #: tfc/results/dif.columns.superTitle
@@ -947,7 +955,7 @@ msgstr "Ninguna fila de datos completa"
 msgid "No problem was found in the declaration."
 msgstr "No se encontró ningún problema en la declaración."
 
-#: jamovi/js/tfc.events.js:102
+#: jamovi/js/tfc.events.js:254
 msgid "no trait"
 msgstr "sin rasgo"
 
@@ -998,10 +1006,6 @@ msgstr "Observada"
 #: tfc/results/residualPlot.title
 msgid "Observed and expected correlations of the comparisons"
 msgstr "Correlaciones observadas y esperadas de las comparaciones"
-
-#: tfc/ui[9][0][0].label
-msgid "One line per statement: statement, value"
-msgstr "Una línea por afirmación: afirmación, valor"
 
 #: tfc/ui/designTextBox[0][0].label
 msgid "One line per trait, one line per block, \"-\" before a reverse-keyed statement"
@@ -1698,8 +1702,8 @@ msgstr "Empates: revise estas afirmaciones"
 msgid "Trait"
 msgstr "Rasgo"
 
-#: jamovi/js/tfc.events.js:219
-#: jamovi/js/tfc.events.js:72
+#: jamovi/js/tfc.events.js:179
+#: jamovi/js/tfc.events.js:391
 msgid "Trait {0}"
 msgstr "Rasgo {0}"
 

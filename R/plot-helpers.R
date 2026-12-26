@@ -362,7 +362,7 @@
                            hjust = 0, size = 3.4, colour = "grey15") +
         # Room at the right for the longest name.
         # ES: Espacio a la derecha para el nombre más largo.
-        ggplot2::scale_x_continuous(expand = ggplot2::expansion(
+        ggplot2::scale_x_continuous(n.breaks = 8, expand = ggplot2::expansion(
             mult = c(0.05, 0.05 + 0.014 * max(nchar(d$label))))) +
         ggplot2::scale_y_reverse(breaks = seq_along(blocks), labels = blocks,
                                  expand = ggplot2::expansion(add = 0.1)) +

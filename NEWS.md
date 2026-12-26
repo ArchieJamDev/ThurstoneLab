@@ -25,6 +25,8 @@ other modules of the suite:
 
 * **Comparing three or more groups** no longer stops when one of them cannot be compared,
   for example because it has fewer than 200 persons.
+* A single block can be deleted from the list of blocks: its button was hidden with blocks
+  of two or three, and stopped with an error of jamovi.
 * The methods paragraph names only the groups that were compared, not all of them.
 * If the comparison of a group fails, the notice gives the message of R.
 * The table and the key findings of the simulation give the same margin for the percentage

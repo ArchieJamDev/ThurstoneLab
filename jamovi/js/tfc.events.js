@@ -111,9 +111,25 @@ const declaredStatements = function(ui) {
 // Los estilos se ponen solo en los elementos de esta lista, así que nada fuera de ella
 // cambia. jamovi vuelve a fijar el ancho de las columnas al agregar o quitar una fila,
 // así que se ponen otra vez después de cada uno de sus cambios.
+//
+// jamovi puts the button that deletes a block in the cell of the last column. When the
+// block size leaves that column over, it stays with the button alone.
+// ES: jamovi pone el botón que borra un bloque en la celda de la última columna. Si esa
+// columna sobra para el tamaño de bloque, se queda solo con el botón.
+const DELETE_WIDTH = '22px';
+
 const fitCell = function(cell, column, used) {
-    cell.style.display = column > used ? 'none' : '';
+    const remove = cell.querySelector('.list-item-delete-button');
+    const spare = column > used;
+    cell.style.display = spare && remove === null ? 'none' : '';
     cell.style.minWidth = '0';
+    if (remove !== null)
+        Array.from(remove.parentElement.children).forEach((part) => {
+            if (part !== remove)
+                part.style.display = spare ? 'none' : '';
+        });
+    if (spare)
+        return;
     const select = cell.querySelector('select');
     if (select === null)
         return;
@@ -127,8 +143,23 @@ const fitCell = function(cell, column, used) {
         part.style.marginInline = part.style.paddingInline = tight ? '1px' : '';
     }
     Object.assign(select.style, {
-        width: column === used ? 'calc(100% - 9px)' : '100%', minWidth: '0',
+        width: column === used ? `calc(100% - ${ tight ? 14 : 9 }px)` : '100%', minWidth: '0',
         textOverflow: 'ellipsis', fontSize: tight ? '11px' : '', paddingInline: tight ? '0' : '' });
+};
+
+// The button of jamovi 28.21 stops with an error in this kind of list
+// (getSelectedRowIndices does not exist there), so the block is removed here. The first
+// row of the grid is the header.
+// ES: El botón de jamovi 28.21 se detiene con un error en este tipo de lista
+// (getSelectedRowIndices no existe ahí), así que el bloque se quita aquí. La primera fila
+// de la cuadrícula es el encabezado.
+const removeBlock = function(ui, event) {
+    const button = event.target.closest('.list-item-delete-button');
+    if (button === null)
+        return;
+    event.stopPropagation();
+    const row = parseInt(button.closest('.list-item-cell').style.gridRowStart) - 2;
+    ui.blocks.setValue((ui.blocks.value() || []).filter((block, i) => i !== row));
 };
 
 const fitBlocks = function(ui, size) {
@@ -141,7 +172,7 @@ const fitBlocks = function(ui, size) {
             const used = list.tlUsed;
             list.tlObserver.disconnect();
             list.style.gridTemplateColumns = SLOTS.map((slot, i) =>
-                (i < used ? 'minmax(0px, 1fr)' : '0px')).join(' ');
+                (i < used ? 'minmax(0px, 1fr)' : (i === SLOTS.length - 1 ? DELETE_WIDTH : '0px'))).join(' ');
             Array.from(list.children).forEach((cell) => {
                 const column = parseInt(cell.style.gridColumnStart);
                 if (column)
@@ -150,6 +181,7 @@ const fitBlocks = function(ui, size) {
             list.tlObserver.observe(list, {
                 childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
         };
+        list.addEventListener('click', (event) => removeBlock(ui, event), true);
         list.addEventListener('mouseover', (event) => {
             const select = event.target;
             if (select.tagName === 'SELECT' && select.selectedIndex >= 0)

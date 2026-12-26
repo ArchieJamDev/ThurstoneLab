@@ -96,7 +96,7 @@ rasgos y diez bloques de tres, con una afirmación inversa en cada bloque.
    nombres que terminan en `_r` van en **Afirmaciones inversas** y los demás en
    **Afirmaciones positivas**.
 4. Pulse **Generar bloques en orden**. La tabla de bloques debe mostrar 10 bloques,
-   cada uno con 1000 filas válidas y *Correcto*.
+   cada uno con 1000 filas válidas y *Correcto*. La × de una fila borra ese bloque.
 5. Marque **Estimar el modelo y las puntuaciones**. En estos datos el 1 es la primera
    elección, así que deje **Afirmación preferida** como está.
 

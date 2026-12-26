@@ -93,7 +93,7 @@ traits and ten blocks of three, with one reverse-keyed statement in each block.
    names ending in `_r` go in **Reverse-keyed statements** and the others in
    **Positive statements**.
 4. Press **Generate blocks in order**. The table of blocks must show 10 blocks,
-   each with 1000 valid rows and *Correct*.
+   each with 1000 valid rows and *Correct*. The × of a row deletes that block.
 5. Tick **Estimate the model and the scores**. In these data 1 is the first
    choice, so leave **Most preferred statement** as it is.
 

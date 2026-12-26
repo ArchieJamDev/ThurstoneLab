@@ -263,10 +263,10 @@
             "Answers": [
                 ""
             ],
-            "Applied interpretation": [
+            "Answers in boxes": [
                 ""
             ],
-            "As text": [
+            "Applied interpretation": [
                 ""
             ],
             "As text (any format of answers)": [
@@ -333,6 +333,9 @@
                 ""
             ],
             "Blocks %s": [
+                ""
+            ],
+            "Blocks in order": [
                 ""
             ],
             "Blocks in which persons with the same traits choose differently: %s.": [
@@ -626,6 +629,9 @@
             "Design": [
                 ""
             ],
+            "Design as text": [
+                ""
+            ],
             "Design as Text": [
                 ""
             ],
@@ -675,6 +681,9 @@
                 ""
             ],
             "Each block has": [
+                ""
+            ],
+            "Each column holds the rank its statement received within its block (for example 1, 2 or 3). Blocks can have two, three or four statements, the same number in all.": [
                 ""
             ],
             "Each model": [
@@ -1916,9 +1925,6 @@
             "Their standard errors were multiplied by a factor obtained by simulation, because repeated statements bring the same error to several blocks.": [
                 ""
             ],
-            "Then": [
-                ""
-            ],
             "There are %.1f persons per free parameter.": [
                 ""
             ],
@@ -2174,13 +2180,7 @@
             "With %d persons in the smallest group, small changes can go unnoticed.": [
                 ""
             ],
-            "With boxes": [
-                ""
-            ],
             "With boxes (one column of ranks per statement)": [
-                ""
-            ],
-            "With boxes, each column holds the rank its statement received within its block (for example 1, 2 or 3). Blocks can have two, three or four statements, the same number in all.": [
                 ""
             ],
             "With degrees of freedom corrected for redundant comparisons (Jansen & Schulze, 2024), the fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f.": [

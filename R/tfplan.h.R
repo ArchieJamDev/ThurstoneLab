@@ -324,8 +324,10 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         designPlotGuide = function() private$.items[["designPlotGuide"]],
         decision = function() private$.items[["decision"]],
         text = function() private$.items[["text"]],
+        textCode = function() private$.items[["textCode"]],
         methods = function() private$.items[["methods"]],
-        report = function() private$.items[["report"]]),
+        report = function() private$.items[["report"]],
+        reportCode = function() private$.items[["reportCode"]]),
     private = list(),
     public=list(
         initialize=function(options) {
@@ -337,17 +339,16 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="keySummary",
                 title="Key findings",
-                visible=FALSE))
+                visible="(showKeySummary)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="reachGuide",
                 title="Design and reachable reliability",
-                visible=FALSE))
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="design",
                 title="Design and reachable reliability",
-                visible=FALSE,
                 rows=0,
                 refs=list(
                     "brown_2011",
@@ -405,12 +406,12 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="sizesGuide",
                 title="Results by sample size",
-                visible=FALSE))
+                visible="(showGuides && simulate)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="sizesTable",
                 title="Results by sample size",
-                visible=FALSE,
+                visible="(simulate)",
                 rows=0,
                 refs=list(
                     "muthen_2002",
@@ -483,7 +484,7 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="sizePlot",
                 title="Error and reliability by sample size",
-                visible=FALSE,
+                visible="(simulate && showSizePlot)",
                 width=680,
                 height=380,
                 renderFun=".plotSizes",
@@ -510,17 +511,17 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="sizePlotGuide",
                 title="Error and reliability by sample size",
-                visible=FALSE))
+                visible="(showGuides && simulate && showSizePlot)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="recoveryGuide",
                 title="Recovery of the loadings",
-                visible=FALSE))
+                visible="(showGuides && simulate)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="recovery",
                 title="Recovery of the loadings",
-                visible=FALSE,
+                visible="(simulate)",
                 rows=0,
                 refs=list(
                     "muthen_2002"),
@@ -579,7 +580,7 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="recoveryPlot",
                 title="Assumed and estimated loadings",
-                visible=FALSE,
+                visible="(simulate && showRecoveryPlot)",
                 width=600,
                 height=520,
                 renderFun=".plotRecovery",
@@ -605,17 +606,17 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="recoveryPlotGuide",
                 title="Assumed and estimated loadings",
-                visible=FALSE))
+                visible="(showGuides && simulate && showRecoveryPlot)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="designsGuide",
                 title="Comparison of designs",
-                visible=FALSE))
+                visible="(showGuides && compare)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="designs",
                 title="Comparison of designs",
-                visible=FALSE,
+                visible="(compare)",
                 rows=0,
                 clearWith=list(
                     "declare",
@@ -675,7 +676,7 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="designPlot",
                 title="Reliability and time of each design",
-                visible=FALSE,
+                visible="(compare && showDesignPlot)",
                 width=640,
                 height=420,
                 renderFun=".plotDesigns",
@@ -701,27 +702,36 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="designPlotGuide",
                 title="Reliability and time of each design",
-                visible=FALSE))
+                visible="(showGuides && compare && showDesignPlot)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="decision",
-                title="Suggested decision",
-                visible=FALSE))
+                title="Suggested decision"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="text",
                 title="Design as text",
-                visible=FALSE))
+                visible="(showText && declare:regular)"))
+            self$add(jmvcore::Preformatted$new(
+                options=options,
+                name="textCode",
+                title="Lines of the design",
+                visible="(showText && declare:regular)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="methods",
                 title="Methods paragraph",
-                visible=FALSE))
+                visible="(simulate && showMethods)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="report",
                 title="Equivalent R code",
-                visible=FALSE))}))
+                visible="(showReport)"))
+            self$add(jmvcore::Preformatted$new(
+                options=options,
+                name="reportCode",
+                title="R code",
+                visible="(showReport)"))}))
 
 tfplanBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "tfplanBase",
@@ -807,8 +817,10 @@ tfplanBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$designPlotGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$decision} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$text} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$textCode} \tab \tab \tab \tab \tab a preformatted \cr
 #'   \code{results$methods} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$report} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$reportCode} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:

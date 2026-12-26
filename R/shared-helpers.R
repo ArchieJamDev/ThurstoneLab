@@ -57,10 +57,10 @@
     } else {
         parts <- .tl_clean_text(text)
 
-        # A section heading stays even when its text is hidden (Reading
-        # guides unticked).
+        # A section heading stays even when its text is hidden (Help
+        # unticked).
         # ES: El encabezado de una sección se mantiene aunque su texto esté
-        # oculto (Reading guides desmarcada).
+        # oculto (Ayudas desmarcada).
         if (length(parts) == 0) {
             if (is.null(title) || !nzchar(title))
                 return("")

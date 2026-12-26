@@ -130,7 +130,7 @@ test_that("groups that only differ in the traits show no block that works differ
     expect_match(res$methods$content, "free baseline")
     # Without the intercepts, the means of the traits would have no single solution.
     # ES: Sin los interceptos, las medias de los rasgos no tendrían solución única.
-    expect_match(res$report$content, "&quot;intercepts&quot;", fixed = TRUE)
+    expect_match(res$reportCode$content, "\"intercepts\"", fixed = TRUE)
     expect_equal(nrow(res$dif$asDF), 8)
 })
 
@@ -191,6 +191,16 @@ test_that("groups that cannot be compared are explained", {
     none <- runText(complete(), "ranks", estimate = TRUE)
     expect_false(none$groupFit$visible)
     expect_no_match(none$keySummary$content, "compared with")
+})
+
+test_that("the methods paragraph names only the groups that were compared", {
+    two <- twoGroups()
+    three <- rbind(two$data, data.frame(two$data[1:100, -25], group = "third"))
+    res <- runGroups(two, three)
+    expect_length(res$groupFit$state$comparisons, 1)
+    expect_match(noticesOf(res)[1], "Group third")
+    expect_match(res$methods$content, "The groups [^<]* were compared")
+    expect_no_match(res$methods$content, "third")
 })
 
 test_that("persons without a group are only left out of the comparison", {

@@ -16,7 +16,7 @@ description: >
   which can be saved to the data. It also plans a questionnaire before collecting
   data: reachable reliability, sample size and comparison of designs, by simulation.
 usesNative: false
-minApp: 1.0.8
+minApp: 28.14.0
 menuIcons:
   Thurstone Lab: icons/thurstonelab.svg
 analyses:

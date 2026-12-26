@@ -1145,7 +1145,7 @@
             "It is the smallest size tried: a smaller one could also be enough.": [
                 ""
             ],
-            "Its comparison with the reference could not be computed.": [
+            "Its comparison with the reference could not be computed. R stopped with this message: %s": [
                 ""
             ],
             "Its solution cannot be used, so it is not compared. Usually the group is too small for the number of statements. %s": [
@@ -1191,6 +1191,9 @@
                 ""
             ],
             "lines below the dashed one at the scores that matter for the intended use.": [
+                ""
+            ],
+            "Lines of the design": [
                 ""
             ],
             "Lines of the design that could not be read: %s. A trait line is written as Trait: statement, statement.": [
@@ -1311,6 +1314,9 @@
                 ""
             ],
             "move the cut-off point or add blocks that inform there.": [
+                ""
+            ],
+            "Mplus syntax": [
                 ""
             ],
             "narrow bands: statements that sound equally good.": [
@@ -1628,6 +1634,9 @@
             "Proportions of the choices": [
                 ""
             ],
+            "R code": [
+                ""
+            ],
             "R code that declares the design, simulates one sample and estimates it with ThurMod and lavaan. The random numbers are not those of the module, so the values differ, as between two samples. The last line of the simulation saves the synthetic data to a file that jamovi opens.": [
                 ""
             ],
@@ -1638,9 +1647,6 @@
                 ""
             ],
             "R code that declares this design for ThurMod. The estimation is not included, because the comparisons that the answers leave unknown were completed by multiple imputation with the module's own code.": [
-                ""
-            ],
-            "R code that writes that file:": [
                 ""
             ],
             "Range": [
@@ -1668,6 +1674,21 @@
                 ""
             ],
             "Real": [
+                ""
+            ],
+            "Real answers to 60 statements of six traits in 20 blocks of three (Li et al., 2025; from the R package autoFC, GPL-3 or later) - see data/README.md": [
+                ""
+            ],
+            "Real HEXACO-60 forced choice, version 1 (n=542)": [
+                ""
+            ],
+            "Real HEXACO-60 forced choice, version 2 (n=539)": [
+                ""
+            ],
+            "Real HEXACO-60 forced choice, version 3 (n=549)": [
+                ""
+            ],
+            "Real HEXACO-60 forced choice, version 4 (n=536)": [
                 ""
             ],
             "Real is the reliability of the scores when the parameters are estimated in the same sample; reported is what the analysis would show. With few persons it promises more than it gives.": [
@@ -2253,6 +2274,9 @@
                 ""
             ],
             "The estimation did not converge. Usual causes are few persons, few blocks or only positive statements.": [
+                ""
+            ],
+            "The first line of the syntax, a comment for Mplus, has the R code that writes that file.": [
                 ""
             ],
             "The fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f.": [

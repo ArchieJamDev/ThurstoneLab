@@ -26,6 +26,14 @@ name: tfc
 title: Thurstonian Forced-Choice
 jrs: '1.1'
 
+# Each result declares here the options that show it. The analysis only hides, in
+# .init(), what the declared design does not allow, and in .run() what could not be
+# computed, with a notice that says why. `visible: false` is left for what depends on
+# the declaration or on the results: the design, its blocks and the interpretations.
+# ES: Cada resultado declara aquí las opciones que lo muestran. El análisis solo oculta,
+# en .init(), lo que el diseño declarado no permite, y en .run() lo que no se pudo
+# calcular, con un aviso que dice por qué. `visible: false` queda para lo que depende de
+# la declaración o de los resultados: el diseño, sus bloques y las interpretaciones.
 items:
   - name: intro
     title: Introduction
@@ -34,12 +42,12 @@ items:
   - name: keySummary
     title: Key findings
     type: Html
-    visible: false
+    visible: (showKeySummary)
 
   - name: designGuide
     title: Design
     type: Html
-    visible: false
+    visible: (showGuides)
 
   - name: design
     title: Design
@@ -124,7 +132,7 @@ items:
   - name: balance
     title: Balance of the statements
     type: Table
-    visible: false
+    visible: (showBalance)
     rows: 0
     clearWith:
       - declare
@@ -157,7 +165,7 @@ items:
   - name: blockMap
     title: Block map
     type: Image
-    visible: false
+    visible: (showBlockMap)
     width: 640
     height: 480
     renderFun: .plotBlockMap
@@ -171,12 +179,12 @@ items:
   - name: blockMapGuide
     title: Block map
     type: Html
-    visible: false
+    visible: (showGuides && showBlockMap)
 
   - name: pairMatrix
     title: Comparison matrix
     type: Image
-    visible: false
+    visible: (showPairMatrix)
     width: 600
     height: 560
     renderFun: .plotPairMatrix
@@ -190,17 +198,17 @@ items:
   - name: pairMatrixGuide
     title: Comparison matrix
     type: Html
-    visible: false
+    visible: (showGuides && showPairMatrix)
 
   - name: desirabilityGuide
     title: Desirability within the blocks
     type: Html
-    visible: false
+    visible: (showGuides && desirability != "")
 
   - name: desirabilityTable
     title: Desirability within the blocks
     type: Table
-    visible: false
+    visible: (desirability != "")
     rows: 0
     refs:
       - jansen_2024
@@ -237,7 +245,7 @@ items:
   - name: desirabilityPlot
     title: Desirability within the blocks
     type: Image
-    visible: false
+    visible: (desirability != "")
     width: 640
     height: 420
     renderFun: .plotDesirability
@@ -253,17 +261,17 @@ items:
   - name: desirabilityPlotGuide
     title: Desirability within the blocks
     type: Html
-    visible: false
+    visible: (showGuides && desirability != "")
 
   - name: choicesGuide
     title: Choices
     type: Html
-    visible: false
+    visible: (showGuides && showChoices)
 
   - name: choices
     title: Choices
     type: Table
-    visible: false
+    visible: (showChoices)
     rows: 0
     clearWith:
       - declare
@@ -303,7 +311,7 @@ items:
   - name: choicePlot
     title: Proportions of the choices
     type: Image
-    visible: false
+    visible: (showChoices)
     width: 640
     height: 560
     renderFun: .plotChoices
@@ -320,17 +328,17 @@ items:
   - name: choicePlotGuide
     title: Proportions of the choices
     type: Html
-    visible: false
+    visible: (showGuides && showChoices)
 
   - name: fitGuide
     title: Model fit
     type: Html
-    visible: false
+    visible: (showGuides && estimate)
 
   - name: fit
     title: Model fit
     type: Table
-    visible: false
+    visible: (estimate)
     rows: 1
     refs:
       - jansen_2024
@@ -397,12 +405,12 @@ items:
   - name: modelsGuide
     title: Comparison of models
     type: Html
-    visible: false
+    visible: (showGuides && estimate && (modelLmean || modelUc || modelSimple2 || modelSimple3 || modelSimple5))
 
   - name: modelsTable
     title: Comparison of models
     type: Table
-    visible: false
+    visible: (estimate && (modelLmean || modelUc || modelSimple2 || modelSimple3 || modelSimple5))
     rows: 0
     refs:
       - maydeu_2005
@@ -462,12 +470,12 @@ items:
   - name: correlationsGuide
     title: Trait correlations
     type: Html
-    visible: false
+    visible: (showGuides && estimate)
 
   - name: correlations
     title: Trait correlations
     type: Table
-    visible: false
+    visible: (estimate)
     rows: 0
     clearWith:
       - declare
@@ -518,7 +526,7 @@ items:
   - name: correlationPlot
     title: Trait correlations
     type: Image
-    visible: false
+    visible: (estimate && showCorrelationPlot)
     width: 480
     height: 420
     renderFun: .plotCorrelations
@@ -538,17 +546,17 @@ items:
   - name: correlationPlotGuide
     title: Trait correlations
     type: Html
-    visible: false
+    visible: (showGuides && estimate && showCorrelationPlot)
 
   - name: loadingsGuide
     title: Loadings of the statements
     type: Html
-    visible: false
+    visible: (showGuides && estimate)
 
   - name: loadings
     title: Loadings of the statements
     type: Table
-    visible: false
+    visible: (estimate)
     rows: 0
     clearWith:
       - declare
@@ -611,7 +619,7 @@ items:
   - name: loadingPlot
     title: Standardized loadings
     type: Image
-    visible: false
+    visible: (estimate && showLoadingPlot)
     width: 640
     height: 560
     renderFun: .plotLoadings
@@ -631,17 +639,17 @@ items:
   - name: loadingPlotGuide
     title: Standardized loadings
     type: Html
-    visible: false
+    visible: (showGuides && estimate && showLoadingPlot)
 
   - name: utilitiesGuide
     title: Mean utilities of the statements
     type: Html
-    visible: false
+    visible: (showGuides && estimate && modelLmean)
 
   - name: utilities
     title: Mean utilities of the statements
     type: Table
-    visible: false
+    visible: (estimate && modelLmean)
     rows: 0
     clearWith:
       - declare
@@ -689,7 +697,7 @@ items:
   - name: utilityPlot
     title: Mean utilities of the statements
     type: Image
-    visible: false
+    visible: (estimate && modelLmean)
     width: 640
     height: 560
     renderFun: .plotUtilities
@@ -710,17 +718,17 @@ items:
   - name: utilityPlotGuide
     title: Mean utilities of the statements
     type: Html
-    visible: false
+    visible: (showGuides && estimate && modelLmean)
 
   - name: thresholdsGuide
     title: Thresholds of the comparisons
     type: Html
-    visible: false
+    visible: (showGuides && estimate && showThresholds)
 
   - name: thresholds
     title: Thresholds of the comparisons
     type: Table
-    visible: false
+    visible: (estimate && showThresholds)
     rows: 0
     clearWith:
       - declare
@@ -771,7 +779,7 @@ items:
   - name: residualPlot
     title: Observed and expected correlations of the comparisons
     type: Image
-    visible: false
+    visible: (estimate && showResiduals)
     width: 600
     height: 510
     renderFun: .plotResiduals
@@ -791,12 +799,12 @@ items:
   - name: residualPlotGuide
     title: Observed and expected correlations of the comparisons
     type: Html
-    visible: false
+    visible: (showGuides && estimate && showResiduals)
 
   - name: blockResidualPlot
     title: Residuals of each block
     type: Image
-    visible: false
+    visible: (estimate && showResiduals)
     width: 640
     height: 360
     renderFun: .plotBlockResiduals
@@ -816,7 +824,7 @@ items:
   - name: blockResidualPlotGuide
     title: Residuals of each block
     type: Html
-    visible: false
+    visible: (showGuides && estimate && showResiduals)
 
   - name: residualsInterp
     title: Applied interpretation
@@ -826,12 +834,12 @@ items:
   - name: scoresGuide
     title: Scores
     type: Html
-    visible: false
+    visible: (showGuides && estimate)
 
   - name: scores
     title: Scores
     type: Table
-    visible: false
+    visible: (estimate)
     rows: 0
     refs:
       - yousfi_2020
@@ -882,7 +890,7 @@ items:
   - name: scorePlot
     title: Distribution of the scores
     type: Image
-    visible: false
+    visible: (estimate && showScorePlot)
     width: 640
     height: 360
     renderFun: .plotScores
@@ -902,12 +910,12 @@ items:
   - name: scorePlotGuide
     title: Distribution of the scores
     type: Html
-    visible: false
+    visible: (showGuides && estimate && showScorePlot)
 
   - name: precisionPlot
     title: Precision of each trait
     type: Image
-    visible: false
+    visible: (estimate && showPrecision)
     width: 640
     height: 320
     renderFun: .plotPrecision
@@ -927,17 +935,17 @@ items:
   - name: precisionPlotGuide
     title: Precision of each trait
     type: Html
-    visible: false
+    visible: (showGuides && estimate && showPrecision)
 
   - name: precisionGuide
     title: Precision along the trait
     type: Html
-    visible: false
+    visible: (showGuides && estimate && showPrecisionCurve)
 
   - name: precisionTable
     title: Precision along the trait
     type: Table
-    visible: false
+    visible: (estimate && showPrecisionCurve)
     rows: 0
     refs:
       - frick_2023
@@ -994,7 +1002,7 @@ items:
   - name: curvePlot
     title: Precision along the trait
     type: Image
-    visible: false
+    visible: (estimate && showPrecisionCurve)
     width: 640
     height: 420
     renderFun: .plotCurve
@@ -1014,12 +1022,12 @@ items:
   - name: curvePlotGuide
     title: Precision along the trait
     type: Html
-    visible: false
+    visible: (showGuides && estimate && showPrecisionCurve)
 
   - name: classicalPlot
     title: Classical and Thurstonian scores
     type: Image
-    visible: false
+    visible: (estimate && showClassical)
     width: 680
     height: 320
     renderFun: .plotClassical
@@ -1039,12 +1047,12 @@ items:
   - name: classicalPlotGuide
     title: Classical and Thurstonian scores
     type: Html
-    visible: false
+    visible: (showGuides && estimate && showClassical)
 
   - name: contrastPlot
     title: Classical and Thurstonian correlations
     type: Image
-    visible: false
+    visible: (estimate && showContrast)
     width: 640
     height: 360
     renderFun: .plotContrast
@@ -1064,7 +1072,7 @@ items:
   - name: contrastPlotGuide
     title: Classical and Thurstonian correlations
     type: Html
-    visible: false
+    visible: (showGuides && estimate && showContrast)
 
   - name: classicalInterp
     title: Applied interpretation
@@ -1074,7 +1082,7 @@ items:
   - name: profilePlot
     title: Profile of one person
     type: Image
-    visible: false
+    visible: (estimate && person > 0)
     width: 640
     height: 360
     renderFun: .plotProfile
@@ -1095,7 +1103,7 @@ items:
   - name: profilePlotGuide
     title: Profile of one person
     type: Html
-    visible: false
+    visible: (showGuides && estimate && person > 0)
 
   - name: profileInterp
     title: Applied interpretation
@@ -1105,12 +1113,12 @@ items:
   - name: groupsGuide
     title: Comparison of groups
     type: Html
-    visible: false
+    visible: (showGuides && estimate && length(group) > 0)
 
   - name: groupFit
     title: Groups compared
     type: Table
-    visible: false
+    visible: (estimate && length(group) > 0)
     rows: 0
     refs:
       - lee_2021
@@ -1156,7 +1164,7 @@ items:
   - name: invariance
     title: Invariance between groups
     type: Table
-    visible: false
+    visible: (estimate && length(group) > 0)
     rows: 0
     refs:
       - asparouhov_2010
@@ -1197,7 +1205,7 @@ items:
   - name: dif
     title: Blocks that work differently (DIF)
     type: Table
-    visible: false
+    visible: (estimate && length(group) > 0)
     rows: 0
     clearWith:
       - declare
@@ -1264,7 +1272,7 @@ items:
   - name: difPlot
     title: Change in each comparison
     type: Image
-    visible: false
+    visible: (estimate && length(group) > 0 && showDifPlot)
     width: 640
     height: 560
     renderFun: .plotDif
@@ -1285,12 +1293,12 @@ items:
   - name: difPlotGuide
     title: Change in each comparison
     type: Html
-    visible: false
+    visible: (showGuides && estimate && length(group) > 0 && showDifPlot)
 
   - name: impact
     title: Differences between groups in the traits
     type: Table
-    visible: false
+    visible: (estimate && length(group) > 0)
     rows: 0
     clearWith:
       - declare
@@ -1345,7 +1353,7 @@ items:
   - name: impactPlot
     title: Differences between groups in the traits
     type: Image
-    visible: false
+    visible: (estimate && length(group) > 0 && showImpactPlot)
     width: 640
     height: 320
     renderFun: .plotImpact
@@ -1366,7 +1374,7 @@ items:
   - name: impactPlotGuide
     title: Differences between groups in the traits
     type: Html
-    visible: false
+    visible: (showGuides && estimate && length(group) > 0 && showImpactPlot)
 
   - name: scoresOV
     title: Scores and standard errors
@@ -1411,14 +1419,24 @@ items:
   - name: methods
     title: Methods paragraph
     type: Html
-    visible: false
+    visible: (estimate && showMethods)
 
   - name: report
     title: Equivalent R code
     type: Html
-    visible: false
+    visible: (showReport)
+
+  - name: reportCode
+    title: R code
+    type: Preformatted
+    visible: (showReport)
 
   - name: mplus
     title: Syntax for Mplus
     type: Html
-    visible: false
+    visible: (estimate && showMplus)
+
+  - name: mplusCode
+    title: Mplus syntax
+    type: Preformatted
+    visible: (estimate && showMplus)

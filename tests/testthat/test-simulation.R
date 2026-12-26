@@ -146,12 +146,16 @@ test_that("the plan shows its tables, texts, plots and code", {
     # ES: Más personas, menos error.
     expect_lt(sizes$errorL[2], sizes$errorL[1])
     expect_match(res$keySummary$content, "never from real ones")
-    expect_match(res$keySummary$content, "With 20 samples")
+    # The table and the key findings give the same margin.
+    # ES: La tabla y los hallazgos clave dan el mismo margen.
+    note <- paste(vapply(res$sizesTable$notes, function(note) note$note, ""), collapse = " ")
+    margin <- sub(".*off by up to ([0-9]+) points.*", "\\1", note)
+    expect_match(res$keySummary$content,
+                 paste0("With 20 samples, .* up to ", margin, " points"))
     expect_match(res$decision$content, "Any claim about validity")
     expect_match(res$methods$content, "20 samples were simulated")
-    expect_match(res$report$content, "SYNTHETIC DATA")
-    expect_silent(parse(text = gsub("&quot;", "\"", gsub("&amp;", "&", gsub("&lt;", "<", gsub(
-        "&gt;", ">", sub("</pre>.*", "", sub(".*<pre[^>]*>", "", res$report$content))))))))
+    expect_match(res$reportCode$content, "SYNTHETIC DATA")
+    expect_silent(parse(text = res$reportCode$content))
     names <- vapply(res$items, function(item) item$name, character(1))
     images <- Filter(function(item) inherits(item, "Image"), res$items)
     expect_length(images, 3)
@@ -254,8 +258,8 @@ test_that("the syntax for Mplus has the comparisons and signs of the model", {
     }
     res <- runText(threeByThree(5, 400), "ranks", estimate = TRUE, showMplus = TRUE)
     expect_true(res$mplus$visible)
-    expect_match(res$mplus$content, "i1i2")
-    expect_match(res$mplus$content, "answers.dat")
+    expect_match(res$mplusCode$content, "i1i2")
+    expect_match(res$mplusCode$content, "^! R: write.table.*answers.dat")
     for (title in c("File", "Starting values", "Numbers", "Answers"))
         expect_match(res$mplus$content, paste0("<b>", title, ":</b>"), fixed = TRUE)
     expect_false(runText(threeByThree(5, 400), "ranks", showMplus = TRUE)$mplus$visible)

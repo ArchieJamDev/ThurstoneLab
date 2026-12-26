@@ -138,12 +138,13 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             r <- self$results
             o <- self$options
             private$.problem <- private$.read()
-            if (!is.null(private$.problem))
+            if (!is.null(private$.problem)) {
+                private$.hide(vapply(r$items, function(item) item$name, character(1)))
                 return()
+            }
             one <- private$.one
             traits <- one$plan$input$traits
             sizes <- private$.sizes()$n
-            r$design$setVisible(TRUE)
             s <- one$design$statements
             pairs <- one$design$pairs
             for (trait in traits) {
@@ -157,15 +158,16 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             }
             for (n in sizes)
                 r$sizesTable$addRow(rowKey = n, values = list(n = n))
-            on <- o$simulate && length(sizes) > 0
-            r$sizesTable$setVisible(on)
-            r$recovery$setVisible(on)
-            r$sizePlot$setVisible(on && o$showSizePlot && length(sizes) > 1)
-            r$recoveryPlot$setVisible(on && o$showRecoveryPlot)
-            r$designs$setVisible(o$compare)
-            r$designPlot$setVisible(o$compare && o$showDesignPlot)
+            if (length(sizes) == 0)
+                private$.hide(private$.sizeResults)
+            else if (length(sizes) < 2)
+                private$.hide("sizePlot")
             private$.placeGuides()
         },
+
+        .hide = function(names) for (name in names) self$results[[name]]$setVisible(FALSE),
+
+        .sizeResults = c("sizesTable", "sizePlot", "recovery", "recoveryPlot", "methods"),
 
         .guides = c(reachGuide = "design", sizesGuide = "sizesTable", recoveryGuide = "recovery",
                     designsGuide = "designs"),
@@ -178,10 +180,10 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             r <- self$results
             title <- function(item) self$options$translate(item$title)
             place <- function(name, of, content) {
-                on <- self$options$showGuides && r[[of]]$visible
-                r[[name]]$setVisible(on)
-                if (on)
+                if (self$options$showGuides && r[[of]]$visible)
                     r[[name]]$setContent(content(title(r[[name]])))
+                else
+                    private$.hide(name)
             }
             for (name in names(private$.guides))
                 place(name, private$.guides[[name]], function(title)
@@ -217,7 +219,6 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 self, one$design, reach$reliability, o$reliabilityTarget, reach$needed, advice,
                 length(sizes) > 0, private$.assumed()))
             r$decision$setContent(decision)
-            r$decision$setVisible(TRUE)
             private$.fillMethods(one, reach, sizes, advice)
             private$.fillCode(one, sizes, advice)
         },
@@ -225,16 +226,12 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # The design in the lines that the main analysis reads.
         # ES: El diseño en las líneas que lee el análisis principal.
         .showText = function(one) {
-            on <- self$options$showText && private$.regular()
-            self$results$text$setVisible(on)
-            if (on)
-                self$results$text$setContent(private$.pre(
-                    .("Design as text"), list(todo = private$.txt("paste")), one$text))
+            if (!self$options$showText || !private$.regular())
+                return()
+            self$results$text$setContent(.tl_titled_paragraphs(
+                self, .("Design as text"), list(todo = private$.txt("paste"))))
+            self$results$textCode$setContent(one$text)
         },
-
-        .pre = function(title, parts, code) paste0(
-            .tl_titled_paragraphs(self, title, parts), "<pre style=\"white-space: pre-wrap;\">",
-            .tl_html_escape(code), "</pre>"),
 
         # ---------------------------------------------------------------------
         # Reliability with known parameters, and the blocks for the target.
@@ -313,12 +310,24 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 verdict = private$.txt(paste0("v_", private$.verdict(size)))))
         },
 
+        # Points that the percentage of usable solutions can be off, from the 95%
+        # interval of the size with the widest one; NULL if every size was stopped. The
+        # table and the key findings give this same figure.
+        # ES: Puntos que puede errar el porcentaje de soluciones utilizables, según el
+        # intervalo al 95 % del tamaño que lo tiene más ancho; NULL si se detuvieron todos
+        # los tamaños. La tabla y los hallazgos clave dan esta misma cifra.
+        .margin = function(sizes) {
+            whole <- Filter(function(s) !s$stopped, sizes)
+            if (length(whole) > 0)
+                100 * max(vapply(whole, function(s)
+                    max(abs(.tl_wilson(s$usable, s$samples) - s$usable / s$samples)), numeric(1)))
+        },
+
         .fillSizes = function(one, sizes) {
             r <- self$results
             o <- self$options
             if (length(sizes) == 0) {
-                for (name in c("sizesTable", "sizePlot", "recovery", "recoveryPlot"))
-                    r[[name]]$setVisible(FALSE)
+                private$.hide(private$.sizeResults)
                 return(list(n = NA))
             }
             verdicts <- vapply(sizes, private$.verdict, character(1))
@@ -327,15 +336,14 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 .("Enough: at least %s%% of usable solutions, a typical error of %s or less in loadings and correlations, and a coverage of the loadings from .91 to .98. Borderline: the simulated samples are too few to tell."),
                 format(o$usableTarget), format(o$errorTarget)))
             stopped <- vapply(sizes, `[[`, logical(1), "stopped")
-            margin <- vapply(sizes[!stopped], function(s)
-                max(abs(.tl_wilson(s$usable, s$samples) - s$usable / s$samples)), numeric(1))
+            margin <- private$.margin(sizes)
             if (any(stopped))
                 r$sizesTable$setNote("stopped", sprintf(private$.txt("stopped"), private$.list(
                     vapply(sizes[stopped], function(s) sprintf(private$.txt("stopped_one"),
                            as.integer(s$samples), as.integer(s$n)), character(1)))))
-            if (length(margin) > 0) r$sizesTable$setNote("margin", sprintf(
+            if (!is.null(margin)) r$sizesTable$setNote("margin", sprintf(
                 .("With %d samples of each size, the percentage of usable solutions can be off by up to %.0f points."),
-                as.integer(o$samples), 100 * max(margin)))
+                as.integer(o$samples), margin))
             for (size in sizes) if (is.null(size$error))
                 r$sizesTable$setNote(paste("few", size$n), sprintf(
                     private$.txt("few_usable"), as.integer(size$n), as.integer(size$usable),
@@ -349,12 +357,11 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
             known <- Filter(function(s) !is.null(s$error), sizes)
             if (length(known) == 0) {
-                for (name in c("sizePlot", "recovery", "recoveryPlot"))
-                    r[[name]]$setVisible(FALSE)
+                private$.hide(c("sizePlot", "recovery", "recoveryPlot"))
                 return(advice)
             }
             if (length(known) < 2)
-                r$sizePlot$setVisible(FALSE)
+                private$.hide("sizePlot")
             else
                 r$sizePlot$setState(private$.sizeState(known))
 
@@ -440,7 +447,6 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         .keySummary = function(one, reach, sizes, advice, designs) {
             o <- self$options
-            self$results$keySummary$setVisible(o$showKeySummary)
             if (!o$showKeySummary)
                 return()
             txt <- private$.txt
@@ -464,9 +470,9 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     sprintf(txt("bad_sizes"), private$.list(written$wrong)),
                 sample = if (o$simulate && written$cut) sprintf(txt("many_sizes"), length(written$n)),
                 sample = if (length(sizes) == 0) txt("not_run"),
-                simulation = if (length(sizes) > 0 && o$samples < 100)
-                    sprintf(txt("small_steps"), as.integer(o$samples),
-                            196 * sqrt(0.95 * 0.05 / o$samples)),
+                simulation = if (length(sizes) > 0 && o$samples < 100 &&
+                                 !is.null(private$.margin(sizes)))
+                    sprintf(txt("small_steps"), as.integer(o$samples), private$.margin(sizes)),
                 direction = if (opposite == 0) txt("all_same"))
             heading <- function(text) paste0(
                 "<p style=\"margin: 0.65em 0 0.20em 0; font-weight: bold;\">",
@@ -481,9 +487,7 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         .fillMethods = function(one, reach, sizes, advice) {
             o <- self$options
-            on <- o$showMethods && length(sizes) > 0
-            self$results$methods$setVisible(on)
-            if (!on)
+            if (!o$showMethods || length(sizes) == 0)
                 return()
             txt <- function(key) .tl_text(self, "plan_methods", key)
             d <- one$design
@@ -508,17 +512,16 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # One simulated sample and its estimation, as R code.
         # ES: Una muestra simulada y su estimación, como código R.
         .fillCode = function(one, sizes, advice) {
-            on <- self$options$showReport
-            self$results$report$setVisible(on)
-            if (!on)
+            if (!self$options$showReport)
                 return()
             n <- if (!is.na(advice$n)) advice$n
                 else if (length(sizes) > 0) sizes[[length(sizes)]]$n else 500
             made <- .tl_plan_code(one$plan, one$design, n, self$options$seed)
-            self$results$report$setContent(private$.pre(
-                .("Equivalent R code"), list(what = .tl_text(self, "plan_methods", "code")),
+            self$results$report$setContent(.tl_titled_paragraphs(
+                self, .("Equivalent R code"), list(what = .tl_text(self, "plan_methods", "code"))))
+            self$results$reportCode$setContent(
                 paste(.tl_design_code(one$design), made$code,
-                      .tl_estimation_code("ULSMV", columns = made$columns), sep = "\n\n")))
+                      .tl_estimation_code("ULSMV", columns = made$columns), sep = "\n\n"))
         },
 
         .draw = function(image, draw) {

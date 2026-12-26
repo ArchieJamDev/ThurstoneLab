@@ -91,18 +91,17 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             usable <- length(design$usable) > 0
             r <- self$results
             r$intro$setVisible(!declared)
-            r$keySummary$setVisible(declared && o$showKeySummary)
-            r$design$setVisible(declared)
-            r$blockTable$setVisible(declared && nrow(design$blocks) > 0)
-            r$balance$setVisible(declared && usable && o$showBalance)
-            r$blockMap$setVisible(declared && usable && o$showBlockMap)
-            r$pairMatrix$setVisible(declared && usable && o$showPairMatrix)
-            r$report$setVisible(declared && usable && o$showReport)
-
             if (!declared) {
+                all <- vapply(r$items, function(item) item$name, character(1))
+                private$.hide(setdiff(all, c("intro", "scoresOV", "classicalOV")))
                 private$.fillIntro()
                 return()
             }
+            r$design$setVisible(TRUE)
+            r$blockTable$setVisible(nrow(design$blocks) > 0)
+            if (!usable)
+                private$.hide(c("balance", "blockMap", "pairMatrix", "choices", "choicePlot",
+                                "report", "reportCode"))
 
             private$.fillDesign(design)
             private$.fillBlocks(design)
@@ -115,14 +114,11 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 r$pairMatrix$setSize(side, side + 50)
                 r$choicePlot$setSize(640, max(310, 17 * nrow(design$pairs) + 115))
             }
-            r$choicePlot$setVisible(declared && usable && o$showChoices)
-            r$choices$setVisible(declared && usable && o$showChoices)
-            wished <- declared && usable && length(unlist(.tl_read_values(o$desirability))) > 0
-            r$desirabilityTable$setVisible(wished)
-            r$desirabilityPlot$setVisible(wished)
-            if (wished)
+            if (usable && length(unlist(.tl_read_values(o$desirability))) > 0)
                 private$.fillDesirability(design)
-            if (declared && usable && o$showChoices)
+            else
+                private$.hide(c("desirabilityTable", "desirabilityPlot"))
+            if (usable && o$showChoices)
                 for (i in seq_len(nrow(design$pairs)))
                     r$choices$addRow(rowKey = i, values = list(
                         block = design$pairs$block[i], first = design$pairs$a[i],
@@ -157,10 +153,10 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             # ES: Los títulos se traducen al mostrarlos, así que aquí también.
             title <- function(item) self$options$translate(item$title)
             place <- function(name, of, content) {
-                on <- self$options$showGuides && r[[of]]$visible
-                r[[name]]$setVisible(on)
-                if (on)
+                if (self$options$showGuides && r[[of]]$visible)
                     r[[name]]$setContent(content())
+                else
+                    r[[name]]$setVisible(FALSE)
             }
             for (key in names(private$.guides)) {
                 name <- paste0(key, "Guide")
@@ -177,6 +173,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     .tl_plot_help(self, title(r[[plot]]), key))
             }
         },
+
+        .hide = function(names) for (name in names) self$results[[name]]$setVisible(FALSE),
 
         # Shows an applied interpretation, or nothing when it is empty.
         # ES: Muestra una interpretación aplicada, o nada si está vacía.
@@ -219,10 +217,11 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                         list(name = self$options$group, n = length(model$groups$fits))),
                     sep = "\n\n")
             private$.fillMplus(design, answers, model)
-            self$results$report$setContent(paste0(
-                .tl_html_block(.("Equivalent R code"), .tl_text(self, "report",
-                    if (estimated) "estimation" else if (partial) "partial" else "intro")),
-                "<pre style=\"white-space: pre-wrap;\">", .tl_html_escape(code), "</pre>"))
+            self$results$report$setContent(
+                .tl_titled_paragraphs(self, .("Equivalent R code"), list(what = .tl_text(
+                    self, "report",
+                    if (estimated) "estimation" else if (partial) "partial" else "intro"))))
+            self$results$reportCode$setContent(code)
         },
 
         # ---------------------------------------------------------------------
@@ -232,28 +231,29 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # para que se sepa que el diseño es correcto.
         # ---------------------------------------------------------------------
         .fillMplus = function(design, answers, model) {
-            on <- self$options$showMplus && !is.null(model$loadings)
-            self$results$mplus$setVisible(on)
-            if (!on)
+            if (!self$options$showMplus || is.null(model$loadings))
                 return()
             txt <- function(key) .tl_text(self, "mplus", key)
             input <- .tl_model_input(design, answers)
-            pre <- function(code) paste0("<pre style=\"white-space: pre-wrap;\">",
-                                         .tl_html_escape(code), "</pre>")
             text <- list(
                 file = sprintf(txt("intro"), nrow(input$pairs)), start = txt("start"),
                 numbers = sprintf(txt("legend"), paste(seq_along(input$statements), input$statements,
                                              sep = " = ", collapse = ", ")),
                 care = if (length(model$held) > 0)
                     sprintf(txt("held"), private$.list(input$statements[model$held])),
-                unknown = if (isTRUE(model$partial)) txt("missing"))
-            self$results$mplus$setContent(paste0(
-                .tl_titled_paragraphs(self, .("Syntax for Mplus"), text),
-                pre(.tl_mplus_syntax(input$blocks, input$trait, input$direction,
-                                     self$options$estimator)),
-                if (!isTRUE(model$partial)) paste0(
-                    .tl_titled_paragraphs(self, NULL, list(answers = txt("write"))),
-                    pre("write.table(y, \"answers.dat\", row.names = FALSE, col.names = FALSE)"))))
+                unknown = if (isTRUE(model$partial)) txt("missing"),
+                answers = if (!isTRUE(model$partial)) txt("write"))
+            self$results$mplus$setContent(
+                .tl_titled_paragraphs(self, .("Syntax for Mplus"), text))
+            # The line of R goes first, as a comment of Mplus, so the block can be saved
+            # whole as model.inp.
+            # ES: La línea de R va primero, como comentario de Mplus, para poder guardar
+            # el bloque entero como model.inp.
+            self$results$mplusCode$setContent(paste0(
+                if (!isTRUE(model$partial))
+                    "! R: write.table(y, \"answers.dat\", row.names = FALSE, col.names = FALSE)\n\n",
+                .tl_mplus_syntax(input$blocks, input$trait, input$direction,
+                                 self$options$estimator)))
         },
 
         # ---------------------------------------------------------------------
@@ -391,7 +391,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         .showIfAny = function(table, column) {
             table <- self$results[[table]]
             said <- vapply(table$getColumn(column)$cells, function(cell)
-                nzchar(paste(cell$value)), NA)
+                any(nzchar(cell$value)), NA)
             table$getColumn(column)$setVisible(any(said))
         },
 
@@ -607,33 +607,19 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         .layOutModel = function(design) {
             o <- self$options
             r <- self$results
-            on <- o$estimate && nrow(design$blocks) > 0
-            r$fit$setVisible(on)
-            if (!on)
+            if (!o$estimate)
                 return()
+            if (nrow(design$blocks) == 0) {
+                private$.hide(c("fit", private$.modelResults))
+                return()
+            }
             ready <- all(design$status == "ok") && length(design$traits) > 1 &&
                 (private$.asText() || all(design$statements$times <= 1))
-            for (name in c("correlations", "loadings", "scores"))
-                r[[name]]$setVisible(ready)
-            others <- private$.wantedModels()
-            r$modelsTable$setVisible(ready && length(others) > 0)
-            r$utilities$setVisible(ready && o$modelLmean)
-            r$utilityPlot$setVisible(ready && o$modelLmean)
-            r$correlationPlot$setVisible(ready && o$showCorrelationPlot)
-            r$residualPlot$setVisible(ready && o$showResiduals)
-            r$blockResidualPlot$setVisible(ready && o$showResiduals)
-            r$precisionPlot$setVisible(ready && o$showPrecision)
-            r$precisionTable$setVisible(ready && o$showPrecisionCurve)
-            r$curvePlot$setVisible(ready && o$showPrecisionCurve)
-            r$classicalPlot$setVisible(ready && o$showClassical)
-            r$contrastPlot$setVisible(ready && o$showContrast)
-            r$profilePlot$setVisible(ready && o$person > 0)
-            r$loadingPlot$setVisible(ready && o$showLoadingPlot)
-            r$thresholds$setVisible(ready && o$showThresholds)
-            r$scorePlot$setVisible(ready && o$showScorePlot)
-            r$methods$setVisible(ready && o$showMethods)
-            if (!ready)
+            if (!ready) {
+                private$.hide(private$.modelResults)
                 return()
+            }
+            others <- private$.wantedModels()
 
             s <- design$statements
             used <- unique(as.vector(t(design$blocks)))
@@ -706,7 +692,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             # ES: Sin respuestas todavía no hay nada que estimar; las advertencias
             # dicen qué columnas faltan.
             if (length(design$usable) > 0 && is.null(answers$status)) {
-                private$.hideModel()
+                private$.hide(private$.modelResults)
                 .tl_notice(self, "fit", .tl_text(self, "model", "no_answers"), before = TRUE)
                 return(list(problem = list(code = "no_answers")))
             }
@@ -749,15 +735,13 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (!is.null(problem))
                 .tl_notice(self, "fit", problem, before = TRUE)
             if (is.null(model$loadings)) {
-                private$.hideModel()
+                private$.hide(private$.modelResults)
                 return(model)
             }
             private$.fillModel(design, model)
             if (is.null(model$scores)) {
-                for (name in c("scores", "scorePlot", "precisionPlot", "precisionTable",
-                               "curvePlot", "classicalPlot",
-                               "contrastPlot", "profilePlot"))
-                    self$results[[name]]$setVisible(FALSE)
+                private$.hide(c("scores", "scorePlot", "precisionPlot", "precisionTable",
+                                "curvePlot", "classicalPlot", "contrastPlot", "profilePlot"))
             } else
                 private$.fillScores(design, model)
             model$others <- private$.fillOthers(design, answers, model)
@@ -767,15 +751,16 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             model
         },
 
-        .hideModel = function() {
-            for (name in c("correlations", "correlationPlot", "loadings", "loadingPlot",
-                           "modelsTable", "utilities", "utilityPlot", "thresholds", "residualPlot",
-                           "blockResidualPlot", "scores", "scorePlot", "precisionPlot",
-                           "precisionTable", "curvePlot", "classicalPlot", "contrastPlot",
-                           "profilePlot", "groupFit", "invariance", "impact", "impactPlot", "dif",
-                           "difPlot", "methods"))
-                self$results[[name]]$setVisible(FALSE)
-        },
+        # Everything that needs an estimated model. Without one only the table of fit
+        # stays, next to the notice that says why.
+        # ES: Todo lo que necesita un modelo estimado. Sin él solo queda la tabla de
+        # ajuste, junto al aviso que dice por qué.
+        .modelResults = c(
+            "correlations", "correlationPlot", "loadings", "loadingPlot", "modelsTable",
+            "utilities", "utilityPlot", "thresholds", "residualPlot", "blockResidualPlot",
+            "scores", "scorePlot", "precisionPlot", "precisionTable", "curvePlot",
+            "classicalPlot", "contrastPlot", "profilePlot", "groupFit", "invariance", "impact",
+            "impactPlot", "dif", "difPlot", "methods", "mplus", "mplusCode"),
 
         # ---------------------------------------------------------------------
         # ThurMod's other models. Each one is estimated once and kept in the state
@@ -826,9 +811,9 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
             if ("lmean" %in% wanted) {
                 u <- done$lmean$utilities
-                r$utilities$setVisible(!is.null(u))
-                r$utilityPlot$setVisible(!is.null(u))
-                if (!is.null(u))
+                if (is.null(u))
+                    private$.hide(c("utilities", "utilityPlot"))
+                else
                     private$.fillUtilities(design, u, model$traits)
             }
             done[wanted]
@@ -1070,17 +1055,17 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (is.null(x)) character(0) else levels(as.factor(x))
         },
 
+        .groupResults = c("groupFit", "invariance", "impact", "impactPlot", "dif", "difPlot"),
+
         .pairName = function(level, reference) sprintf(.("%s compared with %s"), level, reference),
 
         .layOutGroups = function(design, traits) {
             groups <- private$.groupLevels()
-            if (length(groups) < 2 || length(groups) > 10)
+            if (length(groups) < 2 || length(groups) > 10) {
+                private$.hide(private$.groupResults)
                 return()
+            }
             r <- self$results
-            for (name in c("groupFit", "invariance", "impact", "dif"))
-                r[[name]]$setVisible(TRUE)
-            r$impactPlot$setVisible(self$options$showImpactPlot)
-            r$difPlot$setVisible(self$options$showDifPlot)
             for (g in groups)
                 r$groupFit$addRow(rowKey = g, values = list(group = g))
             for (g in groups[-1]) {
@@ -1155,9 +1140,11 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 out$comparisons[[g]] <- tryCatch(
                     .tl_compare_groups(values[[groups[1]]], values[[g]], input,
                                        self$options$ciWidth / 100),
-                    error = function(e) NULL)
-                if (is.null(out$comparisons[[g]]))
-                    out$fits[[g]]$problem <- .tl_text(self, "groups", "failed")
+                    error = function(e) {
+                        out$fits[[g]]$problem <<- sprintf(
+                            .tl_text(self, "groups", "failed"), conditionMessage(e))
+                        NULL
+                    })
             }
             out
         },
@@ -1166,14 +1153,12 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (is.null(self$options$group))
                 return(NULL)
             r <- self$results
-            shown_tables <- c("groupFit", "invariance", "impact", "impactPlot", "dif", "difPlot")
             groups <- private$.groupLevels()
             reason <- if (isTRUE(model$partial)) "partial"
                 else if (length(groups) < 2) "one_group"
                 else if (length(groups) > 10) "many_groups"
             if (!is.null(reason)) {
-                for (name in shown_tables)
-                    r[[name]]$setVisible(FALSE)
+                private$.hide(private$.groupResults)
                 .tl_notice(self, "groupFit", .tl_text(self, "groups", reason), before = TRUE)
                 return(NULL)
             }
@@ -1197,8 +1182,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 r$groupFit$setNote("without", sprintf(.tl_text(self, "groups", "without"),
                                                       found$without))
             if (length(found$comparisons) == 0) {
-                for (name in setdiff(shown_tables, "groupFit"))
-                    r[[name]]$setVisible(FALSE)
+                private$.hide(setdiff(private$.groupResults, "groupFit"))
                 return(found)
             }
             for (g in names(found$comparisons))
@@ -1319,7 +1303,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 return()
             at <- match(match(as.character(person), rownames(self$data)), model$used)
             if (is.na(at) || anyNA(model$scores$score[at, ])) {
-                self$results$profilePlot$setVisible(FALSE)
+                private$.hide("profilePlot")
                 .tl_notice(self, "profilePlot", sprintf(.tl_text(self, "model", "no_person"),
                                                         as.integer(person)), error = FALSE)
                 return()
@@ -1343,7 +1327,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # ---------------------------------------------------------------------
         .fillMethods = function(design, model) {
             if (length(model$problems) > 0) {
-                self$results$methods$setVisible(FALSE)
+                private$.hide("methods")
                 return()
             }
             txt <- function(key) .tl_text(self, "methods", key)
@@ -1375,7 +1359,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     if (!is.null(model$factor)) txt("linked_se"),
                     if (self$options$showPrecisionCurve && !is.null(model$curve)) txt("curve")),
                 groups = if (length(model$groups$comparisons) > 0) sprintf(
-                    txt("groups"), private$.list(names(model$groups$fits)),
+                    txt("groups"), private$.list(c(model$groups$reference,
+                                                   names(model$groups$comparisons))),
                     model$groups$reference))))
         },
 

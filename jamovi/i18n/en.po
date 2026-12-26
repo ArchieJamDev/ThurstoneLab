@@ -1634,7 +1634,7 @@ msgid "It is the smallest size tried: a smaller one could also be enough."
 msgstr ""
 
 #: R/texts.R
-msgid "Its comparison with the reference could not be computed."
+msgid "Its comparison with the reference could not be computed. R stopped with this message: %s"
 msgstr ""
 
 #: R/texts.R
@@ -1698,6 +1698,10 @@ msgstr ""
 
 #: R/help-texts.R
 msgid "lines below the dashed one at the scores that matter for the intended use."
+msgstr ""
+
+#: tfplan/results/textCode.title
+msgid "Lines of the design"
 msgstr ""
 
 #: R/texts.R
@@ -1880,6 +1884,10 @@ msgstr ""
 
 #: R/help-texts.R
 msgid "move the cut-off point or add blocks that inform there."
+msgstr ""
+
+#: tfc/results/mplusCode.title
+msgid "Mplus syntax"
 msgstr ""
 
 #: R/help-texts.R
@@ -2322,6 +2330,11 @@ msgstr ""
 msgid "Proportions of the choices"
 msgstr ""
 
+#: tfc/results/reportCode.title
+#: tfplan/results/reportCode.title
+msgid "R code"
+msgstr ""
+
 #: R/texts.R
 msgid "R code that declares the design, simulates one sample and estimates it with ThurMod and lavaan. The random numbers are not those of the module, so the values differ, as between two samples. The last line of the simulation saves the synthetic data to a file that jamovi opens."
 msgstr ""
@@ -2336,10 +2349,6 @@ msgstr ""
 
 #: R/texts.R
 msgid "R code that declares this design for ThurMod. The estimation is not included, because the comparisons that the answers leave unknown were completed by multiple imputation with the module's own code."
-msgstr ""
-
-#: R/texts.R
-msgid "R code that writes that file:"
 msgstr ""
 
 #: tfc/results/desirabilityTable.columns.title
@@ -2377,6 +2386,29 @@ msgstr ""
 #: tfplan/results/sizesTable.columns.title
 #: tfplan/results/recovery.columns.title
 msgid "Real"
+msgstr ""
+
+#: package/datasets/RealHEXACO-60forcedchoice,version1(n=542).description
+#: package/datasets/RealHEXACO-60forcedchoice,version2(n=539).description
+#: package/datasets/RealHEXACO-60forcedchoice,version3(n=549).description
+#: package/datasets/RealHEXACO-60forcedchoice,version4(n=536).description
+msgid "Real answers to 60 statements of six traits in 20 blocks of three (Li et al., 2025; from the R package autoFC, GPL-3 or later) - see data/README.md"
+msgstr ""
+
+#: package/datasets/RealHEXACO-60forcedchoice,version1(n=542).name
+msgid "Real HEXACO-60 forced choice, version 1 (n=542)"
+msgstr ""
+
+#: package/datasets/RealHEXACO-60forcedchoice,version2(n=539).name
+msgid "Real HEXACO-60 forced choice, version 2 (n=539)"
+msgstr ""
+
+#: package/datasets/RealHEXACO-60forcedchoice,version3(n=549).name
+msgid "Real HEXACO-60 forced choice, version 3 (n=549)"
+msgstr ""
+
+#: package/datasets/RealHEXACO-60forcedchoice,version4(n=536).name
+msgid "Real HEXACO-60 forced choice, version 4 (n=536)"
 msgstr ""
 
 #: R/help-texts.R
@@ -3205,6 +3237,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "The estimation did not converge. Usual causes are few persons, few blocks or only positive statements."
+msgstr ""
+
+#: R/texts.R
+msgid "The first line of the syntax, a comment for Mplus, has the R code that writes that file."
 msgstr ""
 
 #: R/texts.R

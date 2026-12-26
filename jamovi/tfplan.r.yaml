@@ -29,17 +29,16 @@ items:
   - name: keySummary
     title: Key findings
     type: Html
-    visible: false
+    visible: (showKeySummary)
 
   - name: reachGuide
     title: Design and reachable reliability
     type: Html
-    visible: false
+    visible: (showGuides)
 
   - name: design
     title: Design and reachable reliability
     type: Table
-    visible: false
     rows: 0
     refs:
       - brown_2011
@@ -90,12 +89,12 @@ items:
   - name: sizesGuide
     title: Results by sample size
     type: Html
-    visible: false
+    visible: (showGuides && simulate)
 
   - name: sizesTable
     title: Results by sample size
     type: Table
-    visible: false
+    visible: (simulate)
     rows: 0
     refs:
       - muthen_2002
@@ -159,7 +158,7 @@ items:
   - name: sizePlot
     title: Error and reliability by sample size
     type: Image
-    visible: false
+    visible: (simulate && showSizePlot)
     width: 680
     height: 380
     renderFun: .plotSizes
@@ -186,17 +185,17 @@ items:
   - name: sizePlotGuide
     title: Error and reliability by sample size
     type: Html
-    visible: false
+    visible: (showGuides && simulate && showSizePlot)
 
   - name: recoveryGuide
     title: Recovery of the loadings
     type: Html
-    visible: false
+    visible: (showGuides && simulate)
 
   - name: recovery
     title: Recovery of the loadings
     type: Table
-    visible: false
+    visible: (simulate)
     rows: 0
     refs:
       - muthen_2002
@@ -249,7 +248,7 @@ items:
   - name: recoveryPlot
     title: Assumed and estimated loadings
     type: Image
-    visible: false
+    visible: (simulate && showRecoveryPlot)
     width: 600
     height: 520
     renderFun: .plotRecovery
@@ -275,17 +274,17 @@ items:
   - name: recoveryPlotGuide
     title: Assumed and estimated loadings
     type: Html
-    visible: false
+    visible: (showGuides && simulate && showRecoveryPlot)
 
   - name: designsGuide
     title: Comparison of designs
     type: Html
-    visible: false
+    visible: (showGuides && compare)
 
   - name: designs
     title: Comparison of designs
     type: Table
-    visible: false
+    visible: (compare)
     rows: 0
     clearWith:
       - declare
@@ -339,7 +338,7 @@ items:
   - name: designPlot
     title: Reliability and time of each design
     type: Image
-    visible: false
+    visible: (compare && showDesignPlot)
     width: 640
     height: 420
     renderFun: .plotDesigns
@@ -365,24 +364,33 @@ items:
   - name: designPlotGuide
     title: Reliability and time of each design
     type: Html
-    visible: false
+    visible: (showGuides && compare && showDesignPlot)
 
   - name: decision
     title: Suggested decision
     type: Html
-    visible: false
 
   - name: text
     title: Design as text
     type: Html
-    visible: false
+    visible: (showText && declare:regular)
+
+  - name: textCode
+    title: Lines of the design
+    type: Preformatted
+    visible: (showText && declare:regular)
 
   - name: methods
     title: Methods paragraph
     type: Html
-    visible: false
+    visible: (simulate && showMethods)
 
   - name: report
     title: Equivalent R code
     type: Html
-    visible: false
+    visible: (showReport)
+
+  - name: reportCode
+    title: R code
+    type: Preformatted
+    visible: (showReport)

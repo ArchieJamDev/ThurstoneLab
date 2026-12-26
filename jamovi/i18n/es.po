@@ -1634,8 +1634,8 @@ msgid "It is the smallest size tried: a smaller one could also be enough."
 msgstr "Es el menor tamaño probado: uno más pequeño también podría ser suficiente."
 
 #: R/texts.R
-msgid "Its comparison with the reference could not be computed."
-msgstr "No se pudo calcular su comparación con la referencia."
+msgid "Its comparison with the reference could not be computed. R stopped with this message: %s"
+msgstr "No se pudo calcular su comparación con la referencia. R se detuvo con este mensaje: %s"
 
 #: R/texts.R
 msgid "Its solution cannot be used, so it is not compared. Usually the group is too small for the number of statements. %s"
@@ -1699,6 +1699,10 @@ msgstr "izquierda, error típico de las estimaciones; derecha, fiabilidad de las
 #: R/help-texts.R
 msgid "lines below the dashed one at the scores that matter for the intended use."
 msgstr "líneas por debajo de la discontinua en las puntuaciones que importan para el uso previsto."
+
+#: tfplan/results/textCode.title
+msgid "Lines of the design"
+msgstr "Líneas del diseño"
 
 #: R/texts.R
 msgid "Lines of the design that could not be read: %s. A trait line is written as Trait: statement, statement."
@@ -1881,6 +1885,10 @@ msgstr "Afirmación preferida"
 #: R/help-texts.R
 msgid "move the cut-off point or add blocks that inform there."
 msgstr "mueva el punto de corte o añada bloques que informen ahí."
+
+#: tfc/results/mplusCode.title
+msgid "Mplus syntax"
+msgstr "Sintaxis de Mplus"
 
 #: R/help-texts.R
 msgid "narrow bands: statements that sound equally good."
@@ -2322,6 +2330,11 @@ msgstr "Proporción que prefiere la primera afirmación"
 msgid "Proportions of the choices"
 msgstr "Proporciones de las elecciones"
 
+#: tfc/results/reportCode.title
+#: tfplan/results/reportCode.title
+msgid "R code"
+msgstr "Código R"
+
 #: R/texts.R
 msgid "R code that declares the design, simulates one sample and estimates it with ThurMod and lavaan. The random numbers are not those of the module, so the values differ, as between two samples. The last line of the simulation saves the synthetic data to a file that jamovi opens."
 msgstr "Código R que declara el diseño, simula una muestra y la estima con ThurMod y lavaan. Los números aleatorios no son los del módulo, así que los valores difieren, como entre dos muestras. La última línea de la simulación guarda los datos sintéticos en un archivo que jamovi abre."
@@ -2337,10 +2350,6 @@ msgstr "Código R que declara este diseño para ThurMod (probado con la versión
 #: R/texts.R
 msgid "R code that declares this design for ThurMod. The estimation is not included, because the comparisons that the answers leave unknown were completed by multiple imputation with the module's own code."
 msgstr "Código R que declara este diseño para ThurMod. No incluye la estimación, porque las comparaciones que las respuestas dejan sin conocer se completaron por imputación múltiple con código propio del módulo."
-
-#: R/texts.R
-msgid "R code that writes that file:"
-msgstr "Código R que escribe ese archivo:"
 
 #: tfc/results/desirabilityTable.columns.title
 msgid "Range"
@@ -2378,6 +2387,29 @@ msgstr "Orden de lectura"
 #: tfplan/results/recovery.columns.title
 msgid "Real"
 msgstr "Real"
+
+#: package/datasets/RealHEXACO-60forcedchoice,version1(n=542).description
+#: package/datasets/RealHEXACO-60forcedchoice,version2(n=539).description
+#: package/datasets/RealHEXACO-60forcedchoice,version3(n=549).description
+#: package/datasets/RealHEXACO-60forcedchoice,version4(n=536).description
+msgid "Real answers to 60 statements of six traits in 20 blocks of three (Li et al., 2025; from the R package autoFC, GPL-3 or later) - see data/README.md"
+msgstr "Respuestas reales a 60 afirmaciones de seis rasgos en 20 bloques de tres (Li et al., 2025; del paquete de R autoFC, GPL-3 o posterior); vea data/README.md"
+
+#: package/datasets/RealHEXACO-60forcedchoice,version1(n=542).name
+msgid "Real HEXACO-60 forced choice, version 1 (n=542)"
+msgstr "HEXACO-60 real de elección forzada, versión 1 (n=542)"
+
+#: package/datasets/RealHEXACO-60forcedchoice,version2(n=539).name
+msgid "Real HEXACO-60 forced choice, version 2 (n=539)"
+msgstr "HEXACO-60 real de elección forzada, versión 2 (n=539)"
+
+#: package/datasets/RealHEXACO-60forcedchoice,version3(n=549).name
+msgid "Real HEXACO-60 forced choice, version 3 (n=549)"
+msgstr "HEXACO-60 real de elección forzada, versión 3 (n=549)"
+
+#: package/datasets/RealHEXACO-60forcedchoice,version4(n=536).name
+msgid "Real HEXACO-60 forced choice, version 4 (n=536)"
+msgstr "HEXACO-60 real de elección forzada, versión 4 (n=536)"
 
 #: R/help-texts.R
 msgid "Real is the reliability of the scores when the parameters are estimated in the same sample; reported is what the analysis would show. With few persons it promises more than it gives."
@@ -3206,6 +3238,10 @@ msgstr "la estimación no convergió."
 #: R/texts.R
 msgid "The estimation did not converge. Usual causes are few persons, few blocks or only positive statements."
 msgstr "La estimación no convergió. Las causas habituales son pocas personas, pocos bloques o solo afirmaciones positivas."
+
+#: R/texts.R
+msgid "The first line of the syntax, a comment for Mplus, has the R code that writes that file."
+msgstr "La primera línea de la sintaxis, un comentario para Mplus, tiene el código R que escribe ese archivo."
 
 #: R/texts.R
 msgid "The fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f."

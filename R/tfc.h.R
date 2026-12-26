@@ -548,7 +548,9 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         decision = function() private$.items[["decision"]],
         methods = function() private$.items[["methods"]],
         report = function() private$.items[["report"]],
-        mplus = function() private$.items[["mplus"]]),
+        reportCode = function() private$.items[["reportCode"]],
+        mplus = function() private$.items[["mplus"]],
+        mplusCode = function() private$.items[["mplusCode"]]),
     private = list(),
     public=list(
         initialize=function(options) {
@@ -564,12 +566,12 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="keySummary",
                 title="Key findings",
-                visible=FALSE))
+                visible="(showKeySummary)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="designGuide",
                 title="Design",
-                visible=FALSE))
+                visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="design",
@@ -667,7 +669,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="balance",
                 title="Balance of the statements",
-                visible=FALSE,
+                visible="(showBalance)",
                 rows=0,
                 clearWith=list(
                     "declare",
@@ -705,7 +707,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="blockMap",
                 title="Block map",
-                visible=FALSE,
+                visible="(showBlockMap)",
                 width=640,
                 height=480,
                 renderFun=".plotBlockMap",
@@ -719,12 +721,12 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="blockMapGuide",
                 title="Block map",
-                visible=FALSE))
+                visible="(showGuides && showBlockMap)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="pairMatrix",
                 title="Comparison matrix",
-                visible=FALSE,
+                visible="(showPairMatrix)",
                 width=600,
                 height=560,
                 renderFun=".plotPairMatrix",
@@ -738,17 +740,17 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="pairMatrixGuide",
                 title="Comparison matrix",
-                visible=FALSE))
+                visible="(showGuides && showPairMatrix)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="desirabilityGuide",
                 title="Desirability within the blocks",
-                visible=FALSE))
+                visible="(showGuides && desirability != \"\")"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="desirabilityTable",
                 title="Desirability within the blocks",
-                visible=FALSE,
+                visible="(desirability != \"\")",
                 rows=0,
                 refs=list(
                     "jansen_2024"),
@@ -790,7 +792,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="desirabilityPlot",
                 title="Desirability within the blocks",
-                visible=FALSE,
+                visible="(desirability != \"\")",
                 width=640,
                 height=420,
                 renderFun=".plotDesirability",
@@ -806,17 +808,17 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="desirabilityPlotGuide",
                 title="Desirability within the blocks",
-                visible=FALSE))
+                visible="(showGuides && desirability != \"\")"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="choicesGuide",
                 title="Choices",
-                visible=FALSE))
+                visible="(showGuides && showChoices)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="choices",
                 title="Choices",
-                visible=FALSE,
+                visible="(showChoices)",
                 rows=0,
                 clearWith=list(
                     "declare",
@@ -862,7 +864,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="choicePlot",
                 title="Proportions of the choices",
-                visible=FALSE,
+                visible="(showChoices)",
                 width=640,
                 height=560,
                 renderFun=".plotChoices",
@@ -879,17 +881,17 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="choicePlotGuide",
                 title="Proportions of the choices",
-                visible=FALSE))
+                visible="(showGuides && showChoices)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="fitGuide",
                 title="Model fit",
-                visible=FALSE))
+                visible="(showGuides && estimate)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="fit",
                 title="Model fit",
-                visible=FALSE,
+                visible="(estimate)",
                 rows=1,
                 refs=list(
                     "jansen_2024",
@@ -966,12 +968,12 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="modelsGuide",
                 title="Comparison of models",
-                visible=FALSE))
+                visible="(showGuides && estimate && (modelLmean || modelUc || modelSimple2 || modelSimple3 || modelSimple5))"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="modelsTable",
                 title="Comparison of models",
-                visible=FALSE,
+                visible="(estimate && (modelLmean || modelUc || modelSimple2 || modelSimple3 || modelSimple5))",
                 rows=0,
                 refs=list(
                     "maydeu_2005",
@@ -1040,12 +1042,12 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="correlationsGuide",
                 title="Trait correlations",
-                visible=FALSE))
+                visible="(showGuides && estimate)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="correlations",
                 title="Trait correlations",
-                visible=FALSE,
+                visible="(estimate)",
                 rows=0,
                 clearWith=list(
                     "declare",
@@ -1103,7 +1105,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="correlationPlot",
                 title="Trait correlations",
-                visible=FALSE,
+                visible="(estimate && showCorrelationPlot)",
                 width=480,
                 height=420,
                 renderFun=".plotCorrelations",
@@ -1123,17 +1125,17 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="correlationPlotGuide",
                 title="Trait correlations",
-                visible=FALSE))
+                visible="(showGuides && estimate && showCorrelationPlot)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="loadingsGuide",
                 title="Loadings of the statements",
-                visible=FALSE))
+                visible="(showGuides && estimate)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="loadings",
                 title="Loadings of the statements",
-                visible=FALSE,
+                visible="(estimate)",
                 rows=0,
                 clearWith=list(
                     "declare",
@@ -1207,7 +1209,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="loadingPlot",
                 title="Standardized loadings",
-                visible=FALSE,
+                visible="(estimate && showLoadingPlot)",
                 width=640,
                 height=560,
                 renderFun=".plotLoadings",
@@ -1227,17 +1229,17 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="loadingPlotGuide",
                 title="Standardized loadings",
-                visible=FALSE))
+                visible="(showGuides && estimate && showLoadingPlot)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="utilitiesGuide",
                 title="Mean utilities of the statements",
-                visible=FALSE))
+                visible="(showGuides && estimate && modelLmean)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="utilities",
                 title="Mean utilities of the statements",
-                visible=FALSE,
+                visible="(estimate && modelLmean)",
                 rows=0,
                 clearWith=list(
                     "declare",
@@ -1292,7 +1294,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="utilityPlot",
                 title="Mean utilities of the statements",
-                visible=FALSE,
+                visible="(estimate && modelLmean)",
                 width=640,
                 height=560,
                 renderFun=".plotUtilities",
@@ -1313,17 +1315,17 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="utilityPlotGuide",
                 title="Mean utilities of the statements",
-                visible=FALSE))
+                visible="(showGuides && estimate && modelLmean)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="thresholdsGuide",
                 title="Thresholds of the comparisons",
-                visible=FALSE))
+                visible="(showGuides && estimate && showThresholds)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="thresholds",
                 title="Thresholds of the comparisons",
-                visible=FALSE,
+                visible="(estimate && showThresholds)",
                 rows=0,
                 clearWith=list(
                     "declare",
@@ -1382,7 +1384,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="residualPlot",
                 title="Observed and expected correlations of the comparisons",
-                visible=FALSE,
+                visible="(estimate && showResiduals)",
                 width=600,
                 height=510,
                 renderFun=".plotResiduals",
@@ -1402,12 +1404,12 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="residualPlotGuide",
                 title="Observed and expected correlations of the comparisons",
-                visible=FALSE))
+                visible="(showGuides && estimate && showResiduals)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="blockResidualPlot",
                 title="Residuals of each block",
-                visible=FALSE,
+                visible="(estimate && showResiduals)",
                 width=640,
                 height=360,
                 renderFun=".plotBlockResiduals",
@@ -1427,7 +1429,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="blockResidualPlotGuide",
                 title="Residuals of each block",
-                visible=FALSE))
+                visible="(showGuides && estimate && showResiduals)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="residualsInterp",
@@ -1437,12 +1439,12 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="scoresGuide",
                 title="Scores",
-                visible=FALSE))
+                visible="(showGuides && estimate)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="scores",
                 title="Scores",
-                visible=FALSE,
+                visible="(estimate)",
                 rows=0,
                 refs=list(
                     "yousfi_2020"),
@@ -1501,7 +1503,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="scorePlot",
                 title="Distribution of the scores",
-                visible=FALSE,
+                visible="(estimate && showScorePlot)",
                 width=640,
                 height=360,
                 renderFun=".plotScores",
@@ -1521,12 +1523,12 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="scorePlotGuide",
                 title="Distribution of the scores",
-                visible=FALSE))
+                visible="(showGuides && estimate && showScorePlot)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="precisionPlot",
                 title="Precision of each trait",
-                visible=FALSE,
+                visible="(estimate && showPrecision)",
                 width=640,
                 height=320,
                 renderFun=".plotPrecision",
@@ -1546,17 +1548,17 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="precisionPlotGuide",
                 title="Precision of each trait",
-                visible=FALSE))
+                visible="(showGuides && estimate && showPrecision)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="precisionGuide",
                 title="Precision along the trait",
-                visible=FALSE))
+                visible="(showGuides && estimate && showPrecisionCurve)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="precisionTable",
                 title="Precision along the trait",
-                visible=FALSE,
+                visible="(estimate && showPrecisionCurve)",
                 rows=0,
                 refs=list(
                     "frick_2023"),
@@ -1620,7 +1622,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="curvePlot",
                 title="Precision along the trait",
-                visible=FALSE,
+                visible="(estimate && showPrecisionCurve)",
                 width=640,
                 height=420,
                 renderFun=".plotCurve",
@@ -1640,12 +1642,12 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="curvePlotGuide",
                 title="Precision along the trait",
-                visible=FALSE))
+                visible="(showGuides && estimate && showPrecisionCurve)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="classicalPlot",
                 title="Classical and Thurstonian scores",
-                visible=FALSE,
+                visible="(estimate && showClassical)",
                 width=680,
                 height=320,
                 renderFun=".plotClassical",
@@ -1665,12 +1667,12 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="classicalPlotGuide",
                 title="Classical and Thurstonian scores",
-                visible=FALSE))
+                visible="(showGuides && estimate && showClassical)"))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="contrastPlot",
                 title="Classical and Thurstonian correlations",
-                visible=FALSE,
+                visible="(estimate && showContrast)",
                 width=640,
                 height=360,
                 renderFun=".plotContrast",
@@ -1690,7 +1692,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="contrastPlotGuide",
                 title="Classical and Thurstonian correlations",
-                visible=FALSE))
+                visible="(showGuides && estimate && showContrast)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="classicalInterp",
@@ -1700,7 +1702,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="profilePlot",
                 title="Profile of one person",
-                visible=FALSE,
+                visible="(estimate && person > 0)",
                 width=640,
                 height=360,
                 renderFun=".plotProfile",
@@ -1721,7 +1723,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="profilePlotGuide",
                 title="Profile of one person",
-                visible=FALSE))
+                visible="(showGuides && estimate && person > 0)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="profileInterp",
@@ -1731,12 +1733,12 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="groupsGuide",
                 title="Comparison of groups",
-                visible=FALSE))
+                visible="(showGuides && estimate && length(group) > 0)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="groupFit",
                 title="Groups compared",
-                visible=FALSE,
+                visible="(estimate && length(group) > 0)",
                 rows=0,
                 refs=list(
                     "lee_2021"),
@@ -1789,7 +1791,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="invariance",
                 title="Invariance between groups",
-                visible=FALSE,
+                visible="(estimate && length(group) > 0)",
                 rows=0,
                 refs=list(
                     "asparouhov_2010"),
@@ -1836,7 +1838,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="dif",
                 title="Blocks that work differently (DIF)",
-                visible=FALSE,
+                visible="(estimate && length(group) > 0)",
                 rows=0,
                 clearWith=list(
                     "declare",
@@ -1914,7 +1916,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="difPlot",
                 title="Change in each comparison",
-                visible=FALSE,
+                visible="(estimate && length(group) > 0 && showDifPlot)",
                 width=640,
                 height=560,
                 renderFun=".plotDif",
@@ -1935,12 +1937,12 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="difPlotGuide",
                 title="Change in each comparison",
-                visible=FALSE))
+                visible="(showGuides && estimate && length(group) > 0 && showDifPlot)"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="impact",
                 title="Differences between groups in the traits",
-                visible=FALSE,
+                visible="(estimate && length(group) > 0)",
                 rows=0,
                 clearWith=list(
                     "declare",
@@ -2004,7 +2006,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="impactPlot",
                 title="Differences between groups in the traits",
-                visible=FALSE,
+                visible="(estimate && length(group) > 0 && showImpactPlot)",
                 width=640,
                 height=320,
                 renderFun=".plotImpact",
@@ -2025,7 +2027,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="impactPlotGuide",
                 title="Differences between groups in the traits",
-                visible=FALSE))
+                visible="(showGuides && estimate && length(group) > 0 && showImpactPlot)"))
             self$add(jmvcore::Output$new(
                 options=options,
                 name="scoresOV",
@@ -2070,17 +2072,27 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="methods",
                 title="Methods paragraph",
-                visible=FALSE))
+                visible="(estimate && showMethods)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="report",
                 title="Equivalent R code",
-                visible=FALSE))
+                visible="(showReport)"))
+            self$add(jmvcore::Preformatted$new(
+                options=options,
+                name="reportCode",
+                title="R code",
+                visible="(showReport)"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="mplus",
                 title="Syntax for Mplus",
-                visible=FALSE))}))
+                visible="(estimate && showMplus)"))
+            self$add(jmvcore::Preformatted$new(
+                options=options,
+                name="mplusCode",
+                title="Mplus syntax",
+                visible="(estimate && showMplus)"))}))
 
 tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "tfcBase",
@@ -2250,7 +2262,9 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$decision} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$methods} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$report} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$reportCode} \tab \tab \tab \tab \tab a preformatted \cr
 #'   \code{results$mplus} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$mplusCode} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:

@@ -19,16 +19,6 @@
         `issue`="3", 
         `pages`="460-502", 
         `url`="https://doi.org/10.1177/0013164410375112"), 
-    `brown_2012`=list(
-        `type`="article", 
-        `author`="Brown, A., & Maydeu-Olivares, A.", 
-        `year`=2012, 
-        `title`="Fitting a Thurstonian IRT model to forced-choice data using Mplus", 
-        `publisher`="Behavior Research Methods", 
-        `volume`="44", 
-        `issue`="4", 
-        `pages`="1135-1147", 
-        `url`="https://doi.org/10.3758/s13428-012-0217-x"), 
     `burkner_2019`=list(
         `type`="article", 
         `author`="B\u00FCrkner, P.-C., Schulte, N., & Holling, H.", 

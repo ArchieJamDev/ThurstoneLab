@@ -1145,8 +1145,8 @@
             "It is the smallest size tried: a smaller one could also be enough.": [
                 "Es el menor tamaño probado: uno más pequeño también podría ser suficiente."
             ],
-            "Its comparison with the reference could not be computed.": [
-                "No se pudo calcular su comparación con la referencia."
+            "Its comparison with the reference could not be computed. R stopped with this message: %s": [
+                "No se pudo calcular su comparación con la referencia. R se detuvo con este mensaje: %s"
             ],
             "Its solution cannot be used, so it is not compared. Usually the group is too small for the number of statements. %s": [
                 "Su solución no se puede usar, así que no se compara. Lo habitual es que el grupo sea demasiado pequeño para el número de afirmaciones. %s"
@@ -1192,6 +1192,9 @@
             ],
             "lines below the dashed one at the scores that matter for the intended use.": [
                 "líneas por debajo de la discontinua en las puntuaciones que importan para el uso previsto."
+            ],
+            "Lines of the design": [
+                "Líneas del diseño"
             ],
             "Lines of the design that could not be read: %s. A trait line is written as Trait: statement, statement.": [
                 "Líneas del diseño que no se pudieron leer: %s. Una línea de rasgo se escribe así: Rasgo: afirmación, afirmación."
@@ -1312,6 +1315,9 @@
             ],
             "move the cut-off point or add blocks that inform there.": [
                 "mueva el punto de corte o añada bloques que informen ahí."
+            ],
+            "Mplus syntax": [
+                "Sintaxis de Mplus"
             ],
             "narrow bands: statements that sound equally good.": [
                 "bandas estrechas: afirmaciones que suenan igual de bien."
@@ -1628,6 +1634,9 @@
             "Proportions of the choices": [
                 "Proporciones de las elecciones"
             ],
+            "R code": [
+                "Código R"
+            ],
             "R code that declares the design, simulates one sample and estimates it with ThurMod and lavaan. The random numbers are not those of the module, so the values differ, as between two samples. The last line of the simulation saves the synthetic data to a file that jamovi opens.": [
                 "Código R que declara el diseño, simula una muestra y la estima con ThurMod y lavaan. Los números aleatorios no son los del módulo, así que los valores difieren, como entre dos muestras. La última línea de la simulación guarda los datos sintéticos en un archivo que jamovi abre."
             ],
@@ -1639,9 +1648,6 @@
             ],
             "R code that declares this design for ThurMod. The estimation is not included, because the comparisons that the answers leave unknown were completed by multiple imputation with the module's own code.": [
                 "Código R que declara este diseño para ThurMod. No incluye la estimación, porque las comparaciones que las respuestas dejan sin conocer se completaron por imputación múltiple con código propio del módulo."
-            ],
-            "R code that writes that file:": [
-                "Código R que escribe ese archivo:"
             ],
             "Range": [
                 "Amplitud"
@@ -1669,6 +1675,21 @@
             ],
             "Real": [
                 "Real"
+            ],
+            "Real answers to 60 statements of six traits in 20 blocks of three (Li et al., 2025; from the R package autoFC, GPL-3 or later) - see data/README.md": [
+                "Respuestas reales a 60 afirmaciones de seis rasgos en 20 bloques de tres (Li et al., 2025; del paquete de R autoFC, GPL-3 o posterior); vea data/README.md"
+            ],
+            "Real HEXACO-60 forced choice, version 1 (n=542)": [
+                "HEXACO-60 real de elección forzada, versión 1 (n=542)"
+            ],
+            "Real HEXACO-60 forced choice, version 2 (n=539)": [
+                "HEXACO-60 real de elección forzada, versión 2 (n=539)"
+            ],
+            "Real HEXACO-60 forced choice, version 3 (n=549)": [
+                "HEXACO-60 real de elección forzada, versión 3 (n=549)"
+            ],
+            "Real HEXACO-60 forced choice, version 4 (n=536)": [
+                "HEXACO-60 real de elección forzada, versión 4 (n=536)"
             ],
             "Real is the reliability of the scores when the parameters are estimated in the same sample; reported is what the analysis would show. With few persons it promises more than it gives.": [
                 "Real es la fiabilidad de las puntuaciones cuando los parámetros se estiman en la misma muestra; informada es la que mostraría el análisis. Con pocas personas promete más de lo que da."
@@ -2254,6 +2275,9 @@
             ],
             "The estimation did not converge. Usual causes are few persons, few blocks or only positive statements.": [
                 "La estimación no convergió. Las causas habituales son pocas personas, pocos bloques o solo afirmaciones positivas."
+            ],
+            "The first line of the syntax, a comment for Mplus, has the R code that writes that file.": [
+                "La primera línea de la sintaxis, un comentario para Mplus, tiene el código R que escribe ese archivo."
             ],
             "The fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f.": [
                 "El ajuste fue χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, IC 90 %% [%.3f, %.3f], SRMR = %.3f."

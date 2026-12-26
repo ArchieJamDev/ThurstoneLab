@@ -179,8 +179,8 @@ not need editing when the version changes.
 
 **data/ and data-raw/**
 
-`data/` ships the example dataset shown inside jamovi; `data-raw/` holds the
-script that produces it reproducibly.
+`data/` ships the example datasets shown inside jamovi, two simulated and four
+real ones; `data-raw/` holds the scripts that rebuild them.
 
 **docs/**
 

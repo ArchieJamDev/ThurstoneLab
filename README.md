@@ -47,7 +47,7 @@ and the next step to take.
 - [Methodological Philosophy](#methodological-philosophy)
 - [Limits](#limits)
 - [Installation](#installation)
-- [Example Dataset](#example-dataset)
+- [Example Datasets](#example-datasets)
 - [Testing](#testing)
 - [For Developers](#for-developers)
 - [Roadmap](#roadmap)
@@ -207,6 +207,24 @@ analysis and R code that simulates a synthetic sample. The assumed loadings
 decide the result, and it says nothing about validity: see the
 [manual](docs/manual/ThurstoneLab-manual.md#10-simulation-and-sample-size).
 
+<table width="100%">
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/screenshots/simulation-sample-size.png" width="100%" alt="Results by sample size">
+      <p><em>Results by sample size</em></p>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/screenshots/simulation-designs.png" width="100%" alt="Comparison of designs">
+      <p><em>Comparison of designs</em></p>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>The panel and the reachable reliability</summary>
+<p align="center"><img src="docs/screenshots/simulation-panel.png" width="100%" alt="Simulation and Sample Size panel"></p>
+</details>
+
 ### The report
 
 The interface and the report follow jamovi's language, in English or Spanish.
@@ -333,11 +351,17 @@ jmvtools::install()   # from the repository root, with jamovi installed
 
 ---
 
-## Example Dataset
+## Example Datasets
 
-**Simulated forced-choice blocks of three** (1000 persons, 30 statements, three
-traits, ten blocks) opens from **⋮** → **Open** → **Data Library** →
-**Thurstone Lab**. Its columns and the steps to declare it are in
+All open from **⋮** → **Open** → **Data Library** → **Thurstone Lab**.
+
+| Dataset | Persons | Use it for |
+|---|---|---|
+| Simulated blocks of three | 1,000 | The Quick Start: declare, estimate and score |
+| Simulated blocks in two groups | 1,200 | Invariance, DIF and differences in the traits |
+| Real HEXACO-60, versions 1 to 4 (Li et al., 2025) | 536 to 549 each | Practice with real answers: six traits, 20 blocks of three |
+
+Columns, steps, expected results, source and licence of the real data:
 [`data/README.md`](data/README.md).
 
 ---
@@ -508,8 +532,10 @@ descargue `ThurstoneLab-jmo-windows`, descomprímalo y, en jamovi, use **⋮** �
 **Módulos** → **Instalar desde archivo**. Está compilado para jamovi 28.21 en
 Windows.
 
-**Para practicar.** Incluye un cuestionario simulado de 30 afirmaciones, tres
-rasgos y 1000 personas, descrito en [`data/README.md`](data/README.md). Coloque
+**Para practicar.** Incluye dos cuestionarios simulados (uno con dos grupos) y
+cuatro reales del HEXACO-60 (Li et al., 2025; 536 a 549 personas cada uno). El
+primero es de 30 afirmaciones, tres rasgos
+y 1000 personas, descrito en [`data/README.md`](data/README.md). Coloque
 en cada rasgo las afirmaciones de su letra, las que terminan en `_r` en la lista
 de inversas, y pulse **Generar bloques en orden**: deben salir 10 bloques
 correctos. Active después **Estimar el modelo y las puntuaciones**; tardó unos

@@ -1,7 +1,7 @@
 # Third-party components
 
 ThurstoneLab is distributed under the GNU General Public License v3.0 or later. The
-compiled module (`.jmo`) includes the component below. The R packages that it uses are
+compiled module (`.jmo`) includes the components below. The R packages that it uses are
 dependencies, listed in `DESCRIPTION`.
 
 ## Ace editor, through the npm package `brace`
@@ -16,3 +16,12 @@ dependencies, listed in `DESCRIPTION`.
 `jamovi/js/node_modules/brace` holds, unchanged, the files of that package that the
 editor needs, so that the module builds from a fresh clone: `package.json`, `LICENSE`,
 `README.md`, `index.js` and `mode/text.js`.
+
+## Real example data (HEXACO-60)
+
+- `data/thurstonelab_hexaco_v1.csv` to `v4.csv`, also in the `.jmo`.
+- From the R package `autoFC` 1.0.0.1100 (Mengtong Li, Tianjun Sun, Bo Zhang),
+  GPL (>= 3): responses of the study by Li, Zhang, Li, Sun and Brown (2025),
+  https://doi.org/10.1177/10944281241229784.
+- Changed: ranks instead of most and least preferred, new column names, persons without
+  answers left out. Only item numbers of the HEXACO-60 are included, not their text.

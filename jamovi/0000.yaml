@@ -55,4 +55,28 @@ datasets:
       The same thirty statements ranked by two groups of 600 simulated persons,
       with one block that works differently in the second group - see
       data/README.md
+  - name: Real HEXACO-60 forced choice, version 1 (n=542)
+    path: thurstonelab_hexaco_v1.csv
+    description: >-
+      Real answers to 60 statements of six traits in 20 blocks of three
+      (Li et al., 2025; from the R package autoFC, GPL-3 or later) - see
+      data/README.md
+  - name: Real HEXACO-60 forced choice, version 2 (n=539)
+    path: thurstonelab_hexaco_v2.csv
+    description: >-
+      Real answers to 60 statements of six traits in 20 blocks of three
+      (Li et al., 2025; from the R package autoFC, GPL-3 or later) - see
+      data/README.md
+  - name: Real HEXACO-60 forced choice, version 3 (n=549)
+    path: thurstonelab_hexaco_v3.csv
+    description: >-
+      Real answers to 60 statements of six traits in 20 blocks of three
+      (Li et al., 2025; from the R package autoFC, GPL-3 or later) - see
+      data/README.md
+  - name: Real HEXACO-60 forced choice, version 4 (n=536)
+    path: thurstonelab_hexaco_v4.csv
+    description: >-
+      Real answers to 60 statements of six traits in 20 blocks of three
+      (Li et al., 2025; from the R package autoFC, GPL-3 or later) - see
+      data/README.md
 ...

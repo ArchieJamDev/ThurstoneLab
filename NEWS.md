@@ -17,6 +17,9 @@ Planning a questionnaire before collecting data.
 * The standard errors are the same with lavaan 0.6 and 0.7, which changed how it computes
   them. jamovi 28.21 has 0.6-21, so nothing changes there.
 
+* Four **real example datasets** in the Data Library: the HEXACO-60 in blocks of three
+  (Li et al., 2025), 536 to 549 persons each.
+
 Analyses saved with 1.0.0 keep their options: none changed its name.
 
 # ThurstoneLab 1.0.0 (unreleased)

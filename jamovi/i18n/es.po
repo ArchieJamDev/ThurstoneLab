@@ -325,8 +325,8 @@ msgid "a wide, dark band."
 msgstr "una banda ancha y oscura."
 
 #: R/texts.R
-msgid "About %d blocks like these would be enough for the target (average of %.2f), %d fewer than now."
-msgstr "Unos %d bloques como estos bastarían para el objetivo (media de %.2f), %d menos que ahora."
+msgid "About %d blocks like these, %d fewer than now, could still reach the target: the simulation gives an average of %.2f with them and of %.2f with the %d of now. One or two hundredths of difference can be simulation error, so check it before removing blocks."
+msgstr "Unos %d bloques como estos, %d menos que ahora, aún podrían alcanzar el objetivo: la simulación da una media de %.2f con ellos y de %.2f con los %d actuales. Una o dos centésimas de diferencia pueden ser error de simulación, así que compruébelo antes de quitar bloques."
 
 #: R/texts.R
 msgid "About %d blocks like these, %d more than now, would give an average of %.2f."
@@ -447,6 +447,10 @@ msgstr "Cualquier afirmación sobre la validez: las personas son simuladas y sig
 #: tfplan/results/designsInterp.title
 msgid "Applied interpretation"
 msgstr "Interpretación aplicada"
+
+#: R/texts.R
+msgid "As it is compared here, it takes %.1f minutes and reaches %.2f."
+msgstr "Tal como se compara aquí, ocupa %.1f minutos y llega a %.2f."
 
 #: tfc/options/declare/text.title
 msgid "As text (any format of answers)"
@@ -1236,6 +1240,10 @@ msgstr "Cada puntuación sitúa a una persona en un rasgo. En el modelo, la medi
 msgid "Each trait box has two lists: positive and reverse-keyed statements. A statement is reverse-keyed when agreeing with it means less of the trait."
 msgstr "Cada caja de rasgo tiene dos listas: afirmaciones positivas y afirmaciones inversas. Una afirmación es inversa cuando estar de acuerdo con ella significa menos del rasgo."
 
+#: R/texts.R
+msgid "Effect of linking all the blocks: reliability, %s; minutes to answer, %s."
+msgstr "Efecto de enlazar todos los bloques: fiabilidad, %s; minutos para responder, %s."
+
 #: tfc/results/design.columns.title
 msgid "Element"
 msgstr "Elemento"
@@ -1411,6 +1419,10 @@ msgstr "Parámetros libres"
 msgid "From %d to %d persons, the typical error of the loadings goes from %.3f to %.3f and that of the correlations between traits from %.3f to %.3f."
 msgstr "De %d a %d personas, el error típico de las cargas pasa de %.3f a %.3f y el de las correlaciones entre rasgos, de %.3f a %.3f."
 
+#: R/texts.R
+msgid "from %s to %s"
+msgstr "de %s a %s"
+
 #: tfc/options/generateBlocks.title
 msgid "Generate blocks in order"
 msgstr "Generar bloques en orden"
@@ -1455,10 +1467,6 @@ msgstr "Ayudas (texto fijo)"
 #: R/texts.R
 msgid "Help: %s"
 msgstr "Ayuda: %s"
-
-#: R/texts.R
-msgid "Here the design that needs the fewest minutes is linked: repeating statements pays off, if persons do not notice the repetition."
-msgstr "Aquí el diseño que necesita menos minutos está enlazado: repetir afirmaciones compensa, si las personas no notan la repetición."
 
 #: tfc/options/rankOrder/highest.title
 msgid "Highest number"
@@ -1531,6 +1539,14 @@ msgstr "En el bloque %d, con los mismos rasgos, las personas de %s prefieren %s 
 #: R/texts.R
 msgid "In detail"
 msgstr "En detalle"
+
+#: R/texts.R
+msgid "In every block size compared, the linked design needs fewer minutes for the target than the unlinked one: repeating statements pays off, if persons do not notice the repetition."
+msgstr "En todos los tamaños de bloque comparados, el diseño enlazado necesita menos minutos para el objetivo que el diseño sin enlazar: repetir afirmaciones compensa, si las personas no notan la repetición."
+
+#: R/texts.R
+msgid "In every block size compared, the linked design needs more minutes for the target than the unlinked one: the same time is better spent on blocks with new statements."
+msgstr "En todos los tamaños de bloque comparados, el diseño enlazado necesita más minutos para el objetivo que el diseño sin enlazar: el mismo tiempo se aprovecha mejor en bloques con afirmaciones nuevas."
 
 #: R/help-texts.R
 msgid "In forced choice the answers are relative, so these correlations are hard to estimate with few traits or few comparisons of opposite direction. Read the interval before the value."
@@ -1608,6 +1624,10 @@ msgstr "Tiene %d personas con una respuesta válida en todos los bloques, y la c
 #: R/texts.R
 msgid "it has not been simulated."
 msgstr "no se ha simulado."
+
+#: R/texts.R
+msgid "It is the only size tried: a smaller one could also be enough."
+msgstr "Es el único tamaño probado: uno más pequeño también podría ser suficiente."
 
 #: R/texts.R
 msgid "It is the smallest size tried: a smaller one could also be enough."
@@ -1706,16 +1726,12 @@ msgid "Linked groups of blocks"
 msgstr "Grupos de bloques enlazados"
 
 #: R/texts.R
-msgid "Linked or not, the design that needs the fewest minutes is unlinked: the same time is better spent on blocks with new statements."
-msgstr "Enlazados o no, el diseño que necesita menos minutos es uno sin enlazar: el mismo tiempo se aprovecha mejor en bloques con afirmaciones nuevas."
-
-#: R/texts.R
 msgid "Linking"
 msgstr "Enlace"
 
 #: R/texts.R
-msgid "Linking all the blocks changes the reliability by %s and the time by %s minutes."
-msgstr "Enlazar todos los bloques cambia la fiabilidad en %s y el tiempo en %s minutos."
+msgid "Linking saves minutes for the target only in some block sizes: %s."
+msgstr "Enlazar ahorra minutos para el objetivo solo en algunos tamaños de bloque: %s."
 
 #: tfc/options/listStatements.title
 msgid "List the statements"
@@ -3160,10 +3176,6 @@ msgid "The design is too small to test the model: after the correction there are
 msgstr "El diseño es demasiado pequeño para poner a prueba el modelo: tras la corrección no quedan grados de libertad, así que el ajuste no dice nada a favor ni en contra. Con más bloques sí se podría."
 
 #: R/texts.R
-msgid "The design recovers the loadings without a systematic error (up to 10% is acceptable; Muthén & Muthén, 2002; see References)."
-msgstr "El diseño recupera las cargas sin un error sistemático (se acepta hasta un 10 %; Muthén y Muthén, 2002; véase Referencias)."
-
-#: R/texts.R
 msgid "The design that needs the fewest minutes for the target reliability: %s."
 msgstr "El diseño que necesita menos minutos para la fiabilidad objetivo: %s."
 
@@ -3340,6 +3352,14 @@ msgid "The most even choice is %s – %s (%.0f%% prefer the first) and the most 
 msgstr "La elección más repartida es %s – %s (el %.0f %% prefiere la primera) y la más desigual, %s – %s (el %.0f %%)."
 
 #: R/texts.R
+msgid "The only sample size tried, %d persons, is enough."
+msgstr "El único tamaño de muestra probado, %d personas, es suficiente."
+
+#: R/texts.R
+msgid "The only size tried, %d persons, met it."
+msgstr "El único tamaño probado, %d personas, lo cumplió."
+
+#: R/texts.R
 msgid "The order depends on the %s, %s and %s seconds declared for a block of two, three and four. Replace them with the times of your pilot."
 msgstr "El orden depende de los %s, %s y %s segundos declarados para un bloque de dos, tres y cuatro. Cámbielos por los tiempos de su piloto."
 
@@ -3478,6 +3498,10 @@ msgstr "cuanto más intenso el color, más lejos de 0; los dos colores son los d
 #: R/texts.R
 msgid "The strongest, %s with %s, means that these traits share about %.0f%% of their variance."
 msgstr "La más fuerte, %s con %s, indica que estos rasgos comparten cerca del %.0f %% de su varianza."
+
+#: R/texts.R
+msgid "The systematic error of the loadings is small in every trait (up to 10% is acceptable; Muthén & Muthén, 2002; see References)."
+msgstr "El error sistemático de las cargas es pequeño en todos los rasgos (se acepta hasta un 10 %; Muthén y Muthén, 2002; véase Referencias)."
 
 #: R/help-texts.R
 msgid "The threshold says what a person with average traits tends to prefer: the first statement if it is below 0, the second if it is above 0, and neither if it is near 0."
@@ -3977,8 +4001,8 @@ msgid "With %d traits, no questionnaire can have a correlation of %s between all
 msgstr "Con %d rasgos, ningún cuestionario puede tener una correlación de %s entre todos ellos. La menor posible está por encima de %.2f."
 
 #: R/texts.R
-msgid "With about %d statements, the highest reliability per minute is that of %s: %.2f in %.1f minutes."
-msgstr "Con unas %d afirmaciones, la mayor fiabilidad por minuto es la de %s: %.2f en %.1f minutos."
+msgid "With about %d statements, the design that needs the fewest minutes for a reliability of %.2f is %s: %.1f minutes."
+msgstr "Con unas %d afirmaciones, el diseño que necesita menos minutos para una fiabilidad de %.2f es este: %s (%.1f minutos)."
 
 #: tfc/options/declare/boxes.title
 msgid "With boxes (one column of ranks per statement)"

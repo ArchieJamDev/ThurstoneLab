@@ -651,8 +651,10 @@
 .tl_say_reach <- function(self, design, reach, target, needed, regular) {
     txt <- function(key) .tl_text(self, "plan_interp", key)
     average <- mean(reach)
-    low <- names(reach)[reach < target]
-    met <- average >= target
+    # Compared as they are shown, with two decimals.
+    # ES: Se comparan como se muestran, con dos decimales.
+    low <- names(reach)[round(reach, 2) < target]
+    met <- round(average, 2) >= target
     now <- nrow(design$blocks)
     opposite <- .tl_directions(design)[["opposite"]] > 0
     list(result = if (max(reach) - min(reach) < 0.02) sprintf(txt("reach_flat"), average)
@@ -668,8 +670,9 @@
                  sprintf(txt("reach_blocks"), as.integer(needed$blocks),
                          as.integer(needed$blocks - now), needed$reliability)
              else if (regular && needed$blocks < now)
-                 sprintf(txt("reach_blocks_fewer"), as.integer(needed$blocks), needed$reliability,
-                         as.integer(now - needed$blocks))
+                 sprintf(txt("reach_blocks_fewer"), as.integer(needed$blocks),
+                         as.integer(now - needed$blocks), needed$reliability, average,
+                         as.integer(now))
              else if (!met && opposite)
                  sprintf(txt("reach_longer"), .tl_longer(average, target))))
 }
@@ -692,7 +695,7 @@
         result = if (!is.null(chosen)) c(
                 sprintf(txt("sizes_found"), as.integer(chosen$n), chosen$usable, as.integer(chosen$samples),
                         chosen$error, format(accepted)),
-                if (is.na(advice$below)) txt("sizes_first")
+                if (is.na(advice$below)) txt(if (length(sizes) == 1) "sizes_only" else "sizes_first")
                 else sprintf(txt("sizes_between"), as.integer(advice$below)))
             else c(sprintf(txt("sizes_none"), as.integer(last$n), last$usable, as.integer(last$samples)),
                    if (!is.null(last$error))
@@ -750,10 +753,12 @@
         # Without this, a tiny loss would read -0.00.
         # ES: Sin esto, una pérdida mínima se leería -0.00.
         ends <- sprintf(paste0("%+.", digits, "f"), round(range(x), digits) + 0)
-        if (ends[1] == ends[2]) ends[1] else .tl_join(self, ends)
+        if (ends[1] == ends[2]) ends[1] else sprintf(txt("compare_span"), ends[1], ends[2])
     }
-    list(result = sprintf(txt("compare"), as.integer(n_statements), best$name, best$reliability,
-                          best$minutes),
+    saves <- designs$needed[linked] < designs$needed[pair]
+    list(result = c(sprintf(txt("compare"), as.integer(n_statements), target, best$name,
+                            best$needed),
+                    sprintf(txt("compare_whole"), best$minutes, best$reliability)),
          detail = c(sprintf(txt("compare_minutes"), target, .tl_series(sprintf(
                         txt("compare_one"), designs$name[order], designs$needed[order]))),
                     if (length(linked) > 0) sprintf(
@@ -761,7 +766,10 @@
                         span(designs$reliability[linked] - designs$reliability[pair], 2),
                         span(designs$minutes[linked] - designs$minutes[pair], 1))),
          meaning = c(if (length(linked) > 0)
-                         txt(if (best$linked) "compare_link_yes" else "compare_link_no"),
+                         if (all(saves)) txt("compare_link_yes")
+                         else if (!any(saves)) txt("compare_link_no")
+                         else sprintf(txt("compare_link_some"),
+                                      .tl_series(designs$name[linked[saves]])),
                      if (!is.null(second) && second$needed < 1.1 * best$needed)
                          sprintf(txt("compare_close"), second$name),
                      if (all(designs$opposite == 0)) txt("compare_same")),
@@ -773,7 +781,7 @@
     txt <- function(key) .tl_text(self, "plan_interp", key)
     average <- mean(reach)
     opposite <- .tl_directions(design)[["opposite"]] > 0
-    more <- average < target
+    more <- round(average, 2) < target
     found <- simulated && !is.na(advice$n)
     list(defensible = if (found) sprintf(txt("use_plan"), as.integer(advice$n)) else txt("use_design"),
          not_yet = c(

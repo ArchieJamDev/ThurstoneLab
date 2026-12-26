@@ -245,7 +245,7 @@
             "a wide, dark band.": [
                 ""
             ],
-            "About %d blocks like these would be enough for the target (average of %.2f), %d fewer than now.": [
+            "About %d blocks like these, %d fewer than now, could still reach the target: the simulation gives an average of %.2f with them and of %.2f with the %d of now. One or two hundredths of difference can be simulation error, so check it before removing blocks.": [
                 ""
             ],
             "About %d blocks like these, %d more than now, would give an average of %.2f.": [
@@ -321,6 +321,9 @@
                 ""
             ],
             "Applied interpretation": [
+                ""
+            ],
+            "As it is compared here, it takes %.1f minutes and reaches %.2f.": [
                 ""
             ],
             "As text (any format of answers)": [
@@ -860,6 +863,9 @@
             "Each trait box has two lists: positive and reverse-keyed statements. A statement is reverse-keyed when agreeing with it means less of the trait.": [
                 ""
             ],
+            "Effect of linking all the blocks: reliability, %s; minutes to answer, %s.": [
+                ""
+            ],
             "Element": [
                 ""
             ],
@@ -983,6 +989,9 @@
             "From %d to %d persons, the typical error of the loadings goes from %.3f to %.3f and that of the correlations between traits from %.3f to %.3f.": [
                 ""
             ],
+            "from %s to %s": [
+                ""
+            ],
             "Generate blocks in order": [
                 ""
             ],
@@ -1011,9 +1020,6 @@
                 ""
             ],
             "Help: %s": [
-                ""
-            ],
-            "Here the design that needs the fewest minutes is linked: repeating statements pays off, if persons do not notice the repetition.": [
                 ""
             ],
             "Highest number": [
@@ -1068,6 +1074,12 @@
                 ""
             ],
             "In detail": [
+                ""
+            ],
+            "In every block size compared, the linked design needs fewer minutes for the target than the unlinked one: repeating statements pays off, if persons do not notice the repetition.": [
+                ""
+            ],
+            "In every block size compared, the linked design needs more minutes for the target than the unlinked one: the same time is better spent on blocks with new statements.": [
                 ""
             ],
             "In forced choice the answers are relative, so these correlations are hard to estimate with few traits or few comparisons of opposite direction. Read the interval before the value.": [
@@ -1125,6 +1137,9 @@
                 ""
             ],
             "it has not been simulated.": [
+                ""
+            ],
+            "It is the only size tried: a smaller one could also be enough.": [
                 ""
             ],
             "It is the smallest size tried: a smaller one could also be enough.": [
@@ -1196,13 +1211,10 @@
             "Linked groups of blocks": [
                 ""
             ],
-            "Linked or not, the design that needs the fewest minutes is unlinked: the same time is better spent on blocks with new statements.": [
-                ""
-            ],
             "Linking": [
                 ""
             ],
-            "Linking all the blocks changes the reliability by %s and the time by %s minutes.": [
+            "Linking saves minutes for the target only in some block sizes: %s.": [
                 ""
             ],
             "List the statements": [
@@ -2219,9 +2231,6 @@
             "The design is too small to test the model: after the correction there are no degrees of freedom left, so the fit says nothing for or against it. More blocks would allow the test.": [
                 ""
             ],
-            "The design recovers the loadings without a systematic error (up to 10% is acceptable; Muthén & Muthén, 2002; see References).": [
-                ""
-            ],
             "The design that needs the fewest minutes for the target reliability: %s.": [
                 ""
             ],
@@ -2354,6 +2363,12 @@
             "The most even choice is %s – %s (%.0f%% prefer the first) and the most one-sided, %s – %s (%.0f%%).": [
                 ""
             ],
+            "The only sample size tried, %d persons, is enough.": [
+                ""
+            ],
+            "The only size tried, %d persons, met it.": [
+                ""
+            ],
             "The order depends on the %s, %s and %s seconds declared for a block of two, three and four. Replace them with the times of your pilot.": [
                 ""
             ],
@@ -2457,6 +2472,9 @@
                 ""
             ],
             "The strongest, %s with %s, means that these traits share about %.0f%% of their variance.": [
+                ""
+            ],
+            "The systematic error of the loadings is small in every trait (up to 10% is acceptable; Muthén & Muthén, 2002; see References).": [
                 ""
             ],
             "The threshold says what a person with average traits tends to prefer: the first statement if it is below 0, the second if it is above 0, and neither if it is near 0.": [
@@ -2801,7 +2819,7 @@
             "With %d traits, no questionnaire can have a correlation of %s between all of them. The lowest possible is above %.2f.": [
                 ""
             ],
-            "With about %d statements, the highest reliability per minute is that of %s: %.2f in %.1f minutes.": [
+            "With about %d statements, the design that needs the fewest minutes for a reliability of %.2f is %s: %.1f minutes.": [
                 ""
             ],
             "With boxes (one column of ranks per statement)": [

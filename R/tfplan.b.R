@@ -453,7 +453,8 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 reliability = sprintf(txt("reach"), mean(reach$reliability), o$reliabilityTarget),
                 sample = if (length(sizes) > 0) {
                     if (is.na(advice$n)) txt("advice_none")
-                    else sprintf(txt("advice"), as.integer(advice$n))
+                    else sprintf(txt(if (length(sizes) == 1) "advice_only" else "advice"),
+                                 as.integer(advice$n))
                 },
                 blocks = if (!is.null(designs)) sprintf(txt("best"), designs$name[which.min(designs$needed)]))
             warnings <- c(
@@ -499,7 +500,8 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 rule = c(
                     sprintf(txt("rule"), format(o$usableTarget), format(o$errorTarget)),
                     if (is.na(advice$n)) txt("not_found")
-                    else sprintf(txt("found"), as.integer(advice$n))),
+                    else sprintf(txt(if (length(sizes) == 1) "found_only" else "found"),
+                                 as.integer(advice$n))),
                 reliability = sprintf(txt("reach"), mean(reach$reliability)))))
         },
 

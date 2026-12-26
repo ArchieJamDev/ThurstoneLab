@@ -245,8 +245,8 @@
             "a wide, dark band.": [
                 "una banda ancha y oscura."
             ],
-            "About %d blocks like these would be enough for the target (average of %.2f), %d fewer than now.": [
-                "Unos %d bloques como estos bastarían para el objetivo (media de %.2f), %d menos que ahora."
+            "About %d blocks like these, %d fewer than now, could still reach the target: the simulation gives an average of %.2f with them and of %.2f with the %d of now. One or two hundredths of difference can be simulation error, so check it before removing blocks.": [
+                "Unos %d bloques como estos, %d menos que ahora, aún podrían alcanzar el objetivo: la simulación da una media de %.2f con ellos y de %.2f con los %d actuales. Una o dos centésimas de diferencia pueden ser error de simulación, así que compruébelo antes de quitar bloques."
             ],
             "About %d blocks like these, %d more than now, would give an average of %.2f.": [
                 "Unos %d bloques como estos, %d más que ahora, darían una media de %.2f."
@@ -322,6 +322,9 @@
             ],
             "Applied interpretation": [
                 "Interpretación aplicada"
+            ],
+            "As it is compared here, it takes %.1f minutes and reaches %.2f.": [
+                "Tal como se compara aquí, ocupa %.1f minutos y llega a %.2f."
             ],
             "As text (any format of answers)": [
                 "Como texto (cualquier formato de respuesta)"
@@ -860,6 +863,9 @@
             "Each trait box has two lists: positive and reverse-keyed statements. A statement is reverse-keyed when agreeing with it means less of the trait.": [
                 "Cada caja de rasgo tiene dos listas: afirmaciones positivas y afirmaciones inversas. Una afirmación es inversa cuando estar de acuerdo con ella significa menos del rasgo."
             ],
+            "Effect of linking all the blocks: reliability, %s; minutes to answer, %s.": [
+                "Efecto de enlazar todos los bloques: fiabilidad, %s; minutos para responder, %s."
+            ],
             "Element": [
                 "Elemento"
             ],
@@ -983,6 +989,9 @@
             "From %d to %d persons, the typical error of the loadings goes from %.3f to %.3f and that of the correlations between traits from %.3f to %.3f.": [
                 "De %d a %d personas, el error típico de las cargas pasa de %.3f a %.3f y el de las correlaciones entre rasgos, de %.3f a %.3f."
             ],
+            "from %s to %s": [
+                "de %s a %s"
+            ],
             "Generate blocks in order": [
                 "Generar bloques en orden"
             ],
@@ -1012,9 +1021,6 @@
             ],
             "Help: %s": [
                 "Ayuda: %s"
-            ],
-            "Here the design that needs the fewest minutes is linked: repeating statements pays off, if persons do not notice the repetition.": [
-                "Aquí el diseño que necesita menos minutos está enlazado: repetir afirmaciones compensa, si las personas no notan la repetición."
             ],
             "Highest number": [
                 "El número más alto"
@@ -1069,6 +1075,12 @@
             ],
             "In detail": [
                 "En detalle"
+            ],
+            "In every block size compared, the linked design needs fewer minutes for the target than the unlinked one: repeating statements pays off, if persons do not notice the repetition.": [
+                "En todos los tamaños de bloque comparados, el diseño enlazado necesita menos minutos para el objetivo que el diseño sin enlazar: repetir afirmaciones compensa, si las personas no notan la repetición."
+            ],
+            "In every block size compared, the linked design needs more minutes for the target than the unlinked one: the same time is better spent on blocks with new statements.": [
+                "En todos los tamaños de bloque comparados, el diseño enlazado necesita más minutos para el objetivo que el diseño sin enlazar: el mismo tiempo se aprovecha mejor en bloques con afirmaciones nuevas."
             ],
             "In forced choice the answers are relative, so these correlations are hard to estimate with few traits or few comparisons of opposite direction. Read the interval before the value.": [
                 "En la elección forzada las respuestas son relativas, así que estas correlaciones son difíciles de estimar con pocos rasgos o con pocas comparaciones de dirección opuesta. Lea el intervalo antes que el valor."
@@ -1126,6 +1138,9 @@
             ],
             "it has not been simulated.": [
                 "no se ha simulado."
+            ],
+            "It is the only size tried: a smaller one could also be enough.": [
+                "Es el único tamaño probado: uno más pequeño también podría ser suficiente."
             ],
             "It is the smallest size tried: a smaller one could also be enough.": [
                 "Es el menor tamaño probado: uno más pequeño también podría ser suficiente."
@@ -1196,14 +1211,11 @@
             "Linked groups of blocks": [
                 "Grupos de bloques enlazados"
             ],
-            "Linked or not, the design that needs the fewest minutes is unlinked: the same time is better spent on blocks with new statements.": [
-                "Enlazados o no, el diseño que necesita menos minutos es uno sin enlazar: el mismo tiempo se aprovecha mejor en bloques con afirmaciones nuevas."
-            ],
             "Linking": [
                 "Enlace"
             ],
-            "Linking all the blocks changes the reliability by %s and the time by %s minutes.": [
-                "Enlazar todos los bloques cambia la fiabilidad en %s y el tiempo en %s minutos."
+            "Linking saves minutes for the target only in some block sizes: %s.": [
+                "Enlazar ahorra minutos para el objetivo solo en algunos tamaños de bloque: %s."
             ],
             "List the statements": [
                 "Escribir los nombres de las afirmaciones"
@@ -2219,9 +2231,6 @@
             "The design is too small to test the model: after the correction there are no degrees of freedom left, so the fit says nothing for or against it. More blocks would allow the test.": [
                 "El diseño es demasiado pequeño para poner a prueba el modelo: tras la corrección no quedan grados de libertad, así que el ajuste no dice nada a favor ni en contra. Con más bloques sí se podría."
             ],
-            "The design recovers the loadings without a systematic error (up to 10% is acceptable; Muthén & Muthén, 2002; see References).": [
-                "El diseño recupera las cargas sin un error sistemático (se acepta hasta un 10 %; Muthén y Muthén, 2002; véase Referencias)."
-            ],
             "The design that needs the fewest minutes for the target reliability: %s.": [
                 "El diseño que necesita menos minutos para la fiabilidad objetivo: %s."
             ],
@@ -2354,6 +2363,12 @@
             "The most even choice is %s – %s (%.0f%% prefer the first) and the most one-sided, %s – %s (%.0f%%).": [
                 "La elección más repartida es %s – %s (el %.0f %% prefiere la primera) y la más desigual, %s – %s (el %.0f %%)."
             ],
+            "The only sample size tried, %d persons, is enough.": [
+                "El único tamaño de muestra probado, %d personas, es suficiente."
+            ],
+            "The only size tried, %d persons, met it.": [
+                "El único tamaño probado, %d personas, lo cumplió."
+            ],
             "The order depends on the %s, %s and %s seconds declared for a block of two, three and four. Replace them with the times of your pilot.": [
                 "El orden depende de los %s, %s y %s segundos declarados para un bloque de dos, tres y cuatro. Cámbielos por los tiempos de su piloto."
             ],
@@ -2458,6 +2473,9 @@
             ],
             "The strongest, %s with %s, means that these traits share about %.0f%% of their variance.": [
                 "La más fuerte, %s con %s, indica que estos rasgos comparten cerca del %.0f %% de su varianza."
+            ],
+            "The systematic error of the loadings is small in every trait (up to 10% is acceptable; Muthén & Muthén, 2002; see References).": [
+                "El error sistemático de las cargas es pequeño en todos los rasgos (se acepta hasta un 10 %; Muthén y Muthén, 2002; véase Referencias)."
             ],
             "The threshold says what a person with average traits tends to prefer: the first statement if it is below 0, the second if it is above 0, and neither if it is near 0.": [
                 "El umbral dice qué tiende a preferir una persona con rasgos medios: la primera afirmación si es menor que 0, la segunda si es mayor que 0 y ninguna de las dos si está cerca de 0."
@@ -2801,8 +2819,8 @@
             "With %d traits, no questionnaire can have a correlation of %s between all of them. The lowest possible is above %.2f.": [
                 "Con %d rasgos, ningún cuestionario puede tener una correlación de %s entre todos ellos. La menor posible está por encima de %.2f."
             ],
-            "With about %d statements, the highest reliability per minute is that of %s: %.2f in %.1f minutes.": [
-                "Con unas %d afirmaciones, la mayor fiabilidad por minuto es la de %s: %.2f en %.1f minutos."
+            "With about %d statements, the design that needs the fewest minutes for a reliability of %.2f is %s: %.1f minutes.": [
+                "Con unas %d afirmaciones, el diseño que necesita menos minutos para una fiabilidad de %.2f es este: %s (%.1f minutos)."
             ],
             "With boxes (one column of ranks per statement)": [
                 "Con cajas (una columna de rangos por afirmación)"

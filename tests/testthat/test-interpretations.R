@@ -176,3 +176,37 @@ test_that("help is fixed text and the interpretations depend on the data", {
     expect_gt(length(texts), 100)
     expect_length(grep("%[-.0-9]*[dsf]", texts, value = TRUE), 0)
 })
+
+test_that("a comparison of designs says only what its table shows", {
+    designs <- data.frame(
+        name = c("15 of 2", "29 of 2, linked", "10 of 3", "15 of 3, linked", "8 of 4"),
+        size = c(2, 2, 3, 3, 4), own = FALSE, linked = c(FALSE, TRUE, FALSE, TRUE, FALSE),
+        opposite = 5, minutes = c(2.50, 4.83, 2.83, 4.25, 3.47),
+        reliability = c(0.621, 0.719, 0.735, 0.788, 0.803),
+        needed = c(3.57, 4.41, 2.38, 2.67, 1.98))
+    about <- function(d) say("designs", d, 0.70, c(10, 17, 26), 30)
+    # 10 blocks of 3 have more reliability per minute than 8 of 4.
+    # ES: 10 bloques de 3 dan más fiabilidad por minuto que 8 de 4.
+    said <- about(designs)
+    expect_match(said$result, "fewest minutes for a reliability of 0.70 is 8 of 4: 2.0 minutes")
+    expect_match(said$result, "takes 3.5 minutes and reaches 0.80")
+    expect_match(said$detail, "reliability, from +0.05 to +0.10", fixed = TRUE)
+    expect_match(said$meaning, "In every block size compared, the linked design needs more")
+    designs$needed[2] <- 3
+    expect_match(about(designs)$meaning, "only in some block sizes: 29 of 2, linked.", fixed = TRUE)
+    designs$needed[4] <- 2
+    expect_match(about(designs)$meaning, "the linked design needs fewer")
+})
+
+test_that("fewer blocks are suggested next to the reliability of now", {
+    design <- list(blocks = matrix("", 10, 3), pairs = data.frame(first = 1, second = 2))
+    testthat::local_mocked_bindings(.tl_directions = function(...) c(opposite = 20),
+                                    .package = "ThurstoneLab")
+    reach <- c(A = 0.714, B = 0.760, C = 0.732)
+    said <- say("reach", design, reach, 0.70, list(blocks = 9L, reliability = 0.737), TRUE)
+    expect_match(said$todo, "average of 0.74 with them and of 0.74 with the 10 of now")
+    # What is shown as 0.70 is not said to be below 0.70.
+    # ES: De lo que se muestra como 0.70 no se dice que esté por debajo de 0.70.
+    said <- say("reach", design, reach - 0.036, 0.70, NULL, FALSE)
+    expect_match(said$meaning, "The average reaches the target")
+})

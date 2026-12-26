@@ -1,0 +1,289 @@
+# ThurstoneLab manual
+
+**Version 1.0.0** · [Versión en español](ThurstoneLab-manual-es.md)
+
+ThurstoneLab adds one analysis to jamovi, **Thurstone Lab › Forced Choice ›
+Thurstonian Forced-Choice**. It is for questionnaires in which the person ranks or
+chooses among the statements of a block instead of rating each one.
+
+1. [What it does and what it does not do](#1-what-it-does-and-what-it-does-not-do)
+2. [Preparing the data](#2-preparing-the-data)
+3. [Example, step by step](#3-example-step-by-step)
+4. [Design as text: other formats and linked blocks](#4-design-as-text-other-formats-and-linked-blocks)
+5. [Reading the results](#5-reading-the-results)
+6. [Writing it up](#6-writing-it-up)
+7. [Options](#7-options)
+8. [Warnings and what to do](#8-warnings-and-what-to-do)
+9. [Time and size](#9-time-and-size)
+10. [References](#10-references)
+
+## 1. What it does and what it does not do
+
+**It does**
+
+- Declare and check the design: traits, direction of each statement and blocks of
+  two, three or four, linked or not.
+- Read ranks, statements in order, paired comparisons, most/least choices and
+  single choices.
+- Estimate the Thurstonian IRT model (Brown & Maydeu-Olivares, 2011), with fit
+  corrected for redundant comparisons (Jansen & Schulze, 2024).
+- Give each person a score and a standard error per trait, and save them.
+- Compare the model with others of the same family and give mean utilities.
+- Say in plain words what the results mean and what to review.
+
+**It does not**
+
+- Mix blocks of different sizes in one analysis.
+- Measure how desirable a statement is. It uses the values that you enter.
+- Give norms or cut-off scores. The scores are relative to your sample.
+- Test whether the model holds equally in several groups.
+- Replace a well-built questionnaire. With few traits and only positive
+  statements, the scores may not compare persons well even if the fit is
+  excellent.
+
+## 2. Preparing the data
+
+One row per person. The columns depend on how the blocks were answered. With
+statements 1, 2 and 3 in a block, and a person who prefers 2, then 1, then 3:
+
+| Format | Columns per block | That person |
+| --- | --- | --- |
+| The rank of each statement | one per statement | 2, 1, 3 |
+| The statement in each place | one per statement | 2, 1, 3 |
+| Paired comparisons (1–2, 1–3, 2–3) | one per pair | 0, 1, 1 (or 2, 1, 1) |
+| The most and the least preferred | 2 | 2, 3 |
+| Only the most preferred | 1 | 2 |
+
+The first two formats look alike and are not the same. In the first one, column 1
+holds the rank of statement 1. In the second one, it holds the number of the
+statement that came first. With the order 3, 1, 2 the ranks are 2, 3, 1 and the
+places are 3, 1, 2. The data do not reveal a mistake here.
+
+- The number of a statement is its position in the block, starting at 1.
+- In blocks of four, the pairs go 1–2, 1–3, 1–4, 2–3, 2–4, 3–4.
+- In blocks of two, use *Only the most preferred* or *Paired comparisons*.
+- A person with a missing or impossible answer in any block is left out of the
+  estimation and counted.
+
+**How many persons and blocks.** There is no fixed number. As a guide, the module
+warns below five persons per free parameter, and needs at least two statements per
+trait. Mixing positive and reverse-keyed statements in the same block helps more
+than anything else to recover the level of each trait.
+
+## 3. Example, step by step
+
+The module includes a simulated questionnaire: 1000 persons, 30 statements, three
+traits and ten blocks of three, with one reverse-keyed statement in each block.
+
+1. Open **⋮ → Open → Data Library → Thurstone Lab** and choose the simulated
+   blocks of three.
+2. Open **Thurstone Lab › Forced Choice › Thurstonian Forced-Choice**.
+3. In the box of each trait, put the statements of one letter (A, B or C). The
+   names ending in `_r` go in **Reverse-keyed statements** and the others in
+   **Positive statements**.
+4. Press **Generate blocks in order**. The table of blocks must show 10 blocks,
+   each with 1000 valid rows and *Correct*.
+5. Tick **Estimate the model and the scores**. In these data 1 is the first
+   choice, so leave **Most preferred statement** as it is.
+
+![The declared example and its key findings](../screenshots/manual-en.png)
+
+What you must see:
+
+| Result | Value |
+| --- | --- |
+| Model fit | χ²(372) = 382, p = .352, CFI = .998, RMSEA = .005 [.000, .013], SRMR = .046 |
+| Correlations between traits | .02 (A–B), .02 (A–C), −.04 (B–C) |
+| Standardized loadings | from .42 to .89 in absolute value, each in its direction |
+| Reliability of the scores | .64 (A), .66 (B), .64 (C) |
+
+The traits were simulated without correlation, so correlations close to zero are
+the right answer. A reliability near .65 is enough to describe groups and not to
+decide about one person.
+
+6. Open **Scores** in the panel and tick **Scores and standard errors** to add them
+   to the data.
+7. Open **Model Comparison** and tick *Mean utilities* and *No traits, equal
+   variances*. The latent means model fits as well (CFI = .998) with fewer
+   parameters; the model without traits fits much worse (CFI = .307), which
+   supports that the traits are needed.
+
+## 4. Design as text: other formats and linked blocks
+
+The boxes read one column of ranks per statement. For everything else, choose **As
+text (any format of answers)** in **Declare the design**:
+
+```
+Openness: o1, o2, -o3
+Calm: c1, -c2, c3
+Order: -r1, r2, r3
+
+o1, c1, r1
+o2, c2, r2
+o3, c3, r3
+```
+
+- One line per trait: its name, a colon and its statements. A `-` before a
+  statement marks it as reverse-keyed.
+- One line per block, with its statements in the order in which they were shown.
+- The names of the statements are free: they do not have to be columns.
+- The results change when you click outside the editor.
+
+Then choose the format in **Each block has** and put the columns in **Columns of
+the answers**, block after block. The order of the columns is the only link between
+data and design, so check the table of blocks before you go on. If the number of
+columns does not fit, nothing is read and the key findings say how many are needed.
+
+**Linked blocks.** Write the statement in each block where it appears and give one
+column per statement *and* block. The same two statements cannot be together in two
+blocks. Repeated statements bring the same error to several blocks; the module
+corrects the standard errors of the scores for it by simulation.
+
+**Most/least with four statements, and single choice with three or four.** These
+answers leave comparisons unknown: who marks only the best does not say how the
+others compare. Leaving them out would bias the results, because what is missing
+depends on the answer (Brown & Maydeu-Olivares, 2012). The module completes them 300
+times from the model itself and pools the results. The fit is then optimistic, and
+the standard errors are larger than with complete ranks.
+
+## 5. Reading the results
+
+| Result | Question it answers |
+| --- | --- |
+| Key findings | What was declared, how did it fit and what needs correcting? |
+| Design, blocks and balance | Is each block right, and do its answers fit it? |
+| Block map and comparison matrix | What was compared with what? |
+| Choices | Is there a comparison in which almost everyone agrees? |
+| Desirability | Which blocks have statements of very different desirability? |
+| Model fit | Does the model reproduce the choices? |
+| Comparison of models | Does another model explain them as well? |
+| Trait correlations | How are the traits related, apart from the format? |
+| Loadings | Does each statement measure its trait, in its direction? |
+| Mean utilities | How much does each statement attract, apart from the traits? |
+| Residuals | Which blocks does the model reproduce worst? |
+| Scores, precision and profile | How sure are we of the score of each person? |
+| Classical and Thurstonian scores | How much does ordinary scoring distort the order and the correlations? |
+
+Under every plot, a short text says what each bar, point, line or color is and how to
+read it.
+
+Classical scores count the points that each trait wins in its blocks, and their
+correlations depend on how the blocks were built. If all the statements go in the same
+direction, what one trait wins another loses: the correlations are pushed down and the
+scores only describe the order of the traits within a person. In a comparison between a
+positive and a reverse-keyed statement both traits win the point or neither does, which
+pushes the correlations up. That is why, in the example, the classical correlations are
+0.28 to 0.40, although the traits were simulated without correlation.
+
+## 6. Writing it up
+
+The module writes the methods paragraph with your numbers. For the example, a
+complete report could be:
+
+> 1000 persons ranked 30 statements of three traits in ten blocks of three; ten
+> statements were reverse-keyed. The ranks were recoded as 30 paired comparisons and
+> a Thurstonian IRT model (Brown & Maydeu-Olivares, 2011) was estimated with ULSMV in
+> lavaan (Rosseel, 2012), with syntax from ThurMod (Jansen, 2026). With degrees of
+> freedom corrected for redundant comparisons (Jansen & Schulze, 2024), the fit was
+> χ²(372) = 381.78, p = .352, CFI = .998, RMSEA = .005, 90% CI [.000, .013],
+> SRMR = .046. Standardized loadings were between .42 and .89 in absolute value. The
+> scores were the mode of the posterior distribution, and their empirical
+> reliability was .64, .66 and .64.
+
+Give also the sample, how the blocks were built and balanced, and which statements
+you reviewed. If comparisons were completed by imputation, say so: the methods
+paragraph includes it.
+
+## 7. Options
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| Declare the design | With boxes | Boxes or text |
+| Statements per block | 3 | 2, 3 or 4, the same in all the blocks |
+| Each block has | Ranks | Format of the answers (design as text) |
+| Order | Column order | How *Generate blocks in order* forms the blocks |
+| Estimate the model and the scores | Off | Runs the model |
+| Most preferred statement | Lowest number | Whether 1 or the highest rank is the first choice |
+| Estimator | ULSMV | ULSMV or WLSMV |
+| Confidence level | 95% | Of all the intervals except that of the RMSEA (90%) |
+| Trait correlations plot, loadings plot | On | Plots of the model |
+| Thresholds, residuals | Off | Extra detail of the model |
+| Model Comparison | Off | Latent means, unrestricted thresholds and Thurstone's cases II, III and V |
+| Distribution, classical scores | On | Plots of the scores |
+| Precision, correlations contrast, profile of a row | Off | Extra plots of the scores |
+| Scores and standard errors; classical scores | Off | Add columns to the data |
+| Desirability of the statements | Empty | One line per statement, as `name: value` |
+| Largest acceptable range | 1 | From which a block is called unbalanced |
+| Reading guides | Off | Short explanations before the tables |
+
+The model without traits with free covariances (case II) is estimated only with
+linked blocks and up to 15 statements. Those of cases II and III are not identified
+with blocks of two.
+
+**What the desirability is.** It says how good each statement sounds to anyone,
+whatever trait it measures. It does not come from your data: a few judges rate each
+statement, for example from 1 (it sounds very bad) to 5 (it sounds very good), and you
+write the mean of each one. If one statement of a block sounds much better than the
+others, many people choose it for that reason. It is optional: without it nothing else
+changes, and with it neither the model nor the scores do. It only marks the blocks to
+review. In **Desirability**, press **List the statements** to write all the names, and
+type each number after its colon. The results change when you click outside the editor.
+
+## 8. Warnings and what to do
+
+| Warning | What to do |
+| --- | --- |
+| Blocks with ties | The statements were probably not ranked together. Check the blocks |
+| Impossible values | Check the format and the order of the columns |
+| Circular answers | A was preferred to B, B to C and C to A. Those persons are left out |
+| The data do not determine these traits | Add persons, blocks or reverse-keyed statements. No scores are given |
+| Correlations too close to 1 or −1 | The design cannot tell the traits apart. No scores are given |
+| Statements clearly against their direction | Check whether they are in the right list, and the coding of the ranks |
+| Unique variance kept at 0.05 | The estimate fell just below zero, which can come from sampling error. Look at that statement with care |
+| Fewer than five persons per parameter | Read the results as provisional |
+
+**Two mistakes that no warning can detect.** If the highest rank is the first choice
+and you do not say so, the fit is the same and every score comes out reversed. And
+if ranks are declared as places, or the other way round, the results are wrong
+without any sign.
+
+## 9. Time and size
+
+Measured on 25 December 2026 on a Linux server with jamovi 28.21, one core per
+analysis. On a Windows laptop the first design took 43 s: an ordinary computer can
+take about four times as long.
+
+| Design | Persons | Time |
+| --- | --- | --- |
+| 10 blocks of three, complete ranks | 1000 | 12 s |
+| The same, plus two models to compare | 1000 | 20 s |
+| 20 blocks of three, six traits, complete ranks (real data) | 540 | 18 to 27 s |
+| 6 blocks of four, most/least | 1000 | 35 to 55 s |
+| 10 blocks of three or 6 of four, single choice | 1000 | 35 to 70 s |
+
+After that, showing or hiding a result does not estimate again. The Windows module
+(`.jmo`) weighs about 0.95 MB.
+
+**What has been checked.** Loadings, correlations and fit equal those of ThurMod
+and lavaan with blocks of two, three and four, linked or not. With simulated data
+the 95% intervals of the scores hold the true value about 95 times in 100, and
+about 94 when unknown comparisons had to be completed. With the public responses of 2166 persons to four versions
+of a HEXACO-60 questionnaire in blocks of three (Li et al., 2025), the module gave
+scores in three. In the fourth it withheld them, because two traits could not be told
+apart. The details are in [`validation/`](../../validation/README.md).
+
+## 10. References
+
+Brown, A., & Maydeu-Olivares, A. (2011). Item response modeling of forced-choice questionnaires. *Educational and Psychological Measurement, 71*(3), 460–502. https://doi.org/10.1177/0013164410375112
+
+Brown, A., & Maydeu-Olivares, A. (2012). Fitting a Thurstonian IRT model to forced-choice data using Mplus. *Behavior Research Methods, 44*(4), 1135–1147. https://doi.org/10.3758/s13428-012-0217-x
+
+Jansen, M. T. *ThurMod: Thurstonian CFA and Thurstonian IRT modeling* (Version 1.1.20) [R package]. https://CRAN.R-project.org/package=ThurMod
+
+Jansen, M. T., & Schulze, R. (2024). Linear factor analytic Thurstonian forced-choice models: Current status and issues. *Educational and Psychological Measurement, 84*(4), 660–690. https://doi.org/10.1177/00131644231205011
+
+Li, M., Zhang, B., Li, L., Sun, T., & Brown, A. (2025). Mixed-keying or desirability-matching in the construction of forced-choice measures? *Organizational Research Methods, 28*(2), 296–329. https://doi.org/10.1177/10944281241229784
+
+Rosseel, Y. (2012). lavaan: An R package for structural equation modeling. *Journal of Statistical Software, 48*(2), 1–36. https://doi.org/10.18637/jss.v048.i02
+
+The full list is in [docs/Bibliography.md](../Bibliography.md).

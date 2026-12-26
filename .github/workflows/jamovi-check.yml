@@ -73,3 +73,5 @@ jobs:
           Rscript validation/design_equivalence.R
           Rscript validation/estimation_equivalence.R
           Rscript validation/scores_equivalence.R
+          Rscript validation/formats_equivalence.R
+          Rscript validation/partial_formats.R

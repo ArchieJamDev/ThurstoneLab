@@ -7,9 +7,9 @@
       "affiliation": "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"
     }
   ],
-  "description": "An open-source jamovi module for forced-choice questionnaires. Version 0.2.0 is a prototype: it declares the traits, the direction of the statements and the blocks of three, checks the ranks in the data, previews the design, estimates the Thurstonian IRT model and gives trait scores with standard errors, in English and Spanish.",
+  "description": "An open-source jamovi module for forced-choice questionnaires. It declares and previews designs with blocks of two, three or four statements, also linked, reads ranks, paired comparisons, most/least and single choices, estimates the Thurstonian IRT model with fit corrected for redundant comparisons, compares it with other models of Thurstone and gives trait scores with standard errors, in English and Spanish.",
   "keywords": ["jamovi", "Forced Choice", "Thurstonian IRT", "Psychometrics", "Questionnaire Design", "Open Science"],
   "license": "gpl-3.0",
   "upload_type": "software",
-  "version": "0.2.0"
+  "version": "1.0.0"
 }

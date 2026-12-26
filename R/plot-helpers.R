@@ -23,8 +23,9 @@
 # -----------------------------------------------------------------------------
 
 # -----------------------------------------------------------------------------
-# Plots of the block design, the loadings and the scores.
-# ES: Gráficos del diseño de bloques, las cargas y las puntuaciones.
+# Plots of the block design, the choices, the model and the scores.
+# ES: Gráficos del diseño de bloques, las elecciones, el modelo y las
+# puntuaciones.
 #
 # These functions receive plain data and texts already translated, and return a
 # ggplot object.
@@ -47,6 +48,7 @@
 .tl_map_layout <- function(blocks, block_no) {
 
     n <- nrow(blocks)
+    size <- ncol(blocks)
     n_col <- ceiling(sqrt(n * 1.3))
     step <- 3.6
     centers <- data.frame(
@@ -55,14 +57,15 @@
         y = -((seq_len(n) - 1) %/% n_col) * step)
 
     edges <- data.frame(
-        row = rep(seq_len(n), 3),
-        slot = rep(1:3, each = n),
+        row = rep(seq_len(n), size),
+        slot = rep(seq_len(size), each = n),
         statement = as.vector(blocks),
         stringsAsFactors = FALSE)
     times <- table(edges$statement)
     edges$shared <- as.vector(times[edges$statement]) > 1
 
-    angle <- c(90, 210, 330) * pi / 180
+    angle <- switch(as.character(size), "2" = c(90, 270), "3" = c(90, 210, 330),
+                    "4" = c(135, 45, 225, 315)) * pi / 180
     single <- edges[!edges$shared, , drop = FALSE]
     nodes <- data.frame(
         statement = single$statement,
@@ -71,7 +74,7 @@
         # Names go away from the lines: above, below, or beside when shared.
         # ES: Los nombres van lejos de las líneas: arriba, abajo, o al lado si
         # la afirmación es compartida.
-        dx = 0, dy = ifelse(single$slot == 1, 0.42, -0.42), hjust = 0.5,
+        dx = 0, dy = ifelse(sin(angle[single$slot]) > 0, 0.42, -0.42), hjust = 0.5,
         stringsAsFactors = FALSE)
 
     for (s in unique(edges$statement[edges$shared])) {
@@ -151,7 +154,9 @@
                       caption = state$labels$caption) +
         ggplot2::theme_void(base_size = 13) +
         ggplot2::theme(plot.margin = ggplot2::margin(12, 12, 12, 12),
-                       plot.caption = ggplot2::element_text(hjust = 0, colour = "grey30"))
+                       plot.caption = ggplot2::element_text(hjust = 0, colour = "grey30",
+                                                           size = 11),
+                       plot.caption.position = "plot")
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_fill_manual(values = rep_len(palette, length(state$traits)),
                                                   drop = FALSE)
@@ -195,13 +200,16 @@
         ggplot2::scale_y_reverse(breaks = seq_len(n), labels = labels, expand = c(0, 0),
                                  limits = c(n + 0.5, 0.5)) +
         ggplot2::coord_equal() +
-        ggplot2::labs(x = NULL, y = NULL, fill = state$labels$comparison)
+        ggplot2::labs(x = NULL, y = NULL, fill = state$labels$comparison,
+                      caption = state$labels$caption)
     if (!is.null(ggtheme))
         plot <- plot + ggtheme
     plot <- plot + ggplot2::theme(
-        axis.text.x = ggplot2::element_text(angle = 60, hjust = 1, size = text_size),
+        axis.text.x = ggplot2::element_text(angle = 60, hjust = 1, vjust = 1,
+                                             size = text_size),
         axis.text.y = ggplot2::element_text(size = text_size),
-        legend.position = "bottom")
+        legend.position = "bottom", plot.caption = ggplot2::element_text(hjust = 0),
+        plot.caption.position = "plot")
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_fill_manual(
             values = stats::setNames(rep_len(palette, 2), levels(cells$kind)))
@@ -238,7 +246,7 @@
         plot <- plot + ggtheme
     plot <- plot + ggplot2::theme(
         legend.position = "bottom", plot.caption = ggplot2::element_text(hjust = 0),
-        axis.text.y = ggplot2::element_text(size = 9)) +
+        plot.caption.position = "plot", axis.text.y = ggplot2::element_text(size = 9)) +
         ggplot2::guides(colour = "none")
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_colour_manual(
@@ -274,10 +282,307 @@
     if (!is.null(ggtheme))
         plot <- plot + ggtheme
     plot <- plot + ggplot2::theme(legend.position = "none",
-                                  plot.caption = ggplot2::element_text(hjust = 0))
+                                  plot.caption = ggplot2::element_text(hjust = 0),
+                                  plot.caption.position = "plot")
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_fill_manual(values = rep_len(palette, n_traits), drop = FALSE)
     plot
+}
+
+# Texts to the left under the plot, legend below, and jamovi's theme if there is
+# one. The own adjustments go after ggtheme, which would undo them.
+# ES: Textos a la izquierda bajo el gráfico, leyenda abajo y el tema de jamovi si
+# lo hay. Los ajustes propios van después de ggtheme, que los desharía.
+.tl_finish <- function(plot, ggtheme, ...) {
+    if (!is.null(ggtheme))
+        plot <- plot + ggtheme
+    plot + ggplot2::theme(legend.position = "bottom",
+                          plot.caption = ggplot2::element_text(hjust = 0),
+                          plot.caption.position = "plot", ...)
+}
+
+# Cuts a text into lines that fit under a plot `width` pixels wide.
+# ES: Corta un texto en líneas que caben bajo un gráfico de `width` píxeles.
+.tl_wrap <- function(text, width)
+    if (length(text) == 1) paste(strwrap(text, max(30, floor(width / 7.6))), collapse = "\n")
+
+# Two colors that also differ without a palette.
+# ES: Dos colores que también se distinguen sin paleta.
+.tl_two <- function(palette) if (is.null(palette)) c("grey35", "grey70") else rep_len(palette, 2)
+
+# -----------------------------------------------------------------------------
+# .tl_plot_choices()
+#
+# Proportion that prefers the first statement of each comparison (G3), from the
+# largest to the smallest. Bars start at .50, where nobody wins: a long bar to
+# either side is a one-sided comparison.
+# ES: Proporción que prefiere la primera afirmación de cada comparación (G3), de
+# mayor a menor. Las barras parten de 0,50, donde nadie gana: una barra larga
+# hacia cualquier lado es una comparación desequilibrada.
+# -----------------------------------------------------------------------------
+.tl_plot_choices <- function(state, ggtheme = NULL, palette = NULL) {
+    d <- state$choices
+    name <- function(x) .tl_short(x, 14)
+    d$label <- sprintf("%d: %s > %s", d$block, name(d$a), name(d$b))
+    d$row <- factor(seq_len(nrow(d)), levels = order(d$p))
+    d$kind <- factor(ifelse(d$extreme, "extreme", "fine"), levels = c("fine", "extreme"),
+                     labels = c(state$labels$fine, state$labels$extreme))
+    plot <- ggplot2::ggplot(d, ggplot2::aes(y = row)) +
+        ggplot2::geom_segment(ggplot2::aes(x = 0.5, xend = p, yend = row, colour = kind),
+                              linewidth = 4) +
+        ggplot2::geom_vline(xintercept = 0.5, colour = "grey30", linewidth = 0.5) +
+        ggplot2::geom_vline(xintercept = c(0.05, 0.95), colour = "grey45", linetype = "dashed",
+                            linewidth = 0.4) +
+        ggplot2::scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25)) +
+        ggplot2::scale_y_discrete(labels = function(i) d$label[as.integer(i)]) +
+        ggplot2::labs(x = state$labels$x, y = NULL, colour = NULL, caption = state$labels$caption)
+    .tl_finish(plot, ggtheme, axis.text.y = ggplot2::element_text(size = 9)) +
+        ggplot2::scale_colour_manual(values = stats::setNames(.tl_two(palette), levels(d$kind)),
+                                     drop = TRUE)
+}
+
+# -----------------------------------------------------------------------------
+# .tl_plot_desirability()
+#
+# Declared desirability of the statements of each block (G15), joined by a line
+# as long as the range of the block.
+# ES: Deseabilidad declarada de las afirmaciones de cada bloque (G15), unidas por
+# una línea tan larga como la amplitud del bloque.
+# -----------------------------------------------------------------------------
+.tl_plot_desirability <- function(state, ggtheme = NULL, palette = NULL) {
+    d <- state$points
+    d$row <- factor(d$block, levels = rev(sort(unique(d$block))))
+    d$trait <- factor(d$trait, levels = state$traits)
+    d$label <- .tl_short(d$statement, 12)
+    # Names above and below the line in turn, so that close ones do not overlap.
+    # ES: Nombres encima y debajo de la línea, alternados, para que los cercanos no
+    # se tapen.
+    d <- d[order(d$block, d$value), ]
+    d$side <- ifelse(stats::ave(d$value, d$block, FUN = seq_along) %% 2 == 1, 0.3, -0.3)
+    line <- do.call(rbind, lapply(split(d, d$block), function(x) data.frame(
+        row = x$row[1], from = min(x$value), to = max(x$value), wide = x$block[1] %in% state$wide)))
+    plot <- ggplot2::ggplot(d, ggplot2::aes(y = row)) +
+        ggplot2::geom_segment(data = line, ggplot2::aes(x = from, xend = to, yend = row),
+                              linewidth = ifelse(line$wide, 2.2, 0.6),
+                              colour = ifelse(line$wide, "grey35", "grey65")) +
+        ggplot2::geom_point(ggplot2::aes(x = value, colour = trait), size = 3) +
+        ggplot2::geom_text(ggplot2::aes(x = value, label = label), nudge_y = d$side, size = 3,
+                           colour = "grey20") +
+        ggplot2::labs(x = state$labels$x, y = state$labels$y, colour = state$labels$trait,
+                      caption = state$labels$caption)
+    plot <- .tl_finish(plot, ggtheme)
+    if (!is.null(palette))
+        plot <- plot + ggplot2::scale_colour_manual(
+            values = rep_len(palette, length(state$traits)), drop = FALSE)
+    plot
+}
+
+# -----------------------------------------------------------------------------
+# .tl_plot_correlations()
+#
+# Trait correlations of the model (G8). The intervals are in the table.
+# ES: Correlaciones entre rasgos del modelo (G8). Los intervalos están en la
+# tabla.
+# -----------------------------------------------------------------------------
+.tl_plot_correlations <- function(state, ggtheme = NULL, palette = NULL) {
+    n <- length(state$traits)
+    a <- match(state$r$first, state$traits)
+    b <- match(state$r$second, state$traits)
+    d <- data.frame(x = c(a, b, seq_len(n)), y = c(b, a, seq_len(n)),
+                    r = c(state$r$r, state$r$r, rep(NA, n)))
+    labels <- .tl_short(state$traits, 16)
+    colors <- .tl_two(palette)
+    plot <- ggplot2::ggplot(d, ggplot2::aes(x = x, y = y)) +
+        ggplot2::geom_tile(ggplot2::aes(fill = r), colour = "white", linewidth = 0.8) +
+        ggplot2::geom_text(ggplot2::aes(label = ifelse(is.na(r), "", sprintf("%.2f", r))), size = 4.5) +
+        ggplot2::scale_x_continuous(breaks = seq_len(n), labels = labels, expand = c(0, 0)) +
+        ggplot2::scale_y_reverse(breaks = seq_len(n), labels = labels, expand = c(0, 0)) +
+        ggplot2::coord_equal() +
+        ggplot2::labs(x = NULL, y = NULL, fill = state$labels$fill, caption = state$labels$caption)
+    .tl_finish(plot, ggtheme,
+               axis.text.x = ggplot2::element_text(angle = 40, hjust = 1, vjust = 1)) +
+        ggplot2::theme(legend.position = "right") +
+        ggplot2::scale_fill_gradient2(low = colors[2], mid = "white", high = colors[1], midpoint = 0,
+                                      limits = c(-1, 1), na.value = "grey85")
+}
+
+# -----------------------------------------------------------------------------
+# .tl_plot_utilities()
+#
+# Mean utilities with their interval (G4), one panel per scale: statements of
+# different panels are not comparable.
+# ES: Utilidades medias con su intervalo (G4), un panel por escala: las
+# afirmaciones de paneles distintos no se pueden comparar.
+# -----------------------------------------------------------------------------
+.tl_plot_utilities <- function(state, ggtheme = NULL, palette = NULL) {
+    d <- state$utilities
+    d$trait <- factor(d$trait, levels = state$traits)
+    d$row <- factor(seq_len(nrow(d)), levels = rev(seq_len(nrow(d))))
+    plot <- ggplot2::ggplot(d, ggplot2::aes(x = mean, y = row, colour = trait)) +
+        ggplot2::geom_vline(xintercept = 0, colour = "grey45", linewidth = 0.5) +
+        ggplot2::geom_segment(data = d[!is.na(d$lower), , drop = FALSE],
+                              ggplot2::aes(x = lower, xend = upper, yend = row), linewidth = 0.8) +
+        ggplot2::geom_point(ggplot2::aes(shape = reference), size = 2.8) +
+        ggplot2::scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 1), guide = "none") +
+        ggplot2::scale_y_discrete(labels = function(i) .tl_short(d$statement[as.integer(i)], 18)) +
+        ggplot2::labs(x = state$labels$x, y = NULL, colour = state$labels$trait,
+                      caption = state$labels$caption)
+    if (nlevels(d$scale) > 1)
+        plot <- plot + ggplot2::facet_grid(scale ~ ., scales = "free_y", space = "free_y")
+    plot <- .tl_finish(plot, ggtheme, axis.text.y = ggplot2::element_text(size = 9),
+                       strip.text.y = ggplot2::element_text(angle = 0, size = 9))
+    if (!is.null(palette))
+        plot <- plot + ggplot2::scale_colour_manual(
+            values = rep_len(palette, length(state$traits)), drop = FALSE)
+    plot
+}
+
+# -----------------------------------------------------------------------------
+# .tl_plot_residuals()
+#
+# Observed and expected correlations of every pair of comparisons (G10). The
+# worst ones, off by more than .10, carry their name.
+# ES: Correlaciones observadas y esperadas de cada par de comparaciones (G10).
+# Las peores, con más de 0,10 de diferencia, llevan su nombre.
+# -----------------------------------------------------------------------------
+.tl_plot_residuals <- function(state, ggtheme = NULL, palette = NULL) {
+    d <- data.frame(expected = state$expected, observed = state$observed)
+    colors <- .tl_two(palette)
+    limit <- range(d)
+    plot <- ggplot2::ggplot(d, ggplot2::aes(x = expected, y = observed)) +
+        ggplot2::geom_abline(slope = 1, intercept = 0, colour = "grey40", linewidth = 0.5) +
+        ggplot2::geom_point(alpha = 0.5, size = 1.6, colour = colors[1]) +
+        ggplot2::coord_equal(xlim = limit, ylim = limit) +
+        ggplot2::labs(x = state$labels$x, y = state$labels$y, caption = state$labels$caption)
+    if (nrow(state$worst) > 0) {
+        worst <- state$worst
+        worst$hjust <- ifelse(worst$x > mean(limit), 1.05, -0.05)
+        plot <- plot + ggplot2::geom_point(data = worst, ggplot2::aes(x = x, y = y), size = 2.4,
+                                           colour = colors[2]) +
+            ggplot2::geom_label(data = worst,
+                                ggplot2::aes(x = x, y = y, label = label, hjust = hjust),
+                                size = 2.9, colour = "grey20", fill = "#FFFFFFCC", linewidth = 0)
+    }
+    .tl_finish(plot, ggtheme)
+}
+
+# -----------------------------------------------------------------------------
+# .tl_plot_block_residuals()
+#
+# Root mean square residual of each block (G11), from the worst to the best.
+# ES: Raíz de la media cuadrática de los residuos de cada bloque (G11), del peor
+# al mejor.
+# -----------------------------------------------------------------------------
+.tl_plot_block_residuals <- function(state, ggtheme = NULL, palette = NULL) {
+    d <- state$blocks
+    d$row <- factor(d$block, levels = d$block[order(d$rms)])
+    plot <- ggplot2::ggplot(d, ggplot2::aes(x = rms, y = row)) +
+        ggplot2::geom_col(fill = .tl_two(palette)[1], width = 0.7) +
+        ggplot2::geom_vline(xintercept = 0.10, colour = "grey40", linetype = "dashed",
+                            linewidth = 0.5) +
+        ggplot2::labs(x = state$labels$x, y = state$labels$y, caption = state$labels$caption)
+    .tl_finish(plot, ggtheme)
+}
+
+# -----------------------------------------------------------------------------
+# .tl_plot_precision()
+#
+# Reliability of each trait, with its typical standard error written (G12).
+# ES: Fiabilidad de cada rasgo, con su error estándar típico escrito (G12).
+# -----------------------------------------------------------------------------
+.tl_plot_precision <- function(state, ggtheme = NULL, palette = NULL) {
+    n <- length(state$traits)
+    d <- data.frame(trait = factor(state$traits, levels = rev(state$traits)),
+                    reliability = state$reliability, label = sprintf(state$labels$se, state$se))
+    plot <- ggplot2::ggplot(d, ggplot2::aes(x = reliability, y = trait)) +
+        ggplot2::geom_col(ggplot2::aes(fill = trait), width = 0.65) +
+        ggplot2::geom_text(ggplot2::aes(x = 0.02, label = label), hjust = 0, size = 3.8) +
+        ggplot2::geom_vline(xintercept = 0.70, colour = "grey30", linetype = "dashed",
+                            linewidth = 0.5) +
+        ggplot2::scale_x_continuous(limits = c(0, 1), expand = c(0, 0, 0.03, 0)) +
+        ggplot2::labs(x = state$labels$x, y = NULL, caption = state$labels$caption)
+    plot <- .tl_finish(plot, ggtheme) + ggplot2::theme(legend.position = "none")
+    if (!is.null(palette))
+        plot <- plot + ggplot2::scale_fill_manual(values = rev(rep_len(palette, n)), drop = FALSE)
+    plot
+}
+
+# -----------------------------------------------------------------------------
+# .tl_plot_classical()
+#
+# Classical score against the Thurstonian score of each person (G7), with their
+# correlation. Persons with the same classical score spread vertically: the
+# model tells them apart.
+# ES: Puntuación clásica frente a la thurstoniana de cada persona (G7), con su
+# correlación. Las personas con la misma puntuación clásica se separan en
+# vertical: el modelo las distingue.
+# -----------------------------------------------------------------------------
+.tl_plot_classical <- function(state, ggtheme = NULL, palette = NULL) {
+    n_traits <- length(state$traits)
+    r <- vapply(seq_len(n_traits), function(k) suppressWarnings(stats::cor(
+        state$classical[, k], state$score[, k], use = "complete.obs")), numeric(1))
+    strip <- sprintf("%s (r = %.2f)", state$traits, r)
+    d <- data.frame(classical = as.vector(state$classical), score = as.vector(state$score),
+                    trait = factor(rep(strip, each = nrow(state$score)), levels = strip))
+    d <- d[stats::complete.cases(d), ]
+    plot <- ggplot2::ggplot(d, ggplot2::aes(x = classical, y = score, colour = trait)) +
+        ggplot2::geom_point(alpha = 0.35, size = 1.3) +
+        ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "grey25",
+                             linewidth = 0.6) +
+        ggplot2::facet_wrap(~trait, ncol = min(3, n_traits)) +
+        ggplot2::labs(x = state$labels$x, y = state$labels$y, caption = state$labels$caption)
+    plot <- .tl_finish(plot, ggtheme) + ggplot2::theme(legend.position = "none")
+    if (!is.null(palette))
+        plot <- plot + ggplot2::scale_colour_manual(values = rep_len(palette, n_traits),
+                                                    drop = FALSE)
+    plot
+}
+
+# -----------------------------------------------------------------------------
+# .tl_plot_contrast()
+#
+# Correlations between traits with classical scoring and in the model (G9).
+# ES: Correlaciones entre rasgos con la puntuación clásica y en el modelo (G9).
+# -----------------------------------------------------------------------------
+.tl_plot_contrast <- function(state, ggtheme = NULL, palette = NULL) {
+    n <- length(state$pair)
+    pair <- factor(state$pair, levels = rev(state$pair))
+    kind <- c(state$labels$classical, state$labels$model)
+    d <- data.frame(pair = rep(pair, 2), r = c(state$classical, state$model),
+                    kind = factor(rep(kind, each = n), levels = kind))
+    plot <- ggplot2::ggplot(d, ggplot2::aes(x = r, y = pair, fill = kind)) +
+        ggplot2::geom_col(position = ggplot2::position_dodge(width = 0.75), width = 0.7) +
+        ggplot2::geom_vline(xintercept = 0, colour = "grey30", linewidth = 0.5) +
+        ggplot2::scale_x_continuous(limits = c(-1, 1)) +
+        ggplot2::labs(x = state$labels$x, y = NULL, fill = NULL, caption = state$labels$caption)
+    .tl_finish(plot, ggtheme) +
+        ggplot2::scale_fill_manual(values = stats::setNames(rev(.tl_two(palette)), kind))
+}
+
+# -----------------------------------------------------------------------------
+# .tl_plot_profile()
+#
+# Scores of one person with their 95% interval over the distribution of the
+# sample (G14).
+# ES: Puntuaciones de una persona con su intervalo del 95 % sobre la distribución
+# de la muestra (G14).
+# -----------------------------------------------------------------------------
+.tl_plot_profile <- function(state, ggtheme = NULL, palette = NULL) {
+    d <- data.frame(trait = factor(state$traits, levels = rev(state$traits)), score = state$score,
+                    from = state$score - 1.96 * state$se, to = state$score + 1.96 * state$se,
+                    q05 = state$group[1, ], q25 = state$group[2, ], q50 = state$group[3, ],
+                    q75 = state$group[4, ], q95 = state$group[5, ])
+    plot <- ggplot2::ggplot(d, ggplot2::aes(y = trait, yend = trait)) +
+        ggplot2::geom_segment(ggplot2::aes(x = q05, xend = q95), linewidth = 9, colour = "grey90") +
+        ggplot2::geom_segment(ggplot2::aes(x = q25, xend = q75), linewidth = 9, colour = "grey78") +
+        ggplot2::geom_point(ggplot2::aes(x = q50), shape = "|", size = 7, colour = "white") +
+        ggplot2::geom_segment(ggplot2::aes(x = from, xend = to), linewidth = 1,
+                              colour = "grey15") +
+        ggplot2::geom_point(ggplot2::aes(x = score), size = 4, shape = 21, colour = "grey15",
+                            fill = .tl_two(palette)[1]) +
+        ggplot2::labs(title = state$labels$title, x = state$labels$x, y = NULL,
+                      caption = state$labels$caption)
+    .tl_finish(plot, ggtheme)
 }
 
 # Names longer than `width` are cut with an ellipsis in the plots only.

@@ -28,7 +28,8 @@
 # -----------------------------------------------------------------------------
 
 trait <- function(label, ...) list(label = label, vars = as.list(c(...)))
-block <- function(s1 = NULL, s2 = NULL, s3 = NULL) list(s1 = s1, s2 = s2, s3 = s3)
+block <- function(s1 = NULL, s2 = NULL, s3 = NULL, s4 = NULL)
+    list(s1 = s1, s2 = s2, s3 = s3, s4 = s4)
 
 # Three traits of three statements; `a1` is reverse-keyed in most tests.
 # ES: Tres rasgos de tres afirmaciones; `a1` es inversa en casi todas las
@@ -67,3 +68,84 @@ designValue <- function(res, element) {
     d <- res$design$asDF
     as.character(d$value[d$element == element])
 }
+
+# Persons with known traits who answer blocks of any size, in any format. Each
+# statement keeps its utility in all its blocks. `text` declares the design.
+# ES: Personas con rasgos conocidos que responden bloques de cualquier tamaño, en
+# cualquier formato. Cada afirmación conserva su utilidad en todos sus bloques.
+# `text` declara el diseño.
+simulateBlocks <- function(blocks, trait_no, loading, n = 600, r = 0.3, seed = 1) {
+    withr::local_seed(seed)
+    n_traits <- max(trait_no)
+    correlation <- matrix(r, n_traits, n_traits)
+    diag(correlation) <- 1
+    theta <- matrix(stats::rnorm(n * n_traits), n) %*% chol(correlation)
+    mean <- stats::runif(length(loading), -0.4, 0.4)
+    utility <- vapply(seq_along(loading), function(i) mean[i] + loading[i] * theta[, trait_no[i]] +
+        sqrt(1 - loading[i]^2) * stats::rnorm(n), numeric(n))
+    name <- paste0("q", seq_along(loading))
+    lines <- c(vapply(seq_len(n_traits), function(k) {
+        own <- trait_no == k
+        paste0("T", k, ": ", paste0(ifelse(loading[own] < 0, "-", ""), name[own], collapse = ", "))
+    }, character(1)), apply(blocks, 1, function(b) paste(name[b], collapse = ", ")))
+    list(theta = theta, loading = loading, mean = mean, name = name, size = ncol(blocks),
+         text = paste(lines, collapse = "\n"),
+         utility = lapply(seq_len(nrow(blocks)), function(b) utility[, blocks[b, ]]))
+}
+
+# The answers of simulateBlocks() in one format, block after block.
+# ES: Las respuestas de simulateBlocks() en un formato, bloque tras bloque.
+answersAs <- function(sim, format) {
+    columns <- do.call(cbind, lapply(sim$utility, function(u) {
+        places <- t(apply(-u, 1, order))
+        pairs <- utils::combn(ncol(u), 2)
+        switch(format, ranks = t(apply(-u, 1, rank)), places = places,
+               pairs = 2 - (u[, pairs[1, ], drop = FALSE] > u[, pairs[2, ], drop = FALSE]),
+               best_worst = places[, c(1, ncol(u))], best = places[, 1, drop = FALSE])
+    }))
+    as.data.frame(columns)
+}
+
+runText <- function(sim, format, data = answersAs(sim, format), ...)
+    ThurstoneLab::tfc(data = data, declare = "text", designText = sim$text, format = format,
+                      blockSize = c("two", "three", "four")[sim$size - 1],
+                      answers = names(data), ...)
+
+# Three traits in blocks of three with mixed directions.
+# ES: Tres rasgos en bloques de tres con direcciones mezcladas.
+threeByThree <- function(n_blocks = 6, n = 600, links = 0, seed = 1) {
+    size <- 3 * n_blocks
+    withr::with_seed(seed, loading <- stats::runif(size, 0.55, 0.85))
+    loading[seq_len(n_blocks) * 3 - rep_len(2:0, n_blocks)] <-
+        -loading[seq_len(n_blocks) * 3 - rep_len(2:0, n_blocks)]
+    blocks <- matrix(seq_len(size), ncol = 3, byrow = TRUE)
+    if (links > 0)
+        blocks <- rbind(blocks, t(vapply(seq_len(links), function(i)
+            c(3 * i - 2, 3 * i + 2, 3 * (i + 1) %% size + 3), numeric(3))))
+    simulateBlocks(blocks, rep_len(1:3, size), loading, n, seed = seed)
+}
+
+noticesOf <- function(res) unlist(lapply(res$items, function(item)
+    if (inherits(item, "Notice")) item$content))
+
+# The solution must recover the loadings and the scores must cover the traits.
+# ES: La solución debe recuperar las cargas y las puntuaciones deben cubrir los
+# rasgos.
+expect_recovers <- function(res, sim, tolerance = 0.25) {
+    expect_null(noticesOf(res))
+    l <- res$loadings$asDF
+    truth <- sim$loading[match(as.character(l$statement), sim$name)]
+    expect_lt(max(abs(l$std - truth)), tolerance)
+    scores <- res$fit$state$scores
+    inside <- colMeans(abs(scores$score - sim$theta) < 1.96 * scores$se)
+    expect_true(all(inside > 0.90 & inside < 0.985), info = paste(inside, collapse = " "))
+}
+
+complete <- local({
+    value <- NULL
+    function() {
+        if (is.null(value))
+            value <<- list(sim = threeByThree(8, 700))
+        value$sim
+    }
+})

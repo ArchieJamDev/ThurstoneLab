@@ -54,7 +54,7 @@ test_that("two persons are told apart with the error of a difference", {
     # 1.96 * sqrt(2) * 0.5 = 1.386
     said <- say("scores", modelWith(c(0.5, 0.6)), TRUE)
     expect_match(said$meaning, "1.4 (A) and 1.7 (B)", fixed = TRUE)
-    expect_match(said$error, "2.8", fixed = TRUE)
+    expect_match(helper(".tl_help")(self, "Scores", "scores"), "2.8", fixed = TRUE)
     expect_match(said$todo, "B", fixed = TRUE)
 })
 
@@ -64,10 +64,10 @@ test_that("the decision gives every reason, the most important first", {
     # Block 2 of the estimated ones is block 3 of the panel.
     # ES: El bloque 2 de los estimados es el bloque 3 del panel.
     expect_match(said$not_yet, "work differently \\(3\\).*0.64 \\(B\\).*external norms")
-    expect_match(said$steps, "3\\..*B.*4\\..*independent sample")
+    expect_match(said$steps, "3\\..*B.*4\\..*another sample")
     good <- say("decision", modelWith(c(0.3, 0.3)), usable = 1:3, TRUE, NULL, FALSE)
     expect_no_match(good$not_yet, "work differently|reliability")
-    expect_match(good$not_yet, "external norms")
+    expect_match(good$not_yet, "400 persons are not external norms")
     poor <- say("decision", modelWith(c(0.3, 0.3), cfi = 0.80), usable = 1:3, TRUE, NULL, FALSE)
     expect_false(identical(poor$defensible, good$defensible))
 })
@@ -106,7 +106,8 @@ test_that("a statement against its direction and a poor fit are not called good"
     expect_no_match(say("loadings", turned$loadings)$result, "All 4")
     expect_match(say("loadings", modelWith(c(0.5, 0.5))$loadings)$result, "All 4")
     poor <- modelWith(c(0.5, 0.5), cfi = 0.80)
-    expect_false(identical(say("fit", poor)$meaning, say("fit", turned)$meaning))
+    expect_match(say("fit", poor)$detail, "CFI is 0.150 below", fixed = TRUE)
+    expect_match(say("loadings", turned$loadings)$todo, "coding of a", fixed = TRUE)
 })
 
 test_that("statements of equal desirability do not hide each other in the plot", {
@@ -121,4 +122,57 @@ test_that("statements of equal desirability do not hide each other in the plot",
     band <- ggplot2::layer_data(plot, 2)
     expect_equal(band$xmax - band$xmin, c(0, 3))
     expect_false(band$fill[1] == band$fill[2])
+})
+
+test_that("the design is read from its comparisons", {
+    said <- say("design", design(), TRUE)
+    expect_match(said$result, "Trait A with Trait B, 3 (0 of opposite direction)", fixed = TRUE)
+    expect_match(said$meaning, "None of the 9 comparisons")
+    # `a1` reverse-keyed: two comparisons of opposite direction, none in B - C.
+    # ES: `a1` inversa: dos comparaciones de dirección opuesta, ninguna en B - C.
+    said <- say("design", design(reversed = "a1"), TRUE)
+    expect_match(said$meaning, "2 of the 9")
+    expect_match(said$todo, "above all in Trait B – Trait C, which")
+    one <- helper(".tl_design")(keyed(threeTraits()[1], character(0)),
+                                list(block("a1", "a2", "a3")))
+    expect_no_error(say("design", one, TRUE))
+})
+
+test_that("a profile only names the differences beyond the error", {
+    said <- say("profile", 7, c("A", "B", "C"), c(1.5, -0.2, -1.4), c(0.5, 0.5, 0.5), c(0.9, 0.4, 0.1))
+    expect_match(said$result, "Row 7: A, 1.50 (from 0.52 to 2.48), above 90% of the sample", fixed = TRUE)
+    expect_match(said$detail, "above the mean: A. Clearly below it: C.", fixed = TRUE)
+    # 1.96 * sqrt(0.5) = 1.386: A - B and A - C, not B - C.
+    expect_match(said$meaning, "A higher than B; A higher than C.", fixed = TRUE)
+    flat <- say("profile", 7, c("A", "B"), c(0.2, -0.2), c(0.5, 0.5), c(0.6, 0.4))
+    expect_match(flat$meaning, "No difference")
+    expect_match(flat$detail, "None of its traits")
+})
+
+test_that("the group that chooses a statement more often is named", {
+    one <- list(flagged = 1, levels = data.frame(level = c("loadings", "thresholds"), p = c(0.5, 0.001)),
+                blocks = data.frame(block = 1:2, adj_loading = 1, adj_threshold = c(0.001, 1)),
+                size = data.frame(block = c(1, 1, 2), first = c("a", "a", "c"), second = c("b", "d", "e"),
+                                  difference = c(-0.2, 0.05, 0.3), size = c(0.2, 0.05, 0.3)))
+    groups <- list(pair = "Two compared with One", level = "Two", reference = "One")
+    expect_match(say("dif", one, groups, c(5, 6), 300)$detail,
+                 "In block 5, with the same traits, persons of Two prefer b to a 20 points", fixed = TRUE)
+    one <- list(too_many = FALSE, flagged = integer(0),
+                impact = data.frame(trait = c("A", "B"), difference = c(-0.6, 0.1), lower = c(-0.8, -0.1),
+                                    upper = c(-0.4, 0.3), p = c(0.001, 0.4), sd = c(1.5, 1), sd_se = 0.1))
+    one$impact_all <- one$impact
+    said <- say("impact", one, groups)
+    expect_match(said$result, "A, 0.60 lower (from 0.40 to 0.80)", fixed = TRUE)
+    expect_match(said$detail, "B: the intervals.*0.30.*In A, the scores of Two are more spread out")
+})
+
+test_that("help is fixed text and the interpretations depend on the data", {
+    # A sentence of the interpretations either holds values or is one of these,
+    # chosen by the results.
+    # ES: Una oración de las interpretaciones tiene valores o es una de las que
+    # eligen los resultados; las ayudas nunca tienen valores.
+    source <- paste(deparse(helper(".tl_help_text"), width.cutoff = 500), collapse = " ")
+    texts <- regmatches(source, gregexpr('\\.\\("([^"\\\\]|\\\\.)*"\\)', source))[[1]]
+    expect_gt(length(texts), 100)
+    expect_length(grep("%[-.0-9]*[dsf]", texts, value = TRUE), 0)
 })

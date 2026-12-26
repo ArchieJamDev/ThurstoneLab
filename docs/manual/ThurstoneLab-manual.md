@@ -174,19 +174,20 @@ the standard errors are larger than with complete ranks.
 
 ### How the report is explained
 
-- **Guide.** Before each table, what the result is and how to read it. It is the same with
-  any data.
-- **Applied interpretation.** After the table, what its numbers say: the result, what it
-  means, the common error, what your sample size allows and what to do. It is shorter
-  when there is nothing to correct.
-- **Guide of each plot.** Below it, six points: objective, X axis, Y axis, expected
-  pattern, warning sign and possible decision, plus the colors and marks.
-- **Suggested decision.** At the end, which use of the scores is defensible, which is not
-  yet, with every reason found, and the next steps.
+The report has two kinds of text:
 
-The guides are shown by default. For a shorter report untick **Explanations** under
-**Output**: the applied interpretations and the suggested decision stay. They help to
-write and review; they do not replace your judgment of what the statements say.
+- **Interpretations, the text that changes with your data.** Always shown. After each
+  table, the **applied interpretation** gives the result with its numbers, the detail by
+  trait, statement, block, group or person, what it means, what your sample size allows
+  and what to do. At the end, the **suggested decision** says which use of the scores is
+  defensible, which is not yet, with every reason found, and the next steps.
+- **Help, the fixed text.** The same with any data: before each table, what the result is,
+  how to read it and the common error; under each plot, its objective, axes, colors,
+  expected pattern, warning sign and possible decision.
+
+Help is on at first. For a shorter report untick **Help (fixed text)** under **Output**.
+The interpretations help to write and review; they do not replace your judgment of what
+the statements say.
 
 **Are two persons different?** One standard error is not enough to say so. With 95%
 confidence their scores must be about 2.8 standard errors apart (1.96 × √2). With a
@@ -299,7 +300,7 @@ paragraph includes it.
 | Scores and standard errors; classical scores | Off | Add columns to the data |
 | Desirability of the statements | Empty | One line per statement, as `name: value` |
 | Largest acceptable range | 1 | From which a block is called unbalanced |
-| Explanations | On | Guide of each section and of each plot |
+| Help (fixed text) | On | Text that explains each section and plot and does not change with the data |
 
 The model without traits with free covariances (case II) is estimated only with
 linked blocks and up to 15 statements. Those of cases II and III are not identified

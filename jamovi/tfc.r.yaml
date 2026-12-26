@@ -1097,6 +1097,11 @@ items:
     type: Html
     visible: false
 
+  - name: profileInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
   - name: groupsGuide
     title: Comparison of groups
     type: Html

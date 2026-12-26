@@ -164,9 +164,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             }
             for (key in names(private$.guides)) {
                 name <- paste0(key, "Guide")
-                place(name, private$.guides[[key]], function() .tl_html_block(
-                    sprintf(.tl_text(self, "label", "guide"), title(r[[name]])),
-                    .tl_html_list(.tl_text(self, "guide", key)), raw = TRUE))
+                place(name, private$.guides[[key]], function()
+                    .tl_help(self, title(r[[name]]), key))
             }
             for (plot in names(private$.plotGuides)) {
                 key <- private$.plotGuides[[plot]]
@@ -175,7 +174,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 if (key == "contrast" && .tl_directions(design)[["opposite"]] > 0)
                     key <- "contrast_mixed"
                 place(paste0(plot, "Guide"), plot, function()
-                    .tl_plot_guide(self, title(r[[plot]]), key))
+                    .tl_plot_help(self, title(r[[plot]]), key))
             }
         },
 
@@ -524,19 +523,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # Applied interpretation of the design: linking and direction.
         # ES: Interpretación aplicada del diseño: enlace y dirección.
         .interpretDesign = function(design, answers) {
-            txt <- function(key) .tl_text(self, "interp", key)
             r <- self$results
-            between <- design$pairs[design$pairs$between, , drop = FALSE]
-            r$designInterp$setVisible(TRUE)
-            r$designInterp$setContent(.tl_html_block(.tl_text(self, "label", "applied"), c(
-                if (any(design$statements$times > 1))
-                    txt(if (private$.asText()) "linked" else "linked_boxes")
-                else if (design$type == "unlinked") c(txt("unlinked"), txt("link_error")),
-                if (nrow(between) > 0) {
-                    if (any(between$opposite))
-                        sprintf(txt("mixed_direction"), sum(between$opposite), nrow(between))
-                    else txt("same_direction")
-                })))
+            private$.say("designInterp", .tl_say_design(self, design, private$.asText()))
 
             choices <- if (!is.null(answers$status)) .tl_choices(design, answers)
             if (r$desirabilityTable$visible) {
@@ -1275,11 +1263,13 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     .tl_labeled(self, if (g == pairs[1]) title, say(g, found$comparisons[[g]])),
                     character(1)), collapse = "\n"))
             }
+            names_of <- function(g) list(pair = private$.pairName(g, found$reference), level = g,
+                                         reference = found$reference)
             show("difInterp", function(g, one) .tl_say_dif(
-                self, one, private$.pairName(g, found$reference), design$usable,
+                self, one, names_of(g), design$usable,
                 min(found$fits[[g]]$n, found$fits[[found$reference]]$n)))
             show("impactInterp", function(g, one) .tl_say_impact(
-                self, one, private$.pairName(g, found$reference), g))
+                self, one, names_of(g)))
         },
 
         # ---------------------------------------------------------------------
@@ -1305,6 +1295,11 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 traits = model$traits, score = model$scores$score[at, ], se = model$scores$se[at, ],
                 group = unname(group),
                 labels = list(title = sprintf(.("Row %d"), as.integer(person)), x = .("Score"))))
+            below <- vapply(seq_along(model$traits), function(k) mean(
+                model$scores$score[, k] < model$scores$score[at, k], na.rm = TRUE), numeric(1))
+            private$.say("profileInterp", .tl_say_profile(
+                self, person, model$traits, unname(model$scores$score[at, ]),
+                unname(model$scores$se[at, ]), below))
         },
 
         # ---------------------------------------------------------------------
@@ -1393,8 +1388,10 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             directions <- .tl_directions(design)
             private$.say("fitInterp", .tl_say_fit(self, model))
             private$.say("correlationsInterp",
-                         .tl_say_correlations(self, model$correlations, o$ciWidth))
-            private$.say("loadingsInterp", .tl_say_loadings(self, model$loadings))
+                         .tl_say_correlations(self, model$correlations))
+            private$.say("loadingsInterp", .tl_say_loadings(
+                self, model$loadings, if (!is.null(model$scores)) stats::setNames(
+                    .tl_reliability(model$scores), model$traits)))
             if (o$showThresholds)
                 private$.say("thresholdsInterp", .tl_say_thresholds(self, model$thresholds))
             if (o$showResiduals)
@@ -1420,7 +1417,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     classical <- suppressWarnings(
                         stats::cor(model$classical[model$used, , drop = FALSE]))
                     private$.say("classicalInterp", .tl_say_classical(
-                        self, classical[pairs], model$correlation[pairs], directions))
+                        self, classical[pairs], model$correlation[pairs],
+                        cbind(model$traits[pairs[, 1]], model$traits[pairs[, 2]]), directions))
                 }
             }
             private$.interpretGroups(design, model$groups)

@@ -391,11 +391,11 @@ options:
     default: true
 
   - name: showGuides
-    title: Explanations
+    title: Help (fixed text)
     type: Bool
     default: true
     description: >-
-      Show the fixed explanations: the guide of each section and of each plot. Untick it for a compact report; the applied interpretations of your own results and the suggested decision are always shown.
+      Show the help: the text that explains each section and each plot and does not change with the data. The interpretations of your own results and the suggested decision are always shown.
 
   - name: showBalance
     title: Balance of the statements

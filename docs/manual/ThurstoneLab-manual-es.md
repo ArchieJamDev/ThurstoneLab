@@ -178,20 +178,21 @@ optimista, y los errores estándar son mayores que con rangos completos.
 
 ### Cómo está explicado el informe
 
-- **Guía.** Antes de cada tabla, qué es el resultado y cómo se lee. Es la misma con
-  cualquier dato.
-- **Interpretación aplicada.** Después de la tabla, qué dicen sus números: el resultado,
-  qué significa, el error común, qué permite el tamaño de su muestra y qué hacer. Si no
-  hay nada que corregir, es más corta.
-- **Guía de cada gráfico.** Debajo, seis puntos: objetivo, eje X, eje Y, patrón esperado,
-  señal de alerta y decisión posible, y los colores y marcas.
-- **Decisión sugerida.** Al final, qué uso de las puntuaciones es defendible, cuál no lo es
-  todavía, con todos los motivos encontrados, y los próximos pasos.
+El informe tiene dos clases de texto:
 
-Las guías se ven por defecto. Para un informe más corto, desmarque **Explicaciones** en
-**Salida**: las interpretaciones aplicadas y la decisión sugerida se mantienen. Son una
-ayuda para redactar y revisar, no sustituyen su juicio sobre el contenido de las
-afirmaciones.
+- **Interpretaciones, el texto que cambia con sus datos.** Se muestran siempre. Después
+  de cada tabla, la **interpretación aplicada** da el resultado con sus números, el
+  detalle por rasgo, afirmación, bloque, grupo o persona, qué significa, qué permite el
+  tamaño de su muestra y qué hacer. Al final, la **decisión sugerida** dice qué uso de las
+  puntuaciones es defendible, cuál no lo es todavía, con todos los motivos encontrados, y
+  los próximos pasos.
+- **Ayudas, el texto fijo.** Son iguales con cualquier dato: antes de cada tabla, qué es el
+  resultado, cómo se lee y el error común; debajo de cada gráfico, su objetivo, ejes,
+  colores, patrón esperado, señal de alerta y decisión posible.
+
+Las ayudas están activadas al principio. Para un informe más corto, desmarque **Ayudas
+(texto fijo)** en **Salida**. Las interpretaciones son un apoyo para redactar y revisar, no
+sustituyen su juicio sobre el contenido de las afirmaciones.
 
 **¿Son distintas dos personas?** Un error estándar no basta para decirlo. Con un 95 % de
 confianza, sus puntuaciones deben separarse unos 2.8 errores estándar (1.96 × √2). Con un
@@ -306,7 +307,7 @@ lo incluye.
 | Puntuaciones y errores estándar; puntuaciones clásicas | No | Añaden columnas a los datos |
 | Deseabilidad de las afirmaciones | Vacía | Una línea por afirmación, como `nombre: valor` |
 | Mayor amplitud aceptable | 1 | A partir de la cual un bloque se llama desequilibrado |
-| Explicaciones | Sí | Guía de cada sección y de cada gráfico |
+| Ayudas (texto fijo) | Sí | Texto que explica cada sección y cada gráfico y no cambia con los datos |
 
 El modelo sin rasgos con covarianzas libres (caso II) solo se estima con bloques
 enlazados y hasta 15 afirmaciones. Los de los casos II y III no están identificados con

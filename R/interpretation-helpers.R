@@ -27,13 +27,15 @@
 # ES: Interpretaciones aplicadas, una por sección, y la decisión sugerida.
 #
 # Each .tl_say_*() turns results already computed into a named list of sentences
-# (result, meaning, error, sample, todo); .tl_labeled() writes it as a list with
-# those labels. Nothing is estimated here. A part that does not change the
-# reading of these results is left out. `self` only gives the language.
+# (result, detail, meaning, sample, todo); .tl_labeled() writes it as a list with
+# those labels. Nothing is estimated here, and every sentence depends on the
+# data: what holds for any data is in help-texts.R. `self` only gives the
+# language.
 # ES: Cada .tl_say_*() convierte resultados ya calculados en una lista con nombres
-# de oraciones (result, meaning, error, sample, todo); .tl_labeled() la escribe
-# como lista con esas etiquetas. Aquí no se estima nada. Se omite la parte que no
-# cambia la lectura de estos resultados. `self` solo da el idioma.
+# de oraciones (result, detail, meaning, sample, todo); .tl_labeled() la escribe
+# como lista con esas etiquetas. Aquí no se estima nada, y toda oración depende de
+# los datos: lo que vale para cualquier dato está en help-texts.R. `self` solo da
+# el idioma.
 # -----------------------------------------------------------------------------
 
 # "2", "2 and 6", "2, 6 and 8".
@@ -66,12 +68,57 @@
 .tl_applied <- function(self, parts)
     .tl_labeled(self, .tl_text(self, "label", "applied"), parts)
 
-# Guide of a plot: its six points, and the marks when the plot has some.
-# ES: Guía de un gráfico: sus seis puntos, y las marcas cuando las tiene.
-.tl_plot_guide <- function(self, title, key) {
-    text <- as.list(.tl_text(self, "plot", key))
-    names(text) <- c("objective", "x", "y", "marks", "expected", "warning", "decision")
-    .tl_labeled(self, sprintf(.tl_text(self, "label", "guide"), title), text)
+# Pieces that already have commas inside, apart from each other.
+# ES: Partes que ya llevan comas dentro, separadas entre sí.
+.tl_series <- function(x) paste(x, collapse = "; ")
+
+# -----------------------------------------------------------------------------
+# .tl_say_design()
+#
+# What is compared with what, and what that lets the scores recover.
+# ES: Qué se compara con qué, y qué permite recuperar en las puntuaciones.
+#
+# by_text - whether the design is declared as text, which can hold one column per
+#   statement and block.
+# ES: by_text - si el diseño se declara como texto, que admite una columna por
+#   afirmación y bloque.
+# -----------------------------------------------------------------------------
+.tl_say_design <- function(self, design, by_text) {
+    txt <- function(key) .tl_text(self, "interp", key)
+    traits <- design$traits
+    used <- design$statements[design$statements$times > 0, , drop = FALSE]
+    per_trait <- vapply(traits, function(t) {
+        own <- used$trait == t
+        sprintf(txt("statement"), t, sum(own), sum(own & used$direction < 0))
+    }, character(1))
+    between <- design$pairs[design$pairs$between, , drop = FALSE]
+    trait_of <- function(x) match(used$trait[match(x, used$statement)], traits)
+    a <- trait_of(between$a)
+    b <- trait_of(between$b)
+    pairs <- if (length(traits) < 2) matrix(0L, 0, 2) else .tl_trait_pairs(length(traits))
+    pairs <- cbind(pmin(pairs[, 1], pairs[, 2]), pmax(pairs[, 1], pairs[, 2]))
+    at <- match(paste(pmin(a, b), pmax(a, b)), paste(pairs[, 1], pairs[, 2]))
+    n <- tabulate(at, nrow(pairs))
+    opposite <- tabulate(at[between$opposite], nrow(pairs))
+    names <- paste(traits[pairs[, 1]], traits[pairs[, 2]], sep = " – ")
+    share <- if (nrow(between) > 0) mean(between$opposite) else NA
+    repeated <- used$statement[used$times > 1]
+    alone <- n > 0 & opposite == 0
+    list(result = if (nrow(pairs) == 0) NULL
+             else if (nrow(pairs) > 10) sprintf(txt("pairs_many"), nrow(pairs), min(n), max(n))
+             else sprintf(txt("pairs"), .tl_series(sprintf(
+                 txt("pair"), traits[pairs[, 1]], traits[pairs[, 2]], n, opposite)[n > 0])),
+         detail = c(sprintf(txt("statements"), .tl_series(per_trait)),
+                    if (any(n == 0)) sprintf(txt("pairs_none"), .tl_join(self, names[n == 0])),
+                    if (length(repeated) > 0 && by_text) sprintf(txt("linked"), length(repeated))),
+         meaning = if (is.na(share)) NULL
+             else if (share == 0) sprintf(txt("same_direction"), nrow(between))
+             else sprintf(txt(if (share < 0.20) "opposite_few" else "opposite"),
+                          sum(between$opposite), nrow(between), 100 * share),
+         todo = c(if (length(repeated) > 0 && !by_text)
+                      sprintf(txt("linked_boxes"), .tl_join(self, repeated)),
+                  if (any(n == 0)) txt("design_never"),
+                  if (any(alone)) sprintf(txt("design_direction"), .tl_join(self, names[alone]))))
 }
 
 # -----------------------------------------------------------------------------
@@ -86,11 +133,22 @@
 # -----------------------------------------------------------------------------
 .tl_say_desirability <- function(self, found, gap, choices) {
     txt <- function(key) .tl_text(self, "interp", key)
-    if (all(is.na(found$range$range)))
+    known <- found$range[!is.na(found$range$range), ]
+    if (nrow(known) == 0)
         return(NULL)
-    wide <- found$range$block[found$range$wide]
-    if (length(wide) == 0)
-        return(list(result = sprintf(txt("not_wide"), format(gap)), todo = txt("not_wide_todo")))
+    all_blocks <- .tl_follows_desirability(found$points, choices)
+    overall <- if (!is.null(all_blocks))
+        sprintf(txt("desirable_all"), all_blocks[["follow"]], all_blocks[["n"]])
+    # Two of every three comparisons, an orientative value.
+    # ES: Dos de cada tres comparaciones, un valor orientativo.
+    follows <- if (!is.null(all_blocks) && all_blocks[["n"]] >= 6)
+        txt(if (all_blocks[["follow"]] >= 2 * all_blocks[["n"]] / 3) "desirable_yes" else "desirable_no")
+    wide <- known$block[known$wide]
+    if (length(wide) == 0) {
+        top <- known[which.max(known$range), ]
+        return(list(result = sprintf(txt("not_wide"), format(gap), as.integer(top$block), top$range),
+                    choices = overall, meaning = follows))
+    }
     said <- lapply(wide, function(b) {
         top <- .tl_top_choices(found$points[found$points$block == b, ], choices)
         if (is.null(top))
@@ -107,8 +165,24 @@
                      if (length(said) == 0) NULL
                      else if (!any(wins)) txt("wide_none")
                      else sprintf(txt("wide_wins"), .tl_join(self, vapply(
-                         said[wins], function(s) as.character(s$block), character(1))))),
-         error = txt("wide_error"), todo = txt("wide_todo"))
+                         said[wins], function(s) as.character(s$block), character(1)))),
+                     overall),
+         meaning = follows, todo = sprintf(txt("wide_todo"), .tl_join(self, wide)))
+}
+
+# Comparisons of statements with different values, and in how many of them most
+# persons chose the one with the highest value; NULL if there are none.
+# ES: Comparaciones de afirmaciones con valores distintos, y en cuántas la mayoría
+# eligió la de valor más alto; NULL si no hay ninguna.
+.tl_follows_desirability <- function(points, choices) {
+    if (is.null(choices))
+        return(NULL)
+    value <- function(x) points$value[match(x, points$statement)]
+    gap <- value(choices$a) - value(choices$b)
+    ok <- !is.na(gap) & gap != 0 & !is.na(choices$p)
+    if (!any(ok))
+        return(NULL)
+    c(follow = sum((choices$p[ok] - 0.5) * gap[ok] > 0), n = sum(ok))
 }
 
 # How often the most desirable statement of a block is preferred to each of the
@@ -133,12 +207,19 @@
     if (nrow(known) == 0)
         return(NULL)
     extreme <- known[known$extreme, ]
-    if (nrow(extreme) == 0)
-        return(list(result = sprintf(txt("choices_ok"), nrow(known), min(known$p), max(known$p)),
-                    meaning = txt("choices_ok_meaning"), error = txt("choices_error")))
-    list(result = sprintf(txt("choices"), nrow(extreme), nrow(known),
-                          .tl_join(self, paste(extreme$a, extreme$b, sep = " – "))),
-         meaning = txt("choices_meaning"), todo = txt("choices_todo"))
+    far <- abs(known$p - 0.5)
+    even <- known[which.min(far), ]
+    most <- known[which.max(far), ]
+    middle <- sum(known$p >= 0.2 & known$p <= 0.8)
+    some <- nrow(extreme) > 0
+    list(result = if (some) sprintf(txt("choices"), nrow(extreme), nrow(known), .tl_join(
+                 self, paste(extreme$a, extreme$b, sep = " – ")))
+             else sprintf(txt("choices_ok"), nrow(known), min(known$p), max(known$p)),
+         detail = if (nrow(known) > 1) sprintf(txt("choices_ends"), even$a, even$b, 100 * even$p,
+                                               most$a, most$b, 100 * most$p),
+         meaning = c(if (some) txt("choices_meaning"),
+                     sprintf(txt("choices_middle"), middle, nrow(known))),
+         todo = if (some) txt("choices_todo"))
 }
 
 .tl_fits <- function(fit) is.finite(fit$rmsea) && fit$cfi >= 0.95 && fit$rmsea <= 0.06
@@ -149,16 +230,21 @@
     if (!is.finite(f$rmsea))
         return(list(result = txt("fit_none")))
     good <- .tl_fits(f)
-    kind <- if (good) "fit_good" else "fit_poor"
     values <- sprintf(txt("fit_values"), as.integer(f$df), f$chisq, .tl_p_text(f$p), f$cfi, f$rmsea,
                       f$lower, f$upper, f$srmr, as.integer(model$n))
     reliability <- if (!is.null(model$scores)) .tl_reliability(model$scores)
-    list(result = sprintf(txt(kind), values), meaning = txt(paste0(kind, "_meaning")),
-         error = if (!good) txt("fit_poor_error")
-             else if (!is.null(reliability))
-                 sprintf(txt("fit_good_error"), min(reliability), max(reliability)),
-         sample = sprintf(txt("fit_sample"), model$n / model$n_free),
-         todo = txt(paste0(kind, "_todo")))
+    persons <- model$n / model$n_free
+    list(result = sprintf(txt(if (good) "fit_good" else "fit_poor"), values),
+         detail = c(if (f$cfi < 0.95) sprintf(txt("fit_low_cfi"), 0.95 - f$cfi),
+                    if (f$rmsea > 0.06) sprintf(txt("fit_high_rmsea"), f$rmsea - 0.06)
+                    else if (is.finite(f$upper))
+                        sprintf(txt(if (f$upper <= 0.06) "fit_upper_ok" else "fit_upper_high"), f$upper),
+                    if (good && f$p < 0.05) sprintf(txt("fit_p"), as.integer(model$n))),
+         meaning = if (!good) txt("fit_poor_meaning")
+             else if (!is.null(reliability) && min(reliability) < 0.70)
+                 sprintf(txt("fit_scores"), min(reliability), max(reliability)),
+         sample = sprintf(txt(if (persons < 5) "fit_sample_low" else "fit_sample"), persons),
+         todo = if (!good) txt("fit_poor_todo"))
 }
 
 # -----------------------------------------------------------------------------
@@ -189,7 +275,7 @@
                          txt(if (all(without == "worse")) "traits_needed" else "traits_unneeded"),
                      if (lmean %in% c("same", "better")) txt("lmean_enough")
                      else if (lmean == "worse") txt("lmean_short")),
-         error = txt("models_error"), todo = if (lmean == "same") txt("models_todo"))
+         todo = if (lmean == "same") txt("models_todo"))
 }
 
 # Declared beforehand: a loss of CFI of more than .010 or a rise of RMSEA of more
@@ -208,40 +294,65 @@
     "same"
 }
 
-.tl_say_correlations <- function(self, correlations, level) {
+.tl_say_correlations <- function(self, correlations) {
     txt <- function(key) .tl_text(self, "interp", key)
     known <- correlations[is.finite(correlations$lower) & is.finite(correlations$upper), ]
     if (nrow(known) == 0)
         return(NULL)
-    top <- .tl_strongest_correlation(known)
-    if (length(top) == 0)
+    clear <- known$lower > 0 | known$upper < 0
+    if (!any(clear))
         return(list(result = txt("correlations_none"),
                     meaning = sprintf(txt("correlations_none_meaning"), min(known$lower),
-                                      max(known$upper)),
-                    error = txt("correlations_error")))
-    top <- known[top, ]
-    list(result = sprintf(txt("correlations"), top$first, top$second, top$r, format(level),
-                          top$lower, top$upper),
-         meaning = txt("correlations_meaning"), error = txt("correlations_error"))
+                                      max(known$upper))))
+    top <- known[.tl_strongest_correlation(known), ]
+    # The strongest first, and no more than six: the table has them all.
+    # ES: La más fuerte primero, y no más de seis: la tabla las tiene todas.
+    said <- known[clear, ][order(-abs(known$r[clear])), ]
+    said <- said[seq_len(min(6, nrow(said))), ]
+    ends <- ifelse(known$r > 0, known$upper, known$lower)
+    near <- which(abs(ends) >= 0.90)
+    list(result = sprintf(txt("correlations"), .tl_series(sprintf(
+             txt("correlation"), said$first, said$second, said$r, said$lower, said$upper))),
+         detail = if (!all(clear)) sprintf(txt("correlations_unclear"), .tl_join(
+             self, paste(known$first, known$second, sep = " – ")[!clear])),
+         meaning = sprintf(txt("correlations_top"), top$first, top$second, 100 * top$r^2),
+         todo = if (length(near) > 0) sprintf(txt("correlations_high"), known$first[near],
+                                              known$second[near], ends[near]))
 }
 
-.tl_say_loadings <- function(self, loadings) {
+.tl_say_loadings <- function(self, loadings, reliability = NULL) {
     txt <- function(key) .tl_text(self, "interp", key)
-    flagged <- loadings$statement[nzchar(.tl_loading_flags(loadings))]
+    flags <- .tl_loading_flags(loadings)
+    flagged <- which(nzchar(flags))
     size <- abs(loadings$std)
     most <- which.max(size)
     least <- which.min(size)
-    ends <- sprintf(txt("loadings_ends"), loadings$statement[most], loadings$std[most],
-                    loadings$statement[least], loadings$std[least])
-    share <- sprintf(txt("loadings_share"), 100 * size[most]^2, loadings$statement[most],
-                     100 * size[least]^2, loadings$statement[least])
-    ok <- length(flagged) == 0
-    list(result = c(if (ok) sprintf(txt("loadings_ok"), nrow(loadings))
-                    else sprintf(txt("loadings_review"), .tl_join(self, flagged)), ends),
-         meaning = c(share, if (!ok) txt("loadings_weak")),
-         error = txt("loadings_error"),
-         todo = if (ok) sprintf(txt("loadings_ok_todo"), loadings$statement[least])
-             else txt("loadings_review_todo"))
+    traits <- unique(loadings$trait)
+    average <- vapply(traits, function(t) mean(size[loadings$trait == t]), numeric(1))
+    weakest <- vapply(traits, function(t) {
+        own <- which(loadings$trait == t)
+        own[which.min(size[own])]
+    }, integer(1))
+    reasons <- vapply(flagged, function(i) sprintf(txt(paste0("flag_", flags[i])),
+                                                   loadings$statement[i], loadings$std[i]), character(1))
+    contrary <- loadings$statement[flags == "contrary"]
+    weak <- loadings$statement[flags %in% c("low", "imprecise")]
+    low <- traits[which.min(average)]
+    list(result = if (length(flagged) == 0) sprintf(txt("loadings_ok"), nrow(loadings))
+             else sprintf(txt("loadings_review"), .tl_join(self, reasons)),
+         detail = sprintf(txt("loadings_traits"), .tl_series(sprintf(
+             txt("loadings_trait"), traits, average, loadings$statement[weakest],
+             loadings$std[weakest]))),
+         meaning = c(sprintf(txt("loadings_share"), 100 * size[most]^2, loadings$statement[most],
+                             100 * size[least]^2, loadings$statement[least]),
+                     if (length(traits) > 1 && !is.null(reliability) &&
+                             low == names(reliability)[which.min(reliability)])
+                         sprintf(txt("loadings_least"), low)),
+         todo = if (length(flagged) == 0) sprintf(txt("loadings_ok_todo"), loadings$statement[least])
+             else c(if (length(contrary) > 0)
+                        sprintf(txt("loadings_contrary_todo"), .tl_join(self, contrary)),
+                    if (length(weak) > 0)
+                        sprintf(txt("loadings_weak_todo"), .tl_join(self, weak))))
 }
 
 .tl_say_utilities <- function(self, design, utilities) {
@@ -257,9 +368,9 @@
     if (nrow(top) == 0)
         return(NULL)
     list(result = sprintf(txt("utilities"), as.integer(top$block), top$high, top$low, top$distance),
-         meaning = sprintf(txt("utilities_meaning"), top$high),
-         error = if (max(utilities$group) > 1) txt("utilities_error"),
-         todo = txt("utilities_todo"))
+         detail = sprintf(txt("utilities_count"), sum(each$distance > 1), nrow(each)),
+         meaning = sprintf(txt("utilities_meaning"), top$high, top$low),
+         todo = if (top$distance > 1) sprintf(txt("utilities_todo"), top$high, top$low))
 }
 
 .tl_say_thresholds <- function(self, thresholds) {
@@ -268,7 +379,9 @@
     top <- thresholds[which.max(abs(thresholds$threshold)), ]
     list(result = sprintf(txt("thresholds"), length(clear), nrow(thresholds), top$first, top$second,
                           top$threshold, if (top$threshold < 0) top$first else top$second),
-         error = txt("thresholds_error"))
+         meaning = if (length(clear) < nrow(thresholds)) sprintf(txt("thresholds_even"), .tl_join(
+             self, paste(thresholds$first, thresholds$second, sep = " – ")[
+                 setdiff(seq_len(nrow(thresholds)), clear)])))
 }
 
 .tl_say_residuals <- function(self, blocks) {
@@ -277,24 +390,28 @@
     top <- blocks[which.max(blocks$rms), ]
     if (length(high) == 0)
         return(list(result = sprintf(txt("residuals_ok"), as.integer(top$block), top$rms),
-                    meaning = txt("residuals_ok_meaning"), error = txt("residuals_error")))
+                    meaning = txt("residuals_ok_meaning")))
     list(result = sprintf(txt("residuals"), .tl_join(self, high), as.integer(top$block), top$rms),
-         meaning = txt("residuals_meaning"), todo = txt("residuals_todo"))
+         meaning = txt("residuals_meaning"), todo = sprintf(txt("residuals_todo"), .tl_join(self, high)))
 }
 
-# `r` - classical and model correlations of each pair of traits; `directions` -
-# .tl_directions().
-# ES: `r` - correlaciones clásicas y del modelo de cada pareja de rasgos;
-# `directions` - .tl_directions().
-.tl_say_classical <- function(self, classical, model, directions) {
+# `classical` and `model` are the correlations of each pair of traits, `pairs`
+# their names, and `directions` is .tl_directions().
+# ES: `classical` y `model` son las correlaciones de cada pareja de rasgos, `pairs`
+# sus nombres, y `directions` es .tl_directions().
+.tl_say_classical <- function(self, classical, model, pairs, directions) {
     txt <- function(key) .tl_text(self, "interp", key)
     if (!all(is.finite(classical)))
         return(NULL)
-    kind <- if (directions[["opposite"]] == 0) "classical_same" else "classical_mixed"
+    mixed <- directions[["opposite"]] > 0
+    top <- which.max(abs(classical - model))
     list(result = sprintf(txt("classical"), mean(classical), mean(model)),
-         meaning = if (kind == "classical_same") txt(kind)
-             else sprintf(txt(kind), directions[["same"]], directions[["opposite"]]),
-         error = txt("classical_error"), todo = txt(paste0(kind, "_todo")))
+         detail = if (length(model) > 1) sprintf(txt("classical_pair"), pairs[top, 1], pairs[top, 2],
+                                                 classical[top], model[top]),
+         meaning = if (mixed)
+                 sprintf(txt("classical_mixed"), directions[["opposite"]], directions[["same"]])
+             else sprintf(txt("classical_same"), directions[["same"]]),
+         todo = txt(if (mixed) "classical_mixed_todo" else "classical_same_todo"))
 }
 
 # Two scores differ with 95% confidence when they are further apart than 1.96
@@ -309,24 +426,28 @@
     least <- which.min(reliability)
     low <- model$traits[reliability < 0.70]
     margin <- stats::qnorm(0.975) * se
+    clear <- colMeans(abs(model$scores$score) > stats::qnorm(0.975) * model$scores$se, na.rm = TRUE)
     list(result = sprintf(txt("scores"), .tl_by_trait(self, sprintf("%.2f", reliability), model$traits),
                           model$traits[least], se[least]),
+         detail = sprintf(txt("scores_share"),
+                          .tl_by_trait(self, sprintf(.("%.0f%%"), 100 * clear), model$traits)),
          meaning = sprintf(txt("scores_meaning"), model$traits[least], -margin[least],
                            margin[least], .tl_by_trait(self, sprintf("%.1f", sqrt(2) * margin),
                                                        model$traits)),
-         error = txt("scores_error"),
          todo = if (!opposite) txt("ipsative")
              else if (length(low) > 0) sprintf(txt("scores_low_todo"), .tl_join(self, low))
-             else txt("scores_ok_todo"))
+             else sprintf(txt("scores_ok_todo"), length(reliability)))
 }
 
 # "0.71 (A), 0.67 (B) and 0.62 (C)".
 .tl_by_trait <- function(self, value, traits) .tl_join(self, sprintf("%s (%s)", value, traits))
 
 # Scores of each trait with a reliability of .70 or more among those seen in the
-# sample, and the share of persons there: data.frame(trait, from, to, share).
+# sample, and the share of persons there: data.frame(trait, from, to, worst,
+# worst_se, share); `worst` is where the error is largest.
 # ES: Puntuaciones de cada rasgo con una fiabilidad de 0,70 o más entre las vistas
-# en la muestra, y la proporción de personas que las tienen.
+# en la muestra, y la proporción de personas que las tienen. `worst` es donde el
+# error es mayor.
 .tl_precise_scores <- function(model) {
     do.call(rbind, lapply(seq_along(model$traits), function(k) {
         x <- model$scores$score[, k]
@@ -336,7 +457,9 @@
         good <- .tl_precise_range(one$level, one$se)
         if (is.null(good))
             good <- c(NA, NA)
+        top <- which.max(one$se)
         data.frame(trait = model$traits[k], from = good[1], to = good[2],
+                   worst = one$level[top], worst_se = one$se[top],
                    share = if (anyNA(good)) 0 else mean(x >= good[1] & x <= good[2]),
                    stringsAsFactors = FALSE)
     }))
@@ -344,60 +467,110 @@
 
 .tl_say_curve <- function(self, precise) {
     txt <- function(key) .tl_text(self, "interp", key)
-    each <- ifelse(is.na(precise$from), sprintf(.("%s: at no score"), precise$trait),
+    never <- is.na(precise$from)
+    part <- !never & precise$share < 1
+    each <- ifelse(never, sprintf(.("%s: at no score"), precise$trait),
                    sprintf(.("%s: from %s to %s"), precise$trait, precise$from, precise$to))
     list(result = sprintf(txt("curve"), paste(each, collapse = "; ")),
+         detail = sprintf(txt("curve_worst"), .tl_join(self, sprintf(
+             txt("curve_at"), precise$worst, precise$trait, precise$worst_se))),
          meaning = sprintf(txt("curve_share"), .tl_by_trait(
-             self, sprintf("%.0f%%", 100 * precise$share), precise$trait)),
-         error = txt("curve_error"), todo = txt("curve_todo"))
+             self, sprintf(.("%.0f%%"), 100 * precise$share), precise$trait)),
+         todo = c(if (any(never)) sprintf(txt("curve_none_todo"), .tl_join(self, precise$trait[never])),
+                  if (any(part)) sprintf(txt("curve_some_todo"), .tl_join(self, precise$trait[part]))))
+}
+
+# -----------------------------------------------------------------------------
+# .tl_say_profile()
+#
+# One person: `score` and `se` of each trait, and `below`, the share of the sample
+# with a lower score. Two traits differ when their distance exceeds the error of
+# a difference, as if the errors of both were independent.
+# ES: Una persona: `score` y `se` de cada rasgo, y `below`, la parte de la muestra
+# con una puntuación menor. Dos rasgos difieren cuando su distancia supera el error
+# de una diferencia, como si los errores de ambos fueran independientes.
+# -----------------------------------------------------------------------------
+.tl_say_profile <- function(self, person, traits, score, se, below) {
+    txt <- function(key) .tl_text(self, "interp", key)
+    z <- stats::qnorm(0.975)
+    high <- traits[score > z * se]
+    low <- traits[score < -z * se]
+    pairs <- .tl_trait_pairs(length(traits))
+    gap <- score[pairs[, 1]] - score[pairs[, 2]]
+    clear <- abs(gap) > z * sqrt(se[pairs[, 1]]^2 + se[pairs[, 2]]^2)
+    first <- ifelse(gap > 0, pairs[, 1], pairs[, 2])
+    second <- ifelse(gap > 0, pairs[, 2], pairs[, 1])
+    names <- function(x) if (length(x) == 0) txt("none") else .tl_join(self, x)
+    list(result = sprintf(txt("profile"), as.integer(person), .tl_series(sprintf(
+             txt("profile_trait"), traits, score, score - z * se, score + z * se, 100 * below))),
+         detail = if (length(c(high, low)) == 0) txt("profile_no_side")
+             else sprintf(txt("profile_side"), names(high), names(low)),
+         meaning = if (any(clear)) sprintf(txt("profile_differ"), .tl_series(sprintf(
+                 txt("profile_higher"), traits[first[clear]], traits[second[clear]])))
+             else txt("profile_flat"))
 }
 
 # -----------------------------------------------------------------------------
 # .tl_say_dif() and .tl_say_impact()
 #
-# One paragraph list per pair of groups. `one` is .tl_compare_groups(); `pair`,
-# its name; `usable`, the numbers of the blocks in the panel; `n`, the smallest of
+# One paragraph list per pair of groups. `one` is .tl_compare_groups(); `groups`,
+# list(pair: its name, level, reference); `usable`, the numbers of the blocks in the panel; `n`, the smallest of
 # the two groups.
-# ES: Una lista por pareja de grupos. `one` es .tl_compare_groups(); `pair`, su
-# nombre; `usable`, los números de los bloques en el panel; `n`, el menor de los
+# ES: Una lista por pareja de grupos. `one` es .tl_compare_groups(); `groups`,
+# list(pair: su nombre, level, reference); `usable`, los números de los bloques en el panel; `n`, el menor de los
 # dos grupos.
 # -----------------------------------------------------------------------------
-.tl_say_dif <- function(self, one, pair, usable, n) {
+.tl_say_dif <- function(self, one, groups, usable, n) {
     txt <- function(key) .tl_text(self, "group_interp", key)
     p <- one$levels$p[match(c("loadings", "thresholds"), one$levels$level)]
     word <- vapply(p, function(v) txt(if (v < 0.05) "rejected" else "kept"), character(1))
-    result <- sprintf(txt("levels"), pair, word[1], .tl_p_text(p[1]), word[2], .tl_p_text(p[2]))
+    result <- sprintf(txt("levels"), groups$pair, word[1], .tl_p_text(p[1]), word[2], .tl_p_text(p[2]))
     sample <- sprintf(txt("sample"), as.integer(n))
     if (length(one$flagged) == 0)
         return(list(result = c(result, txt("none")),
                     meaning = txt(if (any(p < 0.05)) "meaning_spread" else "meaning_none"),
-                    error = txt("error_none"), sample = sample))
-    worst <- one$size[one$size$block %in% one$flagged, ]
-    worst <- worst[which.max(worst$size), ]
+                    sample = sample))
+    each <- vapply(one$flagged, function(b) {
+        size <- one$size[one$size$block == b, ]
+        top <- size[which.max(abs(size$difference)), ]
+        more <- if (top$difference > 0) c(top$first, top$second) else c(top$second, top$first)
+        sprintf(txt("some_block"), as.integer(usable[b]), groups$level, more[1], more[2],
+                100 * abs(top$difference), groups$reference)
+    }, character(1))
     tests <- one$blocks[match(one$flagged, one$blocks$block), ]
     loading <- usable[one$flagged[tests$adj_loading < 0.05]]
-    list(result = c(result, sprintf(txt("some"), .tl_join(self, usable[one$flagged]), worst$first,
-                                    worst$second, 100 * worst$size)),
+    names <- .tl_join(self, usable[one$flagged])
+    list(result = c(result, sprintf(txt("some"), names)), detail = each,
          meaning = if (length(loading) > 0)
                  sprintf(txt("meaning_loadings"), .tl_join(self, loading))
              else txt("meaning_thresholds"),
-         error = txt("error_some"), sample = sample, todo = txt("todo_some"))
+         sample = sample, todo = sprintf(txt("todo_some"), names))
 }
 
-.tl_say_impact <- function(self, one, pair, level) {
+.tl_say_impact <- function(self, one, groups) {
     txt <- function(key) .tl_text(self, "group_interp", key)
     if (one$too_many)
-        return(list(result = sprintf(.tl_text(self, "groups", "too_many"), level)))
-    clear <- which(one$impact$p < 0.05)
-    shift <- one$impact_all$difference - one$impact$difference
+        return(list(result = sprintf(.tl_text(self, "groups", "too_many"), groups$level)))
+    d <- one$impact
+    clear <- d$p < 0.05
+    each <- ifelse(d$difference > 0, sprintf(txt("mean_up"), d$trait, d$difference, d$lower, d$upper),
+                   sprintf(txt("mean_down"), d$trait, -d$difference, -d$upper, -d$lower))
+    spread <- abs(log(d$sd)) > stats::qnorm(0.975) * d$sd_se / d$sd
+    more <- d$trait[spread & d$sd > 1]
+    less <- d$trait[spread & d$sd < 1]
+    shift <- one$impact_all$difference - d$difference
     most <- which.max(abs(shift))
-    list(result = if (length(clear) == 0) sprintf(txt("means_none"), pair)
-             else sprintf(txt("means"), pair, .tl_join(self, sprintf(
-                 "%s (%.2f)", one$impact$trait[clear], one$impact$difference[clear]))),
+    list(result = if (any(clear)) sprintf(txt("means"), groups$pair, groups$reference,
+                                          .tl_series(each[clear]))
+             else sprintf(txt("means_none"), groups$pair),
+         detail = c(if (!all(clear)) sprintf(txt("means_unclear"), .tl_join(self, d$trait[!clear]),
+                                             max(abs(c(d$lower[!clear], d$upper[!clear])))),
+                    if (length(more) > 0)
+                        sprintf(txt("means_spread"), .tl_join(self, more), groups$level),
+                    if (length(less) > 0)
+                        sprintf(txt("means_tight"), .tl_join(self, less), groups$level)),
          meaning = if (length(one$flagged) > 0) sprintf(
-             txt("means_shift"), one$impact$trait[most], one$impact_all$difference[most],
-             one$impact$difference[most]),
-         error = txt("means_error"), todo = txt("means_todo"))
+             txt("means_shift"), d$trait[most], one$impact_all$difference[most], d$difference[most]))
 }
 
 # -----------------------------------------------------------------------------
@@ -439,7 +612,7 @@
             if (!opposite) txt("not_rank"),
             if (any(low)) sprintf(txt("not_single"), .tl_by_trait(
                 self, sprintf("%.2f", reliability[low]), model$traits[low])),
-            txt("not_select")),
+            sprintf(txt("not_select"), as.integer(model$n))),
         steps = c(
             if (length(dif) > 0) sprintf(txt("next_blocks"), join(dif)),
             if (length(flagged) > 0) sprintf(txt("next_statements"), join(flagged)),
@@ -448,5 +621,5 @@
                                   join(model$traits[order(reliability)][seq_len(sum(low))])),
             if (length(wide) > 0) sprintf(txt("next_desirability"), join(wide)),
             if (extreme) txt("next_extreme"),
-            txt("next_validate")))
+            sprintf(txt("next_validate"), as.integer(model$n))))
 }

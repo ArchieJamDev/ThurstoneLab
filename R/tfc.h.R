@@ -523,6 +523,7 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         classicalInterp = function() private$.items[["classicalInterp"]],
         profilePlot = function() private$.items[["profilePlot"]],
         profilePlotGuide = function() private$.items[["profilePlotGuide"]],
+        profileInterp = function() private$.items[["profileInterp"]],
         groupsGuide = function() private$.items[["groupsGuide"]],
         groupFit = function() private$.items[["groupFit"]],
         invariance = function() private$.items[["invariance"]],
@@ -1714,6 +1715,11 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 visible=FALSE))
             self$add(jmvcore::Html$new(
                 options=options,
+                name="profileInterp",
+                title="Applied interpretation",
+                visible=FALSE))
+            self$add(jmvcore::Html$new(
+                options=options,
                 name="groupsGuide",
                 title="Comparison of groups",
                 visible=FALSE))
@@ -2133,10 +2139,9 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param desirabilityGap .
 #' @param showChoices .
 #' @param showKeySummary .
-#' @param showGuides Show the fixed explanations: the guide of each section
-#'   and of each plot. Untick it for a compact report; the applied
-#'   interpretations of your own results and the suggested decision are always
-#'   shown.
+#' @param showGuides Show the help: the text that explains each section and
+#'   each plot and does not change with the data. The interpretations of your
+#'   own results and the suggested decision are always shown.
 #' @param showBalance .
 #' @param showBlockMap .
 #' @param showPairMatrix .
@@ -2213,6 +2218,7 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$classicalInterp} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$profilePlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$profilePlotGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$profileInterp} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$groupsGuide} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$groupFit} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$invariance} \tab \tab \tab \tab \tab a table \cr

@@ -8,7 +8,13 @@
                 "lang": "en",
                 "plural_forms": "nplurals=2; plural=(n!=1);"
             },
+            "%.0f%%": [
+                ""
+            ],
             "%.0f%% against %s": [
+                ""
+            ],
+            "%.1f in %s (%.2f)": [
                 ""
             ],
             "%d (%d between traits)": [
@@ -20,10 +26,16 @@
             "%d of %d": [
                 ""
             ],
+            "%d of the %d comparisons between traits (%.0f%%) are of opposite direction, so the scores can recover the level of the traits and not only the differences between them.": [
+                ""
+            ],
             "%d persons answered %d statements of %d traits in %d blocks of %d; %d statements were reverse-keyed.": [
                 ""
             ],
             "%d persons without a valid answer in every block were excluded.": [
+                ""
+            ],
+            "%d statements are in several blocks and link them.": [
                 ""
             ],
             "%d statements of %d traits are declared, but none of the %d blocks can be used yet. The warnings say what to correct.": [
@@ -35,7 +47,19 @@
             "%d statements of %d traits in %d blocks of %d, which give %d comparisons.": [
                 ""
             ],
+            "%s (%.2f, against its declared direction)": [
+                ""
+            ],
+            "%s (%.2f, below .30)": [
+                ""
+            ],
+            "%s (%.2f, its interval includes zero)": [
+                ""
+            ],
             "%s and %s": [
+                ""
+            ],
+            "%s and %s are hardly told apart: the interval reaches %.2f. Check whether they are two traits or one.": [
                 ""
             ],
             "%s classical": [
@@ -53,10 +77,40 @@
             "%s fits worse (CFI = %.3f against %.3f; RMSEA = %.3f against %.3f).": [
                 ""
             ],
+            "%s higher than %s": [
+                ""
+            ],
+            "%s is the trait with the weakest statements, and also the one with the least reliable scores.": [
+                ""
+            ],
+            "%s needs more information along the whole trait: add blocks for it before deciding on single persons.": [
+                ""
+            ],
             "%s score": [
                 ""
             ],
             "%s SE": [
+                ""
+            ],
+            "%s with %s, %.2f (from %.2f to %.2f)": [
+                ""
+            ],
+            "%s with %s, %d (%d of opposite direction)": [
+                ""
+            ],
+            "%s, %.2f (%s, %.2f)": [
+                ""
+            ],
+            "%s, %.2f (from %.2f to %.2f), above %.0f%% of the sample": [
+                ""
+            ],
+            "%s, %.2f higher (from %.2f to %.2f)": [
+                ""
+            ],
+            "%s, %.2f lower (from %.2f to %.2f)": [
+                ""
+            ],
+            "%s, %d (%d reverse-keyed)": [
                 ""
             ],
             "%s: %d of %d blocks work clearly differently: %s.": [
@@ -74,10 +128,10 @@
             "%s. Equal loadings: %s (p %s). Equal thresholds: %s (p %s).": [
                 ""
             ],
-            "%s. No difference in means is clearly different from zero.": [
+            "%s. Means that clearly differ, in standard deviations of %s: %s.": [
                 ""
             ],
-            "%s. The means clearly differ in %s, in standard deviations of the reference.": [
+            "%s. No difference in means is clearly different from zero.": [
                 ""
             ],
             "%s%% confidence interval": [
@@ -128,13 +182,10 @@
             "A loading below .30, a rough guideline, or an interval that includes zero marks a statement that says little about its trait in this format.": [
                 ""
             ],
-            "A low or imprecise loading means that choosing the statement says little about its trait in this format, even if it works on a rating scale.": [
-                ""
-            ],
             "A model without traits fits no worse, so these answers give little support to the declared traits.": [
                 ""
             ],
-            "A person with average traits tends to choose %s there. That says how attractive the statement is, not how well it measures.": [
+            "A person with average traits tends to choose %s there, and %s rarely wins.": [
                 ""
             ],
             "a point far from the others of its scale: it tends to win or to lose always.": [
@@ -176,6 +227,9 @@
             "Add New Trait": [
                 ""
             ],
+            "Adding blocks only to link them all when a trait is measured with much error. Extra linking blocks are a design option, not a proven remedy: what a trait measured poorly needs is blocks that inform about it.": [
+                ""
+            ],
             "Adjusted p": [
                 ""
             ],
@@ -200,9 +254,6 @@
             "All the comparisons between traits join statements of the same direction. With few traits this can leave the scores close to ipsative (see Interpretation).": [
                 ""
             ],
-            "All the traits reach .70, a rough guideline. Even so, decisions on single persons need norms and evidence of validity.": [
-                ""
-            ],
             "Almost everyone agrees": [
                 ""
             ],
@@ -216,6 +267,9 @@
                 ""
             ],
             "At no score": [
+                ""
+            ],
+            "Average size of the loadings and weakest statement of each trait: %s.": [
                 ""
             ],
             "Balance of the statements": [
@@ -236,7 +290,10 @@
             "bars that differ: the classical ones depend on the blocks, because comparisons of the same direction push them down and those of opposite direction push them up.": [
                 ""
             ],
-            "Believing that a good fit guarantees precise scores. Here the reliability of the scores goes from %.2f to %.2f.": [
+            "Before collecting more data, consider comparisons between a positive and a reverse-keyed statement, above all in %s, which have none.": [
+                ""
+            ],
+            "Believing that a good fit guarantees precise scores, or removing blocks until the fit improves. Each change needs a reason in the content of the statements and a new sample that confirms it.": [
                 ""
             ],
             "Below .30": [
@@ -272,7 +329,7 @@
             "Blocks %s": [
                 ""
             ],
-            "Blocks in which persons with the same traits choose differently: %s. The largest change is in %s > %s, %.0f points in 100 on average.": [
+            "Blocks in which persons with the same traits choose differently: %s.": [
                 ""
             ],
             "blocks that match the questionnaire that was administered, with different colors in each one.": [
@@ -341,6 +398,9 @@
             "CFI": [
                 ""
             ],
+            "CFI is %.3f below .95.": [
+                ""
+            ],
             "Change": [
                 ""
             ],
@@ -359,13 +419,16 @@
             "Check": [
                 ""
             ],
-            "Check first the declared direction of these statements. If it is right, reword or replace them, and keep the block balanced.": [
+            "Check first the declared direction and the coding of %s.": [
                 ""
             ],
             "check the declared direction; if it is right, reword the statement.": [
                 ""
             ],
-            "Check the scores for the intended use in an independent sample.": [
+            "Check the scores for the intended use in another sample, independent of these %d persons.": [
+                ""
+            ],
+            "Check whether %s sounds better or is more common than %s. If so, reword it or move it to a block with others as attractive.": [
                 ""
             ],
             "Check whether one of the two statements is much more desirable, and reword it or move it to another block.": [
@@ -392,9 +455,6 @@
             "classical bars further left: all the comparisons between traits join statements of the same direction, which pushes them down by construction.": [
                 ""
             ],
-            "Classical correlations depend on how the blocks were built. A comparison of the same direction (%d here) gives the point to one of the two traits, which pushes their correlation down; one of opposite direction (%d here) gives it to both or to neither, which pushes it up.": [
-                ""
-            ],
             "Classical score (points)": [
                 ""
             ],
@@ -405,6 +465,9 @@
                 ""
             ],
             "Classical scores": [
+                ""
+            ],
+            "Clearly above the mean: %s. Clearly below it: %s.": [
                 ""
             ],
             "colored cells spread over every pair of traits.": [
@@ -420,9 +483,6 @@
                 ""
             ],
             "Common error": [
-                ""
-            ],
-            "Common error. Adding blocks only to link them all when a trait is measured with much error. Extra linking blocks are a design option, not a proven remedy: what a trait measured poorly needs is blocks that inform about it.": [
                 ""
             ],
             "compare how precisely each trait is measured.": [
@@ -446,9 +506,6 @@
             "Comparing the means of the groups with the table of differences: %s.": [
                 ""
             ],
-            "Comparing the means of the scores in the data instead of these. Those scores take every block as equal in all the groups and are pulled toward 0.": [
-                ""
-            ],
             "Comparing the means of these groups: too many blocks work differently (%s).": [
                 ""
             ],
@@ -468,6 +525,9 @@
                 ""
             ],
             "Comparisons": [
+                ""
+            ],
+            "Comparisons between traits: %s.": [
                 ""
             ],
             "Comparisons in which almost everyone agrees (95%% or more): %s. They say little about the traits.": [
@@ -507,6 +567,9 @@
                 ""
             ],
             "correlation.": [
+                ""
+            ],
+            "Correlations clearly different from zero: %s.": [
                 ""
             ],
             "dashed line: 0.10, a rough guideline.": [
@@ -587,13 +650,10 @@
             "Direction": [
                 ""
             ],
-            "Direction. %d of the %d comparisons between traits join statements of opposite direction. They help to recover the level of each trait and not only the differences between traits (Brown & Maydeu-Olivares, 2011). Their cost is that a reverse-keyed statement next to positive ones is easier to recognize as undesirable, so check that the block stays balanced in desirability (Bürkner et al., 2019; Jansen & Schulze, 2024; see References).": [
-                ""
-            ],
-            "Direction. Every comparison between traits joins statements of the same direction. These comparisons inform mainly about the differences between traits, not about their level, so with few traits the scores can stay partially ipsative and be less accurate (Brown & Maydeu-Olivares, 2011; Bürkner et al., 2019; see References). Before collecting data, consider more traits or some comparisons of opposite direction.": [
-                ""
-            ],
             "Distribution of the scores": [
+                ""
+            ],
+            "Do not place a cut-off point outside those ranges in %s.": [
                 ""
             ],
             "Drag each statement once, to the box of the trait it measures. Rename the traits in place and add as many as you need.": [
@@ -659,13 +719,13 @@
             "Estimator": [
                 ""
             ],
+            "Even the upper end of the interval of RMSEA, %.3f, stays within .06, so a clearly worse fit is unlikely.": [
+                ""
+            ],
             "Expected by the model": [
                 ""
             ],
             "Expected pattern": [
-                ""
-            ],
-            "Explanations": [
                 ""
             ],
             "Extra blocks needed to link them all": [
@@ -707,13 +767,13 @@
             "form some block that joins the traits that are never compared.": [
                 ""
             ],
+            "Form some block that joins the traits that are never compared.": [
+                ""
+            ],
             "Free parameters": [
                 ""
             ],
             "Generate blocks in order": [
-                ""
-            ],
-            "Go on with the loadings, and decide the use of the scores by their precision.": [
                 ""
             ],
             "Group": [
@@ -734,10 +794,13 @@
             "Groups with fewer than 500 persons: %s. The comparison then misses differences that are not large, so finding none is not proof that there are none.": [
                 ""
             ],
-            "Guide: %s": [
+            "Half or more of the blocks work differently in %s, so too few are left to put the traits of both groups on one scale. Do not compare the means of these groups.": [
                 ""
             ],
-            "Half or more of the blocks work differently in %s, so too few are left to put the traits of both groups on one scale. Do not compare the means of these groups.": [
+            "Help (fixed text)": [
+                ""
+            ],
+            "Help: %s": [
                 ""
             ],
             "Highest number": [
@@ -747,9 +810,6 @@
                 ""
             ],
             "Hypothesis": [
-                ""
-            ],
-            "If that distance comes from a statement that sounds better, reword it or move it to a block with others as attractive.": [
                 ""
             ],
             "If the block map matches the questionnaire that was administered, the design is ready for estimation: tick Estimate the model and the scores.": [
@@ -764,10 +824,25 @@
             "Impossible values: check the columns and the format": [
                 ""
             ],
-            "In all of them there are persons on both sides, so all of them can add information to the scores.": [
+            "In %d of the %d blocks the distance is larger than 1.": [
                 ""
             ],
-            "In classical scoring the points that one trait wins are lost by another, which pushes the correlations down.": [
+            "In %d of the %d comparisons each statement is chosen by at least 20%% of the persons: they are the ones that tell the most persons apart.": [
+                ""
+            ],
+            "In %s, the scores of %s are less spread out.": [
+                ""
+            ],
+            "In %s, the scores of %s are more spread out.": [
+                ""
+            ],
+            "In all the blocks, most persons chose the more desirable statement in %d of the %d comparisons of statements with different values.": [
+                ""
+            ],
+            "In block %d, with the same traits, persons of %s prefer %s to %s %.0f points in 100 more often than those of %s.": [
+                ""
+            ],
+            "In detail": [
                 ""
             ],
             "In forced choice the answers are relative, so these correlations are hard to estimate with few traits or few comparisons of opposite direction. Read the interval before the value.": [
@@ -807,9 +882,6 @@
                 ""
             ],
             "Invariance between groups": [
-                ""
-            ],
-            "It belongs to the traits, not to the scores, so it is free of the distortion that classical forced-choice scoring adds.": [
                 ""
             ],
             "It has %d persons with a valid answer in every block, and the comparison needs at least 200.": [
@@ -861,15 +933,6 @@
                 ""
             ],
             "Linked groups of blocks": [
-                ""
-            ],
-            "Linking. Because the blocks share statements, the comparisons of one block also inform the parameters of the others, and the raw loadings and mean utilities of linked blocks are on one scale. Linking is not what makes the scores comparable between persons: that depends more on the direction of the statements.": [
-                ""
-            ],
-            "Linking. Each statement appears in one block. The Thurstonian IRT model can give scores that compare persons from unlinked blocks (Brown & Maydeu-Olivares, 2011; see References), so linking is not mandatory. It does add information, which matters most with few blocks and few traits.": [
-                ""
-            ],
-            "Linking. Some statements are in more than one block. They were answered once in each block, so the data need one column per statement and block, and the boxes read only one column per statement. Choose As text in Declare the design to declare those columns.": [
                 ""
             ],
             "List the statements": [
@@ -947,10 +1010,13 @@
             "narrow bands: statements that sound equally good.": [
                 ""
             ],
+            "Never compared with each other: %s.": [
+                ""
+            ],
             "Next steps": [
                 ""
             ],
-            "No block has a range of declared desirability larger than %s.": [
+            "No block has a range of declared desirability larger than %s. The widest is block %d, with %.2f.": [
                 ""
             ],
             "No block has a typical residual above 0.10, a rough guideline. The largest is that of block %d (%.3f).": [
@@ -962,6 +1028,9 @@
             "No block works clearly differently.": [
                 ""
             ],
+            "No clear difference in %s: the intervals still allow differences of up to %.2f.": [
+                ""
+            ],
             "No complete blocks yet": [
                 ""
             ],
@@ -969,6 +1038,9 @@
                 ""
             ],
             "No correlation between traits is clearly different from zero: every interval includes it.": [
+                ""
+            ],
+            "No difference between its traits exceeds the error, so this profile does not show which trait stands out.": [
                 ""
             ],
             "No problem was found in the declaration.": [
@@ -990,6 +1062,15 @@
                 ""
             ],
             "No value for %s": [
+                ""
+            ],
+            "none": [
+                ""
+            ],
+            "None of its traits is clearly above or below the mean.": [
+                ""
+            ],
+            "None of the %d comparisons between traits is of opposite direction. They inform about the differences between traits and hardly about their level, so the scores can stay partially ipsative.": [
                 ""
             ],
             "None of the %d comparisons is extreme: the proportions go from %.2f to %.2f.": [
@@ -1020,9 +1101,6 @@
                 ""
             ],
             "Not rejected": [
-                ""
-            ],
-            "Nothing needs changing for this reason. If the values are the judgment of a single person, ask more judges.": [
                 ""
             ],
             "Nothing needs correcting. To improve the questionnaire, start with %s.": [
@@ -1061,6 +1139,9 @@
             "One statement per trait in turn": [
                 ""
             ],
+            "Only %d of the %d comparisons between traits (%.0f%%) are of opposite direction, so the level of the traits rests on few comparisons.": [
+                ""
+            ],
             "Only one trait has statements. Comparisons between traits need at least two.": [
                 ""
             ],
@@ -1095,6 +1176,9 @@
                 ""
             ],
             "Persons of this sample with a score in that range: %s. The others are measured with more error.": [
+                ""
+            ],
+            "Persons whose 95%% interval leaves out the mean, that is, clearly high or low: %s. Of the others the questionnaire cannot say on which side of the mean they are.": [
                 ""
             ],
             "Persons without a group, left out of the comparison: %d.": [
@@ -1211,7 +1295,7 @@
             "Rejected": [
                 ""
             ],
-            "Rejecting the whole questionnaire because a test of equality is significant, or blaming one statement. The data only point to the block.": [
+            "Rejecting the whole questionnaire because a test of equality is significant, blaming one statement when the data only point to the block, or taking the absence of marked blocks as proof that they work the same. For the means, use the table of differences and not the scores in the data, which take every block as equal in all the groups.": [
                 ""
             ],
             "Reliability": [
@@ -1232,16 +1316,10 @@
             "Removing a statement only because it has the lowest loading. Its whole block changes with it, and so do the comparisons of the other statements.": [
                 ""
             ],
-            "Removing blocks until the fit improves. Each change needs a reason in the content of the statements and a new sample that confirms it.": [
-                ""
-            ],
             "report the correlations of the model.": [
                 ""
             ],
             "report the difference with its interval, not only whether it is significant.": [
-                ""
-            ],
-            "Report these differences with their intervals.": [
                 ""
             ],
             "Residuals of each block": [
@@ -1274,10 +1352,10 @@
             "Review the wording of the blocks that work differently between groups: %s.": [
                 ""
             ],
-            "Review the wording of these blocks and try them in a new pilot, above all if the questionnaire will be used for selection, where there are reasons to fake.": [
+            "Review the wording of these blocks (%s) and try them in a new pilot, above all if the questionnaire will be used for selection.": [
                 ""
             ],
-            "Review the wording of those blocks, and whether one statement means something else or is more desirable in one of the groups. The scores include these blocks, so do not compare persons of different groups with them.": [
+            "Review the wording of these blocks (%s), and whether one statement means something else or is more desirable in one of the groups. The scores include them, so do not compare persons of different groups with the scores.": [
                 ""
             ],
             "Review these blocks, of unequal declared desirability, in a new pilot: %s.": [
@@ -1286,7 +1364,7 @@
             "Review these statements: %s.": [
                 ""
             ],
-            "Review whether the statements of these blocks overlap in content or measure more than one trait.": [
+            "Review whether the statements of these blocks (%s) overlap in content or measure more than one trait.": [
                 ""
             ],
             "Reviewing and piloting the questionnaire. With this fit, any other use would be premature.": [
@@ -1298,10 +1376,16 @@
             "Reword or move the statements of the comparisons in which almost everyone agrees.": [
                 ""
             ],
+            "Reword or replace %s, and keep the block balanced.": [
+                ""
+            ],
             "RMSEA": [
                 ""
             ],
             "RMSEA 90% CI": [
+                ""
+            ],
+            "RMSEA is %.3f above .06.": [
                 ""
             ],
             "Root mean square residual": [
@@ -1311,6 +1395,9 @@
                 ""
             ],
             "Row %d has no scores, so its profile cannot be drawn.": [
+                ""
+            ],
+            "Row %d: %s.": [
                 ""
             ],
             "Rows of data": [
@@ -1403,7 +1490,7 @@
             "see which statements form each block and which traits it compares.": [
                 ""
             ],
-            "Selecting or classifying persons: it needs external norms and evidence of validity for that use.": [
+            "Selecting or classifying persons: these %d persons are not external norms, and nothing here relates the scores to an outside criterion.": [
                 ""
             ],
             "shaded band: one typical standard error to each side of the mean.": [
@@ -1412,7 +1499,7 @@
             "short intervals; which side they are on depends on the question of the study.": [
                 ""
             ],
-            "Show the fixed explanations: the guide of each section and of each plot. Untick it for a compact report; the applied interpretations of your own results and the suggested decision are always shown.": [
+            "Show the help: the text that explains each section and each plot and does not change with the data. The interpretations of your own results and the suggested decision are always shown.": [
                 ""
             ],
             "Simulated forced-choice blocks in two groups (n=1200)": [
@@ -1502,6 +1589,9 @@
             "Statements per block": [
                 ""
             ],
+            "Statements per trait: %s.": [
+                ""
+            ],
             "Statements placed in more than one list: %s. Only the first one is used; remove the statement from the others.": [
                 ""
             ],
@@ -1526,7 +1616,13 @@
             "Taking a threshold far from 0 as a fault. It only says that one statement attracts more; it is a problem when almost everyone chooses the same one.": [
                 ""
             ],
-            "Taking the absence of marked blocks as proof that the blocks work the same.": [
+            "The %d comparisons are of the same direction: the points that one trait wins are lost by another, which pushes the classical correlations down.": [
+                ""
+            ],
+            "The %d comparisons of opposite direction push the classical correlations up and the %d of the same direction push them down.": [
+                ""
+            ],
+            "The %d traits reach .70, a rough guideline. Decisions on single persons still need norms and evidence of validity.": [
                 ""
             ],
             "The answers leave some comparisons unknown. They were completed %d times by multiple imputation from the model, and the results were pooled. The fit is an average and is optimistic, because the completed part comes from the model itself.": [
@@ -1550,6 +1646,12 @@
             "the blocks that work differently are not used.": [
                 ""
             ],
+            "The choices do not follow the declared desirability in general.": [
+                ""
+            ],
+            "The choices tend to follow the declared desirability. That fits its effect, although a desirable statement can also describe more persons.": [
+                ""
+            ],
             "The comparisons that the answers left unknown were completed %d times by multiple imputation from the model, with parameters drawn from their sampling distribution, and the results were pooled with Rubin's rules; the fit measures are averages.": [
                 ""
             ],
@@ -1562,10 +1664,10 @@
             "the data do not identify it.": [
                 ""
             ],
-            "The data show no clear difference in how well the statements measure their traits, but in these blocks the choice also depends on the group.": [
+            "The data do not settle even the sign in %s.": [
                 ""
             ],
-            "The declared traits and blocks are enough to explain how the comparisons relate to each other.": [
+            "The data show no clear difference in how well the statements measure their traits, but in these blocks the choice also depends on the group.": [
                 ""
             ],
             "The declared values are a judgment made before the answers; the choices show what persons did. They are two different things, so compare them.": [
@@ -1586,7 +1688,13 @@
             "The design is too small to test the model: after the correction there are no degrees of freedom left, so the fit says nothing for or against it. More blocks would allow the test.": [
                 ""
             ],
+            "The difference between the model and the data is significant, but with %d persons it can be small: judge it by the CFI and the RMSEA.": [
+                ""
+            ],
             "The differences in the traits can be interpreted.": [
+                ""
+            ],
+            "The error is largest at these scores: %s.": [
                 ""
             ],
             "The estimated unique variance of these statements was slightly negative, which is impossible but can come from sampling error alone: %s. It was kept at 0.05 and the model was estimated again. Interpret them with care: a loading so close to 1 is rarely real.": [
@@ -1616,7 +1724,13 @@
             "The highest number marked the most preferred statement.": [
                 ""
             ],
+            "The interval of RMSEA reaches %.3f, above .06, so a worse fit than the one estimated is not ruled out.": [
+                ""
+            ],
             "The intervals still allow correlations from %.2f to %.2f, so this does not prove that the traits are independent.": [
+                ""
+            ],
+            "The largest change is in %s with %s: %.2f with classical scoring and %.2f in the model.": [
                 ""
             ],
             "The largest distance within a block is in block %d: %s attracts more choices than %s (%.2f).": [
@@ -1631,7 +1745,7 @@
             "The model could not be estimated. lavaan stopped with this message: %s": [
                 ""
             ],
-            "The model does not reproduce the choices closely: %s. CFI is below .95 or RMSEA above .06, rough guidelines of Hu & Bentler (1999).": [
+            "The model does not reproduce the choices closely: %s.": [
                 ""
             ],
             "The model does not reproduce well how the comparisons of these blocks relate to the others.": [
@@ -1640,7 +1754,7 @@
             "The model needs the thresholds to compute the scores, but they do not say how well a statement measures: the loadings do.": [
                 ""
             ],
-            "The model reproduces the choices closely: %s. CFI reaches .95 and RMSEA does not exceed .06, rough guidelines of Hu & Bentler (1999).": [
+            "The model reproduces the choices closely: %s.": [
                 ""
             ],
             "The model was not estimated. Each trait needs at least two statements in the blocks. Traits with only one: %s.": [
@@ -1682,6 +1796,9 @@
             "The most and the least preferred": [
                 ""
             ],
+            "The most even choice is %s – %s (%.0f%% prefer the first) and the most one-sided, %s – %s (%.0f%%).": [
+                ""
+            ],
             "The precision along each trait was computed from the information of the complete answer to each block (Frick, 2023) and of the prior.": [
                 ""
             ],
@@ -1704,6 +1821,9 @@
                 ""
             ],
             "The same thirty statements ranked by two groups of 600 simulated persons, with one block that works differently in the second group - see data/README.md": [
+                ""
+            ],
+            "The scores are less convincing than the fit: their reliability goes from %.2f to %.2f.": [
                 ""
             ],
             "The scores are relative to this sample. The module gives no norms or cut-off points.": [
@@ -1739,10 +1859,7 @@
             "the stronger the color, the further from 0; the two colors are the two signs. Grey: a trait with itself.": [
                 ""
             ],
-            "The strongest correlation is between %s and %s: r = %.2f, %s%% interval from %.2f to %.2f.": [
-                ""
-            ],
-            "The strongest loading is that of %s (%.2f) and the weakest that of %s (%.2f).": [
+            "The strongest, %s with %s, means that these traits share about %.0f%% of their variance.": [
                 ""
             ],
             "The threshold says what a person with average traits tends to prefer: the first statement if it is below 0, the second if it is above 0, and neither if it is near 0.": [
@@ -1757,13 +1874,19 @@
             "Their standard errors were multiplied by a factor obtained by simulation, because repeated statements bring the same error to several blocks.": [
                 ""
             ],
+            "There are %.1f persons per free parameter.": [
+                ""
+            ],
             "There are %.1f persons per free parameter. With fewer than 5, a rough guideline, the estimates are unstable.": [
                 ""
             ],
-            "There are %.1f persons per free parameter. With large samples p also marks mismatches of no importance; with small ones it can miss real ones.": [
+            "There are %d columns of answers, but this design and format need %d. Check the format, the block size and the columns; nothing is read until they agree.": [
                 ""
             ],
-            "There are %d columns of answers, but this design and format need %d. Check the format, the block size and the columns; nothing is read until they agree.": [
+            "There are %d pairs of traits, compared from %d to %d times.": [
+                ""
+            ],
+            "There are only %.1f persons per free parameter: take these results as provisional.": [
                 ""
             ],
             "There is a single block.": [
@@ -1779,6 +1902,9 @@
                 ""
             ],
             "These models put more or fewer conditions on the same choices. Comparing them shows which conditions the data accept.": [
+                ""
+            ],
+            "These statements are in more than one block: %s. They were answered once in each block, and the boxes read only one column per statement. Choose As text in Declare the design to declare one column per statement and block.": [
                 ""
             ],
             "These statements clearly go against their declared direction: %s. Check whether they are in the right list, positive or reverse-keyed.": [
@@ -1883,6 +2009,9 @@
             "Traits that are never compared with each other: %s.": [
                 ""
             ],
+            "Traits that differ from each other beyond the error, approximately: %s.": [
+                ""
+            ],
             "Traits that reach a reliability of .70 at no score: %s. Decisions on single persons in them would carry too much error.": [
                 ""
             ],
@@ -1923,6 +2052,9 @@
                 ""
             ],
             "Unlinked blocks": [
+                ""
+            ],
+            "Unlinked blocks can give scores that compare persons (Brown & Maydeu-Olivares, 2011). What helps most to recover the level of the traits, and not only the differences between them, is the comparisons of opposite direction. Their cost is that a reverse-keyed statement next to positive ones is easier to recognize as undesirable (Bürkner et al., 2019; Jansen & Schulze, 2024; see References).": [
                 ""
             ],
             "Unrestricted thresholds (uc)": [
@@ -1997,6 +2129,9 @@
             "With every block": [
                 ""
             ],
+            "With large samples p also marks mismatches of no importance; with small ones it can miss real ones. CFI of .95 or more and RMSEA of .06 or less are rough guidelines (Hu & Bentler, 1999).": [
+                ""
+            ],
             "With that error, a score of 0 in %s is compatible with values from %.1f to %.1f. To say with 95%% confidence that two persons differ, their scores must be about this far apart: %s.": [
                 ""
             ],
@@ -2004,6 +2139,9 @@
                 ""
             ],
             "Within one trait": [
+                ""
+            ],
+            "Without a clear preference in a person with average traits, so the choice depends most on the traits: %s.": [
                 ""
             ],
             "WLSMV": [

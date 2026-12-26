@@ -144,7 +144,7 @@ test_that("the text on the classical scores follows the direction of the stateme
     expect_gt(mean_r(s$points), 0.2)
 
     res <- runText(mixed, "ranks", estimate = TRUE, showClassical = TRUE, showContrast = TRUE)
-    expect_match(res$classicalInterp$content, "same direction \\(12 here\\).*opposite direction \\(24 here\\)")
+    expect_match(res$classicalInterp$content, "24 comparisons of opposite direction.*12 of the same direction")
     expect_match(res$contrastPlotGuide$content, "opposite direction push them up")
     expect_match(res$keySummary$content, "\\(T1\\), .* \\(T2\\) and .* \\(T3\\)")
 })

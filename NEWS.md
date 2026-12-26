@@ -14,10 +14,11 @@ All block sizes and answer formats, comparison of models and a manual.
 * **New results**: proportions of the choices, desirability within the blocks,
   trait correlations, residuals by comparison and block, precision, profile of a
   person, and classical scores against the Thurstonian ones.
-* **An explained report.** A guide before each table, an applied interpretation of your
-  own numbers after it, a six-point guide under each plot and, at the end, a suggested
-  decision with every reason found. The guides are on by default; untick *Explanations*
-  for a compact report.
+* **Interpretations that depend on the data.** After each table, what your own numbers say
+  by trait, statement, block, group and person, what they mean and what to do; at the end,
+  a suggested decision with every reason found.
+* **Help, the fixed text**, apart from them: what each section and plot is, how to read it
+  and its common error. It is on by default; untick *Help (fixed text)* for a compact report.
 * **How far apart two persons must be** to be told apart with 95% confidence, about 2.8
   standard errors, is given for each trait. The previous text asked for only one.
 * **First page**: warns that the scores include the blocks that work differently between

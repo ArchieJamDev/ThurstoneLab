@@ -38,7 +38,7 @@ test_that("without statements only the introduction is shown", {
     expect_match(res$intro$content, "block", ignore.case = TRUE)
     expect_true(res$intro$visible)
     for (item in c("keySummary", "design", "blockTable", "balance", "blockMap", "pairMatrix",
-                   "interpretation", "report"))
+                   "designInterp", "decision", "report"))
         expect_false(res[[item]]$visible, info = item)
 })
 
@@ -59,7 +59,8 @@ test_that("a complete design fills every result", {
     expect_equal(as.numeric(b$ordered), rep(20, 3))
     expect_equal(as.numeric(b$opposite), c(2, 0, 0))
     expect_equal(nrow(res$balance$asDF), 9)
-    expect_match(res$interpretation$content, "Next step")
+    expect_match(res$designInterp$content, "Applied interpretation")
+    expect_match(res$decision$content, "Estimate the model")
     expect_match(res$report$content, "library(ThurMod)", fixed = TRUE)
 })
 
@@ -102,13 +103,13 @@ test_that("a design with problems is neither correct nor ready", {
     status <- as.character(res$blockTable$asDF$status)
     expect_match(status[1], "Ties")
     expect_false(any(status == "Correct"))
-    expect_match(res$interpretation$content, "not ready for estimation")
-    expect_match(res$interpretation$content, "blocks 1, 2 and 3", fixed = TRUE)
+    expect_match(res$decision$content, "not ready for estimation")
+    expect_match(res$decision$content, "1, 2 and 3", fixed = TRUE)
 
     ready <- runTfc()
     expect_true(all(as.character(ready$blockTable$asDF$status) == "Correct"))
-    expect_match(ready$interpretation$content, "ready for estimation")
-    expect_no_match(ready$interpretation$content, "not ready")
+    expect_match(ready$decision$content, "ready for estimation")
+    expect_no_match(ready$decision$content, "not ready")
 })
 
 test_that("data without rows or with empty columns do not stop the analysis", {
@@ -156,7 +157,7 @@ test_that("the report follows the language: Spanish", {
     withr::local_envvar(LANGUAGE = "es")
     res <- runTfc()
     expect_match(res$keySummary$content, "Hallazgos clave")
-    expect_match(res$interpretation$content, "Siguiente paso")
+    expect_match(res$decision$content, "Decisión sugerida")
     expect_true("Afirmaciones" %in% as.character(res$design$asDF$element))
 })
 

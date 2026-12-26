@@ -172,8 +172,31 @@ the standard errors are larger than with complete ranks.
 | Differences between groups in the traits | How much do the groups differ? |
 | Classical and Thurstonian scores | How much does ordinary scoring distort the order and the correlations? |
 
-Under every plot, a short text says what each bar, point, line or color is and how to
-read it.
+### How the report is explained
+
+- **Guide.** Before each table, what the result is and how to read it. It is the same with
+  any data.
+- **Applied interpretation.** After the table, what its numbers say: the result, what it
+  means, the common error, what your sample size allows and what to do. It is shorter
+  when there is nothing to correct.
+- **Guide of each plot.** Below it, six points: objective, X axis, Y axis, expected
+  pattern, warning sign and possible decision, plus the colors and marks.
+- **Suggested decision.** At the end, which use of the scores is defensible, which is not
+  yet, with every reason found, and the next steps.
+
+The guides are shown by default. For a shorter report untick **Explanations** under
+**Output**: the applied interpretations and the suggested decision stay. They help to
+write and review; they do not replace your judgment of what the statements say.
+
+**Are two persons different?** One standard error is not enough to say so. With 95%
+confidence their scores must be about 2.8 standard errors apart (1.96 × √2). With a
+typical error of 0.60 that is 1.7 points. The interpretation of the scores gives that
+distance for each trait.
+
+**Declared desirability and choices.** The desirability you write is a judgment made
+beforehand; the choices are what persons did. The report compares them: in an unbalanced
+block the most desirable statement may not be the preferred one. Review such a block in a
+new pilot; on its own it does not prove that desirability moved the choices.
 
 Classical scores count the points that each trait wins in its blocks, and their
 correlations depend on how the blocks were built. If all the statements go in the same
@@ -276,7 +299,7 @@ paragraph includes it.
 | Scores and standard errors; classical scores | Off | Add columns to the data |
 | Desirability of the statements | Empty | One line per statement, as `name: value` |
 | Largest acceptable range | 1 | From which a block is called unbalanced |
-| Reading guides | Off | Short explanations before the tables |
+| Explanations | On | Guide of each section and of each plot |
 
 The model without traits with free covariances (case II) is estimated only with
 linked blocks and up to 15 statements. Those of cases II and III are not identified
@@ -305,6 +328,9 @@ type each number after its colon. The results change when you click outside the 
 | Fewer than five persons per parameter | Read the results as provisional |
 | A group with fewer than 200 persons, or whose solution cannot be used | That group is not compared. Join categories, if it makes sense, or add persons |
 | Groups with fewer than 500 persons | Only large differences are found. Do not read their absence as proof |
+| The scores include blocks that work differently between groups | Do not compare persons of different groups with them. For the means use the table of differences, which leaves those blocks out |
+| Traits that reach a reliability of .70 at no score | Do not decide on single persons in them. Add blocks that inform about those traits |
+| Unequal declared desirability | Review those blocks in a new pilot. It does not prove that desirability moved the choices |
 | Half or more of the blocks work differently | Do not compare the means of those groups |
 
 **Two mistakes that no warning can detect.** If the highest rank is the first choice

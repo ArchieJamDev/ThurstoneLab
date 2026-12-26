@@ -150,13 +150,9 @@
         ggplot2::guides(
             fill = ggplot2::guide_legend(override.aes = list(shape = 21, size = 4), order = 1),
             shape = ggplot2::guide_legend(override.aes = list(size = 4, fill = "grey80"), order = 2)) +
-        ggplot2::labs(fill = state$labels$trait, shape = state$labels$direction,
-                      caption = state$labels$caption) +
+        ggplot2::labs(fill = state$labels$trait, shape = state$labels$direction) +
         ggplot2::theme_void(base_size = 13) +
-        ggplot2::theme(plot.margin = ggplot2::margin(12, 12, 12, 12),
-                       plot.caption = ggplot2::element_text(hjust = 0, colour = "grey30",
-                                                           size = 11),
-                       plot.caption.position = "plot")
+        ggplot2::theme(plot.margin = ggplot2::margin(12, 12, 12, 12))
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_fill_manual(values = rep_len(palette, length(state$traits)),
                                                   drop = FALSE)
@@ -200,16 +196,14 @@
         ggplot2::scale_y_reverse(breaks = seq_len(n), labels = labels, expand = c(0, 0),
                                  limits = c(n + 0.5, 0.5)) +
         ggplot2::coord_equal() +
-        ggplot2::labs(x = NULL, y = NULL, fill = state$labels$comparison,
-                      caption = state$labels$caption)
+        ggplot2::labs(x = NULL, y = NULL, fill = state$labels$comparison)
     if (!is.null(ggtheme))
         plot <- plot + ggtheme
     plot <- plot + ggplot2::theme(
         axis.text.x = ggplot2::element_text(angle = 60, hjust = 1, vjust = 1,
                                              size = text_size),
         axis.text.y = ggplot2::element_text(size = text_size),
-        legend.position = "bottom", plot.caption = .tl_caption(),
-        plot.caption.position = "plot")
+        legend.position = "bottom")
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_fill_manual(
             values = stats::setNames(rep_len(palette, 2), levels(cells$kind)))
@@ -240,13 +234,11 @@
         ggplot2::facet_grid(trait ~ ., scales = "free_y", space = "free_y") +
         ggplot2::scale_y_discrete(labels = function(i) .tl_short(d$statement[as.integer(i)], 18)) +
         ggplot2::scale_shape_manual(values = c(16, 17), drop = TRUE) +
-        ggplot2::labs(x = state$labels$x, y = NULL, shape = state$labels$direction,
-                      caption = state$labels$caption)
+        ggplot2::labs(x = state$labels$x, y = NULL, shape = state$labels$direction)
     if (!is.null(ggtheme))
         plot <- plot + ggtheme
     plot <- plot + ggplot2::theme(
-        legend.position = "bottom", plot.caption = .tl_caption(),
-        plot.caption.position = "plot", axis.text.y = .tl_names()) +
+        legend.position = "bottom", axis.text.y = .tl_names()) +
         ggplot2::guides(colour = "none")
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_colour_manual(
@@ -278,42 +270,29 @@
         ggplot2::geom_histogram(ggplot2::aes(x = score, fill = trait), bins = 25,
                                 colour = "white", linewidth = 0.3, alpha = 0.85) +
         ggplot2::facet_wrap(~trait, ncol = min(3, n_traits)) +
-        ggplot2::labs(x = state$labels$x, y = state$labels$y, caption = state$labels$caption)
+        ggplot2::labs(x = state$labels$x, y = state$labels$y)
     if (!is.null(ggtheme))
         plot <- plot + ggtheme
     plot <- plot + ggplot2::theme(legend.position = "none",
-                                  plot.caption = .tl_caption(),
-                                  panel.spacing.x = ggplot2::unit(1.4, "lines"),
-                                  plot.caption.position = "plot")
+                                  panel.spacing.x = ggplot2::unit(1.4, "lines"))
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_fill_manual(values = rep_len(palette, n_traits), drop = FALSE)
     plot
 }
 
-# The explanation, apart from the title of the axis above it, and the names of an
-# axis, apart from its marks.
-# ES: La explicación, separada del título del eje que tiene encima, y los nombres de un
-# eje, separados de sus marcas.
-.tl_caption <- function() ggplot2::element_text(hjust = 0, lineheight = 1.05,
-                                                margin = ggplot2::margin(t = 12))
+# The names of an axis, apart from its marks.
+# ES: Los nombres de un eje, separados de sus marcas.
 .tl_names <- function() ggplot2::element_text(size = 10, margin = ggplot2::margin(r = 4))
 
-# Texts to the left under the plot, legend below, and jamovi's theme if there is
-# one. The own adjustments go after ggtheme, which would undo them.
-# ES: Textos a la izquierda bajo el gráfico, leyenda abajo y el tema de jamovi si
-# lo hay. Los ajustes propios van después de ggtheme, que los desharía.
+# Legend below, and jamovi's theme if there is one. The own adjustments go after
+# ggtheme, which would undo them.
+# ES: Leyenda abajo y el tema de jamovi si lo hay. Los ajustes propios van después
+# de ggtheme, que los desharía.
 .tl_finish <- function(plot, ggtheme, ...) {
     if (!is.null(ggtheme))
         plot <- plot + ggtheme
-    plot + ggplot2::theme(legend.position = "bottom",
-                          plot.caption = .tl_caption(),
-                          plot.caption.position = "plot", ...)
+    plot + ggplot2::theme(legend.position = "bottom", ...)
 }
-
-# Cuts a text into lines that fit under a plot `width` pixels wide.
-# ES: Corta un texto en líneas que caben bajo un gráfico de `width` píxeles.
-.tl_wrap <- function(text, width)
-    if (length(text) == 1) paste(strwrap(text, max(30, floor(width / 7.6))), collapse = "\n")
 
 # Two colors that also differ without a palette.
 # ES: Dos colores que también se distinguen sin paleta.
@@ -344,7 +323,7 @@
                             linewidth = 0.4) +
         ggplot2::scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25)) +
         ggplot2::scale_y_discrete(labels = function(i) d$label[as.integer(i)]) +
-        ggplot2::labs(x = state$labels$x, y = NULL, colour = NULL, caption = state$labels$caption)
+        ggplot2::labs(x = state$labels$x, y = NULL, colour = NULL)
     .tl_finish(plot, ggtheme, axis.text.y = .tl_names()) +
         ggplot2::scale_colour_manual(values = stats::setNames(.tl_two(palette), levels(d$kind)),
                                      drop = TRUE)
@@ -377,8 +356,7 @@
         ggplot2::geom_point(ggplot2::aes(x = value, colour = trait), size = 3) +
         ggplot2::geom_text(ggplot2::aes(x = value, label = label), nudge_y = d$side, size = 3.4,
                            colour = "grey20") +
-        ggplot2::labs(x = state$labels$x, y = state$labels$y, colour = state$labels$trait,
-                      caption = state$labels$caption)
+        ggplot2::labs(x = state$labels$x, y = state$labels$y, colour = state$labels$trait)
     plot <- .tl_finish(plot, ggtheme)
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_colour_manual(
@@ -408,7 +386,7 @@
         ggplot2::scale_x_continuous(breaks = seq_len(n), labels = labels, expand = c(0, 0)) +
         ggplot2::scale_y_reverse(breaks = seq_len(n), labels = labels, expand = c(0, 0)) +
         ggplot2::coord_equal() +
-        ggplot2::labs(x = NULL, y = NULL, fill = state$labels$fill, caption = state$labels$caption)
+        ggplot2::labs(x = NULL, y = NULL, fill = state$labels$fill)
     .tl_finish(plot, ggtheme,
                axis.text.x = if (level) ggplot2::element_text(angle = 0, hjust = 0.5)
                    else ggplot2::element_text(angle = 40, hjust = 1, vjust = 1)) +
@@ -436,8 +414,7 @@
         ggplot2::geom_point(ggplot2::aes(shape = reference), size = 2.8) +
         ggplot2::scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 1), guide = "none") +
         ggplot2::scale_y_discrete(labels = function(i) .tl_short(d$statement[as.integer(i)], 18)) +
-        ggplot2::labs(x = state$labels$x, y = NULL, colour = state$labels$trait,
-                      caption = state$labels$caption)
+        ggplot2::labs(x = state$labels$x, y = NULL, colour = state$labels$trait)
     if (nlevels(d$scale) > 1)
         plot <- plot + ggplot2::facet_grid(scale ~ ., scales = "free_y", space = "free_y")
     plot <- .tl_finish(plot, ggtheme, axis.text.y = .tl_names(),
@@ -464,7 +441,7 @@
         ggplot2::geom_abline(slope = 1, intercept = 0, colour = "grey40", linewidth = 0.5) +
         ggplot2::geom_point(alpha = 0.5, size = 1.6, colour = colors[1]) +
         ggplot2::coord_equal(xlim = limit, ylim = limit, clip = "off") +
-        ggplot2::labs(x = state$labels$x, y = state$labels$y, caption = state$labels$caption)
+        ggplot2::labs(x = state$labels$x, y = state$labels$y)
     if (nrow(state$worst) > 0) {
         worst <- .tl_place_names(state$worst, limit)
         plot <- plot +
@@ -528,7 +505,7 @@
         ggplot2::geom_col(fill = .tl_two(palette)[1], width = 0.7) +
         ggplot2::geom_vline(xintercept = 0.10, colour = "grey40", linetype = "dashed",
                             linewidth = 0.5) +
-        ggplot2::labs(x = state$labels$x, y = state$labels$y, caption = state$labels$caption)
+        ggplot2::labs(x = state$labels$x, y = state$labels$y)
     .tl_finish(plot, ggtheme)
 }
 
@@ -548,7 +525,7 @@
         ggplot2::geom_vline(xintercept = 0.70, colour = "grey30", linetype = "dashed",
                             linewidth = 0.5) +
         ggplot2::scale_x_continuous(limits = c(0, 1), expand = c(0, 0, 0.03, 0)) +
-        ggplot2::labs(x = state$labels$x, y = NULL, caption = state$labels$caption)
+        ggplot2::labs(x = state$labels$x, y = NULL)
     plot <- .tl_finish(plot, ggtheme) + ggplot2::theme(legend.position = "none")
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_fill_manual(values = rev(rep_len(palette, n)), drop = FALSE)
@@ -576,7 +553,7 @@
         ggplot2::scale_linetype_manual(values = rep_len(strokes, length(state$traits)),
                                        drop = FALSE) +
         ggplot2::labs(x = state$labels$x, y = state$labels$y, colour = state$labels$trait,
-                      linetype = state$labels$trait, caption = state$labels$caption)
+                      linetype = state$labels$trait)
     plot <- .tl_finish(plot, ggtheme, legend.key.width = ggplot2::unit(2.2, "lines"))
     if (!is.null(palette))
         plot <- plot + ggplot2::scale_colour_manual(
@@ -603,7 +580,7 @@
         ggplot2::geom_point(size = 3.2, colour = .tl_two(palette)[1]) +
         ggplot2::facet_grid(pair ~ .) +
         ggplot2::expand_limits(x = c(-0.5, 0.5)) +
-        ggplot2::labs(x = state$labels$x, y = NULL, caption = state$labels$caption)
+        ggplot2::labs(x = state$labels$x, y = NULL)
     if (nlevels(d$pair) == 1)
         plot <- plot + ggplot2::facet_null()
     .tl_finish(plot, ggtheme)
@@ -635,8 +612,7 @@
         ggplot2::scale_shape_manual(values = stats::setNames(c(16, 17), kind), drop = TRUE) +
         ggplot2::scale_colour_manual(values = stats::setNames(colors, kind), drop = TRUE) +
         ggplot2::expand_limits(x = c(-0.2, 0.2)) +
-        ggplot2::labs(x = state$labels$x, y = NULL, colour = NULL, shape = NULL,
-                      caption = state$labels$caption)
+        ggplot2::labs(x = state$labels$x, y = NULL, colour = NULL, shape = NULL)
     if (nlevels(d$pair) > 1)
         plot <- plot + ggplot2::facet_wrap(~pair, ncol = min(3, nlevels(d$pair)))
     .tl_finish(plot, ggtheme, axis.text.y = .tl_names())
@@ -665,7 +641,7 @@
         ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "grey25",
                              linewidth = 0.6) +
         ggplot2::facet_wrap(~trait, ncol = min(3, n_traits)) +
-        ggplot2::labs(x = state$labels$x, y = state$labels$y, caption = state$labels$caption)
+        ggplot2::labs(x = state$labels$x, y = state$labels$y)
     plot <- .tl_finish(plot, ggtheme, panel.spacing.x = ggplot2::unit(1.4, "lines")) +
         ggplot2::theme(legend.position = "none")
     if (!is.null(palette))
@@ -690,7 +666,7 @@
         ggplot2::geom_col(position = ggplot2::position_dodge(width = 0.75), width = 0.7) +
         ggplot2::geom_vline(xintercept = 0, colour = "grey30", linewidth = 0.5) +
         ggplot2::scale_x_continuous(limits = c(-1, 1)) +
-        ggplot2::labs(x = state$labels$x, y = NULL, fill = NULL, caption = state$labels$caption)
+        ggplot2::labs(x = state$labels$x, y = NULL, fill = NULL)
     .tl_finish(plot, ggtheme) +
         ggplot2::scale_fill_manual(values = stats::setNames(rev(.tl_two(palette)), kind))
 }
@@ -716,8 +692,7 @@
                               colour = "grey15") +
         ggplot2::geom_point(ggplot2::aes(x = score), size = 4, shape = 21, colour = "grey15",
                             fill = .tl_two(palette)[1]) +
-        ggplot2::labs(title = state$labels$title, x = state$labels$x, y = NULL,
-                      caption = state$labels$caption)
+        ggplot2::labs(title = state$labels$title, x = state$labels$x, y = NULL)
     .tl_finish(plot, ggtheme)
 }
 

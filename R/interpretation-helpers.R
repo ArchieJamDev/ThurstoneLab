@@ -641,3 +641,158 @@
             if (extreme) txt("next_extreme"),
             sprintf(txt("next_validate"), as.integer(model$n))))
 }
+
+# -----------------------------------------------------------------------------
+# Simulation and sample size. `reach` is the reliability of each trait with known
+# parameters; `needed` is .tl_blocks_needed(), or NULL.
+# ES: Simulación y tamaño muestral. `reach` es la fiabilidad de cada rasgo con los
+# parámetros conocidos; `needed` es .tl_blocks_needed(), o NULL.
+# -----------------------------------------------------------------------------
+.tl_say_reach <- function(self, design, reach, target, needed, regular) {
+    txt <- function(key) .tl_text(self, "plan_interp", key)
+    average <- mean(reach)
+    # Compared as they are shown, with two decimals.
+    # ES: Se comparan como se muestran, con dos decimales.
+    low <- names(reach)[round(reach, 2) < target]
+    met <- round(average, 2) >= target
+    now <- nrow(design$blocks)
+    opposite <- .tl_directions(design)[["opposite"]] > 0
+    list(result = if (max(reach) - min(reach) < 0.02) sprintf(txt("reach_flat"), average)
+             else sprintf(txt("reach"), min(reach), names(reach)[which.min(reach)],
+                          max(reach), names(reach)[which.max(reach)], average),
+         meaning = if (!met) sprintf(txt("reach_unmet"), target - average, target)
+             else c(sprintf(txt("reach_met"), target),
+                    if (length(low) > 0) sprintf(txt("reach_low_traits"), .tl_join(self, low))),
+         todo = c(
+             if (!met && !opposite) txt("reach_same"),
+             if (regular && is.null(needed)) txt("reach_blocks_none")
+             else if (regular && needed$blocks > now)
+                 sprintf(txt("reach_blocks"), as.integer(needed$blocks),
+                         as.integer(needed$blocks - now), needed$reliability)
+             else if (regular && needed$blocks < now)
+                 sprintf(txt("reach_blocks_fewer"), as.integer(needed$blocks),
+                         as.integer(now - needed$blocks), needed$reliability, average,
+                         as.integer(now))
+             else if (!met && opposite)
+                 sprintf(txt("reach_longer"), .tl_longer(average, target))))
+}
+
+# `advice` is .tl_size_advice(); `accepted` is the error that the user accepts.
+# ES: `advice` es .tl_size_advice(); `accepted` es el error que admite el usuario.
+.tl_say_sizes <- function(self, sizes, verdicts, advice, accepted) {
+    txt <- function(key) .tl_text(self, "plan_interp", key)
+    known <- Filter(function(one) !is.null(one$error), sizes)
+    last <- sizes[[length(sizes)]]
+    chosen <- if (!is.na(advice$n))
+        sizes[[match(advice$n, vapply(sizes, `[[`, numeric(1), "n"))]]
+    first <- if (length(known) > 0) known[[1]]
+    top <- if (length(known) > 0) known[[length(known)]]
+    real <- function(one) mean(one$trait$reliability)
+    several <- length(known) > 1
+    gain <- if (several) real(top) - real(first) else 0
+    reported <- if (!is.null(first)) mean(first$trait$reported)
+    list(
+        result = if (!is.null(chosen)) c(
+                sprintf(txt("sizes_found"), as.integer(chosen$n), chosen$usable, as.integer(chosen$samples),
+                        chosen$error, format(accepted)),
+                if (is.na(advice$below)) txt(if (length(sizes) == 1) "sizes_only" else "sizes_first")
+                else sprintf(txt("sizes_between"), as.integer(advice$below)))
+            else c(sprintf(txt("sizes_none"), as.integer(last$n), last$usable, as.integer(last$samples)),
+                   if (!is.null(last$error))
+                       sprintf(txt("sizes_none_error"), last$error, format(accepted))),
+        detail = if (several) sprintf(
+            txt("sizes_error"), as.integer(first$n), as.integer(top$n), first$loading$error,
+            top$loading$error, first$r$error, top$r$error),
+        meaning = c(
+            if (!is.null(top)) {
+                one <- if (is.null(chosen)) top else chosen
+                sprintf(txt("sizes_half"), as.integer(one$n), 1.96 * one$loading$error)
+            },
+            if (several) sprintf(txt(if (gain < 0.05) "sizes_scores" else "sizes_scores_gain"),
+                                 real(first), real(top)),
+            if (!is.null(first) && reported - real(first) >= 0.02)
+                sprintf(txt("sizes_optimistic"), as.integer(first$n), reported, real(first))),
+        todo = if (!is.null(chosen)) sprintf(txt("sizes_todo"), as.integer(chosen$n))
+            else if (verdicts[length(verdicts)] == "usable") txt("sizes_todo_design")
+            else if (!is.na(advice$guess)) sprintf(txt("sizes_guess"), as.integer(advice$guess))
+            else txt("sizes_todo_more"))
+}
+
+.tl_say_recovery <- function(self, one) {
+    txt <- function(key) .tl_text(self, "plan_interp", key)
+    trait <- one$trait
+    top <- trait[which.max(abs(trait$bias)), ]
+    wrong <- trait$trait[abs(trait$bias) > 0.10]
+    width <- one$statement$upper - one$statement$lower
+    worst <- one$statement[which.max(width), ]
+    list(result = c(sprintf(txt("recovery"), as.integer(one$n), 100 * top$bias, top$trait),
+                    sprintf(txt("recovery_cover"), 100 * one$loading$coverage)),
+         detail = sprintf(txt("recovery_worst"), worst$statement, worst$true, worst$lower, worst$upper),
+         meaning = c(if (length(wrong) == 0) txt("recovery_ok")
+                     else sprintf(txt("recovery_bias"), .tl_join(self, wrong)),
+                     if (max(width) > 0.40) txt("recovery_weak")))
+}
+
+# `designs` has the names of .tl_compare_designs() and `name` and `needed`, the minutes
+# for the target reliability.
+# ES: `designs` tiene los nombres de .tl_compare_designs() y `name` y `needed`, los
+# minutos para la fiabilidad buscada.
+.tl_say_designs <- function(self, designs, target, seconds, n_statements) {
+    txt <- function(key) .tl_text(self, "plan_interp", key)
+    order <- order(designs$needed)
+    best <- designs[order[1], ]
+    second <- if (nrow(designs) > 1) designs[order[2], ]
+    # Each linked design next to the same one without the extra blocks.
+    # ES: Cada diseño enlazado junto al mismo sin los bloques adicionales.
+    linked <- which(designs$linked & !designs$own)
+    pair <- vapply(linked, function(i)
+        which(designs$size == designs$size[i] & !designs$linked & !designs$own)[1], integer(1))
+    linked <- linked[!is.na(pair)]
+    pair <- pair[!is.na(pair)]
+    span <- function(x, digits) {
+        # Without this, a tiny loss would read -0.00.
+        # ES: Sin esto, una pérdida mínima se leería -0.00.
+        ends <- sprintf(paste0("%+.", digits, "f"), round(range(x), digits) + 0)
+        if (ends[1] == ends[2]) ends[1] else sprintf(txt("compare_span"), ends[1], ends[2])
+    }
+    saves <- designs$needed[linked] < designs$needed[pair]
+    list(result = c(sprintf(txt("compare"), as.integer(n_statements), target, best$name,
+                            best$needed),
+                    sprintf(txt("compare_whole"), best$minutes, best$reliability)),
+         detail = c(sprintf(txt("compare_minutes"), target, .tl_series(sprintf(
+                        txt("compare_one"), designs$name[order], designs$needed[order]))),
+                    if (length(linked) > 0) sprintf(
+                        txt("compare_link"),
+                        span(designs$reliability[linked] - designs$reliability[pair], 2),
+                        span(designs$minutes[linked] - designs$minutes[pair], 1))),
+         meaning = c(if (length(linked) > 0)
+                         if (all(saves)) txt("compare_link_yes")
+                         else if (!any(saves)) txt("compare_link_no")
+                         else sprintf(txt("compare_link_some"),
+                                      .tl_series(designs$name[linked[saves]])),
+                     if (!is.null(second) && second$needed < 1.1 * best$needed)
+                         sprintf(txt("compare_close"), second$name),
+                     if (all(designs$opposite == 0)) txt("compare_same")),
+         todo = sprintf(txt("compare_todo"), format(seconds[1]), format(seconds[2]),
+                        format(seconds[3])))
+}
+
+.tl_say_plan <- function(self, design, reach, target, needed, advice, simulated, assumed) {
+    txt <- function(key) .tl_text(self, "plan_interp", key)
+    average <- mean(reach)
+    opposite <- .tl_directions(design)[["opposite"]] > 0
+    more <- round(average, 2) < target
+    found <- simulated && !is.na(advice$n)
+    list(defensible = if (found) sprintf(txt("use_plan"), as.integer(advice$n)) else txt("use_design"),
+         not_yet = c(
+             if (!found) sprintf(txt("no_size"), txt(if (simulated) "no_size_found" else "no_size_run")),
+             if (more) sprintf(txt("no_persons"), average, target),
+             txt("no_validity")),
+         steps = c(
+             if (!opposite) txt("step_direction"),
+             if (more && !is.null(needed)) sprintf(txt("step_blocks"), as.integer(needed$blocks)),
+             if (!simulated) txt("step_run") else if (!found) txt("step_larger"),
+             sprintf(txt("step_pessimistic"), max(0.1, assumed$loadings[1] - 0.10),
+                     max(0.2, assumed$loadings[2] - 0.10)),
+             txt("step_pilot")))
+}

@@ -249,9 +249,13 @@
 # Input: r - correlations between the comparisons; input - .tl_model_input();
 #   from - a previous solution to start from; held - unique variances to keep
 #   fixed, NA for the others.
-# Output: list(loading, unique, correlation, usable).
+#   slopes - whether to add the derivatives of the correlations at the solution.
+# ES: slopes - si se añaden las derivadas de las correlaciones en la solución.
+# Output: list(loading, unique, correlation, usable), and with `slopes` also
+#   `slopes` (one column per loading, free unique variance and correlation) and
+#   `free` (the statements of those variances).
 # -----------------------------------------------------------------------------
-.tl_start <- function(r, input, from = NULL, max_iter = 200, held = NULL) {
+.tl_start <- function(r, input, from = NULL, max_iter = 200, held = NULL, slopes = FALSE) {
 
     n <- length(input$statements)
     n_traits <- length(input$traits)
@@ -345,7 +349,8 @@
     admissible <- all(p$unique > 0) &&
         min(eigen(p$correlation, symmetric = TRUE, only.values = TRUE)$values) > 0
     c(p, list(usable = converged && admissible, converged = converged,
-              distance = sum(residual^2)))
+              distance = sum(residual^2)),
+      if (slopes) list(slopes = jacobian(now), free = free))
 }
 
 # -----------------------------------------------------------------------------
@@ -485,9 +490,21 @@
     p[p$op %in% c("=~", "~~", "|"), ]
 }
 
+# lavaan 0.7 takes the robust standard errors of ULSMV and WLSMV from the observed
+# information; 0.6 used the expected one. The expected one is kept, so that the same
+# data give the same errors with any version, and the simulation agrees with them.
+# ES: lavaan 0.7 toma los errores estándar robustos de ULSMV y WLSMV de la información
+# observada; la 0.6 usaba la esperada. Se mantiene la esperada, para que los mismos
+# datos den los mismos errores con cualquier versión y la simulación coincida.
+.tl_expected_information <- function()
+    if ("information.bread" %in% gsub("_", ".", names(lavaan::lavOptions()), fixed = TRUE))
+        list(information.bread = "expected")
+
 .tl_lavaan <- function(syntax, y, estimator, ...)
-    lavaan::lavaan(syntax, data = as.data.frame(y), ordered = TRUE, auto.fix.first = FALSE,
-                   auto.th = TRUE, parameterization = "theta", estimator = estimator, ...)
+    do.call(lavaan::lavaan, c(
+        list(syntax, data = as.data.frame(y), ordered = TRUE, auto.fix.first = FALSE,
+             auto.th = TRUE, parameterization = "theta", estimator = estimator, ...),
+        .tl_expected_information()))
 
 # -----------------------------------------------------------------------------
 # .tl_fit_model()
@@ -966,7 +983,9 @@
        "",
        "fit <- lavaan(syntax, data = y, ordered = TRUE, auto.fix.first = FALSE,",
        "              auto.th = TRUE, parameterization = \"theta\",",
-       sprintf("              estimator = \"%s\")", estimator),
+       sprintf("              estimator = \"%s\"%s)", estimator,
+               if (is.null(.tl_expected_information())) "" else
+                   ", information.bread = \"expected\""),
        "parameterEstimates(fit)",
        "m <- fitMeasures(fit)",
        "fit.correct(nrow(y), blocks, m[\"chisq.scaled\"], m[\"df.scaled\"],",

@@ -23,13 +23,28 @@
             "%d (%d reverse-keyed)": [
                 ""
             ],
+            "%d blocks of %d": [
+                ""
+            ],
+            "%d blocks of %d, linked": [
+                ""
+            ],
             "%d of %d": [
+                ""
+            ],
+            "%d of %d with %d persons": [
                 ""
             ],
             "%d of the %d comparisons between traits (%.0f%%) are of opposite direction, so the scores can recover the level of the traits and not only the differences between them.": [
                 ""
             ],
             "%d persons answered %d statements of %d traits in %d blocks of %d; %d statements were reverse-keyed.": [
+                ""
+            ],
+            "%d persons are enough: %d of %d samples gave a usable solution and the typical error is %.3f, within the %s that you accept.": [
+                ""
+            ],
+            "%d persons were not clearly enough, so the size needed is between the two.": [
                 ""
             ],
             "%d persons without a valid answer in every block were excluded.": [
@@ -42,6 +57,9 @@
                 ""
             ],
             "%d statements of %d traits are declared, but there are no complete blocks yet. Press Generate blocks in order or add them by hand.": [
+                ""
+            ],
+            "%d statements of %d traits in %d blocks of %d, which give %d comparisons, %d of them of opposite direction.": [
                 ""
             ],
             "%d statements of %d traits in %d blocks of %d, which give %d comparisons.": [
@@ -98,6 +116,9 @@
             "%s with %s, %d (%d of opposite direction)": [
                 ""
             ],
+            "%s, %.1f": [
+                ""
+            ],
             "%s, %.2f (%s, %.2f)": [
                 ""
             ],
@@ -137,6 +158,9 @@
             "%s%% confidence interval": [
                 ""
             ],
+            "200, 400, 800": [
+                ""
+            ],
             "a band almost as wide as the distribution: the scores hardly tell the persons apart.": [
                 ""
             ],
@@ -167,6 +191,12 @@
             "A comparison tells persons apart only if they answer it differently, so the extreme ones add little to the scores.": [
                 ""
             ],
+            "a design further right that is hardly higher: the extra time is not paid back.": [
+                ""
+            ],
+            "a flat line of reliability below its target: more persons will not raise it.": [
+                ""
+            ],
             "A large distance within a block means that one statement tends to win whatever the traits, for example because it sounds better or describes something common.": [
                 ""
             ],
@@ -194,6 +224,9 @@
             "A single reliability hides that a questionnaire can measure some persons better than others. This table gives the standard error at several scores.": [
                 ""
             ],
+            "A size was enough if at least %s%% of the samples gave a usable solution, the typical error (root mean square) of loadings and correlations did not exceed %s and the coverage of the 95%% intervals was between .91 and .98 (Muthén & Muthén, 2002), taking into account the error of the simulation.": [
+                ""
+            ],
             "A test of equality is rejected, but no block accounts for it on its own: there may be small differences spread over several blocks.": [
                 ""
             ],
@@ -212,6 +245,12 @@
             "a wide, dark band.": [
                 ""
             ],
+            "About %d blocks like these, %d fewer than now, could still reach the target: the simulation gives an average of %.2f with them and of %.2f with the %d of now. One or two hundredths of difference can be simulation error, so check it before removing blocks.": [
+                ""
+            ],
+            "About %d blocks like these, %d more than now, would give an average of %.2f.": [
+                ""
+            ],
             "add blocks for that trait, or use its scores only for groups.": [
                 ""
             ],
@@ -227,10 +266,19 @@
             "Add New Trait": [
                 ""
             ],
+            "Add reverse-keyed statements before adding blocks: no comparison is of opposite direction now.": [
+                ""
+            ],
+            "Add reverse-keyed statements.": [
+                ""
+            ],
             "Adding blocks only to link them all when a trait is measured with much error. Extra linking blocks are a design option, not a proven remedy: what a trait measured poorly needs is blocks that inform about it.": [
                 ""
             ],
             "Adjusted p": [
+                ""
+            ],
+            "after %d samples with %d persons": [
                 ""
             ],
             "Against its direction": [
@@ -260,19 +308,55 @@
             "An unbalanced block is a block to review, not proof that desirability moved the choices.": [
                 ""
             ],
+            "Another design needs less than 10%% more time: %s. Choose between them by what is easier to write and to answer.": [
+                ""
+            ],
             "Answers": [
                 ""
             ],
             "Answers in boxes": [
                 ""
             ],
+            "Any claim about validity: the persons are simulated, and they follow the model by construction.": [
+                ""
+            ],
             "Applied interpretation": [
+                ""
+            ],
+            "As it is compared here, it takes %.1f minutes and reaches %.2f.": [
                 ""
             ],
             "As text (any format of answers)": [
                 ""
             ],
+            "As text (your own design)": [
+                ""
+            ],
+            "Assumed and estimated loadings": [
+                ""
+            ],
+            "Assumed loading": [
+                ""
+            ],
+            "assumed loading.": [
+                ""
+            ],
+            "Assumed values": [
+                ""
+            ],
+            "Assumed Values": [
+                ""
+            ],
             "At no score": [
+                ""
+            ],
+            "Average": [
+                ""
+            ],
+            "Average reliability": [
+                ""
+            ],
+            "average reliability of the traits, with large samples.": [
                 ""
             ],
             "Average size of the loadings and weakest statement of each trait: %s.": [
@@ -309,6 +393,15 @@
                 ""
             ],
             "Between traits": [
+                ""
+            ],
+            "Bias": [
+                ""
+            ],
+            "Bias (%)": [
+                ""
+            ],
+            "Bias is the part of the error that does not go away by repeating the study: positive, the loadings come out too large; negative, too small. It is a percentage of the assumed loadings.": [
                 ""
             ],
             "Block": [
@@ -389,6 +482,9 @@
             "blocks.": [
                 ""
             ],
+            "Borderline": [
+                ""
+            ],
             "Calling a block biased only because of its range, or clean only because the most desirable statement does not win. Some persons can answer to look good even if most do not.": [
                 ""
             ],
@@ -422,6 +518,9 @@
             "change in the probability of preferring the first statement, from the reference to the other group, in persons with the same traits.": [
                 ""
             ],
+            "Change the design before looking for more persons: with these values the solutions fail too often.": [
+                ""
+            ],
             "Changing the block with the longest bar only because it is the longest. There is always one; its size says whether it matters.": [
                 ""
             ],
@@ -444,6 +543,12 @@
                 ""
             ],
             "Choices": [
+                ""
+            ],
+            "choose the size by the error, and the number of blocks by the reliability.": [
+                ""
+            ],
+            "Choosing a design by a difference of a few hundredths, or without having timed the blocks.": [
                 ""
             ],
             "Choosing a model because its CFI is a few thousandths higher. A difference smaller than the declared rule does not separate two models.": [
@@ -479,6 +584,9 @@
             "Clearly above the mean: %s. Clearly below it: %s.": [
                 ""
             ],
+            "Collecting data with this design and %d valid persons or more, if the assumed values are reasonable.": [
+                ""
+            ],
             "colored cells spread over every pair of traits.": [
                 ""
             ],
@@ -492,6 +600,9 @@
                 ""
             ],
             "Common error": [
+                ""
+            ],
+            "Compare blocks of two, three and four": [
                 ""
             ],
             "compare how precisely each trait is measured.": [
@@ -522,6 +633,12 @@
                 ""
             ],
             "Comparison matrix": [
+                ""
+            ],
+            "Comparison of Designs": [
+                ""
+            ],
+            "Comparison of designs": [
                 ""
             ],
             "Comparison of Groups": [
@@ -563,6 +680,9 @@
             "Confidence level (%)": [
                 ""
             ],
+            "Copy these lines to Design as Text, in Thurstonian Forced-Choice, once the data are collected. The names are provisional: replace them with yours in the lines of the traits and of the blocks. A minus sign marks a reverse-keyed statement.": [
+                ""
+            ],
             "Correct": [
                 ""
             ],
@@ -575,13 +695,28 @@
             "Correlation": [
                 ""
             ],
+            "Correlation between traits": [
+                ""
+            ],
             "correlation expected by the model.": [
                 ""
             ],
             "correlation.": [
                 ""
             ],
+            "Correlations": [
+                ""
+            ],
+            "Correlations between traits": [
+                ""
+            ],
             "Correlations clearly different from zero: %s.": [
+                ""
+            ],
+            "Coverage": [
+                ""
+            ],
+            "Criterion": [
                 ""
             ],
             "dashed line: 0.10, a rough guideline.": [
@@ -591,6 +726,12 @@
                 ""
             ],
             "Deciding on single persons: these traits do not reach a reliability of .70: %s.": [
+                ""
+            ],
+            "Deciding the sample size: %s": [
+                ""
+            ],
+            "Decisions on single persons: the average reliability would be %.2f, below the target of %.2f.": [
                 ""
             ],
             "Declare the design": [
@@ -629,10 +770,16 @@
             "Design": [
                 ""
             ],
+            "Design and reachable reliability": [
+                ""
+            ],
             "Design as text": [
                 ""
             ],
             "Design as Text": [
+                ""
+            ],
+            "designs up and to the left: more reliability in less time.": [
                 ""
             ],
             "Desirability": [
@@ -663,6 +810,9 @@
                 ""
             ],
             "Direction": [
+                ""
+            ],
+            "Discussing the design: what it can measure and how many blocks it needs.": [
                 ""
             ],
             "Distribution of the scores": [
@@ -713,6 +863,9 @@
             "Each trait box has two lists: positive and reverse-keyed statements. A statement is reverse-keyed when agreeing with it means less of the trait.": [
                 ""
             ],
+            "Effect of linking all the blocks: reliability, %s; minutes to answer, %s.": [
+                ""
+            ],
             "Element": [
                 ""
             ],
@@ -720,6 +873,12 @@
                 ""
             ],
             "Empty: choose the statements": [
+                ""
+            ],
+            "Enough": [
+                ""
+            ],
+            "Enough: at least %s%% of usable solutions, a typical error of %s or less in loadings and correlations, and a coverage of the loadings from .91 to .98. Borderline: the simulated samples are too few to tell.": [
                 ""
             ],
             "Equal loadings": [
@@ -734,7 +893,16 @@
             "Equivalent R code": [
                 ""
             ],
+            "Error and reliability by sample size": [
+                ""
+            ],
             "Estimate the model and the scores": [
+                ""
+            ],
+            "Estimated loading (%d persons)": [
+                ""
+            ],
+            "estimated loading: average of the samples.": [
                 ""
             ],
             "Estimation": [
@@ -746,6 +914,9 @@
             "Even the upper end of the interval of RMSEA, %.3f, stays within .06, so a clearly worse fit is unlikely.": [
                 ""
             ],
+            "Everything here comes from simulated persons, never from real ones. It shows what this design can do if the assumed values are right.": [
+                ""
+            ],
             "Expected by the model": [
                 ""
             ],
@@ -753,6 +924,15 @@
                 ""
             ],
             "Extra blocks needed to link them all": [
+                ""
+            ],
+            "Extra blocks that link the others": [
+                ""
+            ],
+            "Few usable solutions": [
+                ""
+            ],
+            "File": [
                 ""
             ],
             "find the blocks that the model reproduces worst.": [
@@ -788,6 +968,12 @@
             "fixed": [
                 ""
             ],
+            "For each sample size (%s) %d samples were simulated from the Thurstonian IRT model (Brown & Maydeu-Olivares, 2011) and estimated with unweighted least squares on tetrachoric correlations, with robust standard errors, the solution of ULSMV; the first seed was %d.": [
+                ""
+            ],
+            "For each sample size, many samples are simulated and estimated with the same model and the same checks as in the main analysis. The question is what would happen if the study were repeated.": [
+                ""
+            ],
             "Forced Choice": [
                 ""
             ],
@@ -798,6 +984,12 @@
                 ""
             ],
             "Free parameters": [
+                ""
+            ],
+            "From %d to %d persons, the typical error of the loadings goes from %.3f to %.3f and that of the correlations between traits from %.3f to %.3f.": [
+                ""
+            ],
+            "from %s to %s": [
                 ""
             ],
             "Generate blocks in order": [
@@ -833,6 +1025,9 @@
             "Highest number": [
                 ""
             ],
+            "Highest standardized loading": [
+                ""
+            ],
             "How good each statement sounds (optional, one per line, as statement: value)": [
                 ""
             ],
@@ -843,6 +1038,9 @@
                 ""
             ],
             "Hypothesis": [
+                ""
+            ],
+            "If only the error matters, about %d persons would be needed. It is an extrapolation: simulate that size before deciding.": [
                 ""
             ],
             "If the block map matches the questionnaire that was administered, the design is ready for estimation: tick Estimate the model and the scores.": [
@@ -878,10 +1076,22 @@
             "In detail": [
                 ""
             ],
+            "In every block size compared, the linked design needs fewer minutes for the target than the unlinked one: repeating statements pays off, if persons do not notice the repetition.": [
+                ""
+            ],
+            "In every block size compared, the linked design needs more minutes for the target than the unlinked one: the same time is better spent on blocks with new statements.": [
+                ""
+            ],
             "In forced choice the answers are relative, so these correlations are hard to estimate with few traits or few comparisons of opposite direction. Read the interval before the value.": [
                 ""
             ],
             "In none of these blocks does the most desirable statement beat all the others, so the choices do not point to desirability as their main cause.": [
+                ""
+            ],
+            "In real data, do not discard a statement for one estimated loading that is low: differences like that appear here by chance.": [
+                ""
+            ],
+            "In some usable solutions a unique variance was kept at 0.05, as the main analysis does: %s.": [
                 ""
             ],
             "In standard deviations of %s. Ratio of SD: standard deviation of the group divided by that of the reference. Blocks that work differently are left out, except in With every block.": [
@@ -894,6 +1104,9 @@
                 ""
             ],
             "Incomplete: choose the missing statements": [
+                ""
+            ],
+            "increase the sample, or change the design if the bias stays.": [
                 ""
             ],
             "Informative": [
@@ -917,13 +1130,28 @@
             "Invariance between groups": [
                 ""
             ],
+            "It depends on the design (number of blocks, loadings and directions), not on the number of persons.": [
+                ""
+            ],
             "It has %d persons with a valid answer in every block, and the comparison needs at least 200.": [
+                ""
+            ],
+            "it has not been simulated.": [
+                ""
+            ],
+            "It is the only size tried: a smaller one could also be enough.": [
+                ""
+            ],
+            "It is the smallest size tried: a smaller one could also be enough.": [
                 ""
             ],
             "Its comparison with the reference could not be computed.": [
                 ""
             ],
             "Its solution cannot be used, so it is not compared. Usually the group is too small for the number of statements. %s": [
+                ""
+            ],
+            "Its typical error is %.3f, and you accept %s.": [
                 ""
             ],
             "Justifying a cut-off point with the average reliability, without looking at the error at that point.": [
@@ -944,6 +1172,12 @@
             "Largest change in": [
                 ""
             ],
+            "Largest distance from the average attractiveness": [
+                ""
+            ],
+            "Largest typical error accepted": [
+                ""
+            ],
             "Latent means (lmean)": [
                 ""
             ],
@@ -951,6 +1185,9 @@
                 ""
             ],
             "Least desirable": [
+                ""
+            ],
+            "left, typical error of the estimates; right, reliability of the scores.": [
                 ""
             ],
             "lines below the dashed one at the scores that matter for the intended use.": [
@@ -968,10 +1205,16 @@
             "Linked blocks share statements, so comparisons of different blocks inform the same parameters. Unlinked blocks can also be scored with the Thurstonian IRT model; linking adds information, it is not a condition for scores that compare persons.": [
                 ""
             ],
+            "Linked designs repeat statements in extra blocks: they add time and comparisons, but no new content.": [
+                ""
+            ],
             "Linked groups of blocks": [
                 ""
             ],
             "Linking": [
+                ""
+            ],
+            "Linking saves minutes for the target only in some block sizes: %s.": [
                 ""
             ],
             "List the statements": [
@@ -986,10 +1229,19 @@
             "Loadings of the statements": [
                 ""
             ],
+            "Looking for one magic number of persons. The size that is enough changes with the design, the assumed values and the error that is accepted.": [
+                ""
+            ],
             "Lower": [
                 ""
             ],
             "Lowest number (1 = first choice)": [
+                ""
+            ],
+            "Lowest standardized loading": [
+                ""
+            ],
+            "Lowest trait": [
                 ""
             ],
             "Maximum": [
@@ -1017,6 +1269,21 @@
                 ""
             ],
             "Minimum": [
+                ""
+            ],
+            "Minutes": [
+                ""
+            ],
+            "Minutes needed for a reliability of %.2f: %s.": [
+                ""
+            ],
+            "Minutes to answer": [
+                ""
+            ],
+            "minutes to answer, with the seconds per block you declared.": [
+                ""
+            ],
+            "Minutes with %s, %s and %s seconds per block of two, three and four. They are the values declared in the panel, not a result.": [
                 ""
             ],
             "Model": [
@@ -1070,6 +1337,9 @@
             "No clear difference in %s: the intervals still allow differences of up to %.2f.": [
                 ""
             ],
+            "No comparison is of opposite direction, so the reliability is lower and each added block helps less.": [
+                ""
+            ],
             "No complete blocks yet": [
                 ""
             ],
@@ -1079,13 +1349,25 @@
             "No correlation between traits is clearly different from zero: every interval includes it.": [
                 ""
             ],
+            "No design is declared yet. Write it in Design as Text, or choose Regular.": [
+                ""
+            ],
             "No difference between its traits exceeds the error, so this profile does not show which trait stands out.": [
                 ""
             ],
             "No problem was found in the declaration.": [
                 ""
             ],
+            "No problem was found in the plan.": [
+                ""
+            ],
             "No row has ties, missing answers or impossible values.": [
+                ""
+            ],
+            "no size tried is enough.": [
+                ""
+            ],
+            "No size tried met it.": [
                 ""
             ],
             "no trait": [
@@ -1115,6 +1397,12 @@
             "None of the %d comparisons is extreme: the proportions go from %.2f to %.2f.": [
                 ""
             ],
+            "None of the sample sizes tried is enough.": [
+                ""
+            ],
+            "None of the sizes tried is clearly enough. The largest, %d persons, gave %d usable solutions of %d samples.": [
+                ""
+            ],
             "none; the position has no meaning.": [
                 ""
             ],
@@ -1128,6 +1416,9 @@
                 ""
             ],
             "not estimated: with more than 15 statements it has too many covariances.": [
+                ""
+            ],
+            "Not even 100 blocks like these reach the target: use statements with higher loadings, or more comparisons of opposite direction.": [
                 ""
             ],
             "not identified with blocks of two.": [
@@ -1148,6 +1439,12 @@
             "number of persons.": [
                 ""
             ],
+            "Numbers": [
+                ""
+            ],
+            "Numbers of the statements in the names: %s.": [
+                ""
+            ],
             "Objective": [
                 ""
             ],
@@ -1160,7 +1457,13 @@
             "observed correlation.": [
                 ""
             ],
+            "Of the sample sizes tried, the smallest that is enough is %d persons.": [
+                ""
+            ],
             "one color for classical scoring and another for the model.": [
+                ""
+            ],
+            "one line per result; dashed lines, your targets.": [
                 ""
             ],
             "One line per trait, one line per block, \"-\" before a reverse-keyed statement": [
@@ -1182,6 +1485,9 @@
                 ""
             ],
             "Only one trait has statements. Comparisons between traits need at least two.": [
+                ""
+            ],
+            "Only the first %d sample sizes are used.": [
                 ""
             ],
             "Only the most preferred": [
@@ -1214,6 +1520,9 @@
             "Persons": [
                 ""
             ],
+            "persons in each sample; each step to the right multiplies the size.": [
+                ""
+            ],
             "Persons of this sample with a score in that range: %s. The others are measured with more error.": [
                 ""
             ],
@@ -1230,6 +1539,18 @@
                 ""
             ],
             "Pilot new blocks that inform about the least precise traits, and check whether their error falls where it matters for the intended use: %s.": [
+                ""
+            ],
+            "Pilot the statements, and repeat the plan with the loadings that the pilot gives.": [
+                ""
+            ],
+            "Plan for %d valid persons, and collect more to make up for incomplete answers.": [
+                ""
+            ],
+            "Plans a forced-choice questionnaire before collecting data, with simulated persons only. For a design and some assumed loadings it gives the reliability that the scores can reach, the sample size that recovers the parameters with the error you accept, and a comparison of blocks of two, three and four, linked or not, by the minutes they take.": [
+                ""
+            ],
+            "Plans a forced-choice questionnaire with simulated persons: reliability that a design can reach, sample size and comparison of block sizes.": [
                 ""
             ],
             "Plot of the differences by comparison": [
@@ -1253,7 +1574,13 @@
             "points far from the line, above all if several share a block.": [
                 ""
             ],
+            "points on the dashed line, with short bars.": [
+                ""
+            ],
             "points spread around the line: some persons change place depending on the score.": [
+                ""
+            ],
+            "points that leave the line, or bars that cross zero.": [
                 ""
             ],
             "Positive": [
@@ -1301,6 +1628,9 @@
             "Proportions of the choices": [
                 ""
             ],
+            "R code that declares the design, simulates one sample and estimates it with ThurMod and lavaan. The random numbers are not those of the module, so the values differ, as between two samples. The last line of the simulation saves the synthetic data to a file that jamovi opens.": [
+                ""
+            ],
             "R code that declares this design and repeats the estimation with ThurMod and lavaan. The data must be in an object called data. The scores are not included: ThurstoneLab computes them with its own code, because get.scores() of ThurMod 1.1.20 reads the thresholds and the unique variances differently from the estimated model.": [
                 ""
             ],
@@ -1308,6 +1638,9 @@
                 ""
             ],
             "R code that declares this design for ThurMod. The estimation is not included, because the comparisons that the answers leave unknown were completed by multiple imputation with the module's own code.": [
+                ""
+            ],
+            "R code that writes that file:": [
                 ""
             ],
             "Range": [
@@ -1334,7 +1667,25 @@
             "Reading order": [
                 ""
             ],
+            "Real": [
+                ""
+            ],
+            "Real is the reliability of the scores when the parameters are estimated in the same sample; reported is what the analysis would show. With few persons it promises more than it gives.": [
+                ""
+            ],
+            "Real reliability": [
+                ""
+            ],
+            "Recovery of the loadings": [
+                ""
+            ],
             "Reference values": [
+                ""
+            ],
+            "Regular (built by the module)": [
+                ""
+            ],
+            "Regular Design": [
                 ""
             ],
             "rejected": [
@@ -1349,7 +1700,19 @@
             "Reliability": [
                 ""
             ],
+            "Reliability and time of each design": [
+                ""
+            ],
+            "Reliability here is the squared correlation between the scores and the true traits, which only a simulation can know. It is computed with the assumed values, as if the statements were already calibrated.": [
+                ""
+            ],
             "Reliability of .70 or more": [
+                ""
+            ],
+            "Reliability of the scores": [
+                ""
+            ],
+            "Reliability of the scores of 1000 simulated persons, with the assumed values; simulation error of about %.2f.": [
                 ""
             ],
             "reliability of the scores, from 0 to 1.": [
@@ -1361,7 +1724,13 @@
             "Reliability of the scores: %s. The least precise trait is %s, with a typical standard error of %.2f.": [
                 ""
             ],
+            "Reliability wanted": [
+                ""
+            ],
             "Removing a statement only because it has the lowest loading. Its whole block changes with it, and so do the comparisons of the other statements.": [
+                ""
+            ],
+            "Repeat the plan with worse values, for example loadings from %.2f to %.2f: if the decision holds, it is safer.": [
                 ""
             ],
             "Report Content": [
@@ -1373,6 +1742,12 @@
             "report the difference with its interval, not only whether it is significant.": [
                 ""
             ],
+            "Reported": [
+                ""
+            ],
+            "Reported reliability": [
+                ""
+            ],
             "Residuals of each block": [
                 ""
             ],
@@ -1382,10 +1757,19 @@
             "Result": [
                 ""
             ],
+            "Results by sample size": [
+                ""
+            ],
             "Reverse": [
                 ""
             ],
+            "Reverse-keyed": [
+                ""
+            ],
             "Reverse-keyed statements": [
+                ""
+            ],
+            "Reverse-keyed statements (%)": [
                 ""
             ],
             "Review": [
@@ -1466,6 +1850,18 @@
             "Sample size": [
                 ""
             ],
+            "Sample Size": [
+                ""
+            ],
+            "Sample sizes to try": [
+                ""
+            ],
+            "Samples of %d persons.": [
+                ""
+            ],
+            "Samples of each size": [
+                ""
+            ],
             "Save to the data": [
                 ""
             ],
@@ -1499,6 +1895,15 @@
             "SE": [
                 ""
             ],
+            "Seconds per block of four": [
+                ""
+            ],
+            "Seconds per block of three": [
+                ""
+            ],
+            "Seconds per block of two": [
+                ""
+            ],
             "see at a glance which traits go together and which are opposed.": [
                 ""
             ],
@@ -1523,10 +1928,19 @@
             "see in which traits the groups differ and by how much.": [
                 ""
             ],
+            "see what is gained with more persons and what is not.": [
+                ""
+            ],
             "see whether each statement measures its trait and in the declared direction.": [
                 ""
             ],
             "see whether the model reproduces how the comparisons relate to each other.": [
+                ""
+            ],
+            "see whether the simulated samples give back the loadings that were assumed.": [
+                ""
+            ],
+            "see which design gives more precision for the time it takes.": [
                 ""
             ],
             "see which statements are compared with each other and which never are.": [
@@ -1541,6 +1955,9 @@
             "see which statements form each block and which traits it compares.": [
                 ""
             ],
+            "Seed": [
+                ""
+            ],
             "Selecting or classifying persons: these %d persons are not external norms, and nothing here relates the scores to an outside criterion.": [
                 ""
             ],
@@ -1553,10 +1970,22 @@
             "Show the help: the text that explains each section and each plot and does not change with the data. The interpretations of your own results and the suggested decision are always shown.": [
                 ""
             ],
+            "Simulate larger samples, or a design with more comparisons of opposite direction.": [
+                ""
+            ],
+            "Simulate samples (takes minutes)": [
+                ""
+            ],
             "Simulated forced-choice blocks in two groups (n=1200)": [
                 ""
             ],
             "Simulated forced-choice blocks of three (n=1000)": [
+                ""
+            ],
+            "Simulation": [
+                ""
+            ],
+            "Simulation and Sample Size": [
                 ""
             ],
             "Single block": [
@@ -1598,6 +2027,9 @@
             "Standardized loadings": [
                 ""
             ],
+            "Standardized loadings from %.2f to %.2f in absolute value, correlations of %s between traits, unique variances of 1 and mean utilities from %s to %s were assumed.": [
+                ""
+            ],
             "Standardized loadings plot": [
                 ""
             ],
@@ -1605,6 +2037,9 @@
                 ""
             ],
             "Start with the statements marked in the table of loadings, and take the scores with caution.": [
+                ""
+            ],
+            "Starting values": [
                 ""
             ],
             "Statement": [
@@ -1661,10 +2096,25 @@
             "Suggested decision": [
                 ""
             ],
+            "Syntax for Mplus": [
+                ""
+            ],
+            "Syntax for Mplus (text only)": [
+                ""
+            ],
+            "Taking a good recovery as proof that the questionnaire is valid. The simulated persons follow the model by construction.": [
+                ""
+            ],
             "Taking a proportion far from .50 as a fault. It is one only when almost nobody chooses the other statement.": [
                 ""
             ],
             "Taking a threshold far from 0 as a fault. It only says that one statement attracts more; it is a problem when almost everyone chooses the same one.": [
+                ""
+            ],
+            "Taking this reliability as that of the future questionnaire. It is the one it would have if the assumed values were true.": [
+                ""
+            ],
+            "Target": [
                 ""
             ],
             "The %d comparisons are of the same direction: the points that one trait wins are lost by another, which pushes the classical correlations down.": [
@@ -1676,13 +2126,28 @@
             "The %d traits reach .70, a rough guideline. Decisions on single persons still need norms and evidence of validity.": [
                 ""
             ],
+            "The 95%% intervals contain the assumed value %.0f%% of the time, on average.": [
+                ""
+            ],
             "The answers leave some comparisons unknown. They were completed %d times by multiple imputation from the model, and the results were pooled. The fit is an average and is optimistic, because the completed part comes from the model itself.": [
+                ""
+            ],
+            "The answers of this format leave comparisons unknown, and the module completes them by multiple imputation. Mplus would treat them in another way, so the results can differ.": [
                 ""
             ],
             "The answers were recoded as %d paired comparisons and a Thurstonian IRT model (Brown & Maydeu-Olivares, 2011) was estimated with %s and theta parameterization in lavaan %s (Rosseel, 2012), with syntax generated by ThurMod %s (Jansen, 2026). The starting values of the loadings followed the declared direction of the statements.": [
                 ""
             ],
+            "The assumed values decide the result. Take them from a pilot or from similar questionnaires, and repeat the plan with worse ones.": [
+                ""
+            ],
             "The average correlation between traits is %.2f with classical scoring and %.2f in the model.": [
+                ""
+            ],
+            "The average is %.2f below the target of %.2f. More persons will not change it: this is what the design gives when its parameters are known without error.": [
+                ""
+            ],
+            "The average reaches the target of %.2f.": [
                 ""
             ],
             "The blocks are linked: every block reaches every other through shared statements.": [
@@ -1701,6 +2166,12 @@
                 ""
             ],
             "The choices tend to follow the declared desirability. That fits its effect, although a desirable statement can also describe more persons.": [
+                ""
+            ],
+            "the color and the shape are the trait; the bar holds 95% of the estimates of that statement; dashed line, perfect recovery.": [
+                ""
+            ],
+            "the color and the shape tell linked and unlinked designs apart; the name gives the size and the number of blocks; dashed line, your target.": [
                 ""
             ],
             "The comparisons that the answers left unknown were completed %d times by multiple imputation from the model, with parameters drawn from their sampling distribution, and the results were pooled with Rubin's rules; the fit measures are averages.": [
@@ -1727,7 +2198,28 @@
             "The degrees of freedom, p, CFI and RMSEA are corrected because ranking three or more statements makes some comparisons redundant. The SRMR needs no correction.": [
                 ""
             ],
+            "The design cannot be simulated. Each trait needs at least two statements in the blocks. Traits with only one: %s.": [
+                ""
+            ],
+            "The design cannot be simulated. First correct blocks %s: every block needs %d different statements, all of them declared in a trait, and of more than one trait.": [
+                ""
+            ],
+            "The design cannot be simulated. It has more parameters than its comparisons can determine. It needs more blocks.": [
+                ""
+            ],
+            "The design cannot be simulated. It needs statements of at least two traits.": [
+                ""
+            ],
+            "The design cannot be simulated. These pairs of statements are together in more than one block: %s. With fewer extra blocks, or more blocks, it does not happen.": [
+                ""
+            ],
+            "The design cannot be simulated. With blocks of two and only two traits the loadings cannot be told apart (Brown & Maydeu-Olivares, 2011). Use blocks of three or four, or a third trait.": [
+                ""
+            ],
             "The design decides what the scores can say. The model only sees the comparisons between the statements of each block, never a rating of each statement.": [
+                ""
+            ],
+            "The design has %d comparisons. The simulation admits up to %d, because larger ones take too long.": [
                 ""
             ],
             "The design is declared, but not its data. Put the columns of the answers in their box, block after block: this design and format need %d.": [
@@ -1739,10 +2231,16 @@
             "The design is too small to test the model: after the correction there are no degrees of freedom left, so the fit says nothing for or against it. More blocks would allow the test.": [
                 ""
             ],
+            "The design that needs the fewest minutes for the target reliability: %s.": [
+                ""
+            ],
             "The difference between the model and the data is significant, but with %d persons it can be small: judge it by the CFI and the RMSEA.": [
                 ""
             ],
             "The differences in the traits can be interpreted.": [
+                ""
+            ],
+            "the error falls below its dashed line, and the reliability is above its own.": [
                 ""
             ],
             "The error is largest at these scores: %s.": [
@@ -1787,10 +2285,22 @@
             "The largest distance within a block is in block %d: %s attracts more choices than %s (%.2f).": [
                 ""
             ],
+            "The least stable statement is %s: assumed %.2f, and in 95%% of the samples it was estimated between %.2f and %.2f.": [
+                ""
+            ],
+            "The loadings of %s come out systematically wrong by more than 10%%: more persons or another design are needed.": [
+                ""
+            ],
+            "The lowest loading (%s) must be smaller than the highest (%s).": [
+                ""
+            ],
             "The lowest number marked the most preferred statement.": [
                 ""
             ],
             "The mean utility is how much a statement attracts choices apart from the traits of the person. It is not a measure of quality.": [
+                ""
+            ],
+            "The minutes to the target reliability assume that adding similar blocks makes the reliability grow as the Spearman-Brown formula says.": [
                 ""
             ],
             "The model could not be estimated. lavaan stopped with this message: %s": [
@@ -1844,10 +2354,22 @@
             "The models without traits fit worse, so the traits are needed to explain the choices.": [
                 ""
             ],
+            "The module kept the unique variance of these statements at 0.05, and this syntax does not: %s.": [
+                ""
+            ],
             "The most and the least preferred": [
                 ""
             ],
             "The most even choice is %s – %s (%.0f%% prefer the first) and the most one-sided, %s – %s (%.0f%%).": [
+                ""
+            ],
+            "The only sample size tried, %d persons, is enough.": [
+                ""
+            ],
+            "The only size tried, %d persons, met it.": [
+                ""
+            ],
+            "The order depends on the %s, %s and %s seconds declared for a block of two, three and four. Replace them with the times of your pilot.": [
                 ""
             ],
             "The precision along each trait was computed from the information of the complete answer to each block (Frick, 2023) and of the prior.": [
@@ -1856,13 +2378,28 @@
             "The proportion mixes how attractive each statement is with the traits of the persons. It does not say which statement measures better: the loadings do.": [
                 ""
             ],
+            "The questionnaire would have to be about %.1f times as long, with blocks like these.": [
+                ""
+            ],
             "The rank of each statement": [
                 ""
             ],
             "The reference is %s, the first level of the variable. To change it, reorder the levels in the data. The fit is that of the model estimated in each group on its own.": [
                 ""
             ],
+            "The reliability would be about %.2f in every trait.": [
+                ""
+            ],
+            "The reliability would go from %.2f (%s) to %.2f (%s), with an average of %.2f.": [
+                ""
+            ],
+            "The same model for Mplus, a commercial program that the module does not run. Save it as model.inp, next to a file answers.dat with one row per person and the %d comparisons in the order of NAMES, without names of columns: 1 if the first statement was preferred, 0 if not. The equivalent R code leaves them in y.": [
+                ""
+            ],
             "The same model written in another way": [
+                ""
+            ],
+            "The same number of statements can be grouped in several ways. Larger blocks give more comparisons with the same statements, but each block takes longer to answer.": [
                 ""
             ],
             "The same statement brings the same error to all its blocks, so the standard errors were corrected by simulation (multiplied by up to %.2f).": [
@@ -1874,10 +2411,22 @@
             "The same thirty statements ranked by two groups of 600 simulated persons, with one block that works differently in the second group - see data/README.md": [
                 ""
             ],
+            "The sample size has not been simulated yet: tick Simulate samples.": [
+                ""
+            ],
+            "The sample size was planned with a Monte Carlo simulation of a questionnaire of %d statements of %d traits in %d blocks of %d, %d of them reverse-keyed.": [
+                ""
+            ],
+            "The scores also gain: their reliability goes from %.2f to %.2f.": [
+                ""
+            ],
             "The scores are less convincing than the fit: their reliability goes from %.2f to %.2f.": [
                 ""
             ],
             "The scores are relative to this sample. The module gives no norms or cut-off points.": [
+                ""
+            ],
+            "The scores hardly gain: their reliability goes from %.2f to %.2f. To measure each person better, change the design, not the sample.": [
                 ""
             ],
             "The scores include blocks that work differently between groups: %s. The table of differences in the traits leaves them out, but the scores do not: do not compare persons of different groups with them.": [
@@ -1892,6 +2441,15 @@
             "the shape of the point is the declared direction.": [
                 ""
             ],
+            "The simulation stopped early when less than half of the solutions could be usable: %s.": [
+                ""
+            ],
+            "The sizes with too few usable solutions were stopped before the last sample.": [
+                ""
+            ],
+            "The smallest size tried that met it was %d persons.": [
+                ""
+            ],
             "The solution cannot be used, so no scores are given. %s": [
                 ""
             ],
@@ -1904,6 +2462,9 @@
             "The standardized loading says how strongly a statement depends on its trait, from -1 to 1. Its square is the part of the differences between persons in the appeal of the statement that comes from the trait.": [
                 ""
             ],
+            "The starting values of the loadings follow the declared directions, as in the module.": [
+                ""
+            ],
             "The statement in each place": [
                 ""
             ],
@@ -1913,10 +2474,19 @@
             "The strongest, %s with %s, means that these traits share about %.0f%% of their variance.": [
                 ""
             ],
+            "The systematic error of the loadings is small in every trait (up to 10% is acceptable; Muthén & Muthén, 2002; see References).": [
+                ""
+            ],
             "The threshold says what a person with average traits tends to prefer: the first statement if it is below 0, the second if it is above 0, and neither if it is near 0.": [
                 ""
             ],
             "The trait accounts for about %.0f%% of the differences between persons in the appeal of %s, and %.0f%% in that of %s.": [
+                ""
+            ],
+            "The typical error includes the bias and the change from one sample to another.": [
+                ""
+            ],
+            "The typical error is the distance between an estimate and the assumed value. Coverage is how often the 95% intervals contain that value; it should be near 0.95.": [
                 ""
             ],
             "The values are the ones you entered; the module does not compute them. A block is unbalanced when its range is larger than %s.": [
@@ -1955,10 +2525,16 @@
             "These models put more or fewer conditions on the same choices. Comparing them shows which conditions the data accept.": [
                 ""
             ],
+            "These sample sizes cannot be used: %s. Write whole numbers from 50 to 5000, separated by commas.": [
+                ""
+            ],
             "These statements are in more than one block: %s. They were answered once in each block, and the boxes read only one column per statement. Choose As text in Declare the design to declare one column per statement and block.": [
                 ""
             ],
             "These statements clearly go against their declared direction: %s. Check whether they are in the right list, positive or reverse-keyed.": [
+                ""
+            ],
+            "These traits stay below it: %s.": [
                 ""
             ],
             "They chose one statement in every pair of each block.": [
@@ -1997,7 +2573,7 @@
             "Thurstone Lab": [
                 ""
             ],
-            "ThurstoneLab is a jamovi module for forced-choice questionnaires. It declares and previews the design (traits, direction of the statements and blocks of two, three or four, also linked), reads ranks, paired comparisons, most/least and single choices, estimates the Thurstonian IRT model with fit corrected for redundant comparisons, compares it with other models of Thurstone, and gives trait scores with their standard errors and reliability, which can be saved to the data.": [
+            "ThurstoneLab is a jamovi module for forced-choice questionnaires. It declares and previews the design (traits, direction of the statements and blocks of two, three or four, also linked), reads ranks, paired comparisons, most/least and single choices, estimates the Thurstonian IRT model with fit corrected for redundant comparisons, compares it with other models of Thurstone, and gives trait scores with their standard errors and reliability, which can be saved to the data. It also plans a questionnaire before collecting data: reachable reliability, sample size and comparison of designs, by simulation.": [
                 ""
             ],
             "Thurstonian Forced-Choice": [
@@ -2018,13 +2594,31 @@
             "Thurstonian score.": [
                 ""
             ],
+            "Tick Simulate samples.": [
+                ""
+            ],
             "Ties: check these statements": [
+                ""
+            ],
+            "Time": [
+                ""
+            ],
+            "time real blocks in a pilot before deciding between close designs.": [
+                ""
+            ],
+            "To answer it": [
                 ""
             ],
             "To compare groups, the blocks must work in the same way in all of them: persons with the same traits should have the same probability of each choice. This is called invariance.": [
                 ""
             ],
             "To gain precision at one end, add blocks whose choices are still in doubt for persons at that end, and check in a new pilot whether the error falls there.": [
+                ""
+            ],
+            "To the target": [
+                ""
+            ],
+            "Too much error": [
                 ""
             ],
             "Trait": [
@@ -2069,6 +2663,9 @@
             "traits.": [
                 ""
             ],
+            "Try larger sizes, or change the design first.": [
+                ""
+            ],
             "two bars of opposite sign: classical scoring would change the conclusion.": [
                 ""
             ],
@@ -2079,6 +2676,9 @@
                 ""
             ],
             "typical difference between the observed and expected correlations of the block.": [
+                ""
+            ],
+            "Typical error": [
                 ""
             ],
             "Typical SE": [
@@ -2111,10 +2711,28 @@
             "Unlinked blocks can give scores that compare persons (Brown & Maydeu-Olivares, 2011). What helps most to recover the level of the traits, and not only the differences between them, is the comparisons of opposite direction. Their cost is that a reverse-keyed statement next to positive ones is easier to recognize as undesirable (Bürkner et al., 2019; Jansen & Schulze, 2024; see References).": [
                 ""
             ],
+            "Unreliable intervals": [
+                ""
+            ],
             "Unrestricted thresholds (uc)": [
                 ""
             ],
             "Upper": [
+                ""
+            ],
+            "Usable (%)": [
+                ""
+            ],
+            "Usable is the percentage of samples whose solution would give scores. The note under the table gives its uncertainty, because the number of simulated samples is limited.": [
+                ""
+            ],
+            "Usable solutions": [
+                ""
+            ],
+            "Usable solutions wanted (%)": [
+                ""
+            ],
+            "Use about %d blocks, or statements with higher loadings.": [
                 ""
             ],
             "Use the classical scores only to describe the order of the traits within a person.": [
@@ -2180,6 +2798,30 @@
             "With %d persons in the smallest group, small changes can go unnoticed.": [
                 ""
             ],
+            "With %d persons only %d of %d samples gave a usable solution, so its error is not computed.": [
+                ""
+            ],
+            "With %d persons the analysis would report a reliability of %.2f, but the real one would be %.2f.": [
+                ""
+            ],
+            "With %d persons, an estimated loading is within ±%.2f of the true one in about 95%% of the cases.": [
+                ""
+            ],
+            "With %d persons, the largest average bias of a trait is %.1f%% (%s).": [
+                ""
+            ],
+            "With %d samples of each size, the percentage of usable solutions can be off by up to %.0f points.": [
+                ""
+            ],
+            "With %d samples, a percentage of usable solutions carries an error of up to %.0f points. Use at least 100 for a decision.": [
+                ""
+            ],
+            "With %d traits, no questionnaire can have a correlation of %s between all of them. The lowest possible is above %.2f.": [
+                ""
+            ],
+            "With about %d statements, the design that needs the fewest minutes for a reliability of %.2f is %s: %.1f minutes.": [
+                ""
+            ],
             "With boxes (one column of ranks per statement)": [
                 ""
             ],
@@ -2189,7 +2831,13 @@
             "With every block": [
                 ""
             ],
+            "With known parameters, the squared correlation between scores and true traits was %.2f on average.": [
+                ""
+            ],
             "With large samples p also marks mismatches of no importance; with small ones it can miss real ones. CFI of .95 or more and RMSEA of .06 or less are rough guidelines (Hu & Bentler, 1999).": [
+                ""
+            ],
+            "With large samples, the scores would reach an average reliability of %.2f (target, %.2f).": [
                 ""
             ],
             "With that error, a score of 0 in %s is compatible with values from %.1f to %.1f. To say with 95%% confidence that two persons differ, their scores must be about this far apart: %s.": [
@@ -2204,6 +2852,9 @@
             "Without a clear preference in a person with average traits, so the choice depends most on the traits: %s.": [
                 ""
             ],
+            "Without comparisons of opposite direction, a longer questionnaire gains less than this calculation says.": [
+                ""
+            ],
             "WLSMV": [
                 ""
             ],
@@ -2214,6 +2865,12 @@
                 ""
             ],
             "You can report the latent means model as the simplest description of these data. The scores still come from the IRT model.": [
+                ""
+            ],
+            "Your design": [
+                ""
+            ],
+            "Your design (%d blocks of %d)": [
                 ""
             ],
             "χ²(%d) = %.1f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f, with %d persons": [

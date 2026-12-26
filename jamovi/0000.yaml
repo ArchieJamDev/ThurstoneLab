@@ -1,7 +1,7 @@
 ---
 name: ThurstoneLab
 title: Thurstone Lab
-version: 1.0.0
+version: 1.1.0
 jms: '1.0'
 authors:
   - Arquímedes De León Chacón Chacón
@@ -13,7 +13,8 @@ description: >
   most/least and single choices, estimates the Thurstonian IRT model with fit
   corrected for redundant comparisons, compares it with other models of
   Thurstone, and gives trait scores with their standard errors and reliability,
-  which can be saved to the data.
+  which can be saved to the data. It also plans a questionnaire before collecting
+  data: reachable reliability, sample size and comparison of designs, by simulation.
 usesNative: false
 minApp: 1.0.8
 menuIcons:
@@ -30,6 +31,16 @@ analyses:
       statements and blocks of two, three or four), previews its design and
       estimates the Thurstonian IRT model, the scores of the persons and their
       precision, and compares groups (invariance and DIF).
+    category: analyses
+  - title: Simulation and Sample Size
+    name: tfplan
+    ns: ThurstoneLab
+    menuGroup: Thurstone Lab
+    menuSubgroup: Forced Choice
+    menuTitle: Simulation and Sample Size
+    description: >
+      Plans a forced-choice questionnaire with simulated persons: reliability
+      that a design can reach, sample size and comparison of block sizes.
     category: analyses
 datasets:
   - name: Simulated forced-choice blocks of three (n=1000)

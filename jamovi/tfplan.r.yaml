@@ -1,0 +1,388 @@
+# -----------------------------------------------------------------------------
+# ThurstoneLab
+# A jamovi module for Thurstonian forced-choice measurement and evidence-based
+# methodological decision support on block design.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of ThurstoneLab.
+#
+# ThurstoneLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# ThurstoneLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with ThurstoneLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+name: tfplan
+title: Simulation and Sample Size
+jrs: '1.1'
+
+items:
+  - name: keySummary
+    title: Key findings
+    type: Html
+    visible: false
+
+  - name: reachGuide
+    title: Design and reachable reliability
+    type: Html
+    visible: false
+
+  - name: design
+    title: Design and reachable reliability
+    type: Table
+    visible: false
+    rows: 0
+    refs:
+      - brown_2011
+      - burkner_2019
+    clearWith:
+      - declare
+      - blockSize
+      - nTraits
+      - nBlocks
+      - reversePct
+      - links
+      - designText
+      - loadingLow
+      - loadingHigh
+      - traitR
+      - attraction
+      - seed
+    columns:
+      - name: trait
+        title: Trait
+        type: text
+      - name: statements
+        title: Statements
+        type: integer
+      - name: reversed
+        title: Reverse-keyed
+        type: integer
+      - name: between
+        title: Between traits
+        type: integer
+        superTitle: Comparisons
+      - name: opposite
+        title: Opposite direction
+        type: integer
+        superTitle: Comparisons
+      - name: reliability
+        title: Reliability
+        type: number
+      - name: se
+        title: Standard error
+        type: number
+
+  - name: reachInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
+  - name: sizesGuide
+    title: Results by sample size
+    type: Html
+    visible: false
+
+  - name: sizesTable
+    title: Results by sample size
+    type: Table
+    visible: false
+    rows: 0
+    refs:
+      - muthen_2002
+      - brown_2011
+    clearWith:
+      - declare
+      - blockSize
+      - nTraits
+      - nBlocks
+      - reversePct
+      - links
+      - designText
+      - loadingLow
+      - loadingHigh
+      - traitR
+      - attraction
+      - seed
+      - simulate
+      - samples
+    columns:
+      - name: n
+        title: Persons
+        type: integer
+      - name: usable
+        title: Usable (%)
+        type: number
+        format: dp:0
+      - name: errorL
+        title: Typical error
+        type: number
+        superTitle: Loadings
+      - name: coverL
+        title: Coverage
+        type: number
+        superTitle: Loadings
+      - name: errorR
+        title: Typical error
+        type: number
+        superTitle: Correlations
+      - name: coverR
+        title: Coverage
+        type: number
+        superTitle: Correlations
+      - name: real
+        title: Real
+        type: number
+        superTitle: Reliability
+      - name: reported
+        title: Reported
+        type: number
+        superTitle: Reliability
+      - name: verdict
+        title: Result
+        type: text
+
+  - name: sizesInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
+  - name: sizePlot
+    title: Error and reliability by sample size
+    type: Image
+    visible: false
+    width: 680
+    height: 380
+    renderFun: .plotSizes
+    clearWith:
+      - declare
+      - blockSize
+      - nTraits
+      - nBlocks
+      - reversePct
+      - links
+      - designText
+      - loadingLow
+      - loadingHigh
+      - traitR
+      - attraction
+      - seed
+      - simulate
+      - samples
+      - sizes
+      - usableTarget
+      - errorTarget
+      - reliabilityTarget
+
+  - name: sizePlotGuide
+    title: Error and reliability by sample size
+    type: Html
+    visible: false
+
+  - name: recoveryGuide
+    title: Recovery of the loadings
+    type: Html
+    visible: false
+
+  - name: recovery
+    title: Recovery of the loadings
+    type: Table
+    visible: false
+    rows: 0
+    refs:
+      - muthen_2002
+    clearWith:
+      - declare
+      - blockSize
+      - nTraits
+      - nBlocks
+      - reversePct
+      - links
+      - designText
+      - loadingLow
+      - loadingHigh
+      - traitR
+      - attraction
+      - seed
+      - simulate
+      - samples
+      - sizes
+      - usableTarget
+      - errorTarget
+    columns:
+      - name: trait
+        title: Trait
+        type: text
+      - name: bias
+        title: Bias (%)
+        type: number
+        format: dp:1
+      - name: error
+        title: Typical error
+        type: number
+      - name: coverage
+        title: Coverage
+        type: number
+      - name: real
+        title: Real
+        type: number
+        superTitle: Reliability
+      - name: reported
+        title: Reported
+        type: number
+        superTitle: Reliability
+
+  - name: recoveryInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
+  - name: recoveryPlot
+    title: Assumed and estimated loadings
+    type: Image
+    visible: false
+    width: 600
+    height: 520
+    renderFun: .plotRecovery
+    clearWith:
+      - declare
+      - blockSize
+      - nTraits
+      - nBlocks
+      - reversePct
+      - links
+      - designText
+      - loadingLow
+      - loadingHigh
+      - traitR
+      - attraction
+      - seed
+      - simulate
+      - samples
+      - sizes
+      - usableTarget
+      - errorTarget
+
+  - name: recoveryPlotGuide
+    title: Assumed and estimated loadings
+    type: Html
+    visible: false
+
+  - name: designsGuide
+    title: Comparison of designs
+    type: Html
+    visible: false
+
+  - name: designs
+    title: Comparison of designs
+    type: Table
+    visible: false
+    rows: 0
+    clearWith:
+      - declare
+      - blockSize
+      - nTraits
+      - nBlocks
+      - reversePct
+      - links
+      - designText
+      - loadingLow
+      - loadingHigh
+      - traitR
+      - attraction
+      - seed
+      - compare
+      - seconds2
+      - seconds3
+      - seconds4
+      - reliabilityTarget
+    columns:
+      - name: name
+        title: Design
+        type: text
+      - name: comparisons
+        title: Comparisons
+        type: integer
+      - name: reliability
+        title: Average
+        type: number
+        superTitle: Reliability
+      - name: lowest
+        title: Lowest trait
+        type: number
+        superTitle: Reliability
+      - name: minutes
+        title: To answer it
+        type: number
+        superTitle: Minutes
+        format: dp:1
+      - name: needed
+        title: To the target
+        type: number
+        superTitle: Minutes
+        format: dp:1
+
+  - name: designsInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
+  - name: designPlot
+    title: Reliability and time of each design
+    type: Image
+    visible: false
+    width: 640
+    height: 420
+    renderFun: .plotDesigns
+    clearWith:
+      - declare
+      - blockSize
+      - nTraits
+      - nBlocks
+      - reversePct
+      - links
+      - designText
+      - loadingLow
+      - loadingHigh
+      - traitR
+      - attraction
+      - seed
+      - compare
+      - seconds2
+      - seconds3
+      - seconds4
+      - reliabilityTarget
+
+  - name: designPlotGuide
+    title: Reliability and time of each design
+    type: Html
+    visible: false
+
+  - name: decision
+    title: Suggested decision
+    type: Html
+    visible: false
+
+  - name: text
+    title: Design as text
+    type: Html
+    visible: false
+
+  - name: methods
+    title: Methods paragraph
+    type: Html
+    visible: false
+
+  - name: report
+    title: Equivalent R code
+    type: Html
+    visible: false

@@ -1,0 +1,258 @@
+# -----------------------------------------------------------------------------
+# ThurstoneLab
+# A jamovi module for Thurstonian forced-choice measurement and evidence-based
+# methodological decision support on block design.
+#
+# Copyright (C) 2026 Arquímedes De León Chacón Chacón
+#
+# This file is part of ThurstoneLab.
+#
+# ThurstoneLab is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License,
+# or (at your option) any later version.
+#
+# ThurstoneLab is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with ThurstoneLab.
+# If not, see https://www.gnu.org/licenses/.
+# -----------------------------------------------------------------------------
+---
+name: tfplan
+title: Simulation and Sample Size
+menuGroup: Thurstone Lab
+menuSubgroup: Forced Choice
+menuTitle: Simulation and Sample Size
+version: '1.1.0'
+jas: '1.2'
+
+description:
+    main: >
+      Plans a forced-choice questionnaire before collecting data, with simulated
+      persons only. For a design and some assumed loadings it gives the
+      reliability that the scores can reach, the sample size that recovers the
+      parameters with the error you accept, and a comparison of blocks of two,
+      three and four, linked or not, by the minutes they take.
+
+options:
+  # The design, regular or as text. The text is the one that Thurstonian
+  # Forced-Choice reads, so the same lines serve before and after the data.
+  # ES: El diseño, regular o como texto. El texto es el que lee Thurstonian
+  # Forced-Choice, así que las mismas líneas sirven antes y después de los datos.
+  - name: declare
+    title: Design
+    type: List
+    options:
+      - title: Regular (built by the module)
+        name: regular
+      - title: As text (your own design)
+        name: text
+    default: regular
+
+  - name: blockSize
+    title: Statements per block
+    type: List
+    options:
+      - title: "2"
+        name: two
+      - title: "3"
+        name: three
+      - title: "4"
+        name: four
+    default: three
+
+  - name: nTraits
+    title: Traits
+    type: Integer
+    min: 2
+    max: 15
+    default: 3
+
+  - name: nBlocks
+    title: Blocks
+    type: Integer
+    min: 2
+    max: 100
+    default: 10
+
+  # Of the statements, not of the blocks, so that it means the same in blocks of any
+  # size.
+  # ES: De las afirmaciones, no de los bloques, para que signifique lo mismo en
+  # bloques de cualquier tamaño.
+  - name: reversePct
+    title: Reverse-keyed statements (%)
+    type: Number
+    min: 0
+    max: 50
+    default: 33
+
+  # Blocks made of statements that other blocks already have.
+  # ES: Bloques hechos con afirmaciones que ya tienen otros bloques.
+  - name: links
+    title: Extra blocks that link the others
+    type: Integer
+    min: 0
+    max: 50
+    default: 0
+
+  - name: designText
+    hidden: true
+    title: Design
+    type: String
+    default: ''
+
+  # Assumed parameters. The loadings are spread evenly between both values, and the
+  # attractiveness between plus and minus its value.
+  # ES: Parámetros supuestos. Las cargas se reparten por igual entre los dos valores,
+  # y el atractivo entre más y menos su valor.
+  - name: loadingLow
+    title: Lowest standardized loading
+    type: Number
+    min: 0.05
+    max: 0.95
+    default: 0.45
+
+  - name: loadingHigh
+    title: Highest standardized loading
+    type: Number
+    min: 0.05
+    max: 0.95
+    default: 0.85
+
+  - name: traitR
+    title: Correlation between traits
+    type: Number
+    min: -0.9
+    max: 0.9
+    default: 0
+
+  - name: attraction
+    title: Largest distance from the average attractiveness
+    type: Number
+    min: 0
+    max: 3
+    default: 1
+
+  # Off by default because it takes from one to several minutes.
+  # ES: Desactivada por defecto porque tarda de uno a varios minutos.
+  - name: simulate
+    title: Simulate samples (takes minutes)
+    type: Bool
+    default: false
+
+  - name: sizes
+    title: Sample sizes to try
+    type: String
+    default: '200, 400, 800'
+
+  - name: samples
+    title: Samples of each size
+    type: Integer
+    min: 20
+    max: 1000
+    default: 100
+
+  - name: usableTarget
+    title: Usable solutions wanted (%)
+    type: Number
+    min: 50
+    max: 100
+    default: 95
+
+  - name: errorTarget
+    title: Largest typical error accepted
+    type: Number
+    min: 0.01
+    max: 0.5
+    default: 0.1
+
+  - name: reliabilityTarget
+    title: Reliability wanted
+    type: Number
+    min: 0.3
+    max: 0.95
+    default: 0.7
+
+  - name: seed
+    title: Seed
+    type: Integer
+    min: 1
+    max: 999999
+    default: 2026
+
+  - name: compare
+    title: Compare blocks of two, three and four
+    type: Bool
+    default: false
+
+  # Seconds to answer a block. The defaults are not from a study: each user has to
+  # replace them with the times of the own pilot.
+  # ES: Segundos para responder un bloque. Los valores por defecto no salen de ningún
+  # estudio: cada usuario debe cambiarlos por los tiempos de su piloto.
+  - name: seconds2
+    title: Seconds per block of two
+    type: Number
+    min: 1
+    max: 600
+    default: 10
+
+  - name: seconds3
+    title: Seconds per block of three
+    type: Number
+    min: 1
+    max: 600
+    default: 17
+
+  - name: seconds4
+    title: Seconds per block of four
+    type: Number
+    min: 1
+    max: 600
+    default: 26
+
+  - name: showSizePlot
+    title: Error and reliability by sample size
+    type: Bool
+    default: true
+
+  - name: showRecoveryPlot
+    title: Assumed and estimated loadings
+    type: Bool
+    default: true
+
+  - name: showDesignPlot
+    title: Reliability and time of each design
+    type: Bool
+    default: true
+
+  - name: showKeySummary
+    title: Key findings summary
+    type: Bool
+    default: true
+
+  - name: showGuides
+    title: Help (fixed text)
+    type: Bool
+    default: true
+    description: >-
+      Show the help: the text that explains each section and each plot and does not change with the data. The interpretations of your own results and the suggested decision are always shown.
+
+  - name: showText
+    title: Design as text
+    type: Bool
+    default: true
+
+  - name: showMethods
+    title: Methods paragraph
+    type: Bool
+    default: true
+
+  - name: showReport
+    title: Equivalent R code
+    type: Bool
+    default: false
+...

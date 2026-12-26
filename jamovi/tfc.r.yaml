@@ -1417,3 +1417,8 @@ items:
     title: Equivalent R code
     type: Html
     visible: false
+
+  - name: mplus
+    title: Syntax for Mplus
+    type: Html
+    visible: false

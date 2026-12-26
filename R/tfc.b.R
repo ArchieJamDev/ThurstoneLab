@@ -218,10 +218,42 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     if (length(model$groups$comparisons) > 0)
                         list(name = self$options$group, n = length(model$groups$fits))),
                     sep = "\n\n")
+            private$.fillMplus(design, answers, model)
             self$results$report$setContent(paste0(
                 .tl_html_block(.("Equivalent R code"), .tl_text(self, "report",
                     if (estimated) "estimation" else if (partial) "partial" else "intro")),
                 "<pre style=\"white-space: pre-wrap;\">", .tl_html_escape(code), "</pre>"))
+        },
+
+        # ---------------------------------------------------------------------
+        # The model for Mplus, as text. Only once the model has been estimated here,
+        # so the design is known to be right.
+        # ES: El modelo para Mplus, como texto. Solo cuando el modelo ya se estimó aquí,
+        # para que se sepa que el diseño es correcto.
+        # ---------------------------------------------------------------------
+        .fillMplus = function(design, answers, model) {
+            on <- self$options$showMplus && !is.null(model$loadings)
+            self$results$mplus$setVisible(on)
+            if (!on)
+                return()
+            txt <- function(key) .tl_text(self, "mplus", key)
+            input <- .tl_model_input(design, answers)
+            pre <- function(code) paste0("<pre style=\"white-space: pre-wrap;\">",
+                                         .tl_html_escape(code), "</pre>")
+            text <- list(
+                file = sprintf(txt("intro"), nrow(input$pairs)), start = txt("start"),
+                numbers = sprintf(txt("legend"), paste(seq_along(input$statements), input$statements,
+                                             sep = " = ", collapse = ", ")),
+                care = if (length(model$held) > 0)
+                    sprintf(txt("held"), private$.list(input$statements[model$held])),
+                unknown = if (isTRUE(model$partial)) txt("missing"))
+            self$results$mplus$setContent(paste0(
+                .tl_titled_paragraphs(self, .("Syntax for Mplus"), text),
+                pre(.tl_mplus_syntax(input$blocks, input$trait, input$direction,
+                                     self$options$estimator)),
+                if (!isTRUE(model$partial)) paste0(
+                    .tl_titled_paragraphs(self, NULL, list(answers = txt("write"))),
+                    pre("write.table(y, \"answers.dat\", row.names = FALSE, col.names = FALSE)"))))
         },
 
         # ---------------------------------------------------------------------

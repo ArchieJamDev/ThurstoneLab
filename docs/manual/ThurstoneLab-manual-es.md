@@ -1,10 +1,12 @@
 # Manual de ThurstoneLab
 
-**Versión 1.0.0** · [English version](ThurstoneLab-manual.md)
+**Versión 1.1.0** · [English version](ThurstoneLab-manual.md)
 
-ThurstoneLab añade a jamovi un análisis, **Thurstone Lab › Elección forzada ›
-Elección forzada thurstoniana**. Sirve para cuestionarios en los que la persona
-ordena o elige entre las afirmaciones de un bloque en lugar de valorar cada una.
+ThurstoneLab añade a jamovi dos análisis, en **Thurstone Lab › Elección forzada**:
+**Elección forzada thurstoniana**, que analiza sus respuestas, y **Simulación y tamaño
+muestral**, que planifica un cuestionario antes de tenerlas. Sirven para cuestionarios en
+los que la persona ordena o elige entre las afirmaciones de un bloque en lugar de valorar
+cada una.
 
 1. [Qué hace y qué no hace](#1-qué-hace-y-qué-no-hace)
 2. [Preparar los datos](#2-preparar-los-datos)
@@ -15,7 +17,8 @@ ordena o elige entre las afirmaciones de un bloque en lugar de valorar cada una.
 7. [Opciones](#7-opciones)
 8. [Advertencias y qué hacer](#8-advertencias-y-qué-hacer)
 9. [Tiempo y peso](#9-tiempo-y-peso)
-10. [Referencias](#10-referencias)
+10. [Simulación y tamaño muestral](#10-simulación-y-tamaño-muestral)
+11. [Referencias](#11-referencias)
 
 ## 1. Qué hace y qué no hace
 
@@ -33,6 +36,9 @@ ordena o elige entre las afirmaciones de un bloque en lugar de valorar cada una.
 - Compara grupos: si los bloques funcionan igual en todos (invarianza y DIF) y cuánto
   difieren sus rasgos.
 - Compara el modelo con otros de la misma familia y da utilidades medias.
+- Planifica un cuestionario con personas simuladas: la fiabilidad que puede alcanzar un
+  diseño, el tamaño de la muestra y la comparación de tamaños de bloque.
+- Escribe el modelo para Mplus, como texto. Nunca ejecuta Mplus.
 - Explica en lenguaje llano qué significan los resultados y qué conviene revisar.
 
 **No hace**
@@ -312,6 +318,7 @@ lo incluye.
 | Deseabilidad de las afirmaciones | Vacía | Una línea por afirmación, como `nombre: valor` |
 | Mayor amplitud aceptable | 1 | A partir de la cual un bloque se llama desequilibrado |
 | Ayudas (texto fijo) | Sí | Texto que explica cada sección y cada gráfico y no cambia con los datos |
+| Sintaxis de Mplus (solo texto) | No | El mismo modelo como archivo de entrada de Mplus, una vez estimado aquí |
 
 El modelo sin rasgos con covarianzas libres (caso II) solo se estima con bloques
 enlazados y hasta 15 afirmaciones. Los de los casos II y III no están identificados con
@@ -381,7 +388,78 @@ distinguir. La comparación entre grupos da las mismas diferencias que un modelo
 en lavaan, pero solo se ha probado con grupos simulados y con mitades al azar de datos
 reales, no con grupos reales que difieran. Los detalles están en [`validation/`](../../validation/README.md).
 
-## 10. Referencias
+## 10. Simulación y tamaño muestral
+
+**Thurstone Lab › Elección forzada › Simulación y tamaño muestral** no necesita datos. Usted
+declara un diseño y los valores que supone, y el módulo simula personas que siguen el
+modelo. Responde a tres preguntas:
+
+1. **¿Qué fiabilidad puede alcanzar este diseño?** Aparece enseguida. Depende de los
+   bloques, las cargas y las direcciones, y no sube con más personas.
+2. **¿Cuántas personas necesito?** Marque **Simular muestras**. Para cada tamaño simula 100
+   muestras, las estima como el análisis principal y dice si el tamaño es suficiente.
+3. **¿Bloques de dos, de tres o de cuatro?** Marque **Comparar bloques de dos, tres y
+   cuatro**. Compara el mismo número de afirmaciones en cada tamaño, con bloques enlazados o
+   no, según los minutos que ocupan.
+
+**El diseño.** *Regular* lo construye con el número de rasgos, de bloques y de afirmaciones
+inversas, con los rasgos equilibrados. *Como texto* lee el suyo, escrito como en la
+[sección 4](#4-diseño-como-texto-otros-formatos-y-bloques-enlazados). El diseño regular
+también se da como texto, para pegarlo en el análisis principal cuando tenga las respuestas.
+
+**Los valores supuestos deciden el resultado.** Tome las cargas de un piloto o de un
+cuestionario parecido, y repita el plan con otras más bajas. La mayor distancia al atractivo
+medio dice cuánto difieren las afirmaciones: con 0 todas son igual de atractivas, y con 1,
+el valor por defecto, las utilidades medias van de -1 a 1.
+
+**Cuándo es suficiente un tamaño.** Hay tres condiciones, y las dos primeras las fija usted:
+al menos el 95 % de las muestras da una solución utilizable, el error típico de cargas y
+correlaciones es 0.10 o menos, y los intervalos al 95 % de las cargas contienen el valor
+verdadero entre el 91 % y el 98 % de las veces (Muthén y Muthén, 2002). *Dudoso* significa
+que las muestras simuladas son pocas para decidir: aumente **Muestras de cada tamaño**.
+
+Con los valores por defecto (30 afirmaciones de tres rasgos en diez bloques de tres, cargas
+de 0.45 a 0.85) la fiabilidad media es 0.74, 200 personas no son suficientes y 400 sí.
+
+| Opción | Por defecto | Qué hace |
+| --- | --- | --- |
+| Rasgos, bloques, afirmaciones inversas, bloques adicionales | 3, 10, 33 %, 0 | Diseño regular |
+| Carga estandarizada más baja y más alta | 0.45 y 0.85 | Cargas supuestas, repartidas entre ambas |
+| Correlación entre rasgos | 0 | La misma para todos los pares |
+| Fiabilidad deseada | 0.70 | Objetivo del diseño |
+| Tamaños de muestra a probar | 200, 400, 800 | Hasta seis, de 50 a 5000 |
+| Muestras de cada tamaño | 100 | Con menos, el resultado es menos seguro |
+| Soluciones utilizables deseadas; mayor error típico | 95 %; 0.10 | Objetivos del tamaño de la muestra |
+| Semilla | 2026 | La misma semilla da el mismo resultado |
+| Segundos por bloque de dos, tres y cuatro | 10, 17, 26 | Tiempo de respuesta. Son supuestos, no datos de un estudio: escriba los de su piloto |
+
+**Qué cabe esperar.** Esto apareció en las simulaciones hechas para construirlo:
+
+- Con afirmaciones inversas mezcladas en los bloques y 300 personas o más, las cargas salen
+  sin sesgo. Con 150 personas, muchas muestras no dieron una solución utilizable.
+- Con solo afirmaciones positivas, las correlaciones entre rasgos salen sesgadas incluso con
+  1000 personas, la fiabilidad es menor y cada bloque añadido ayuda menos.
+- Con pocas personas, el análisis informa de una fiabilidad mayor que la real.
+
+**Qué no puede decir**
+
+- Nada sobre la validez. Las personas simuladas siguen el modelo por construcción, y las
+  reales pueden responder sin atención o según la deseabilidad.
+- Nada sobre formatos incompletos (más/menos con cuatro, elección única), respuestas
+  perdidas o grupos. Supone rangos completos, así que esos diseños necesitan más personas.
+- Las personas sintéticas no se guardan en jamovi. El código R equivalente escribe un
+  archivo con una muestra parecida.
+- No se simulan diseños de más de 120 comparaciones (40 bloques de tres, 20 de cuatro), porque tardarían demasiado.
+
+**Tiempo.** Los tres tamaños por defecto y la comparación tardaron 40 s en el servidor
+Linux; cuente con dos o tres minutos en un equipo corriente. Crece deprisa con el diseño:
+cada tamaño de 100 muestras tardó cerca de un minuto en el servidor con 60 afirmaciones en
+bloques de tres, y de dos a once minutos con 120. Lo más lento son las muestras de pocas
+personas, y un tamaño se detiene antes cuando ya no puede ser utilizable ni la mitad de sus
+soluciones. Cada tamaño aparece en cuanto está listo, y
+cambiar un objetivo no vuelve a simular.
+
+## 11. Referencias
 
 Asparouhov, T., & Muthén, B. (2010). *Simple second order chi-square correction* [Mplus Technical Appendix]. https://www.statmodel.com/download/WLSMV_new_chi21.pdf
 
@@ -398,6 +476,8 @@ Jansen, M. T., & Schulze, R. (2024). Linear factor analytic Thurstonian forced-c
 Lee, P., Joo, S.-H., & Stark, S. (2021). Detecting DIF in multidimensional forced choice measures using the Thurstonian item response theory model. *Organizational Research Methods, 24*(4), 739–771. https://doi.org/10.1177/1094428120959822
 
 Li, M., Zhang, B., Li, L., Sun, T., & Brown, A. (2025). Mixed-keying or desirability-matching in the construction of forced-choice measures? *Organizational Research Methods, 28*(2), 296–329. https://doi.org/10.1177/10944281241229784
+
+Muthén, L. K., & Muthén, B. O. (2002). How to use a Monte Carlo study to decide on sample size and determine power. *Structural Equation Modeling, 9*(4), 599–620. https://doi.org/10.1207/S15328007SEM0904_8
 
 Rosseel, Y. (2012). lavaan: An R package for structural equation modeling. *Journal of Statistical Software, 48*(2), 1–36. https://doi.org/10.18637/jss.v048.i02
 

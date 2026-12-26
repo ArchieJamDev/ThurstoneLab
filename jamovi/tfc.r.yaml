@@ -779,6 +779,78 @@ items:
       - estimator
       - ciWidth
 
+  - name: precisionTable
+    title: Precision along the trait
+    type: Table
+    visible: false
+    rows: 0
+    refs:
+      - frick_2023
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+    columns:
+      - name: trait
+        title: Trait
+        type: text
+      - name: at1
+        title: '-2'
+        type: number
+        format: zto
+        superTitle: Standard error at a score of
+      - name: at2
+        title: '-1'
+        type: number
+        format: zto
+        superTitle: Standard error at a score of
+      - name: at3
+        title: '0'
+        type: number
+        format: zto
+        superTitle: Standard error at a score of
+      - name: at4
+        title: '1'
+        type: number
+        format: zto
+        superTitle: Standard error at a score of
+      - name: at5
+        title: '2'
+        type: number
+        format: zto
+        superTitle: Standard error at a score of
+      - name: range
+        title: Reliability of .70 or more
+        type: text
+
+  - name: curvePlot
+    title: Precision along the trait
+    type: Image
+    visible: false
+    width: 640
+    height: 420
+    renderFun: .plotCurve
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+
   - name: classicalPlot
     title: Classical and Thurstonian scores
     type: Image
@@ -839,6 +911,247 @@ items:
       - estimator
       - ciWidth
       - person
+
+  - name: groupFit
+    title: Groups compared
+    type: Table
+    visible: false
+    rows: 0
+    refs:
+      - lee_2021
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+      - group
+    columns:
+      - name: group
+        title: Group
+        type: text
+      - name: n
+        title: Persons
+        type: integer
+      - name: chisq
+        title: χ²
+        type: number
+      - name: df
+        title: df
+        type: integer
+      - name: p
+        title: p
+        type: number
+        format: zto,pvalue
+      - name: cfi
+        title: CFI
+        type: number
+        format: zto
+      - name: rmsea
+        title: RMSEA
+        type: number
+        format: zto
+
+  - name: invariance
+    title: Invariance between groups
+    type: Table
+    visible: false
+    rows: 0
+    refs:
+      - asparouhov_2010
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+      - group
+    columns:
+      - name: group
+        title: Groups
+        type: text
+      - name: level
+        title: Hypothesis
+        type: text
+      - name: chisq
+        title: χ²
+        type: number
+      - name: df
+        title: df
+        type: integer
+      - name: p
+        title: p
+        type: number
+        format: zto,pvalue
+      - name: result
+        title: Result
+        type: text
+
+  - name: impact
+    title: Differences between groups in the traits
+    type: Table
+    visible: false
+    rows: 0
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+      - group
+    columns:
+      - name: group
+        title: Groups
+        type: text
+      - name: trait
+        title: Trait
+        type: text
+      - name: difference
+        title: Difference in means
+        type: number
+      - name: se
+        title: SE
+        type: number
+      - name: lower
+        title: Lower
+        type: number
+        superTitle: Confidence interval
+      - name: upper
+        title: Upper
+        type: number
+        superTitle: Confidence interval
+      - name: p
+        title: p
+        type: number
+        format: zto,pvalue
+      - name: sd
+        title: Ratio of SD
+        type: number
+      - name: all
+        title: With every block
+        type: number
+
+  - name: impactPlot
+    title: Differences between groups in the traits
+    type: Image
+    visible: false
+    width: 640
+    height: 320
+    renderFun: .plotImpact
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+      - group
+
+  - name: dif
+    title: Blocks that work differently (DIF)
+    type: Table
+    visible: false
+    rows: 0
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+      - group
+    columns:
+      - name: group
+        title: Groups
+        type: text
+      - name: block
+        title: Block
+        type: integer
+      - name: chisqLoading
+        title: χ²
+        type: number
+        superTitle: Loadings
+      - name: dfLoading
+        title: df
+        type: integer
+        superTitle: Loadings
+      - name: pLoading
+        title: Adjusted p
+        type: number
+        format: 'zto,pvalue'
+        superTitle: Loadings
+      - name: chisqThreshold
+        title: χ²
+        type: number
+        superTitle: Thresholds
+      - name: dfThreshold
+        title: df
+        type: integer
+        superTitle: Thresholds
+      - name: pThreshold
+        title: Adjusted p
+        type: number
+        format: 'zto,pvalue'
+        superTitle: Thresholds
+      - name: comparison
+        title: Largest change in
+        type: text
+      - name: size
+        title: Change
+        type: number
+        format: zto
+      - name: review
+        title: Review
+        type: text
+
+  - name: difPlot
+    title: Change in each comparison
+    type: Image
+    visible: false
+    width: 640
+    height: 560
+    renderFun: .plotDif
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+      - group
 
   - name: scoresOV
     title: Scores and standard errors

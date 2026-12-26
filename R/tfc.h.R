@@ -33,9 +33,13 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showThresholds = FALSE,
             showScorePlot = TRUE,
             showPrecision = FALSE,
+            showPrecisionCurve = TRUE,
             showClassical = TRUE,
             showContrast = FALSE,
             person = 0,
+            group = NULL,
+            showDifPlot = TRUE,
+            showImpactPlot = TRUE,
             desirability = "",
             desirabilityGap = 1,
             showChoices = TRUE,
@@ -223,6 +227,10 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showPrecision",
                 showPrecision,
                 default=FALSE)
+            private$..showPrecisionCurve <- jmvcore::OptionBool$new(
+                "showPrecisionCurve",
+                showPrecisionCurve,
+                default=TRUE)
             private$..showClassical <- jmvcore::OptionBool$new(
                 "showClassical",
                 showClassical,
@@ -240,6 +248,22 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "scoresOV")
             private$..classicalOV <- jmvcore::OptionOutput$new(
                 "classicalOV")
+            private$..group <- jmvcore::OptionVariable$new(
+                "group",
+                group,
+                suggested=list(
+                    "nominal"),
+                permitted=list(
+                    "factor"),
+                default=NULL)
+            private$..showDifPlot <- jmvcore::OptionBool$new(
+                "showDifPlot",
+                showDifPlot,
+                default=TRUE)
+            private$..showImpactPlot <- jmvcore::OptionBool$new(
+                "showImpactPlot",
+                showImpactPlot,
+                default=TRUE)
             private$..desirability <- jmvcore::OptionString$new(
                 "desirability",
                 desirability,
@@ -306,11 +330,15 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showThresholds)
             self$.addOption(private$..showScorePlot)
             self$.addOption(private$..showPrecision)
+            self$.addOption(private$..showPrecisionCurve)
             self$.addOption(private$..showClassical)
             self$.addOption(private$..showContrast)
             self$.addOption(private$..person)
             self$.addOption(private$..scoresOV)
             self$.addOption(private$..classicalOV)
+            self$.addOption(private$..group)
+            self$.addOption(private$..showDifPlot)
+            self$.addOption(private$..showImpactPlot)
             self$.addOption(private$..desirability)
             self$.addOption(private$..desirabilityGap)
             self$.addOption(private$..showChoices)
@@ -347,11 +375,15 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showThresholds = function() private$..showThresholds$value,
         showScorePlot = function() private$..showScorePlot$value,
         showPrecision = function() private$..showPrecision$value,
+        showPrecisionCurve = function() private$..showPrecisionCurve$value,
         showClassical = function() private$..showClassical$value,
         showContrast = function() private$..showContrast$value,
         person = function() private$..person$value,
         scoresOV = function() private$..scoresOV$value,
         classicalOV = function() private$..classicalOV$value,
+        group = function() private$..group$value,
+        showDifPlot = function() private$..showDifPlot$value,
+        showImpactPlot = function() private$..showImpactPlot$value,
         desirability = function() private$..desirability$value,
         desirabilityGap = function() private$..desirabilityGap$value,
         showChoices = function() private$..showChoices$value,
@@ -387,11 +419,15 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showThresholds = NA,
         ..showScorePlot = NA,
         ..showPrecision = NA,
+        ..showPrecisionCurve = NA,
         ..showClassical = NA,
         ..showContrast = NA,
         ..person = NA,
         ..scoresOV = NA,
         ..classicalOV = NA,
+        ..group = NA,
+        ..showDifPlot = NA,
+        ..showImpactPlot = NA,
         ..desirability = NA,
         ..desirabilityGap = NA,
         ..showChoices = NA,
@@ -435,9 +471,17 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         scores = function() private$.items[["scores"]],
         scorePlot = function() private$.items[["scorePlot"]],
         precisionPlot = function() private$.items[["precisionPlot"]],
+        precisionTable = function() private$.items[["precisionTable"]],
+        curvePlot = function() private$.items[["curvePlot"]],
         classicalPlot = function() private$.items[["classicalPlot"]],
         contrastPlot = function() private$.items[["contrastPlot"]],
         profilePlot = function() private$.items[["profilePlot"]],
+        groupFit = function() private$.items[["groupFit"]],
+        invariance = function() private$.items[["invariance"]],
+        impact = function() private$.items[["impact"]],
+        impactPlot = function() private$.items[["impactPlot"]],
+        dif = function() private$.items[["dif"]],
+        difPlot = function() private$.items[["difPlot"]],
         scoresOV = function() private$.items[["scoresOV"]],
         classicalOV = function() private$.items[["classicalOV"]],
         interpretation = function() private$.items[["interpretation"]],
@@ -1291,6 +1335,85 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "estimate",
                     "estimator",
                     "ciWidth")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="precisionTable",
+                title="Precision along the trait",
+                visible=FALSE,
+                rows=0,
+                refs=list(
+                    "frick_2023"),
+                clearWith=list(
+                    "declare",
+                    "blockSize",
+                    "traits",
+                    "blocks",
+                    "designText",
+                    "answers",
+                    "format",
+                    "rankOrder",
+                    "estimate",
+                    "estimator",
+                    "ciWidth"),
+                columns=list(
+                    list(
+                        `name`="trait", 
+                        `title`="Trait", 
+                        `type`="text"),
+                    list(
+                        `name`="at1", 
+                        `title`="-2", 
+                        `type`="number", 
+                        `format`="zto", 
+                        `superTitle`="Standard error at a score of"),
+                    list(
+                        `name`="at2", 
+                        `title`="-1", 
+                        `type`="number", 
+                        `format`="zto", 
+                        `superTitle`="Standard error at a score of"),
+                    list(
+                        `name`="at3", 
+                        `title`="0", 
+                        `type`="number", 
+                        `format`="zto", 
+                        `superTitle`="Standard error at a score of"),
+                    list(
+                        `name`="at4", 
+                        `title`="1", 
+                        `type`="number", 
+                        `format`="zto", 
+                        `superTitle`="Standard error at a score of"),
+                    list(
+                        `name`="at5", 
+                        `title`="2", 
+                        `type`="number", 
+                        `format`="zto", 
+                        `superTitle`="Standard error at a score of"),
+                    list(
+                        `name`="range", 
+                        `title`="Reliability of .70 or more", 
+                        `type`="text"))))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="curvePlot",
+                title="Precision along the trait",
+                visible=FALSE,
+                width=640,
+                height=420,
+                renderFun=".plotCurve",
+                clearWith=list(
+                    "declare",
+                    "blockSize",
+                    "traits",
+                    "blocks",
+                    "designText",
+                    "answers",
+                    "format",
+                    "rankOrder",
+                    "estimate",
+                    "estimator",
+                    "ciWidth")))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="classicalPlot",
@@ -1352,6 +1475,280 @@ tfcResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "estimator",
                     "ciWidth",
                     "person")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="groupFit",
+                title="Groups compared",
+                visible=FALSE,
+                rows=0,
+                refs=list(
+                    "lee_2021"),
+                clearWith=list(
+                    "declare",
+                    "blockSize",
+                    "traits",
+                    "blocks",
+                    "designText",
+                    "answers",
+                    "format",
+                    "rankOrder",
+                    "estimate",
+                    "estimator",
+                    "ciWidth",
+                    "group"),
+                columns=list(
+                    list(
+                        `name`="group", 
+                        `title`="Group", 
+                        `type`="text"),
+                    list(
+                        `name`="n", 
+                        `title`="Persons", 
+                        `type`="integer"),
+                    list(
+                        `name`="chisq", 
+                        `title`="\u03C7\u00B2", 
+                        `type`="number"),
+                    list(
+                        `name`="df", 
+                        `title`="df", 
+                        `type`="integer"),
+                    list(
+                        `name`="p", 
+                        `title`="p", 
+                        `type`="number", 
+                        `format`="zto,pvalue"),
+                    list(
+                        `name`="cfi", 
+                        `title`="CFI", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="rmsea", 
+                        `title`="RMSEA", 
+                        `type`="number", 
+                        `format`="zto"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="invariance",
+                title="Invariance between groups",
+                visible=FALSE,
+                rows=0,
+                refs=list(
+                    "asparouhov_2010"),
+                clearWith=list(
+                    "declare",
+                    "blockSize",
+                    "traits",
+                    "blocks",
+                    "designText",
+                    "answers",
+                    "format",
+                    "rankOrder",
+                    "estimate",
+                    "estimator",
+                    "ciWidth",
+                    "group"),
+                columns=list(
+                    list(
+                        `name`="group", 
+                        `title`="Groups", 
+                        `type`="text"),
+                    list(
+                        `name`="level", 
+                        `title`="Hypothesis", 
+                        `type`="text"),
+                    list(
+                        `name`="chisq", 
+                        `title`="\u03C7\u00B2", 
+                        `type`="number"),
+                    list(
+                        `name`="df", 
+                        `title`="df", 
+                        `type`="integer"),
+                    list(
+                        `name`="p", 
+                        `title`="p", 
+                        `type`="number", 
+                        `format`="zto,pvalue"),
+                    list(
+                        `name`="result", 
+                        `title`="Result", 
+                        `type`="text"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="impact",
+                title="Differences between groups in the traits",
+                visible=FALSE,
+                rows=0,
+                clearWith=list(
+                    "declare",
+                    "blockSize",
+                    "traits",
+                    "blocks",
+                    "designText",
+                    "answers",
+                    "format",
+                    "rankOrder",
+                    "estimate",
+                    "estimator",
+                    "ciWidth",
+                    "group"),
+                columns=list(
+                    list(
+                        `name`="group", 
+                        `title`="Groups", 
+                        `type`="text"),
+                    list(
+                        `name`="trait", 
+                        `title`="Trait", 
+                        `type`="text"),
+                    list(
+                        `name`="difference", 
+                        `title`="Difference in means", 
+                        `type`="number"),
+                    list(
+                        `name`="se", 
+                        `title`="SE", 
+                        `type`="number"),
+                    list(
+                        `name`="lower", 
+                        `title`="Lower", 
+                        `type`="number", 
+                        `superTitle`="Confidence interval"),
+                    list(
+                        `name`="upper", 
+                        `title`="Upper", 
+                        `type`="number", 
+                        `superTitle`="Confidence interval"),
+                    list(
+                        `name`="p", 
+                        `title`="p", 
+                        `type`="number", 
+                        `format`="zto,pvalue"),
+                    list(
+                        `name`="sd", 
+                        `title`="Ratio of SD", 
+                        `type`="number"),
+                    list(
+                        `name`="all", 
+                        `title`="With every block", 
+                        `type`="number"))))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="impactPlot",
+                title="Differences between groups in the traits",
+                visible=FALSE,
+                width=640,
+                height=320,
+                renderFun=".plotImpact",
+                clearWith=list(
+                    "declare",
+                    "blockSize",
+                    "traits",
+                    "blocks",
+                    "designText",
+                    "answers",
+                    "format",
+                    "rankOrder",
+                    "estimate",
+                    "estimator",
+                    "ciWidth",
+                    "group")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="dif",
+                title="Blocks that work differently (DIF)",
+                visible=FALSE,
+                rows=0,
+                clearWith=list(
+                    "declare",
+                    "blockSize",
+                    "traits",
+                    "blocks",
+                    "designText",
+                    "answers",
+                    "format",
+                    "rankOrder",
+                    "estimate",
+                    "estimator",
+                    "ciWidth",
+                    "group"),
+                columns=list(
+                    list(
+                        `name`="group", 
+                        `title`="Groups", 
+                        `type`="text"),
+                    list(
+                        `name`="block", 
+                        `title`="Block", 
+                        `type`="integer"),
+                    list(
+                        `name`="chisqLoading", 
+                        `title`="\u03C7\u00B2", 
+                        `type`="number", 
+                        `superTitle`="Loadings"),
+                    list(
+                        `name`="dfLoading", 
+                        `title`="df", 
+                        `type`="integer", 
+                        `superTitle`="Loadings"),
+                    list(
+                        `name`="pLoading", 
+                        `title`="Adjusted p", 
+                        `type`="number", 
+                        `format`="zto,pvalue", 
+                        `superTitle`="Loadings"),
+                    list(
+                        `name`="chisqThreshold", 
+                        `title`="\u03C7\u00B2", 
+                        `type`="number", 
+                        `superTitle`="Thresholds"),
+                    list(
+                        `name`="dfThreshold", 
+                        `title`="df", 
+                        `type`="integer", 
+                        `superTitle`="Thresholds"),
+                    list(
+                        `name`="pThreshold", 
+                        `title`="Adjusted p", 
+                        `type`="number", 
+                        `format`="zto,pvalue", 
+                        `superTitle`="Thresholds"),
+                    list(
+                        `name`="comparison", 
+                        `title`="Largest change in", 
+                        `type`="text"),
+                    list(
+                        `name`="size", 
+                        `title`="Change", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="review", 
+                        `title`="Review", 
+                        `type`="text"))))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="difPlot",
+                title="Change in each comparison",
+                visible=FALSE,
+                width=640,
+                height=560,
+                renderFun=".plotDif",
+                clearWith=list(
+                    "declare",
+                    "blockSize",
+                    "traits",
+                    "blocks",
+                    "designText",
+                    "answers",
+                    "format",
+                    "rankOrder",
+                    "estimate",
+                    "estimator",
+                    "ciWidth",
+                    "group")))
             self$add(jmvcore::Output$new(
                 options=options,
                 name="scoresOV",
@@ -1433,7 +1830,9 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' comparisons, standardized loadings, trait correlations, and scores with 
 #' standard errors and reliability that can be saved to the data, with 
 #' plain-language interpretation. It reads ranks, paired comparisons, 
-#' most/least and single choices, and linked blocks.
+#' most/least and single choices, and linked blocks. It shows the precision 
+#' along each trait and compares groups: invariance, blocks that work 
+#' differently (DIF) and differences in the traits.
 #' 
 #' @param data .
 #' @param declare .
@@ -1460,9 +1859,13 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showThresholds .
 #' @param showScorePlot .
 #' @param showPrecision .
+#' @param showPrecisionCurve .
 #' @param showClassical .
 #' @param showContrast .
 #' @param person .
+#' @param group .
+#' @param showDifPlot .
+#' @param showImpactPlot .
 #' @param desirability .
 #' @param desirabilityGap .
 #' @param showChoices .
@@ -1502,9 +1905,17 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$scores} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$scorePlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$precisionPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$precisionTable} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$curvePlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$classicalPlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$contrastPlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$profilePlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$groupFit} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$invariance} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$impact} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$impactPlot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$dif} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$difPlot} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$scoresOV} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$classicalOV} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$interpretation} \tab \tab \tab \tab \tab a html \cr
@@ -1548,9 +1959,13 @@ tfc <- function(
     showThresholds = FALSE,
     showScorePlot = TRUE,
     showPrecision = FALSE,
+    showPrecisionCurve = TRUE,
     showClassical = TRUE,
     showContrast = FALSE,
     person = 0,
+    group = NULL,
+    showDifPlot = TRUE,
+    showImpactPlot = TRUE,
     desirability = "",
     desirabilityGap = 1,
     showChoices = TRUE,
@@ -1566,11 +1981,14 @@ tfc <- function(
         stop("tfc requires jmvcore to be installed (restart may be required)")
 
     if ( ! missing(answers)) answers <- jmvcore::resolveQuo(jmvcore::enquo(answers))
+    if ( ! missing(group)) group <- jmvcore::resolveQuo(jmvcore::enquo(group))
     if (missing(data))
         data <- jmvcore::marshalData(
             parent.frame(),
-            `if`( ! missing(answers), answers, NULL))
+            `if`( ! missing(answers), answers, NULL),
+            `if`( ! missing(group), group, NULL))
 
+    for (v in group) if (v %in% names(data)) data[[v]] <- as.factor(data[[v]])
 
     options <- tfcOptions$new(
         declare = declare,
@@ -1597,9 +2015,13 @@ tfc <- function(
         showThresholds = showThresholds,
         showScorePlot = showScorePlot,
         showPrecision = showPrecision,
+        showPrecisionCurve = showPrecisionCurve,
         showClassical = showClassical,
         showContrast = showContrast,
         person = person,
+        group = group,
+        showDifPlot = showDifPlot,
+        showImpactPlot = showImpactPlot,
         desirability = desirability,
         desirabilityGap = desirabilityGap,
         showChoices = showChoices,

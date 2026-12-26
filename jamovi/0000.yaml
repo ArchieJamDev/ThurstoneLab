@@ -28,7 +28,8 @@ analyses:
     description: >
       Declares a forced-choice questionnaire (traits, direction of the
       statements and blocks of two, three or four), previews its design and
-      estimates the Thurstonian IRT model and the scores of the persons.
+      estimates the Thurstonian IRT model, the scores of the persons and their
+      precision, and compares groups (invariance and DIF).
     category: analyses
 datasets:
   - name: Simulated forced-choice blocks of three (n=1000)
@@ -36,5 +37,11 @@ datasets:
     description: >-
       Thirty statements of three traits in ten blocks of three, one of them
       reverse-keyed in each block, ranked by 1000 simulated persons - see
+      data/README.md
+  - name: Simulated forced-choice blocks in two groups (n=1200)
+    path: thurstonelab_groups.csv
+    description: >-
+      The same thirty statements ranked by two groups of 600 simulated persons,
+      with one block that works differently in the second group - see
       data/README.md
 ...

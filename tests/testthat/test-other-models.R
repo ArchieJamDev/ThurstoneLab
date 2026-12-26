@@ -160,8 +160,10 @@ test_that("every plot has its explanation", {
                    showClassical = TRUE, showContrast = TRUE, person = 3,
                    desirability = paste(sim$name, seq_along(sim$name), collapse = "\n"))
     images <- Filter(function(item) inherits(item, "Image"), res$items)
-    expect_length(images, 14)
-    for (image in images) {
+    expect_length(images, 17)
+    # The two plots of the groups are in test-groups.R.
+    # ES: Los dos gráficos de los grupos están en test-groups.R.
+    for (image in Filter(function(item) !item$name %in% c("impactPlot", "difPlot"), images)) {
         caption <- image$state$labels$caption
         expect_true(is.character(caption) && nchar(caption) > 100, info = image$name)
         lines <- strsplit(ThurstoneLab:::.tl_wrap(caption, image$width), "\n")[[1]]

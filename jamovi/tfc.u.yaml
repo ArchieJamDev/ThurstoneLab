@@ -97,6 +97,14 @@ children:
             isTarget: true
             height: large
             enable: (declare:text)
+      - type: TargetLayoutBox
+        label: Groups to compare
+        children:
+          - type: VariablesListBox
+            name: group
+            isTarget: true
+            maxItemCount: 1
+            enable: (estimate)
   - type: CollapseBox
     label: Design as Text
     name: designTextBox
@@ -246,6 +254,9 @@ children:
             name: showPrecision
             enable: (estimate)
           - type: CheckBox
+            name: showPrecisionCurve
+            enable: (estimate)
+          - type: CheckBox
             name: showClassical
             enable: (estimate)
           - type: CheckBox
@@ -264,6 +275,20 @@ children:
               - type: Output
                 name: classicalOV
                 enable: (estimate)
+  - type: CollapseBox
+    label: Comparison of Groups
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: CheckBox
+            name: showImpactPlot
+            enable: (estimate && group)
+          - type: CheckBox
+            name: showDifPlot
+            enable: (estimate && group)
   - type: CollapseBox
     label: Desirability
     collapsed: true

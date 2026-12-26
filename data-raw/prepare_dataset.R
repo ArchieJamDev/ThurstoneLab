@@ -38,6 +38,15 @@
 # del juicio comparativo de Thurstone); 1 = la preferida del bloque, 3 = la
 # menos preferida.
 #
+# A second file, for the comparison between groups, has the same questionnaire
+# answered by two groups of 600 persons. In group B the mean of trait A is 0.5
+# higher and its standard deviation 1.2, and statement s13_A is 0.7 more
+# attractive for the same traits, so block 5 works differently.
+# ES: Un segundo archivo, para la comparación entre grupos, tiene el mismo
+# cuestionario respondido por dos grupos de 600 personas. En el grupo B la media
+# del rasgo A es 0,5 mayor y su desviación estándar 1,2, y la afirmación s13_A es
+# 0,7 más atractiva con los mismos rasgos, así que el bloque 5 funciona distinto.
+#
 # These data show how the module works. They are not evidence of its validity.
 # ES: Estos datos muestran cómo funciona el módulo. No son prueba de validez.
 #
@@ -61,10 +70,26 @@ error <- matrix(stats::rnorm(n_statements * n_persons), ncol = n_statements) %*%
 utility <- sweep(traits[, trait], 2, loading, `*`) + error
 utility <- sweep(utility, 2, average, `+`)
 
-ranks <- do.call(cbind, lapply(seq_len(n_blocks), function(b)
-    t(apply(-utility[, 3 * (b - 1) + 1:3], 1, rank))))
-colnames(ranks) <- paste0(sprintf("s%02d_", seq_len(n_statements)), c("A", "B", "C")[trait],
-                          ifelse(reverse, "_r", ""))
-
-utils::write.csv(cbind(id = seq_len(n_persons), ranks), "data/thurstonelab_blocks3.csv",
+# Rank of each statement within its block.
+# ES: Rango de cada afirmación dentro de su bloque.
+as_ranks <- function(utility) {
+    ranks <- do.call(cbind, lapply(seq_len(n_blocks), function(b)
+        t(apply(-utility[, 3 * (b - 1) + 1:3], 1, rank))))
+    colnames(ranks) <- paste0(sprintf("s%02d_", seq_len(n_statements)), c("A", "B", "C")[trait],
+                              ifelse(reverse, "_r", ""))
+    ranks
+}
+utils::write.csv(cbind(id = seq_len(n_persons), as_ranks(utility)), "data/thurstonelab_blocks3.csv",
                  row.names = FALSE, quote = FALSE)
+
+n_group <- 600
+group <- rep(c("A", "B"), each = n_group)
+traits <- matrix(stats::rnorm(6 * n_group), ncol = 3)
+traits[group == "B", 1] <- 0.5 + 1.2 * traits[group == "B", 1]
+error <- matrix(stats::rnorm(n_statements * 2 * n_group), ncol = n_statements) %*%
+    diag(sqrt(1 - loading^2))
+utility <- sweep(sweep(traits[, trait], 2, loading, `*`) + error, 2, average, `+`)
+utility[group == "B", 13] <- utility[group == "B", 13] + 0.7
+utils::write.csv(data.frame(id = seq_len(2 * n_group), group = paste("Group", group),
+                            as_ranks(utility)),
+                 "data/thurstonelab_groups.csv", row.names = FALSE, quote = FALSE)

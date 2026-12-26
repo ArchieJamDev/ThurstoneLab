@@ -14,6 +14,8 @@ Planning a questionnaire before collecting data.
 * **Syntax for Mplus**, as text and off by default, in the main analysis. The module
   never runs Mplus.
 * Scores of blocks of four are computed about three times faster, with the same result.
+* The standard errors are the same with lavaan 0.6 and 0.7, which changed how it computes
+  them. jamovi 28.21 has 0.6-21, so nothing changes there.
 
 Analyses saved with 1.0.0 keep their options: none changed its name.
 

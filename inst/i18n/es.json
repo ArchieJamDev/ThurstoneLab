@@ -290,10 +290,10 @@
             "Each bar is a comparison, named block: first > second statement. Right of 0.50 more persons prefer the first; left of it, the second. Beyond the dashed lines (0.05 and 0.95) almost everyone agrees and the comparison says little about the traits.": [
                 "Cada barra es una comparación, con el nombre bloque: primera > segunda afirmación. A la derecha de 0.50, más personas prefieren la primera; a la izquierda, la segunda. Más allá de las líneas discontinuas (0.05 y 0.95), casi todas coinciden y la comparación dice poco de los rasgos."
             ],
-            "Each bar is the reliability of the scores of a trait, from 0 to 1, with their typical standard error (SE) written inside. Dashed line: 0.70, an orientative value; below it, a score is rarely enough for decisions on single persons.": [
+            "Each bar is the reliability of the scores of a trait, from 0 to 1, with their typical standard error (SE) written inside. Dashed line: 0.70, a rough guideline; below it, a score is rarely enough for decisions on single persons.": [
                 "Cada barra es la fiabilidad de las puntuaciones de un rasgo, de 0 a 1, con su error estándar (EE) típico escrito dentro. Línea discontinua: 0.70, valor orientativo; por debajo, una puntuación rara vez basta para decidir sobre personas concretas."
             ],
-            "Each bar is the typical difference between the observed and expected correlations of the comparisons of a block. Longer bars: blocks to review first. Dashed line: 0.10, an orientative value.": [
+            "Each bar is the typical difference between the observed and expected correlations of the comparisons of a block. Longer bars: blocks to review first. Dashed line: 0.10, a rough guideline.": [
                 "Cada barra es la diferencia típica entre las correlaciones observadas y esperadas de las comparaciones de un bloque. Barras más largas: bloques que conviene revisar primero. Línea discontinua: 0.10, valor orientativo."
             ],
             "Each block has": [
@@ -365,10 +365,10 @@
             "Fit. The design is too small to test the model: after the correction there are no degrees of freedom left, so the fit says nothing for or against it. More blocks would allow the test.": [
                 "Ajuste. El diseño es demasiado pequeño para poner a prueba el modelo: tras la corrección no quedan grados de libertad, así que el ajuste no dice nada a favor ni en contra. Con más bloques se podría comprobar."
             ],
-            "Fit. The model does not reproduce the choices closely (CFI below .95 or RMSEA above .06, orientative values of Hu & Bentler, 1999; see References). Some statements may not measure only their trait, or may differ much in desirability within their block. Start with the statements marked in the table of loadings, and take the scores with caution.": [
+            "Fit. The model does not reproduce the choices closely (CFI below .95 or RMSEA above .06, rough guidelines of Hu & Bentler, 1999; see References). Some statements may not measure only their trait, or may differ much in desirability within their block. Start with the statements marked in the table of loadings, and take the scores with caution.": [
                 "Ajuste. El modelo no reproduce bien las elecciones (CFI menor que 0.95 o RMSEA mayor que 0.06, valores orientativos de Hu y Bentler, 1999; vea Referencias). Puede que algunas afirmaciones no midan solo su rasgo o que difieran mucho en deseabilidad dentro de su bloque. Empiece por las afirmaciones marcadas en la tabla de cargas y tome las puntuaciones con cautela."
             ],
-            "Fit. The model reproduces the choices closely (CFI of at least .95 and RMSEA of at most .06, orientative values of Hu & Bentler, 1999; see References). This supports the declared structure, but it does not show that the scores compare persons well: that depends on the direction of the statements and on the reliability.": [
+            "Fit. The model reproduces the choices closely (CFI of at least .95 and RMSEA of at most .06, rough guidelines of Hu & Bentler, 1999; see References). This supports the declared structure, but it does not show that the scores compare persons well: that depends on the direction of the statements and on the reliability.": [
                 "Ajuste. El modelo reproduce bien las elecciones (CFI de al menos 0.95 y RMSEA de 0.06 como máximo, valores orientativos de Hu y Bentler, 1999; vea Referencias). Esto apoya la estructura declarada, pero no demuestra que las puntuaciones comparen bien a las personas: eso depende de la dirección de las afirmaciones y de la fiabilidad."
             ],
             "Fits as well": [
@@ -713,7 +713,7 @@
             "Rows of data": [
                 "Filas de datos"
             ],
-            "Rule declared beforehand: a model fits worse than the IRT model when its CFI is more than .010 lower or its RMSEA more than .015 higher (Chen, 2007; orientative values, proposed for another kind of comparison). Between models that fit as well, prefer the one with fewer parameters. The scores always come from the IRT model.": [
+            "Rule declared beforehand: a model fits worse than the IRT model when its CFI is more than .010 lower or its RMSEA more than .015 higher (Chen, 2007; rough guidelines, proposed for another kind of comparison). Between models that fit as well, prefer the one with fewer parameters. The scores always come from the IRT model.": [
                 "Regla declarada de antemano: un modelo ajusta peor que el IRT si su CFI es más de 0.010 menor o su RMSEA más de 0.015 mayor (Chen, 2007; valores orientativos, propuestos para otro tipo de comparación). Entre modelos que ajustan igual de bien, prefiera el que tiene menos parámetros. Las puntuaciones siempre vienen del modelo IRT."
             ],
             "Same statement twice: change one": [
@@ -941,7 +941,7 @@
             "Their standard errors were multiplied by a factor obtained by simulation, because repeated statements bring the same error to several blocks.": [
                 "Sus errores estándar se multiplicaron por un factor obtenido por simulación, porque las afirmaciones repetidas llevan el mismo error a varios bloques."
             ],
-            "There are %.1f persons per free parameter. With fewer than 5, an orientative value, the estimates are unstable.": [
+            "There are %.1f persons per free parameter. With fewer than 5, a rough guideline, the estimates are unstable.": [
                 "Hay %.1f personas por parámetro libre. Con menos de 5, un valor orientativo, las estimaciones son inestables."
             ],
             "There are %d columns of answers, but this design and format need %d. Check the format, the block size and the columns; nothing is read until they agree.": [

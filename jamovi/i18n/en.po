@@ -414,11 +414,11 @@ msgid "Each bar is a comparison, named block: first > second statement. Right of
 msgstr ""
 
 #: R/texts.R
-msgid "Each bar is the reliability of the scores of a trait, from 0 to 1, with their typical standard error (SE) written inside. Dashed line: 0.70, an orientative value; below it, a score is rarely enough for decisions on single persons."
+msgid "Each bar is the reliability of the scores of a trait, from 0 to 1, with their typical standard error (SE) written inside. Dashed line: 0.70, a rough guideline; below it, a score is rarely enough for decisions on single persons."
 msgstr ""
 
 #: R/texts.R
-msgid "Each bar is the typical difference between the observed and expected correlations of the comparisons of a block. Longer bars: blocks to review first. Dashed line: 0.10, an orientative value."
+msgid "Each bar is the typical difference between the observed and expected correlations of the comparisons of a block. Longer bars: blocks to review first. Dashed line: 0.10, a rough guideline."
 msgstr ""
 
 #: tfc/options/format.title
@@ -515,11 +515,11 @@ msgid "Fit. The design is too small to test the model: after the correction ther
 msgstr ""
 
 #: R/texts.R
-msgid "Fit. The model does not reproduce the choices closely (CFI below .95 or RMSEA above .06, orientative values of Hu & Bentler, 1999; see References). Some statements may not measure only their trait, or may differ much in desirability within their block. Start with the statements marked in the table of loadings, and take the scores with caution."
+msgid "Fit. The model does not reproduce the choices closely (CFI below .95 or RMSEA above .06, rough guidelines of Hu & Bentler, 1999; see References). Some statements may not measure only their trait, or may differ much in desirability within their block. Start with the statements marked in the table of loadings, and take the scores with caution."
 msgstr ""
 
 #: R/texts.R
-msgid "Fit. The model reproduces the choices closely (CFI of at least .95 and RMSEA of at most .06, orientative values of Hu & Bentler, 1999; see References). This supports the declared structure, but it does not show that the scores compare persons well: that depends on the direction of the statements and on the reliability."
+msgid "Fit. The model reproduces the choices closely (CFI of at least .95 and RMSEA of at most .06, rough guidelines of Hu & Bentler, 1999; see References). This supports the declared structure, but it does not show that the scores compare persons well: that depends on the direction of the statements and on the reliability."
 msgstr ""
 
 #: R/tfc.b.R
@@ -1001,7 +1001,7 @@ msgid "Rows of data"
 msgstr ""
 
 #: R/texts.R
-msgid "Rule declared beforehand: a model fits worse than the IRT model when its CFI is more than .010 lower or its RMSEA more than .015 higher (Chen, 2007; orientative values, proposed for another kind of comparison). Between models that fit as well, prefer the one with fewer parameters. The scores always come from the IRT model."
+msgid "Rule declared beforehand: a model fits worse than the IRT model when its CFI is more than .010 lower or its RMSEA more than .015 higher (Chen, 2007; rough guidelines, proposed for another kind of comparison). Between models that fit as well, prefer the one with fewer parameters. The scores always come from the IRT model."
 msgstr ""
 
 #: R/tfc.b.R
@@ -1316,7 +1316,7 @@ msgid "Their standard errors were multiplied by a factor obtained by simulation,
 msgstr ""
 
 #: R/texts.R
-msgid "There are %.1f persons per free parameter. With fewer than 5, an orientative value, the estimates are unstable."
+msgid "There are %.1f persons per free parameter. With fewer than 5, a rough guideline, the estimates are unstable."
 msgstr ""
 
 #: R/texts.R

@@ -176,8 +176,34 @@ optimista, y los errores estándar son mayores que con rangos completos.
 | Diferencias entre grupos en los rasgos | ¿Cuánto difieren los grupos? |
 | Puntuaciones clásicas y thurstonianas | ¿Cuánto cambia la puntuación corriente el orden y las correlaciones? |
 
-Debajo de cada gráfico, un texto breve dice qué es cada barra, punto, línea o color y
-cómo se lee.
+### Cómo está explicado el informe
+
+El informe tiene dos clases de texto:
+
+- **Interpretaciones, el texto que cambia con sus datos.** Se muestran siempre. Después
+  de cada tabla, la **interpretación aplicada** da el resultado con sus números, el
+  detalle por rasgo, afirmación, bloque, grupo o persona, qué significa, qué permite el
+  tamaño de su muestra y qué hacer. Al final, la **decisión sugerida** dice qué uso de las
+  puntuaciones es defendible, cuál no lo es todavía, con todos los motivos encontrados, y
+  los próximos pasos.
+- **Ayudas, el texto fijo.** Son iguales con cualquier dato: antes de cada tabla, qué es el
+  resultado, cómo se lee y el error común; debajo de cada gráfico, su objetivo, ejes,
+  colores, patrón esperado, señal de alerta y decisión posible.
+
+Las ayudas están activadas al principio. Para un informe más corto, desmarque **Ayudas
+(texto fijo)** en **Contenido del reporte**. Las interpretaciones son un apoyo para redactar y revisar, no
+sustituyen su juicio sobre el contenido de las afirmaciones.
+
+**¿Son distintas dos personas?** Un error estándar no basta para decirlo. Con un 95 % de
+confianza, sus puntuaciones deben separarse unos 2.8 errores estándar (1.96 × √2). Con un
+error típico de 0.60 son 1.7 puntos. La interpretación de las puntuaciones da esa
+distancia para cada rasgo.
+
+**Deseabilidad declarada y elecciones.** La deseabilidad que usted escribe es un juicio
+previo; las elecciones son lo que hicieron las personas. El informe las compara: en un
+bloque desequilibrado, la afirmación más deseable puede no ser la preferida. Un bloque
+así se revisa en un nuevo piloto; por sí solo no prueba que la deseabilidad moviera las
+elecciones.
 
 Las puntuaciones clásicas cuentan los puntos que gana cada rasgo en sus bloques, y sus
 correlaciones dependen de cómo se construyeron los bloques. Si todas las afirmaciones
@@ -281,7 +307,7 @@ lo incluye.
 | Puntuaciones y errores estándar; puntuaciones clásicas | No | Añaden columnas a los datos |
 | Deseabilidad de las afirmaciones | Vacía | Una línea por afirmación, como `nombre: valor` |
 | Mayor amplitud aceptable | 1 | A partir de la cual un bloque se llama desequilibrado |
-| Guías de lectura | No | Explicaciones breves antes de las tablas |
+| Ayudas (texto fijo) | Sí | Texto que explica cada sección y cada gráfico y no cambia con los datos |
 
 El modelo sin rasgos con covarianzas libres (caso II) solo se estima con bloques
 enlazados y hasta 15 afirmaciones. Los de los casos II y III no están identificados con
@@ -310,6 +336,9 @@ puntos. Los resultados cambian al hacer clic fuera del editor.
 | Menos de cinco personas por parámetro | Lea los resultados como provisionales |
 | Un grupo con menos de 200 personas, o cuya solución no se puede usar | Ese grupo no se compara. Junte categorías, si tiene sentido, o añada personas |
 | Grupos con menos de 500 personas | Solo se encuentran diferencias grandes. No lea su ausencia como una prueba |
+| Las puntuaciones incluyen bloques que funcionan distinto entre grupos | No compare con ellas a personas de grupos diferentes. Para las medias, use la tabla de diferencias, que deja fuera esos bloques |
+| Rasgos que no alcanzan una fiabilidad de 0.70 en ninguna puntuación | No decida sobre personas concretas en ellos. Añada bloques que informen sobre esos rasgos |
+| Deseabilidad declarada desigual | Revise esos bloques en un nuevo piloto. No prueba que la deseabilidad moviera las elecciones |
 | La mitad o más de los bloques funciona distinto | No compare las medias de esos grupos |
 
 **Dos errores que ninguna advertencia puede detectar.** Si la primera elección es el

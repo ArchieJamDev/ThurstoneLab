@@ -508,7 +508,8 @@ module would open in Spanish for English users.
 Text assembled in R at runtime (interpretations, labels, messages) is
 written in English inside jmvcore's `.()`, as a literal string, so the
 catalog tooling extracts it from `R/` as well: long report text in
-`R/texts.R` (read with `.tl_text(self, section, key)`), short labels inline.
+`R/texts.R` (read with `.tl_text(self, section, key)`) if it depends on the data, in
+`R/help-texts.R` if it holds for any data (help), short labels inline.
 `.()` needs the analysis (`self`) in its calling frame, so helpers outside
 the analysis class take `self` as their first argument. Variable parts are
 filled with `sprintf()` after translation. There is no module-level
@@ -537,7 +538,8 @@ El texto que se arma en R en tiempo de ejecución (interpretaciones,
 etiquetas, mensajes) se escribe en inglés dentro de `.()` de jmvcore, como
 texto literal, para que las herramientas del catálogo también lo extraigan
 de `R/`: el texto largo del informe en `R/texts.R` (leído con
-`.tl_text(self, sección, clave)`) y las etiquetas cortas en línea. `.()`
+`.tl_text(self, sección, clave)`) si depende de los datos, en `R/help-texts.R` si vale
+para cualquier dato (ayudas), y las etiquetas cortas en línea. `.()`
 necesita el análisis (`self`) en el marco que lo llama, así que las
 funciones auxiliares fuera de la clase del análisis reciben `self` como
 primer argumento. Las partes variables se llenan con `sprintf()` después

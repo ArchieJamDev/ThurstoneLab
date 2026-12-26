@@ -92,13 +92,11 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             r <- self$results
             r$intro$setVisible(!declared)
             r$keySummary$setVisible(declared && o$showKeySummary)
-            r$designGuide$setVisible(declared && o$showGuides)
             r$design$setVisible(declared)
             r$blockTable$setVisible(declared && nrow(design$blocks) > 0)
             r$balance$setVisible(declared && usable && o$showBalance)
             r$blockMap$setVisible(declared && usable && o$showBlockMap)
             r$pairMatrix$setVisible(declared && usable && o$showPairMatrix)
-            r$interpretation$setVisible(declared && usable)
             r$report$setVisible(declared && usable && o$showReport)
 
             if (!declared) {
@@ -112,10 +110,10 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (usable) {
                 private$.fillBalance(design)
                 n_rows <- ceiling(length(design$usable) / ceiling(sqrt(length(design$usable) * 1.3)))
-                r$blockMap$setSize(680, max(350, 150 * n_rows + 120))
+                r$blockMap$setSize(680, max(350, 150 * n_rows + 90))
                 side <- max(440, 22 * nrow(design$statements) + 160)
-                r$pairMatrix$setSize(side, side + 90)
-                r$choicePlot$setSize(640, max(310, 17 * nrow(design$pairs) + 160))
+                r$pairMatrix$setSize(side, side + 50)
+                r$choicePlot$setSize(640, max(310, 17 * nrow(design$pairs) + 115))
             }
             r$choicePlot$setVisible(declared && usable && o$showChoices)
             r$choices$setVisible(declared && usable && o$showChoices)
@@ -129,6 +127,63 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     r$choices$addRow(rowKey = i, values = list(
                         block = design$pairs$block[i], first = design$pairs$a[i],
                         second = design$pairs$b[i]))
+            private$.placeGuides(design)
+        },
+
+        # ---------------------------------------------------------------------
+        # Guides: each one follows the table or plot that it explains. They are
+        # placed before any data arrive, and again at the end of the run, when
+        # some results may have been hidden.
+        # ES: Guías: cada una sigue a la tabla o al gráfico que explica. Se colocan
+        # antes de que lleguen los datos y otra vez al final de la ejecución,
+        # cuando puede haberse ocultado algún resultado.
+        # ---------------------------------------------------------------------
+        .guides = c(design = "design", desirability = "desirabilityTable", choices = "choices",
+                    fit = "fit", models = "modelsTable", correlations = "correlations",
+                    loadings = "loadings", utilities = "utilities", thresholds = "thresholds",
+                    scores = "scores", precision = "precisionTable", groups = "groupFit"),
+
+        .plotGuides = c(blockMap = "map", pairMatrix = "matrix", desirabilityPlot = "desirability",
+                        choicePlot = "choices", correlationPlot = "correlations",
+                        loadingPlot = "loadings", utilityPlot = "utilities",
+                        residualPlot = "residuals", blockResidualPlot = "block_residuals",
+                        scorePlot = "scores", precisionPlot = "precision", curvePlot = "curve",
+                        classicalPlot = "classical", contrastPlot = "contrast",
+                        profilePlot = "profile", impactPlot = "impact", difPlot = "dif"),
+
+        .placeGuides = function(design) {
+            r <- self$results
+            # Titles are translated when they are shown, so here too.
+            # ES: Los títulos se traducen al mostrarlos, así que aquí también.
+            title <- function(item) self$options$translate(item$title)
+            place <- function(name, of, content) {
+                on <- self$options$showGuides && r[[of]]$visible
+                r[[name]]$setVisible(on)
+                if (on)
+                    r[[name]]$setContent(content())
+            }
+            for (key in names(private$.guides)) {
+                name <- paste0(key, "Guide")
+                place(name, private$.guides[[key]], function()
+                    .tl_help(self, title(r[[name]]), key))
+            }
+            for (plot in names(private$.plotGuides)) {
+                key <- private$.plotGuides[[plot]]
+                if (key == "map" && any(design$statements$times > 1))
+                    key <- "map_linked"
+                if (key == "contrast" && .tl_directions(design)[["opposite"]] > 0)
+                    key <- "contrast_mixed"
+                place(paste0(plot, "Guide"), plot, function()
+                    .tl_plot_help(self, title(r[[plot]]), key))
+            }
+        },
+
+        # Shows an applied interpretation, or nothing when it is empty.
+        # ES: Muestra una interpretación aplicada, o nada si está vacía.
+        .say = function(name, parts) {
+            content <- .tl_applied(self, parts)
+            self$results[[name]]$setContent(content)
+            self$results[[name]]$setVisible(nzchar(content))
         },
 
         .run = function() {
@@ -136,6 +191,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             design <- private$.design
             if (nrow(design$statements) == 0)
                 return()
+            on.exit(private$.placeGuides(design))
 
             answers <- private$.readAnswers(design)
             checks <- private$.checkData(design, answers)
@@ -143,15 +199,14 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             model <- if (self$options$estimate && nrow(design$blocks) > 0)
                 private$.model(design, answers)
             self$results$keySummary$setContent(private$.keySummary(design, answers, checks, model))
-            self$results$designGuide$setContent(
-                .tl_html_block(.("Reading the design"), .tl_text(self, "guide", "design")))
 
             if (length(design$usable) == 0)
                 return()
 
             self$results$blockMap$setState(private$.mapState(design))
             self$results$pairMatrix$setState(private$.matrixState(design))
-            private$.interpret(design, answers, checks, model)
+            private$.interpretDesign(design, answers)
+            private$.decide(design, answers, checks, model)
             code <- .tl_design_code(design)
             partial <- isTRUE(model$partial)
             estimated <- !is.null(model$loadings) && !partial
@@ -164,7 +219,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                         list(name = self$options$group, n = length(model$groups$fits))),
                     sep = "\n\n")
             self$results$report$setContent(paste0(
-                .tl_html_block(NULL, .tl_text(self, "report",
+                .tl_html_block(.("Equivalent R code"), .tl_text(self, "report",
                     if (estimated) "estimation" else if (partial) "partial" else "intro")),
                 "<pre style=\"white-space: pre-wrap;\">", .tl_html_escape(code), "</pre>"))
         },
@@ -226,8 +281,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 usable <- i %in% design$usable
                 self$results$blockTable$addRow(rowKey = i, values = list(
                     block = i,
-                    statements = paste(ifelse(is.na(b), "–", b), collapse = ", "),
-                    traits = paste(ifelse(is.na(trait), "–", trait), collapse = ", "),
+                    statements = paste(.tl_keep(ifelse(is.na(b), "–", b)), collapse = ", "),
+                    traits = paste(.tl_keep(ifelse(is.na(trait), "–", trait)), collapse = ", "),
                     between = if (usable) sum(pairs$between) else "",
                     opposite = if (usable) sum(pairs$between & pairs$opposite) else "",
                     status = status[[design$status[i]]],
@@ -238,9 +293,11 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         .fillBalance = function(design) {
             s <- design$statements
+            for (name in design$traits)
+                s$rivals <- gsub(name, .tl_keep(name), s$rivals, fixed = TRUE)
             for (i in seq_len(nrow(s)))
                 self$results$balance$addRow(rowKey = s$statement[i], values = list(
-                    statement = s$statement[i], trait = s$trait[i],
+                    statement = .tl_keep(s$statement[i]), trait = .tl_keep(s$trait[i]),
                     direction = if (s$direction[i] < 0) .("Reverse") else .("Positive"),
                     times = s$times[i], rivals = if (nzchar(s$rivals[i])) s$rivals[i] else "–"))
         },
@@ -283,7 +340,24 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 self$results$blockTable$setRow(rowNo = design$usable[k], values = values)
                 data.frame(block = design$usable[k], found)
             })
-            do.call(rbind, counts)
+            counts <- do.call(rbind, counts)
+            # Kinds of rows that no block has leave the table to the rest.
+            # ES: Las clases de filas que ningún bloque tiene dejan la tabla al resto.
+            none <- vapply(counts[c("tied", "incomplete", "impossible")], sum, 0) == 0
+            for (name in names(none)[none])
+                self$results$blockTable$getColumn(name)$setVisible(FALSE)
+            if (all(none))
+                self$results$blockTable$setNote("rows", .("No row has ties, missing answers or impossible values."))
+            counts
+        },
+
+        # A column is shown only if some row says something in it.
+        # ES: Una columna solo se muestra si alguna fila dice algo en ella.
+        .showIfAny = function(table, column) {
+            table <- self$results[[table]]
+            said <- vapply(table$getColumn(column)$cells, function(cell)
+                nzchar(paste(cell$value)), NA)
+            table$getColumn(column)$setVisible(any(said))
         },
 
         .fillChoices = function(design, answers) {
@@ -294,13 +368,13 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 self$results$choices$setRow(rowNo = i, values = list(
                     n = found$n[i], p = if (is.na(found$p[i])) "" else found$p[i],
                     review = if (found$extreme[i]) .("Almost everyone agrees") else ""))
+            private$.showIfAny("choices", "review")
             if (.tl_untold(answers$format, design$size) > 0)
                 self$results$choices$setNote("partial", .tl_text(self, "choices", "partial"))
             self$results$choicePlot$setState(list(
                 choices = found[!is.na(found$p), ],
                 labels = list(x = .("Proportion that prefers the first statement"),
-                              fine = .("Informative"), extreme = .("Almost everyone agrees"),
-                              caption = .tl_text(self, "plot", "choices"))))
+                              fine = .("Informative"), extreme = .("Almost everyone agrees"))))
         },
 
         # ---------------------------------------------------------------------
@@ -316,7 +390,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 p <- found$points[found$points$block == found$range$block[i], ]
                 missing <- p$statement[is.na(p$value)]
                 complete <- length(missing) == 0
-                name <- function(at) sprintf("%s (%s)", p$statement[at], format(p$value[at]))
+                name <- function(at)
+                    .tl_keep(sprintf("%s (%s)", p$statement[at], format(p$value[at])))
                 r$desirabilityTable$addRow(rowKey = i, values = list(
                     block = found$range$block[i],
                     lowest = if (complete) name(which.min(p$value)) else "",
@@ -326,6 +401,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                         sprintf(.("No value for %s"), private$.list(missing))
                         else if (found$range$wide[i]) .("Unbalanced") else ""))
             }
+            private$.showIfAny("desirabilityTable", "review")
             unknown <- setdiff(names(read$values), design$statements$statement)
             if (length(c(read$unread, unknown)) > 0)
                 r$desirabilityTable$setNote("unread", sprintf(
@@ -334,23 +410,15 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             r$desirabilityTable$setNote("source", sprintf(
                 .("The values are the ones you entered; the module does not compute them. A block is unbalanced when its range is larger than %s."),
                 format(self$options$desirabilityGap)))
-            r$desirabilityPlot$setSize(640, max(280, 36 * nrow(found$range) + 150))
+            r$desirabilityPlot$setSize(640, max(300, 18 * nrow(found$points) + 115))
             points <- found$points[!is.na(found$points$value), ]
             points$trait <- design$statements$trait[match(points$statement, design$statements$statement)]
             r$desirabilityPlot$setState(list(
                 points = points, wide = private$.wide, traits = design$traits,
-                labels = list(x = .("Declared desirability"), y = .("Block"), trait = .("Trait"),
-                              caption = sprintf(.tl_text(self, "plot", "desirability"), format(self$options$desirabilityGap)))))
+                labels = list(x = .("Declared desirability"), y = .("Block"), trait = .("Trait"))))
         },
 
-        # "2", "2 and 6", "2, 6 and 8".
-        # ES: "2", "2 y 6", "2, 6 y 8".
-        .list = function(x) {
-            n <- length(x)
-            if (n < 2)
-                return(as.character(x))
-            sprintf(.("%s and %s"), paste(x[-n], collapse = ", "), x[n])
-        },
+        .list = function(x) .tl_join(self, x),
 
         .keySummary = function(design, answers, checks, model = NULL) {
             txt <- function(key) .tl_text(self, "key", key)
@@ -370,7 +438,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     one = txt("type_one"),
                     linked = txt("type_linked"),
                     partial = sprintf(txt("type_partial"), design$n_groups, design$links_needed),
-                    unlinked = sprintf(txt("type_unlinked"), design$links_needed)))
+                    unlinked = txt("type_unlinked")))
 
             warnings <- character(0)
             warn <- function(key, items) if (length(items) > 0)
@@ -420,7 +488,10 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (!is.null(model)) {
                 said <- private$.modelFindings(model)
                 findings <- c(findings, said$findings)
-                warnings <- c(warnings, said$warnings)
+                # With scores, what limits their use comes before the design.
+                # ES: Con puntuaciones, lo que limita su uso va antes que el diseño.
+                warnings <- if (is.null(model$scores)) c(warnings, said$warnings)
+                    else c(private$.scoreLimits(model), said$warnings, warnings)
             }
 
             heading <- function(text) paste0(
@@ -433,36 +504,65 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 else .tl_html_block(NULL, txt("none_warnings"))))
         },
 
-        .interpret = function(design, answers, checks, model = NULL) {
-            txt <- function(key) .tl_text(self, "interp", key)
-            between <- design$pairs[design$pairs$between, , drop = FALSE]
+        # What limits the use of the scores most, for the first page.
+        # ES: Lo que más limita el uso de las puntuaciones, para la primera página.
+        .scoreLimits = function(model) {
+            txt <- function(key) .tl_text(self, "key", key)
+            dif <- private$.flaggedBlocks(model$groups)
+            precise <- .tl_precise_scores(model)
+            never <- precise$trait[is.na(precise$from)]
+            c(if (length(dif) > 0) sprintf(txt("dif_scores"), private$.list(dif)),
+              if (length(never) > 0) sprintf(txt("imprecise"), private$.list(never)))
+        },
+
+        # Blocks that work differently in some pair of groups.
+        # ES: Bloques que funcionan distinto en alguna pareja de grupos.
+        .flaggedBlocks = function(groups) sort(unique(private$.design$usable[
+            unlist(lapply(groups$comparisons, `[[`, "flagged"))])),
+
+        # Applied interpretation of the design: linking and direction.
+        # ES: Interpretación aplicada del diseño: enlace y dirección.
+        .interpretDesign = function(design, answers) {
+            r <- self$results
+            private$.say("designInterp", .tl_say_design(self, design, private$.asText()))
+
+            choices <- if (!is.null(answers$status)) .tl_choices(design, answers)
+            if (r$desirabilityTable$visible) {
+                gap <- self$options$desirabilityGap
+                # When the format leaves comparisons unknown, those that are known
+                # are not a random part of the sample.
+                # ES: Si el formato deja comparaciones sin conocer, las conocidas no
+                # son una parte al azar de la muestra.
+                whole <- !is.null(choices) && .tl_untold(answers$format, design$size) == 0
+                private$.say("desirabilityInterp", .tl_say_desirability(
+                    self, .tl_desirability(design, .tl_read_values(self$options$desirability)$values,
+                                           gap), gap, if (whole) choices))
+            }
+            if (r$choices$visible && !is.null(choices))
+                private$.say("choicesInterp", .tl_say_choices(self, choices))
+        },
+
+        # Suggested decision, from everything the analysis found.
+        # ES: Decisión sugerida, a partir de todo lo que encontró el análisis.
+        .decide = function(design, answers, checks, model) {
+            txt <- function(key) .tl_text(self, "decision", key)
             # Ready only if every declared block can be used and fits the data.
             # ES: Listo solo si todo bloque declarado sirve y encaja con los
             # datos.
             to_fix <- c(setdiff(seq_along(design$status), design$usable),
                         checks$block[which(checks$tied > 0 | checks$impossible > 0 |
                                                        checks$ordered == 0)])
-            paragraphs <- c(
-                if (any(design$statements$times > 1))
-                    txt(if (private$.asText()) "linked" else "linked_boxes")
-                else if (design$type == "unlinked") txt("unlinked"),
-                if (nrow(between) > 0) {
-                    if (any(between$opposite))
-                        sprintf(txt("mixed_direction"), sum(between$opposite), nrow(between))
-                    else txt("same_direction")
-                },
-                if (length(private$.wide) > 0)
-                    sprintf(txt("desirability"), private$.list(private$.wide)),
-                if (!is.null(answers$status)) {
-                    extreme <- .tl_choices(design, answers)$extreme
-                    if (any(extreme)) sprintf(txt("choices"), sum(extreme), length(extreme))
-                },
-                if (length(to_fix) > 0)
-                    sprintf(txt("fix_first"), private$.list(sort(unique(to_fix))))
-                else if (!self$options$estimate && !is.null(checks)) txt("next_step"),
-                if (length(model$loadings) > 0 && length(model$problems) == 0)
-                    private$.interpretModel(design, model, any(between$opposite)))
-            self$results$interpretation$setContent(.tl_html_block(NULL, paragraphs))
+            content <- if (length(to_fix) > 0 && is.null(model$scores))
+                .tl_html_block(txt("title"), sprintf(txt("fix_first"),
+                                                     private$.list(sort(unique(to_fix)))))
+            else if (!is.null(model)) .tl_labeled(self, txt("title"), .tl_say_decision(
+                self, model, design$usable, .tl_directions(design)[["opposite"]] > 0,
+                private$.wide,
+                !is.null(answers$status) && any(.tl_choices(design, answers)$extreme)))
+            else if (!is.null(checks)) .tl_html_block(txt("title"), txt("estimate"))
+            else ""
+            self$results$decision$setContent(content)
+            self$results$decision$setVisible(nzchar(content))
         },
 
         # ---------------------------------------------------------------------
@@ -478,7 +578,6 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 return()
             ready <- all(design$status == "ok") && length(design$traits) > 1 &&
                 (private$.asText() || all(design$statements$times <= 1))
-            r$modelGuide$setVisible(ready && o$showGuides)
             for (name in c("correlations", "loadings", "scores"))
                 r[[name]]$setVisible(ready)
             others <- private$.wantedModels()
@@ -506,7 +605,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             for (i in seq_along(used)) {
                 at <- match(used[i], s$statement)
                 r$loadings$addRow(rowKey = i, values = list(
-                    block = which(rowSums(design$blocks == used[i]) > 0)[1], statement = used[i], trait = s$trait[at],
+                    block = which(rowSums(design$blocks == used[i]) > 0)[1],
+                    statement = .tl_keep(used[i]), trait = .tl_keep(s$trait[at]),
                     direction = if (s$direction[at] < 0) .("Reverse") else .("Positive")))
             }
             for (i in seq_len(nrow(design$pairs)))
@@ -516,11 +616,12 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (o$modelLmean)
                 for (i in seq_along(used))
                     r$utilities$addRow(rowKey = i, values = list(
-                        statement = used[i], trait = s$trait[match(used[i], s$statement)]))
+                        statement = .tl_keep(used[i]),
+                        trait = .tl_keep(s$trait[match(used[i], s$statement)])))
             traits <- design$traits[design$traits %in% s$trait[s$times > 0]]
             for (trait in traits) {
-                r$scores$addRow(rowKey = trait, values = list(trait = trait))
-                r$precisionTable$addRow(rowKey = trait, values = list(trait = trait))
+                r$scores$addRow(rowKey = trait, values = list(trait = .tl_keep(trait)))
+                r$precisionTable$addRow(rowKey = trait, values = list(trait = .tl_keep(trait)))
             }
             if (!is.null(o$group))
                 private$.layOutGroups(design, traits)
@@ -528,23 +629,23 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 combos <- utils::combn(traits, 2)
                 for (i in seq_len(ncol(combos)))
                     r$correlations$addRow(rowKey = i, values = list(
-                        first = combos[1, i], second = combos[2, i]))
+                        first = .tl_keep(combos[1, i]), second = .tl_keep(combos[2, i])))
             }
             level <- sprintf(.("%s%% confidence interval"), format(o$ciWidth))
             for (name in c("correlations", "loadings", "thresholds", "utilities", "impact"))
                 for (column in c("lower", "upper"))
                     r[[name]]$getColumn(column)$setSuperTitle(level)
-            r$loadingPlot$setSize(640, max(350, 19 * length(used) + 180))
-            r$utilityPlot$setSize(640, max(350, 19 * length(used) + 180))
-            high <- 110 + 230 * ceiling(length(traits) / 3)
+            r$loadingPlot$setSize(640, max(350, 19 * length(used) + 135))
+            r$utilityPlot$setSize(640, max(350, 19 * length(used) + 135))
+            high <- 65 + 230 * ceiling(length(traits) / 3)
             r$scorePlot$setSize(680, high)
-            r$classicalPlot$setSize(680, high + 20)
+            r$classicalPlot$setSize(680, high)
             side <- max(360, 70 * length(traits) + 160)
-            r$correlationPlot$setSize(side + 60, side + 60)
-            r$contrastPlot$setSize(640, max(240, 34 * choose(length(traits), 2) + 170))
-            r$precisionPlot$setSize(640, max(260, 40 * length(traits) + 150))
-            r$profilePlot$setSize(640, max(280, 46 * length(traits) + 160))
-            r$blockResidualPlot$setSize(640, max(280, 22 * nrow(design$blocks) + 150))
+            r$correlationPlot$setSize(side + 60, side + 15)
+            r$contrastPlot$setSize(640, max(240, 34 * choose(length(traits), 2) + 125))
+            r$precisionPlot$setSize(640, max(260, 40 * length(traits) + 105))
+            r$profilePlot$setSize(640, max(280, 46 * length(traits) + 115))
+            r$blockResidualPlot$setSize(640, max(280, 22 * nrow(design$blocks) + 105))
         },
 
         .wantedModels = function() {
@@ -626,12 +727,13 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 private$.fillScores(design, model)
             model$others <- private$.fillOthers(design, answers, model)
             model$groups <- private$.fillGroups(design, answers, model)
+            private$.interpretModel(design, model)
             private$.fillMethods(design, model)
             model
         },
 
         .hideModel = function() {
-            for (name in c("modelGuide", "correlations", "correlationPlot", "loadings", "loadingPlot",
+            for (name in c("correlations", "correlationPlot", "loadings", "loadingPlot",
                            "modelsTable", "utilities", "utilityPlot", "thresholds", "residualPlot",
                            "blockResidualPlot", "scores", "scorePlot", "precisionPlot",
                            "precisionTable", "curvePlot", "classicalPlot", "contrastPlot",
@@ -680,7 +782,10 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 }
                 table$setRow(rowKey = name, values = c(
                     shown(as.list(one$fit[columns])), free = one$n_free,
-                    comment = private$.against(name, one$fit, model$fit)))
+                    comment = switch(.tl_verdict(name, one$fit, model$fit),
+                        equivalent = .("The same model written in another way"),
+                        worse = .("Fits worse"), better = .("Fits better"),
+                        same = .("Fits as well"), .("Cannot be compared"))))
             }
             table$setNote("rule", .tl_text(self, "others", "rule"))
 
@@ -692,22 +797,6 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     private$.fillUtilities(design, u, model$traits)
             }
             done[wanted]
-        },
-
-        # Declared beforehand: a loss of CFI of more than .010 or a rise of RMSEA
-        # of more than .015 (Chen, 2007) counts as fitting worse.
-        # ES: Declarado de antemano: una pérdida de CFI mayor que 0,010 o una subida
-        # del RMSEA mayor que 0,015 (Chen, 2007) cuenta como peor ajuste.
-        .against = function(name, fit, irt) {
-            if (name == "uc")
-                return(.("The same model written in another way"))
-            if (!all(is.finite(c(fit$cfi, fit$rmsea, irt$cfi, irt$rmsea))))
-                return(.("Cannot be compared"))
-            if (irt$cfi - fit$cfi > 0.010 || fit$rmsea - irt$rmsea > 0.015)
-                return(.("Fits worse"))
-            if (fit$cfi - irt$cfi > 0.010 || irt$rmsea - fit$rmsea > 0.015)
-                return(.("Fits better"))
-            .("Fits as well")
         },
 
         .fillUtilities = function(design, u, traits) {
@@ -728,8 +817,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             r$utilityPlot$setState(list(
                 utilities = data.frame(u, scale = factor(scale, levels = unique(scale))),
                 traits = traits,
-                labels = list(x = .("Mean utility"), trait = .("Trait"),
-                              caption = sprintf(.tl_text(self, "plot", "utilities"), format(self$options$ciWidth)))))
+                labels = list(x = .("Mean utility"), trait = .("Trait"))))
         },
 
         # ---------------------------------------------------------------------
@@ -783,21 +871,23 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     std = l$std[i], stdSe = l$std_se[i], lower = l$lower[i], upper = l$upper[i],
                     p = l$p[i], raw = l$loading[i],
                     review = if (nzchar(flags[i])) review[[flags[i]]] else "")))
+            private$.showIfAny("loadings", "review")
             if (any(design$statements$times > 1))
                 r$loadings$setNote("linked", .("Statements in several blocks are listed once, with their first block."))
             r$loadings$setNote("raw", .("Compare statements by the standardized loading: the raw one depends on the scale fixed in each block."))
 
             cor <- model$correlations
             for (i in seq_len(nrow(cor)))
-                r$correlations$setRow(rowNo = i, values = shown(
-                    as.list(cor[i, c("first", "second", "r", "se", "lower", "upper", "p")])))
+                r$correlations$setRow(rowNo = i, values = shown(c(
+                    lapply(cor[i, c("first", "second")], .tl_keep),
+                    as.list(cor[i, c("r", "se", "lower", "upper", "p")]))))
             t <- model$thresholds
             for (i in seq_len(nrow(t)))
-                r$thresholds$setRow(rowNo = i, values = shown(
-                    as.list(t[i, c("first", "second", "preferred", "threshold", "se", "lower",
-                                   "upper")])))
+                r$thresholds$setRow(rowNo = i, values = shown(c(
+                    lapply(t[i, c("first", "second")], .tl_keep),
+                    as.list(t[i, c("preferred", "threshold", "se", "lower", "upper")]))))
             cl <- list(r = cor, traits = model$traits, labels = list(
-                fill = "r", caption = .tl_text(self, "plot", "correlations")))
+                fill = "r"))
             r$correlationPlot$setState(cl)
             if (self$options$showResiduals)
                 private$.residualStates(model)
@@ -805,12 +895,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 loadings = l[c("statement", "trait", "direction", "std", "lower", "upper")],
                 traits = model$traits,
                 labels = list(x = .("Standardized loading"), direction = .("Declared direction"),
-                              positive = .("Positive"), reverse = .("Reverse"),
-                              caption = sprintf(.tl_text(self, "plot", "loadings"), format(self$options$ciWidth)))))
-            r$modelGuide$setContent(.tl_html_block(
-                .tl_text(self, "model", "guide_title"),
-                c(.tl_text(self, "model", "guide_fit"), .tl_text(self, "model", "guide_loadings"),
-                  .tl_text(self, "model", "guide_scores"))))
+                              positive = .("Positive"), reverse = .("Reverse"))))
         },
 
         .residualStates = function(model) {
@@ -825,12 +910,10 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 observed = res$observed, expected = res$expected,
                 worst = data.frame(x = res$expected[worst], y = res$observed[worst],
                                    label = paste(of(res$a[worst]), of(res$b[worst]), sep = " / ")),
-                labels = list(x = .("Expected by the model"), y = .("Observed"),
-                              caption = .tl_text(self, "plot", "residuals"))))
+                labels = list(x = .("Expected by the model"), y = .("Observed"))))
             r$blockResidualPlot$setState(list(
                 blocks = .tl_block_residuals(res, block),
-                labels = list(x = .("Root mean square residual"), y = .("Block"),
-                              caption = .tl_text(self, "plot", "block_residuals"))))
+                labels = list(x = .("Root mean square residual"), y = .("Block"))))
         },
 
         .fillScores = function(design, model) {
@@ -858,28 +941,23 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             r$scorePlot$setState(list(
                 score = s$score, traits = model$traits, mean = colMeans(s$score, na.rm = TRUE),
                 se = typical,
-                labels = list(x = .("Score"), y = .("Persons"),
-                              caption = .tl_text(self, "plot", "scores"))))
+                labels = list(x = .("Score"), y = .("Persons"))))
 
             classical <- model$classical[model$used, , drop = FALSE]
             ipsative <- .tl_directions(design)[["opposite"]] == 0
             pairs <- .tl_trait_pairs(length(model$traits))
             r$classicalPlot$setState(list(
                 classical = classical, score = s$score, traits = model$traits,
-                labels = list(x = .("Classical score (points)"), y = .("Thurstonian score"),
-                              caption = .tl_text(self, "plot", "classical"))))
+                labels = list(x = .("Classical score (points)"), y = .("Thurstonian score"))))
             r$contrastPlot$setState(list(
                 pair = paste(model$traits[pairs[, 1]], model$traits[pairs[, 2]], sep = " – "),
                 classical = suppressWarnings(stats::cor(classical))[pairs],
                 model = model$correlation[pairs],
                 labels = list(x = .("Correlation"), classical = .("Classical scores"),
-                              model = .("Thurstonian model"),
-                              caption = .tl_text(self, "plot",
-                                                 if (ipsative) "contrast" else "contrast_mixed"))))
+                              model = .("Thurstonian model"))))
             r$precisionPlot$setState(list(
                 traits = model$traits, reliability = as.vector(reliability), se = as.vector(typical),
-                labels = list(x = .("Reliability"), se = .("Typical SE %.2f"),
-                              caption = .tl_text(self, "plot", "precision"))))
+                labels = list(x = .("Reliability"), se = .("Typical SE %.2f"))))
             private$.fillCurve(model)
             private$.profileState(model)
 
@@ -943,8 +1021,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             r$precisionTable$setNote("reading", .tl_text(self, "model", "curve"))
             r$curvePlot$setState(list(
                 curve = curve, traits = model$traits,
-                labels = list(x = .("Score"), y = .("Standard error"), trait = .("Trait"),
-                              caption = .tl_text(self, "plot", "curve"))))
+                labels = list(x = .("Score"), y = .("Standard error"), trait = .("Trait"))))
         },
 
         # ---------------------------------------------------------------------
@@ -979,13 +1056,25 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     group = pair, level = .("Equal thresholds")))
                 for (trait in traits)
                     r$impact$addRow(rowKey = paste(g, trait), values = list(
-                        group = pair, trait = trait))
+                        group = pair, trait = .tl_keep(trait)))
                 for (b in design$usable)
                     r$dif$addRow(rowKey = paste(g, b), values = list(group = pair, block = b))
             }
+            # With two groups the pair goes in the title, not in every row.
+            # ES: Con dos grupos la pareja va en el título, no en cada fila.
+            if (length(groups) == 2) {
+                titles <- list(invariance = .("Invariance between groups"),
+                               impact = .("Differences between groups in the traits"),
+                               dif = .("Blocks that work differently (DIF)"))
+                for (name in names(titles)) {
+                    r[[name]]$setTitle(sprintf("%s: %s", titles[[name]],
+                                               private$.pairName(groups[2], groups[1])))
+                    r[[name]]$getColumn("group")$setVisible(FALSE)
+                }
+            }
             n_pairs <- length(groups) - 1
-            r$impactPlot$setSize(640, max(250, 34 * length(traits) * n_pairs + 170))
-            r$difPlot$setSize(640, max(320, 17 * nrow(design$pairs) + 170))
+            r$impactPlot$setSize(640, max(250, 34 * length(traits) * n_pairs + 125))
+            r$difPlot$setSize(640, max(320, 17 * nrow(design$pairs) + 125))
         },
 
         # Estimates each group and compares it with the reference: list(fits,
@@ -1082,6 +1171,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             r$invariance$setNote("levels", .tl_text(self, "groups", "levels"))
             r$impact$setNote("scale", sprintf(.tl_text(self, "groups", "scale"), groups[1]))
             r$dif$setNote("size", .tl_text(self, "groups", "size"))
+            private$.showIfAny("dif", "review")
             private$.groupPlots(found, groups, model)
             found$reference <- groups[1]
             found
@@ -1111,7 +1201,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     chisqLoading = b$chisq_loading, dfLoading = b$df_loading,
                     pLoading = b$adj_loading, chisqThreshold = b$chisq_threshold,
                     dfThreshold = b$df_threshold, pThreshold = b$adj_threshold,
-                    comparison = sprintf("%s – %s", top$first, top$second), size = top$size,
+                    comparison = .tl_keep(sprintf("%s > %s", top$first, top$second), 26),
+                    size = top$size,
                     review = review))
             }
         },
@@ -1125,16 +1216,13 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             r$impactPlot$setState(list(
                 impact = stack(function(one) one$impact[c("trait", "difference", "lower", "upper")]),
                 traits = model$traits,
-                labels = list(x = .("Difference in means"),
-                              caption = sprintf(.tl_text(self, "plot", "impact"), groups[1],
-                                                format(self$options$ciWidth)))))
+                labels = list(x = .("Difference in means"))))
             r$difPlot$setState(list(
                 size = stack(function(one) data.frame(
                     one$size, flagged = one$size$block %in% one$flagged)),
                 labels = list(x = .("Change in the probability of preferring the first statement"),
                               fine = .("Block without a clear difference"),
-                              flagged = .("Block that works differently"),
-                              caption = sprintf(.tl_text(self, "plot", "dif"), groups[1]))))
+                              flagged = .("Block that works differently"))))
         },
 
         # Findings and warnings of the comparison, and its interpretation.
@@ -1162,26 +1250,26 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     lines(function(g, one) if (one$too_many) sprintf(txt("too_many"), g))))
         },
 
-        .interpretGroups = function(found) {
-            if (length(found$comparisons) == 0)
-                return(NULL)
-            txt <- function(key) .tl_text(self, "groups", key)
-            c(unlist(lapply(names(found$comparisons), function(g) {
-                one <- found$comparisons[[g]]
-                pair <- private$.pairName(g, found$reference)
-                worst <- one$size[one$size$block %in% one$flagged, ]
-                worst <- worst[which.max(worst$size), ]
-                clear <- which(one$impact$p < 0.05)
-                differences <- private$.list(sprintf("%s (%.2f)", one$impact$trait[clear],
-                                                     one$impact$difference[clear]))
-                c(if (length(one$flagged) == 0) sprintf(txt("equal"), pair)
-                    else sprintf(txt("different"), pair, length(one$flagged),
-                                 private$.list(private$.design$usable[one$flagged]),
-                                 worst$first, worst$second, 100 * worst$size),
-                  if (one$too_many) sprintf(txt("too_many"), g)
-                  else if (length(clear) == 0) sprintf(txt("means_none"), pair)
-                  else sprintf(txt("means"), pair, differences))
-            })), txt("use"))
+        # One interpretation per pair of groups, under the name of the pair.
+        # ES: Una interpretación por pareja de grupos, con el nombre de la pareja.
+        .interpretGroups = function(design, found) {
+            pairs <- names(found$comparisons)
+            if (length(pairs) == 0)
+                return()
+            show <- function(name, say) {
+                title <- .tl_text(self, "label", "applied")
+                self$results[[name]]$setVisible(TRUE)
+                self$results[[name]]$setContent(paste(vapply(pairs, function(g)
+                    .tl_labeled(self, if (g == pairs[1]) title, say(g, found$comparisons[[g]])),
+                    character(1)), collapse = "\n"))
+            }
+            names_of <- function(g) list(pair = private$.pairName(g, found$reference), level = g,
+                                         reference = found$reference)
+            show("difInterp", function(g, one) .tl_say_dif(
+                self, one, names_of(g), design$usable,
+                min(found$fits[[g]]$n, found$fits[[found$reference]]$n)))
+            show("impactInterp", function(g, one) .tl_say_impact(
+                self, one, names_of(g)))
         },
 
         # ---------------------------------------------------------------------
@@ -1206,8 +1294,12 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             self$results$profilePlot$setState(list(
                 traits = model$traits, score = model$scores$score[at, ], se = model$scores$se[at, ],
                 group = unname(group),
-                labels = list(title = sprintf(.("Row %d"), as.integer(person)), x = .("Score"),
-                              caption = .tl_text(self, "plot", "profile"))))
+                labels = list(title = sprintf(.("Row %d"), as.integer(person)), x = .("Score"))))
+            below <- vapply(seq_along(model$traits), function(k) mean(
+                model$scores$score[, k] < model$scores$score[at, k], na.rm = TRUE), numeric(1))
+            private$.say("profileInterp", .tl_say_profile(
+                self, person, model$traits, unname(model$scores$score[at, ]),
+                unname(model$scores$se[at, ]), below))
         },
 
         # ---------------------------------------------------------------------
@@ -1223,7 +1315,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             version <- function(package) as.character(utils::packageVersion(package))
             f <- model$fit
             left_out <- model$n_total - length(model$used)
-            self$results$methods$setContent(.tl_html_block(NULL, paragraphs = FALSE, text = c(
+            self$results$methods$setContent(.tl_html_block(.("Methods paragraph"), paragraphs = FALSE, text = c(
                 sprintf(txt("design"), as.integer(model$n), nrow(model$loadings),
                         length(model$traits), length(design$usable), design$size,
                         sum(model$loadings$direction < 0)),
@@ -1279,49 +1371,57 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     groups$warnings))
         },
 
-        .interpretClassical = function(design, model) {
-            r <- suppressWarnings(stats::cor(model$classical[model$used, , drop = FALSE]))
-            pairs <- .tl_trait_pairs(length(model$traits))
-            if (!self$options$showClassical || !all(is.finite(r[pairs])))
-                return(NULL)
-            means <- c(mean(r[pairs]), mean(model$correlation[pairs]))
-            n <- .tl_directions(design)
-            if (n[["opposite"]] == 0)
-                sprintf(.tl_text(self, "interp", "classical"), means[1], means[2])
-            else sprintf(.tl_text(self, "interp", "classical_mixed"), means[1], means[2],
-                         n[["same"]], n[["opposite"]])
-        },
 
-        .interpretCurve = function(model) {
-            state <- self$results$curvePlot$state$curve
-            each <- vapply(model$traits, function(trait) {
-                one <- state[state$trait == trait, ]
-                good <- .tl_precise_range(one$level, one$se)
-                if (is.null(good)) sprintf(.("%s: at no score"), trait)
-                else sprintf(.("%s: from %s to %s"), trait, format(good[1]), format(good[2]))
-            }, character(1))
-            sprintf(.tl_text(self, "interp", "curve"), paste(each, collapse = "; "))
-        },
-
-        .interpretModel = function(design, model, opposite) {
-            txt <- function(key) .tl_text(self, "interp", key)
-            f <- model$fit
-            flagged <- model$loadings$statement[nzchar(.tl_loading_flags(model$loadings))]
-            strongest <- .tl_strongest_correlation(model$correlations)
-            reliability <- .tl_reliability(model$scores)
-            least <- which.min(reliability)
-            c(if (!is.finite(f$rmsea)) txt("fit_none")
-                else if (f$cfi >= 0.95 && f$rmsea <= 0.06) txt("fit_good") else txt("fit_poor"),
-              if (length(flagged) == 0) txt("loadings_ok")
-                else sprintf(txt("loadings_review"), private$.list(flagged)),
-              if (length(strongest) == 0) txt("correlations_none")
-                else sprintf(txt("correlations"), model$correlations$first[strongest],
-                             model$correlations$second[strongest], model$correlations$r[strongest]),
-              private$.interpretClassical(design, model),
-              sprintf(txt("scores"), model$traits[least], reliability[least]),
-              if (self$options$showPrecisionCurve) private$.interpretCurve(model),
-              if (!is.null(model$groups)) private$.interpretGroups(model$groups),
-              if (opposite) txt("normative") else txt("ipsative"))
+        # ---------------------------------------------------------------------
+        # Applied interpretation of each part of the model that is shown. The
+        # texts are in R/interpretation-helpers.R. Without a usable solution
+        # nothing is interpreted: the notice says what failed.
+        # ES: Interpretación aplicada de cada parte del modelo que se muestra. Los
+        # textos están en R/interpretation-helpers.R. Sin una solución utilizable
+        # no se interpreta nada: el aviso dice qué falló.
+        # ---------------------------------------------------------------------
+        .interpretModel = function(design, model) {
+            if (length(model$problems) > 0)
+                return()
+            r <- self$results
+            o <- self$options
+            directions <- .tl_directions(design)
+            private$.say("fitInterp", .tl_say_fit(self, model))
+            private$.say("correlationsInterp",
+                         .tl_say_correlations(self, model$correlations))
+            private$.say("loadingsInterp", .tl_say_loadings(
+                self, model$loadings, if (!is.null(model$scores)) stats::setNames(
+                    .tl_reliability(model$scores), model$traits)))
+            if (o$showThresholds)
+                private$.say("thresholdsInterp", .tl_say_thresholds(self, model$thresholds))
+            if (o$showResiduals)
+                private$.say("residualsInterp", .tl_say_residuals(
+                    self, .tl_block_residuals(model$residuals, model$thresholds$block)))
+            if (length(model$others) > 0) {
+                wanted <- names(model$others)
+                verdict <- vapply(wanted, function(name)
+                    .tl_verdict(name, model$others[[name]]$fit, model$fit), character(1))
+                labels <- vapply(wanted, private$.modelName, character(1))
+                private$.say("modelsInterp", .tl_say_models(self, model, labels, verdict))
+                if (!is.null(model$others$lmean$utilities))
+                    private$.say("utilitiesInterp",
+                                 .tl_say_utilities(self, design, model$others$lmean$utilities))
+            }
+            if (!is.null(model$scores)) {
+                private$.say("scoresInterp",
+                             .tl_say_scores(self, model, directions[["opposite"]] > 0))
+                if (o$showPrecisionCurve)
+                    private$.say("precisionInterp", .tl_say_curve(self, .tl_precise_scores(model)))
+                if (o$showClassical || o$showContrast) {
+                    pairs <- .tl_trait_pairs(length(model$traits))
+                    classical <- suppressWarnings(
+                        stats::cor(model$classical[model$used, , drop = FALSE]))
+                    private$.say("classicalInterp", .tl_say_classical(
+                        self, classical[pairs], model$correlation[pairs],
+                        cbind(model$traits[pairs[, 1]], model$traits[pairs[, 2]]), directions))
+                }
+            }
+            private$.interpretGroups(design, model$groups)
         },
 
         # ---------------------------------------------------------------------
@@ -1335,28 +1435,22 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                  statements = s[c("statement", "trait", "direction")], traits = design$traits,
                  labels = list(
                      trait = .("Trait"), direction = .("Direction"),
-                     positive = .("Positive"), reverse = .("Reverse"),
-                     caption = .tl_text(self, "plot", if (any(s$times > 1)) "map_linked" else "map")))
+                     positive = .("Positive"), reverse = .("Reverse")))
         },
 
         .matrixState = function(design) {
             list(statements = design$statements[c("statement", "trait")],
                  pairs = design$pairs[c("a", "b", "between")], traits = design$traits,
                  labels = list(comparison = .("Compared"), between = .("Between traits"),
-                               within = .("Within one trait"),
-                               caption = .tl_text(self, "plot", "matrix")))
+                               within = .("Within one trait")))
         },
 
-        # Draws the plot of `state` with `draw`, or nothing without state. The
-        # explanation under the plot is cut into lines that fit its width.
-        # ES: Dibuja el gráfico de `state` con `draw`, o nada si no hay estado. La
-        # explicación bajo el gráfico se corta en líneas que caben en su ancho.
+        # Draws the plot of `state` with `draw`, or nothing without state.
+        # ES: Dibuja el gráfico de `state` con `draw`, o nada si no hay estado.
         .draw = function(image, draw) {
             if (is.null(image$state))
                 return(FALSE)
-            state <- image$state
-            state$labels$caption <- .tl_wrap(state$labels$caption, image$width)
-            print(draw(state))
+            print(draw(image$state))
             TRUE
         },
 

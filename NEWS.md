@@ -13,8 +13,16 @@ All block sizes and answer formats, comparison of models and a manual.
   statements.
 * **New results**: proportions of the choices, desirability within the blocks,
   trait correlations, residuals by comparison and block, precision, profile of a
-  person, and classical scores against the Thurstonian ones. Every plot has its
-  explanation underneath.
+  person, and classical scores against the Thurstonian ones.
+* **Interpretations that depend on the data.** After each table, what your own numbers say
+  by trait, statement, block, group and person, what they mean and what to do; at the end,
+  a suggested decision with every reason found.
+* **Help, the fixed text**, apart from them: what each section and plot is, how to read it
+  and its common error. It is on by default; untick *Help (fixed text)* for a compact report.
+* **How far apart two persons must be** to be told apart with 95% confidence, about 2.8
+  standard errors, is given for each trait. The previous text asked for only one.
+* **First page**: warns that the scores include the blocks that work differently between
+  groups, and names the traits that are not precise enough at any score.
 * **Linked blocks**: the standard errors of the scores are corrected for the error
   that a repeated statement brings to all its blocks.
 * **More reliable estimation.** Several starting points avoid the local solutions
@@ -31,6 +39,8 @@ All block sizes and answer formats, comparison of models and a manual.
 * **Editor with line numbers** for the design as text and for the desirability of the
   statements, and a button that writes the names of the statements.
 * The list of blocks shows only the columns of the block size, and all fit in the panel.
+* **Tables and plots that fit the page**: short names do not break, columns that say
+  nothing are hidden, and the names in the plots do not overlap.
 * The drop-downs of the blocks are filled when a saved analysis is opened.
 * **Manual** in English and Spanish, in `docs/manual/`.
 

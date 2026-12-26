@@ -75,7 +75,7 @@ test_that("classical scores and the profile of a person are drawn", {
     # the statement is reverse-keyed.
     # ES: Puntos clásicos: cada comparación ganada da uno al rasgo, o uno menos si
     # la afirmación es inversa.
-    expect_match(res$interpretation$content, "Classical and Thurstonian")
+    expect_match(res$classicalInterp$content, "classical scoring")
     file <- withr::local_tempfile(fileext = ".png")
     plots <- c(choicePlot = "choices", desirabilityPlot = "desirability",
                correlationPlot = "correlations", utilityPlot = "utilities",
@@ -85,7 +85,6 @@ test_that("classical scores and the profile of a person are drawn", {
     for (name in names(plots)) {
         state <- res[[name]]$state
         expect_false(is.null(state), info = name)
-        expect_gt(nchar(state$labels$caption), 100)
         draw <- getFromNamespace(paste0(".tl_plot_", plots[[name]]), "ThurstoneLab")
         grDevices::png(file, 700, 600)
         expect_no_warning(print(draw(state, ggplot2::theme_minimal(), NULL)))
@@ -145,14 +144,13 @@ test_that("the text on the classical scores follows the direction of the stateme
     expect_gt(mean_r(s$points), 0.2)
 
     res <- runText(mixed, "ranks", estimate = TRUE, showClassical = TRUE, showContrast = TRUE)
-    expect_match(res$interpretation$content, "same direction \\(12 here\\).*opposite direction \\(24 here\\)")
-    expect_no_match(res$interpretation$content, "are lost by another")
-    expect_match(res$contrastPlot$state$labels$caption, "opposite direction push it up")
+    expect_match(res$classicalInterp$content, "24 comparisons of opposite direction.*12 of the same direction")
+    expect_match(res$contrastPlotGuide$content, "opposite direction push them up")
     expect_match(res$keySummary$content, "\\(T1\\), .* \\(T2\\) and .* \\(T3\\)")
 })
 
-# Every plot of the report has an explanation, which fits its width.
-# ES: Todos los gráficos del informe tienen una explicación, que cabe en su ancho.
+# Every plot of the report is followed by its guide, unless they are turned off.
+# ES: A cada gráfico del informe le sigue su guía, salvo que se desactiven.
 test_that("every plot has its explanation", {
     sim <- threeByThree(6, 400)
     res <- runText(sim, "ranks", estimate = TRUE, modelLmean = TRUE, showChoices = TRUE,
@@ -164,10 +162,29 @@ test_that("every plot has its explanation", {
     # The two plots of the groups are in test-groups.R.
     # ES: Los dos gráficos de los grupos están en test-groups.R.
     for (image in Filter(function(item) !item$name %in% c("impactPlot", "difPlot"), images)) {
-        caption <- image$state$labels$caption
-        expect_true(is.character(caption) && nchar(caption) > 100, info = image$name)
-        lines <- strsplit(ThurstoneLab:::.tl_wrap(caption, image$width), "\n")[[1]]
-        expect_lt(max(nchar(lines)) * 7, image$width)
-        expect_lte(length(lines), 6)
+        expect_true(image$visible, info = image$name)
+        guide <- res[[paste0(image$name, "Guide")]]
+        expect_true(guide$visible, info = image$name)
+        for (point in c("Objective", "X axis", "Y axis", "Expected pattern", "Warning sign",
+                        "Possible decision"))
+            expect_match(guide$content, point, fixed = TRUE, info = image$name)
     }
+    names <- vapply(res$items, function(item) item$name, character(1))
+    for (image in images)
+        expect_equal(match(paste0(image$name, "Guide"), names), match(image$name, names) + 1)
+
+    brief <- runText(sim, "ranks", estimate = TRUE, showGuides = FALSE)
+    guides <- Filter(function(item) grepl("Guide$", item$name), brief$items)
+    expect_false(any(vapply(guides, function(item) item$visible, logical(1))))
+    for (item in c("designInterp", "fitInterp", "loadingsInterp", "scoresInterp", "decision"))
+        expect_true(brief[[item]]$visible, info = item)
+})
+
+test_that("the names of the worst residuals do not overlap and stay inside the plot", {
+    worst <- data.frame(x = c(0.14, 0.12, 0.55, -0.5), y = c(0.01, -0.01, 0.4, -0.3),
+                        label = strrep("x", 35))
+    placed <- ThurstoneLab:::.tl_place_names(worst, c(-0.6, 0.6))
+    expect_true(min(diff(sort(placed$row[1:3]))) > 0.06)
+    end <- placed$at + ifelse(placed$hjust == 0, 1, -1) * 0.0125 * 1.2 * 35
+    expect_true(all(end >= -0.6 & end <= 0.8))
 })

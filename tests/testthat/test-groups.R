@@ -112,7 +112,7 @@ test_that("the precision along the trait agrees with the errors of the persons",
     expect_equal(nrow(table), 3)
     drawn <- res$curvePlot$state$curve
     expect_lte(max(drawn$level), max(state$scores$score))
-    expect_match(res$interpretation$content, "Precision along the trait")
+    expect_match(res$precisionInterp$content, "Applied interpretation")
     expect_equal(helper(".tl_precise_range")(-2:2, c(0.6, 0.5, 0.4, 0.5, 0.6)), c(-1, 1))
     expect_null(helper(".tl_precise_range")(-2:2, rep(0.6, 5)))
 })
@@ -143,7 +143,12 @@ test_that("a block that works differently is found and left out of the differenc
     expect_lt(abs(one$impact$difference[1] - 0.6), 0.25)
     size <- one$size[one$size$block == 2, ]
     expect_gt(min(size$difference[size$first == "q4"]), 0.10)
-    expect_match(res$interpretation$content, "choose differently in 1 of the blocks \\(2\\)")
+    expect_match(res$difInterp$content, "choose differently: 2\\.")
+    # The saved scores include the block: the first page and the decision say so.
+    # ES: Las puntuaciones guardadas incluyen el bloque: lo dicen la primera página
+    # y la decisión.
+    expect_match(res$keySummary$content, "work differently between groups: 2\\.")
+    expect_match(res$decision$content, "work differently \\(2\\)")
 })
 
 test_that("the comparison does not depend on the statement that fixes the scale", {
@@ -200,9 +205,9 @@ test_that("the plots of the comparison are drawn and explained", {
     file <- withr::local_tempfile(fileext = ".png")
     for (name in c("curve", "impact", "dif")) {
         image <- res[[paste0(name, "Plot")]]
-        expect_gt(nchar(image$state$labels$caption), 100)
-        lines <- strsplit(helper(".tl_wrap")(image$state$labels$caption, image$width), "\n")[[1]]
-        expect_lte(length(lines), 6)
+        guide <- res[[paste0(name, "PlotGuide")]]
+        expect_true(guide$visible, info = name)
+        expect_match(guide$content, "Warning sign", info = name)
         grDevices::png(file, 700, 600)
         expect_no_warning(print(helper(paste0(".tl_plot_", name))(
             image$state, ggplot2::theme_minimal(), NULL)))

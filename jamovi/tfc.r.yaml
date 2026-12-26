@@ -149,6 +149,11 @@ items:
         title: Competes with
         type: text
 
+  - name: designInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
   - name: blockMap
     title: Block map
     type: Image
@@ -163,6 +168,11 @@ items:
       - blocks
       - designText
 
+  - name: blockMapGuide
+    title: Block map
+    type: Html
+    visible: false
+
   - name: pairMatrix
     title: Comparison matrix
     type: Image
@@ -176,6 +186,16 @@ items:
       - traits
       - blocks
       - designText
+
+  - name: pairMatrixGuide
+    title: Comparison matrix
+    type: Html
+    visible: false
+
+  - name: desirabilityGuide
+    title: Desirability within the blocks
+    type: Html
+    visible: false
 
   - name: desirabilityTable
     title: Desirability within the blocks
@@ -209,6 +229,11 @@ items:
         title: Review
         type: text
 
+  - name: desirabilityInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
   - name: desirabilityPlot
     title: Desirability within the blocks
     type: Image
@@ -224,6 +249,16 @@ items:
       - designText
       - desirability
       - desirabilityGap
+
+  - name: desirabilityPlotGuide
+    title: Desirability within the blocks
+    type: Html
+    visible: false
+
+  - name: choicesGuide
+    title: Choices
+    type: Html
+    visible: false
 
   - name: choices
     title: Choices
@@ -260,6 +295,11 @@ items:
         title: Review
         type: text
 
+  - name: choicesInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
   - name: choicePlot
     title: Proportions of the choices
     type: Image
@@ -277,8 +317,13 @@ items:
       - format
       - rankOrder
 
-  - name: modelGuide
-    title: Model
+  - name: choicePlotGuide
+    title: Proportions of the choices
+    type: Html
+    visible: false
+
+  - name: fitGuide
+    title: Model fit
     type: Html
     visible: false
 
@@ -344,6 +389,16 @@ items:
         title: Free parameters
         type: integer
 
+  - name: fitInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
+  - name: modelsGuide
+    title: Comparison of models
+    type: Html
+    visible: false
+
   - name: modelsTable
     title: Comparison of models
     type: Table
@@ -399,6 +454,16 @@ items:
         title: Against the IRT model
         type: text
 
+  - name: modelsInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
+  - name: correlationsGuide
+    title: Trait correlations
+    type: Html
+    visible: false
+
   - name: correlations
     title: Trait correlations
     type: Table
@@ -445,6 +510,11 @@ items:
         type: number
         format: zto,pvalue
 
+  - name: correlationsInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
   - name: correlationPlot
     title: Trait correlations
     type: Image
@@ -464,6 +534,16 @@ items:
       - estimate
       - estimator
       - ciWidth
+
+  - name: correlationPlotGuide
+    title: Trait correlations
+    type: Html
+    visible: false
+
+  - name: loadingsGuide
+    title: Loadings of the statements
+    type: Html
+    visible: false
 
   - name: loadings
     title: Loadings of the statements
@@ -523,6 +603,11 @@ items:
         title: Review
         type: text
 
+  - name: loadingsInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
   - name: loadingPlot
     title: Standardized loadings
     type: Image
@@ -542,6 +627,16 @@ items:
       - estimate
       - estimator
       - ciWidth
+
+  - name: loadingPlotGuide
+    title: Standardized loadings
+    type: Html
+    visible: false
+
+  - name: utilitiesGuide
+    title: Mean utilities of the statements
+    type: Html
+    visible: false
 
   - name: utilities
     title: Mean utilities of the statements
@@ -586,6 +681,11 @@ items:
         type: number
         superTitle: Confidence interval
 
+  - name: utilitiesInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
   - name: utilityPlot
     title: Mean utilities of the statements
     type: Image
@@ -606,6 +706,16 @@ items:
       - estimator
       - ciWidth
       - modelLmean
+
+  - name: utilityPlotGuide
+    title: Mean utilities of the statements
+    type: Html
+    visible: false
+
+  - name: thresholdsGuide
+    title: Thresholds of the comparisons
+    type: Html
+    visible: false
 
   - name: thresholds
     title: Thresholds of the comparisons
@@ -653,6 +763,11 @@ items:
         type: number
         superTitle: Confidence interval
 
+  - name: thresholdsInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
   - name: residualPlot
     title: Observed and expected correlations of the comparisons
     type: Image
@@ -673,6 +788,11 @@ items:
       - estimator
       - ciWidth
 
+  - name: residualPlotGuide
+    title: Observed and expected correlations of the comparisons
+    type: Html
+    visible: false
+
   - name: blockResidualPlot
     title: Residuals of each block
     type: Image
@@ -692,6 +812,21 @@ items:
       - estimate
       - estimator
       - ciWidth
+
+  - name: blockResidualPlotGuide
+    title: Residuals of each block
+    type: Html
+    visible: false
+
+  - name: residualsInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
+  - name: scoresGuide
+    title: Scores
+    type: Html
+    visible: false
 
   - name: scores
     title: Scores
@@ -739,6 +874,11 @@ items:
         type: number
         format: zto
 
+  - name: scoresInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
   - name: scorePlot
     title: Distribution of the scores
     type: Image
@@ -759,6 +899,11 @@ items:
       - estimator
       - ciWidth
 
+  - name: scorePlotGuide
+    title: Distribution of the scores
+    type: Html
+    visible: false
+
   - name: precisionPlot
     title: Precision of each trait
     type: Image
@@ -778,6 +923,16 @@ items:
       - estimate
       - estimator
       - ciWidth
+
+  - name: precisionPlotGuide
+    title: Precision of each trait
+    type: Html
+    visible: false
+
+  - name: precisionGuide
+    title: Precision along the trait
+    type: Html
+    visible: false
 
   - name: precisionTable
     title: Precision along the trait
@@ -831,6 +986,11 @@ items:
         title: Reliability of .70 or more
         type: text
 
+  - name: precisionInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
   - name: curvePlot
     title: Precision along the trait
     type: Image
@@ -850,6 +1010,11 @@ items:
       - estimate
       - estimator
       - ciWidth
+
+  - name: curvePlotGuide
+    title: Precision along the trait
+    type: Html
+    visible: false
 
   - name: classicalPlot
     title: Classical and Thurstonian scores
@@ -871,6 +1036,11 @@ items:
       - estimator
       - ciWidth
 
+  - name: classicalPlotGuide
+    title: Classical and Thurstonian scores
+    type: Html
+    visible: false
+
   - name: contrastPlot
     title: Classical and Thurstonian correlations
     type: Image
@@ -890,6 +1060,16 @@ items:
       - estimate
       - estimator
       - ciWidth
+
+  - name: contrastPlotGuide
+    title: Classical and Thurstonian correlations
+    type: Html
+    visible: false
+
+  - name: classicalInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
 
   - name: profilePlot
     title: Profile of one person
@@ -911,6 +1091,21 @@ items:
       - estimator
       - ciWidth
       - person
+
+  - name: profilePlotGuide
+    title: Profile of one person
+    type: Html
+    visible: false
+
+  - name: profileInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
+  - name: groupsGuide
+    title: Comparison of groups
+    type: Html
+    visible: false
 
   - name: groupFit
     title: Groups compared
@@ -999,77 +1194,6 @@ items:
         title: Result
         type: text
 
-  - name: impact
-    title: Differences between groups in the traits
-    type: Table
-    visible: false
-    rows: 0
-    clearWith:
-      - declare
-      - blockSize
-      - traits
-      - blocks
-      - designText
-      - answers
-      - format
-      - rankOrder
-      - estimate
-      - estimator
-      - ciWidth
-      - group
-    columns:
-      - name: group
-        title: Groups
-        type: text
-      - name: trait
-        title: Trait
-        type: text
-      - name: difference
-        title: Difference in means
-        type: number
-      - name: se
-        title: SE
-        type: number
-      - name: lower
-        title: Lower
-        type: number
-        superTitle: Confidence interval
-      - name: upper
-        title: Upper
-        type: number
-        superTitle: Confidence interval
-      - name: p
-        title: p
-        type: number
-        format: zto,pvalue
-      - name: sd
-        title: Ratio of SD
-        type: number
-      - name: all
-        title: With every block
-        type: number
-
-  - name: impactPlot
-    title: Differences between groups in the traits
-    type: Image
-    visible: false
-    width: 640
-    height: 320
-    renderFun: .plotImpact
-    clearWith:
-      - declare
-      - blockSize
-      - traits
-      - blocks
-      - designText
-      - answers
-      - format
-      - rankOrder
-      - estimate
-      - estimator
-      - ciWidth
-      - group
-
   - name: dif
     title: Blocks that work differently (DIF)
     type: Table
@@ -1132,6 +1256,11 @@ items:
         title: Review
         type: text
 
+  - name: difInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
   - name: difPlot
     title: Change in each comparison
     type: Image
@@ -1152,6 +1281,92 @@ items:
       - estimator
       - ciWidth
       - group
+
+  - name: difPlotGuide
+    title: Change in each comparison
+    type: Html
+    visible: false
+
+  - name: impact
+    title: Differences between groups in the traits
+    type: Table
+    visible: false
+    rows: 0
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+      - group
+    columns:
+      - name: group
+        title: Groups
+        type: text
+      - name: trait
+        title: Trait
+        type: text
+      - name: difference
+        title: Difference in means
+        type: number
+      - name: se
+        title: SE
+        type: number
+      - name: lower
+        title: Lower
+        type: number
+        superTitle: Confidence interval
+      - name: upper
+        title: Upper
+        type: number
+        superTitle: Confidence interval
+      - name: p
+        title: p
+        type: number
+        format: zto,pvalue
+      - name: sd
+        title: Ratio of SD
+        type: number
+      - name: all
+        title: With every block
+        type: number
+
+  - name: impactInterp
+    title: Applied interpretation
+    type: Html
+    visible: false
+
+  - name: impactPlot
+    title: Differences between groups in the traits
+    type: Image
+    visible: false
+    width: 640
+    height: 320
+    renderFun: .plotImpact
+    clearWith:
+      - declare
+      - blockSize
+      - traits
+      - blocks
+      - designText
+      - answers
+      - format
+      - rankOrder
+      - estimate
+      - estimator
+      - ciWidth
+      - group
+
+  - name: impactPlotGuide
+    title: Differences between groups in the traits
+    type: Html
+    visible: false
 
   - name: scoresOV
     title: Scores and standard errors
@@ -1188,8 +1403,8 @@ items:
       - format
       - rankOrder
 
-  - name: interpretation
-    title: Interpretation
+  - name: decision
+    title: Suggested decision
     type: Html
     visible: false
 

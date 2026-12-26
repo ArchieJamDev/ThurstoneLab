@@ -147,7 +147,7 @@ test_that("almost unanimous comparisons and unbalanced desirability are named", 
     expect_equal(as.numeric(d$range[1:2]), c(4, 0.5))
     expect_match(as.character(d$review[1]), "Unbalanced")
     expect_match(as.character(d$review[3]), "No value for a3, b3 and c3")
-    expect_match(res$interpretation$content, "blocks 1 differ")
+    expect_match(res$desirabilityInterp$content, "than 1: 1\\.")
 })
 
 test_that("names without a value, as the button writes them, declare nothing yet", {

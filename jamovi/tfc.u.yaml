@@ -27,7 +27,21 @@ name: tfc
 jus: '3.0'
 stage: 0
 compilerMode: tame
+events:
+  loaded: './tfc.events::loaded'
+  update: './tfc.events::update'
 children:
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: ComboBox
+        name: declare
+        events:
+          change: './tfc.events::onDeclareChanged'
+      - type: ComboBox
+        name: blockSize
+        events:
+          change: './tfc.events::onBlocksChanged'
   - type: VariableSupplier
     persistentItems: true
     stretchFactor: 1
@@ -75,8 +89,38 @@ children:
                   isTarget: true
                   height: auto
                   ghostText: drag reverse-keyed statements here
+      - type: TargetLayoutBox
+        label: Columns of the answers
+        children:
+          - type: VariablesListBox
+            name: answers
+            isTarget: true
+            height: large
+            enable: (declare:text)
   - type: CollapseBox
-    label: Blocks of Three
+    label: Design as Text
+    name: designTextBox
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: Label
+            label: One line per trait, one line per block, "-" before a reverse-keyed statement
+            stretchFactor: 1
+            children:
+              - type: CustomControl
+                name: designEditor
+                stretchFactor: 1
+                events:
+                  creating: './tfc.events::creatingDesign'
+          - type: ComboBox
+            name: format
+            enable: (declare:text)
+  - type: CollapseBox
+    label: Blocks
+    name: blocksBox
     collapsed: false
     children:
       - type: LayoutBox
@@ -85,8 +129,10 @@ children:
         children:
           - type: ComboBox
             name: blockOrder
+            enable: (declare:boxes)
           - type: ActionButton
             name: generateBlocks
+            enable: (declare:boxes)
             events:
               change: './tfc.events::onGenerateBlocks'
           - type: ListBox
@@ -121,6 +167,13 @@ children:
                 template:
                   type: ComboBox
                   options: []
+              - name: s4
+                label: Statement 4
+                selectable: false
+                stretchFactor: 1
+                template:
+                  type: ComboBox
+                  options: []
   - type: LayoutBox
     margin: large
     children:
@@ -128,7 +181,7 @@ children:
         name: estimate
       - type: ComboBox
         name: rankOrder
-        enable: (estimate)
+        enable: (declare:boxes || format:ranks)
   - type: CollapseBox
     label: Model
     collapsed: true
@@ -148,7 +201,36 @@ children:
             name: showLoadingPlot
             enable: (estimate)
           - type: CheckBox
+            name: showCorrelationPlot
+            enable: (estimate)
+          - type: CheckBox
+            name: showResiduals
+            enable: (estimate)
+          - type: CheckBox
             name: showThresholds
+            enable: (estimate)
+  - type: CollapseBox
+    label: Model Comparison
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: CheckBox
+            name: modelLmean
+            enable: (estimate)
+          - type: CheckBox
+            name: modelUc
+            enable: (estimate)
+          - type: CheckBox
+            name: modelSimple2
+            enable: (estimate)
+          - type: CheckBox
+            name: modelSimple3
+            enable: (estimate)
+          - type: CheckBox
+            name: modelSimple5
             enable: (estimate)
   - type: CollapseBox
     label: Scores
@@ -161,12 +243,52 @@ children:
           - type: CheckBox
             name: showScorePlot
             enable: (estimate)
+          - type: CheckBox
+            name: showPrecision
+            enable: (estimate)
+          - type: CheckBox
+            name: showClassical
+            enable: (estimate)
+          - type: CheckBox
+            name: showContrast
+            enable: (estimate)
+          - type: TextBox
+            name: person
+            format: number
+            enable: (estimate)
           - type: Label
             label: Save to the data
             children:
               - type: Output
                 name: scoresOV
                 enable: (estimate)
+              - type: Output
+                name: classicalOV
+                enable: (estimate)
+  - type: CollapseBox
+    label: Desirability
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: Label
+            label: "How good each statement sounds (optional, one per line, as statement: value)"
+            stretchFactor: 1
+            children:
+              - type: CustomControl
+                name: desirabilityEditor
+                stretchFactor: 1
+                events:
+                  creating: './tfc.events::creatingDesirability'
+              - type: ActionButton
+                name: listStatements
+                events:
+                  change: './tfc.events::onListStatements'
+          - type: TextBox
+            name: desirabilityGap
+            format: number
   - type: CollapseBox
     label: Output
     collapsed: true
@@ -185,6 +307,8 @@ children:
             name: showBlockMap
           - type: CheckBox
             name: showPairMatrix
+          - type: CheckBox
+            name: showChoices
           - type: CheckBox
             name: showMethods
             enable: (estimate)

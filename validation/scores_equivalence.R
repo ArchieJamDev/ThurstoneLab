@@ -59,14 +59,17 @@ ranks <- as.matrix(utils::read.csv("data/thurstonelab_blocks3.csv")[-1])
 direction <- ifelse(grepl("_r$", colnames(ranks)), -1, 1)
 itf <- rep(1:3, 10)
 blocks <- matrix(1:30, ncol = 3, byrow = TRUE)
-y <- helper(".tl_comparisons")(ranks)
+traits <- lapply(1:3, function(k) list(
+    label = c("A", "B", "C")[k], vars = as.list(colnames(ranks)[itf == k & direction > 0]),
+    reversed = as.list(colnames(ranks)[itf == k & direction < 0])))
+design <- helper(".tl_design")(traits, lapply(1:10, function(b) colnames(ranks)[blocks[b, ]]))
+input <- helper(".tl_model_input")(
+    design, helper(".tl_answers")(design, as.data.frame(ranks), NULL, "ranks", FALSE))
+y <- as.data.frame(input$y)
 fit <- lavaan(helper(".tl_model_syntax")(blocks, itf, direction), data = y, ordered = TRUE,
               auto.fix.first = FALSE, auto.th = TRUE, parameterization = "theta",
               estimator = "ULSMV")
-model <- helper(".tl_fit_model")(list(
-    statements = colnames(ranks), block_no = rep(1:10, each = 3), traits = c("A", "B", "C"),
-    trait = itf, direction = direction, blocks = blocks, ranks = ranks,
-    used = 1:1000, n_total = 1000))
+model <- helper(".tl_fit_model")(input)
 pars <- model$pars
 
 # --- 1. Sign of the thresholds ------------------------------------------------
@@ -98,7 +101,7 @@ env$unique_of_statements <- pars$unique
 corrected <- eval(parse(text = source), env)
 persons <- 1:25
 theirs <- corrected(as.matrix(y)[persons, ], blocks, itf, fit, mp = rep(0, 3), sp = model$correlation)
-ours <- helper(".tl_scores")(ranks[persons, ], pars, model$correlation)
+ours <- helper(".tl_scores")(input$y[persons, ], blocks, pars, model$correlation)
 cat(sprintf("Corrected get.scores(): largest difference %.1e in the score, %.1e in the error\n",
             max(abs(theirs$fs - ours$score)), max(abs(theirs$se - ours$se))))
 stopifnot(max(abs(theirs$fs - ours$score)) < 1e-3, max(abs(theirs$se - ours$se)) < 1e-3)
@@ -110,7 +113,7 @@ set.seed(2026)
 invisible(stats::runif(60))
 truth <- matrix(stats::rnorm(3000), ncol = 3)
 published <- get.scores(as.matrix(y)[1:100, ], blocks, itf, fit, mp = rep(0, 3), sp = model$correlation)
-all <- helper(".tl_scores")(ranks, pars, model$correlation)
+all <- helper(".tl_scores")(input$y, blocks, pars, model$correlation)
 describe <- function(name, score, se) {
     d <- score - truth[seq_len(nrow(score)), ]
     inside <- mean(abs(d) < 1.96 * se)

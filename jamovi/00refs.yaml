@@ -35,6 +35,17 @@ refs:
         pages: '460-502'
         url: https://doi.org/10.1177/0013164410375112
 
+    brown_2012:
+        type: 'article'
+        author: 'Brown, A., & Maydeu-Olivares, A.'
+        year: 2012
+        title: 'Fitting a Thurstonian IRT model to forced-choice data using Mplus'
+        publisher: 'Behavior Research Methods'
+        volume: '44'
+        issue: '4'
+        pages: '1135-1147'
+        url: https://doi.org/10.3758/s13428-012-0217-x
+
     burkner_2019:
         type: 'article'
         author: 'Bürkner, P.-C., Schulte, N., & Holling, H.'
@@ -45,6 +56,17 @@ refs:
         issue: '5'
         pages: '827-854'
         url: https://doi.org/10.1177/0013164419832063
+
+    chen_2007:
+        type: 'article'
+        author: 'Chen, F. F.'
+        year: 2007
+        title: 'Sensitivity of goodness of fit indexes to lack of measurement invariance'
+        publisher: 'Structural Equation Modeling'
+        volume: '14'
+        issue: '3'
+        pages: '464-504'
+        url: https://doi.org/10.1080/10705510701301834
 
     hu_1999:
         type: 'article'
@@ -79,6 +101,17 @@ refs:
         pages: '1-36'
         url: https://doi.org/10.18637/jss.v048.i02
 
+    maydeu_2005:
+        type: 'article'
+        author: 'Maydeu-Olivares, A., & Böckenholt, U.'
+        year: 2005
+        title: 'Structural equation modeling of paired-comparison and ranking data'
+        publisher: 'Psychological Methods'
+        volume: '10'
+        issue: '3'
+        pages: '285-304'
+        url: https://doi.org/10.1037/1082-989X.10.3.285
+
     thurmod:
         type: 'software'
         author: 'Jansen, M. T.'
@@ -86,6 +119,17 @@ refs:
         title: 'ThurMod: Thurstonian CFA and Thurstonian IRT modeling (Version 1.1.20)'
         publisher: '[R package]. Retrieved from https://CRAN.R-project.org/package=ThurMod'
         url: https://CRAN.R-project.org/package=ThurMod
+
+    thurstone_1927:
+        type: 'article'
+        author: 'Thurstone, L. L.'
+        year: 1927
+        title: 'A law of comparative judgment'
+        publisher: 'Psychological Review'
+        volume: '34'
+        issue: '4'
+        pages: '273-286'
+        url: https://doi.org/10.1037/h0070288
 
     yousfi_2020:
         type: 'chapter'

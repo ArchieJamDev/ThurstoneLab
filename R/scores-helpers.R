@@ -51,54 +51,156 @@
 # -----------------------------------------------------------------------------
 
 # -----------------------------------------------------------------------------
+# .tl_orthant()
+#
+# Probability that one, two or three standard normal variables with correlations
+# `r` stay below the columns of `x`, with its first and second derivatives.
+# The derivatives are exact; the trivariate probability is integrated with 40
+# Gauss-Legendre nodes over the first variable.
+# ES: Probabilidad de que una, dos o tres variables normales estándar con
+# correlaciones `r` queden por debajo de las columnas de `x`, con sus primeras y
+# segundas derivadas. Las derivadas son exactas; la probabilidad trivariada se
+# integra con 40 nodos de Gauss-Legendre sobre la primera variable.
+#
+# Output: list(p, gradient (n x m), hessian (n x m x m)).
+# -----------------------------------------------------------------------------
+.tl_orthant <- function(x, r) {
+    n <- nrow(x)
+    m <- ncol(x)
+    phi2 <- function(a, b, rho)
+        exp(-(a^2 - 2 * rho * a * b + b^2) / (2 * (1 - rho^2))) / (2 * pi * sqrt(1 - rho^2))
+    # pbivnorm() returns NaN for infinite limits.
+    # ES: pbivnorm() devuelve NaN con límites infinitos.
+    below2 <- function(a, b, rho) {
+        rho <- max(-1, min(1, rho))
+        pbivnorm::pbivnorm(pmax(pmin(a, 38), -38), pmax(pmin(b, 38), -38), rep(rho, length(a)))
+    }
+    hessian <- array(0, c(n, m, m))
+    if (m == 1) {
+        density <- stats::dnorm(x[, 1])
+        hessian[, 1, 1] <- -x[, 1] * density
+        return(list(p = stats::pnorm(x[, 1]), gradient = matrix(density), hessian = hessian))
+    }
+
+    # Probability of the other variables given that variable i is at its limit.
+    # ES: Probabilidad de las otras variables cuando la variable i está en su
+    # límite.
+    others <- function(i, z = x[, i], y = x) {
+        rest <- setdiff(seq_len(m), i)
+        sd <- sqrt(1 - r[i, rest]^2)
+        limit <- lapply(seq_along(rest), function(k) (y[, rest[k]] - r[i, rest[k]] * z) / sd[k])
+        if (m == 2)
+            return(stats::pnorm(limit[[1]]))
+        rho <- (r[rest[1], rest[2]] - r[i, rest[1]] * r[i, rest[2]]) / (sd[1] * sd[2])
+        below2(limit[[1]], limit[[2]], rho)
+    }
+    gradient <- vapply(seq_len(m), function(i) stats::dnorm(x[, i]) * others(i), numeric(n))
+    gradient <- matrix(gradient, n)
+    for (i in seq_len(m - 1)) for (j in (i + 1):m) {
+        value <- phi2(x[, i], x[, j], r[i, j])
+        if (m == 3) {
+            k <- setdiff(1:3, c(i, j))
+            b <- solve(matrix(c(1, r[i, j], r[i, j], 1), 2), c(r[i, k], r[j, k]))
+            spread <- sqrt(max(1 - sum(b * c(r[i, k], r[j, k])), 1e-12))
+            value <- value * stats::pnorm((x[, k] - b[1] * x[, i] - b[2] * x[, j]) / spread)
+        }
+        hessian[, i, j] <- hessian[, j, i] <- value
+    }
+    for (i in seq_len(m))
+        hessian[, i, i] <- -x[, i] * gradient[, i] -
+            rowSums(matrix(hessian[, i, -i], n) * rep(r[i, -i], each = n))
+
+    p <- if (m == 2) below2(x[, 1], x[, 2], r[1, 2]) else {
+        rule <- .tl_gauss_legendre()
+        upper <- pmin(x[, 1], 8)
+        half <- (pmax(upper, -8) + 9) / 2
+        total <- numeric(n)
+        for (k in seq_along(rule$node)) {
+            z <- upper - half * (1 - rule$node[k])
+            total <- total + rule$weight[k] * stats::dnorm(z) * others(1, z)
+        }
+        total * half
+    }
+    list(p = p, gradient = gradient, hessian = hessian)
+}
+
+# Nodes and weights on (-1, 1), from the eigenvalues of the Jacobi matrix.
+# ES: Nodos y pesos en (-1, 1), a partir de los autovalores de la matriz de
+# Jacobi.
+.tl_gauss_legendre <- function(n = 40) {
+    i <- seq_len(n - 1)
+    jacobi <- matrix(0, n, n)
+    jacobi[cbind(i, i + 1)] <- jacobi[cbind(i + 1, i)] <- i / sqrt(4 * i^2 - 1)
+    e <- eigen(jacobi, symmetric = TRUE)
+    list(node = e$values, weight = 2 * e$vectors[1, ]^2)
+}
+
+# -----------------------------------------------------------------------------
 # .tl_order_terms()
 #
-# One entry per block and order of preference (six per block): the persons who
-# gave it, and what its probability needs. When statement a is preferred to b
-# and b to c, the probability is that of two positive differences of utility,
-# a bivariate normal whose correlation comes from b being in both.
-# ES: Una entrada por bloque y orden de preferencia (seis por bloque): las
-# personas que lo dieron y lo que necesita su probabilidad. Si se prefiere a
-# sobre b y b sobre c, es la probabilidad de dos diferencias de utilidad
-# positivas: una normal bivariada cuya correlación viene de que b está en ambas.
+# One entry per block and answer given to it: the persons who gave it, and what
+# its probability needs. The order a > b > c has the probability of two positive
+# differences of utility, a - b and b - c, which correlate because b is in both.
+# An answer that leaves comparisons unknown is the sum of the orders that it
+# allows; when only the preferred statement is known, it is the probability that
+# this statement beats each of the others.
+# ES: Una entrada por bloque y respuesta dada: las personas que la dieron y lo
+# que necesita su probabilidad. El orden a > b > c tiene la probabilidad de dos
+# diferencias de utilidad positivas, a - b y b - c, que correlacionan porque b
+# está en ambas. Una respuesta que deja comparaciones sin conocer es la suma de
+# los órdenes que permite; si solo se conoce la afirmación preferida, es la
+# probabilidad de que supere a cada una de las demás.
 #
-# Input: ranks - matrix of persons x statements, three columns per block, 1 =
-#   most preferred; pars - list(loading, unique, trait: one value per
-#   statement; threshold: one per comparison, 1-2, 1-3 and 2-3 of each block).
+# Input: y - persons x comparisons (.tl_read_block(), the blocks side by side);
+#   blocks - matrix of statement numbers; pars - list(loading, unique, trait: one
+#   value per statement; threshold: one per comparison).
 # -----------------------------------------------------------------------------
-.tl_order_terms <- function(ranks, pars) {
+.tl_order_terms <- function(y, blocks, pars) {
 
+    size <- ncol(blocks)
     n_traits <- max(pars$trait)
-    orders <- rbind(c(1, 2, 3), c(1, 3, 2), c(2, 1, 3), c(2, 3, 1), c(3, 1, 2), c(3, 2, 1))
+    pairs <- utils::combn(size, 2)
+    all_orders <- .tl_orders(size)
     terms <- list()
-    for (block in seq_len(ncol(ranks) / 3)) {
-        at <- 3 * (block - 1) + 1:3
-        tau <- matrix(0, 3, 3)
+    for (block in seq_len(nrow(blocks))) {
+        at <- blocks[block, ]
+        columns <- ncol(pairs) * (block - 1) + seq_len(ncol(pairs))
+        tau <- matrix(0, size, size)
         # lavaan: the first statement is preferred when the difference of
         # utility is above the threshold, so its mean is minus the threshold.
         # ES: lavaan: se prefiere la primera afirmación si la diferencia de
         # utilidad supera el umbral, así que su media es menos el umbral.
-        tau[cbind(c(1, 1, 2), c(2, 3, 3))] <- -pars$threshold[at]
+        tau[t(pairs)] <- -pars$threshold[columns]
         tau <- tau - t(tau)
 
-        difference <- function(i, j) {
-            slope <- numeric(n_traits)
-            slope[pars$trait[at[i]]] <- pars$loading[at[i]]
-            slope[pars$trait[at[j]]] <- slope[pars$trait[at[j]]] - pars$loading[at[j]]
-            sd <- sqrt(pars$unique[at[i]] + pars$unique[at[j]])
-            list(mean = tau[i, j] / sd, slope = slope / sd, sd = sd)
+        # Differences of utility that have to be positive, one per row of `d`.
+        # ES: Diferencias de utilidad que tienen que ser positivas, una por fila
+        # de `d`.
+        region <- function(d) {
+            weight <- matrix(0, nrow(d), size)
+            weight[cbind(seq_len(nrow(d)), d[, 1])] <- 1
+            weight[cbind(seq_len(nrow(d)), d[, 2])] <- -1
+            covariance <- weight %*% (pars$unique[at] * t(weight))
+            sd <- sqrt(diag(covariance))
+            slope <- matrix(0, nrow(d), n_traits)
+            for (k in seq_len(size))
+                slope[, pars$trait[at[k]]] <- slope[, pars$trait[at[k]]] +
+                    weight[, k] * pars$loading[at[k]]
+            list(mean = tau[d] / sd, slope = slope / sd, r = covariance / outer(sd, sd))
         }
-        for (k in 1:6) {
-            o <- orders[k, ]
-            persons <- which(ranks[, at[o[1]]] < ranks[, at[o[2]]] &
-                                 ranks[, at[o[2]]] < ranks[, at[o[3]]])
-            if (length(persons) == 0)
-                next
-            first <- difference(o[1], o[2])
-            second <- difference(o[2], o[3])
-            terms[[length(terms) + 1]] <- list(
-                persons = persons, first = first, second = second,
-                r = -pars$unique[at[o[2]]] / (first$sd * second$sd))
+        answer <- y[, columns, drop = FALSE]
+        key <- apply(answer, 1, paste, collapse = " ")
+        for (one in unique(key[rowSums(!is.na(answer)) > 0])) {
+            persons <- which(key == one)
+            pattern <- answer[persons[1], ]
+            known <- !is.na(pattern)
+            fits <- which(colSums(t(all_orders$y[, known, drop = FALSE]) != pattern[known]) == 0)
+            first <- unique(all_orders$orders[fits, 1])
+            regions <- if (length(first) == 1 && sum(known) == size - 1 && size > 2)
+                list(region(cbind(first, setdiff(seq_len(size), first))))
+            else lapply(fits, function(k) region(cbind(
+                all_orders$orders[k, -size], all_orders$orders[k, -1])))
+            terms[[length(terms) + 1]] <- list(persons = persons, regions = regions)
         }
     }
     terms
@@ -122,30 +224,28 @@
 
     for (term in terms) {
         i <- term$persons
-        r <- term$r
-        a <- term$first$slope
-        b <- term$second$slope
-        x <- term$first$mean + as.vector(theta[i, , drop = FALSE] %*% a)
-        y <- term$second$mean + as.vector(theta[i, , drop = FALSE] %*% b)
-        root <- sqrt(1 - r^2)
+        p <- numeric(length(i))
+        slope <- matrix(0, length(i), n_traits)
+        curve <- array(0, c(length(i), n_traits, n_traits))
+        for (region in term$regions) {
+            b <- region$slope
+            x <- sweep(theta[i, , drop = FALSE] %*% t(b), 2, region$mean, `+`)
+            one <- .tl_orthant(x, region$r)
+            p <- p + one$p
+            slope <- slope + one$gradient %*% b
+            second <- matrix(one$hessian, length(i)) %*% kronecker(b, b)
+            curve <- curve + array(second, dim(curve))
+        }
         # Bounded away from zero so that an extreme trial value cannot give an
         # infinite logarithm.
         # ES: Lejos de cero para que un valor de prueba extremo no dé un
         # logaritmo infinito.
-        p <- pmax(pbivnorm::pbivnorm(x, y, rep(r, length(x))), 1e-300)
-        density <- exp(-(x^2 - 2 * r * x * y + y^2) / (2 * root^2)) / (2 * pi * root)
-        px <- stats::dnorm(x) * stats::pnorm((y - r * x) / root)
-        py <- stats::dnorm(y) * stats::pnorm((x - r * y) / root)
-        pxx <- -x * px - r * density
-        pyy <- -y * py - r * density
-
+        p <- pmax(p, 1e-300)
+        slope <- slope / p
         value[i] <- value[i] + log(p)
-        slope <- outer(px / p, a) + outer(py / p, b)
         gradient[i, ] <- gradient[i, , drop = FALSE] + slope
         for (j in seq_len(n_traits)) for (k in seq_len(n_traits))
-            hessian[i, j, k] <- hessian[i, j, k] - slope[, j] * slope[, k] +
-                (pxx * a[j] * a[k] + density * (a[j] * b[k] + b[j] * a[k]) +
-                     pyy * b[j] * b[k]) / p
+            hessian[i, j, k] <- hessian[i, j, k] - slope[, j] * slope[, k] + curve[, j, k] / p
     }
     list(value = value, gradient = gradient, hessian = hessian)
 }
@@ -171,12 +271,12 @@
 # ES: checkpoint - función que se llama en cada iteración, para que jamovi pueda
 #   detener el cálculo.
 # -----------------------------------------------------------------------------
-.tl_scores <- function(ranks, pars, correlation, checkpoint = function() NULL,
+.tl_scores <- function(y, blocks, pars, correlation, checkpoint = function() NULL,
                        max_iter = 50, tolerance = 1e-8) {
 
-    n <- nrow(ranks)
+    n <- nrow(y)
     n_traits <- ncol(correlation)
-    terms <- .tl_order_terms(ranks, pars)
+    terms <- .tl_order_terms(y, blocks, pars)
     prior_inverse <- solve(correlation)
     theta <- matrix(0, n, n_traits)
     now <- .tl_posterior(theta, terms, prior_inverse)

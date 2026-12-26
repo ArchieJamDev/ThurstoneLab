@@ -48,11 +48,31 @@ msgid "%s classical"
 msgstr ""
 
 #: R/tfc.b.R
+msgid "%s compared with %s"
+msgstr ""
+
+#: R/tfc.b.R
 msgid "%s score"
 msgstr ""
 
 #: R/tfc.b.R
 msgid "%s SE"
+msgstr ""
+
+#: R/texts.R
+msgid "%s: %d of %d blocks work clearly differently: %s."
+msgstr ""
+
+#: R/tfc.b.R
+msgid "%s: at no score"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "%s: from %s to %s"
+msgstr ""
+
+#: R/texts.R
+msgid "%s: no block works clearly differently."
 msgstr ""
 
 #: R/tfc.b.R
@@ -69,6 +89,10 @@ msgstr ""
 
 #: tfc/ui[1][0]/traits.addButton
 msgid "Add New Trait"
+msgstr ""
+
+#: tfc/results/dif.columns.title
+msgid "Adjusted p"
 msgstr ""
 
 #: R/tfc.b.R
@@ -95,6 +119,10 @@ msgstr ""
 msgid "As text (any format of answers)"
 msgstr ""
 
+#: R/tfc.b.R
+msgid "At no score"
+msgstr ""
+
 #: tfc/options/showBalance.title
 #: tfc/results/balance.title
 msgid "Balance of the statements"
@@ -102,6 +130,10 @@ msgstr ""
 
 #: R/tfc.b.R
 msgid "Below .30"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Between %s and %s"
 msgstr ""
 
 #: R/tfc.b.R
@@ -115,6 +147,7 @@ msgstr ""
 #: tfc/results/choices.columns.title
 #: tfc/results/loadings.columns.title
 #: tfc/results/thresholds.columns.title
+#: tfc/results/dif.columns.title
 msgid "Block"
 msgstr ""
 
@@ -127,6 +160,14 @@ msgstr ""
 msgid "Block map"
 msgstr ""
 
+#: R/tfc.b.R
+msgid "Block that works differently"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Block without a clear difference"
+msgstr ""
+
 #: tfc/options/blocks.title
 #: tfc/ui/blocksBox.label
 #: tfc/results/blockTable.title
@@ -136,6 +177,10 @@ msgstr ""
 
 #: R/tfc.b.R
 msgid "Blocks %s"
+msgstr ""
+
+#: tfc/results/dif.title
+msgid "Blocks that work differently (DIF)"
 msgstr ""
 
 #: R/texts.R
@@ -192,7 +237,20 @@ msgstr ""
 
 #: tfc/results/fit.columns.title
 #: tfc/results/modelsTable.columns.title
+#: tfc/results/groupFit.columns.title
 msgid "CFI"
+msgstr ""
+
+#: tfc/results/dif.columns.title
+msgid "Change"
+msgstr ""
+
+#: tfc/results/difPlot.title
+msgid "Change in each comparison"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Change in the probability of preferring the first statement"
 msgstr ""
 
 #: tfc/results/blockTable.columns.title
@@ -274,6 +332,18 @@ msgstr ""
 msgid "Comparison matrix"
 msgstr ""
 
+#: tfc/ui[8].label
+msgid "Comparison of Groups"
+msgstr ""
+
+#: R/texts.R
+msgid "Comparison of groups. %s: no block works clearly differently, so the differences in the traits can be interpreted. This does not prove that all the blocks are equal; it says that the data show no clear difference."
+msgstr ""
+
+#: R/texts.R
+msgid "Comparison of groups. %s: persons with the same traits choose differently in %d of the blocks (%s). The largest change is in %s – %s, %.0f points in 100 on average. Review the wording of those blocks, and whether one statement means something else or is more desirable in one of the groups."
+msgstr ""
+
 #: tfc/results/modelsTable.title
 msgid "Comparison of models"
 msgstr ""
@@ -299,6 +369,7 @@ msgstr ""
 #: tfc/results/loadings.columns.superTitle
 #: tfc/results/utilities.columns.superTitle
 #: tfc/results/thresholds.columns.superTitle
+#: tfc/results/impact.columns.superTitle
 msgid "Confidence interval"
 msgstr ""
 
@@ -332,11 +403,11 @@ msgid "Declared direction"
 msgstr ""
 
 #: package/analyses/tfc.description
-msgid "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of two, three or four), previews its design and estimates the Thurstonian IRT model and the scores of the persons."
+msgid "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of two, three or four), previews its design and estimates the Thurstonian IRT model, the scores of the persons and their precision, and compares groups (invariance and DIF)."
 msgstr ""
 
 #: tfc/options.description.main
-msgid "Declares a forced-choice questionnaire (which trait each statement measures, which statements are reverse-keyed and which two, three or four statements form each block), previews the design, describes the choices and estimates the Thurstonian IRT model: fit corrected for redundant comparisons, standardized loadings, trait correlations, and scores with standard errors and reliability that can be saved to the data, with plain-language interpretation. It reads ranks, paired comparisons, most/least and single choices, and linked blocks."
+msgid "Declares a forced-choice questionnaire (which trait each statement measures, which statements are reverse-keyed and which two, three or four statements form each block), previews the design, describes the choices and estimates the Thurstonian IRT model: fit corrected for redundant comparisons, standardized loadings, trait correlations, and scores with standard errors and reliability that can be saved to the data, with plain-language interpretation. It reads ranks, paired comparisons, most/least and single choices, and linked blocks. It shows the precision along each trait and compares groups: invariance, blocks that work differently (DIF) and differences in the traits."
 msgstr ""
 
 #: tfc/options/designText.title
@@ -349,7 +420,7 @@ msgstr ""
 msgid "Design as Text"
 msgstr ""
 
-#: tfc/ui[8].label
+#: tfc/ui[9].label
 msgid "Desirability"
 msgstr ""
 
@@ -368,11 +439,32 @@ msgstr ""
 
 #: tfc/results/fit.columns.title
 #: tfc/results/modelsTable.columns.title
+#: tfc/results/groupFit.columns.title
+#: tfc/results/invariance.columns.title
+#: tfc/results/dif.columns.title
 msgid "df"
 msgstr ""
 
 #: R/tfc.b.R
 msgid "df, p, CFI and RMSEA are corrected for the redundant comparisons."
+msgstr ""
+
+#: R/tfc.b.R
+#: tfc/results/impact.columns.title
+msgid "Difference in means"
+msgstr ""
+
+#: tfc/results/impact.title
+#: tfc/results/impactPlot.title
+msgid "Differences between groups in the traits"
+msgstr ""
+
+#: R/texts.R
+msgid "Differences in the traits. %s: no difference in means is clearly different from zero."
+msgstr ""
+
+#: R/texts.R
+msgid "Differences in the traits. %s: the means clearly differ in %s, in standard deviations of the reference. They come from the model, without the blocks that work differently, and are more accurate than comparing the means of the scores."
 msgstr ""
 
 #: R/tfc.b.R
@@ -434,6 +526,10 @@ msgid "Each line is a block and each point a statement, at the value you entered
 msgstr ""
 
 #: R/texts.R
+msgid "Each line is the typical standard error of the persons with that score, between the lowest and the highest score of this sample. The lower the line, the more precise the score. Dashed line: a reliability of 0.70, a rough guideline; above it, a score is rarely enough for decisions on single persons."
+msgstr ""
+
+#: R/texts.R
 msgid "Each number is a block, joined to its statements. Color: trait. Triangle: reverse-keyed statement. Dark lines: a statement that appears in several blocks and links them."
 msgstr ""
 
@@ -458,6 +554,14 @@ msgid "Each point is a person, and r is the correlation between the two scores. 
 msgstr ""
 
 #: R/texts.R
+msgid "Each point is how far the mean of a group is from that of %s, in standard deviations of the reference, with its %s%% interval. If the line crosses zero, the difference is not clear. Blocks that work differently are not used."
+msgstr ""
+
+#: R/texts.R
+msgid "Each point is how much the probability of preferring the first statement changes from %s to the other group, in persons with the same traits. At zero, the comparison works the same in both. A triangle marks the blocks with a clear difference: review their statements first."
+msgstr ""
+
+#: R/texts.R
 msgid "Each point is the loading of a statement, with its %s%% interval. Expected: positive statements right of zero and reverse-keyed ones left. The further from zero, the better the statement measures its trait; if the line crosses zero, its loading is not clear."
 msgstr ""
 
@@ -479,6 +583,18 @@ msgstr ""
 
 #: R/tfc.b.R
 msgid "Empty: choose the statements"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Equal loadings"
+msgstr ""
+
+#: R/texts.R
+msgid "Equal loadings: loadings and unique variances are the same in both groups. Equal thresholds: the thresholds are too, once the loadings are taken as equal. Rejected: p below .05. With large samples small differences are rejected too, so look at the size of the change in the table of blocks."
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Equal thresholds"
 msgstr ""
 
 #: tfc/options/showReport.title
@@ -552,12 +668,47 @@ msgstr ""
 msgid "Generate blocks in order"
 msgstr ""
 
+#: tfc/results/groupFit.columns.title
+msgid "Group"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Group %s. %s"
+msgstr ""
+
+#: tfc/results/invariance.columns.title
+#: tfc/results/impact.columns.title
+#: tfc/results/dif.columns.title
+msgid "Groups"
+msgstr ""
+
+#: tfc/results/groupFit.title
+msgid "Groups compared"
+msgstr ""
+
+#: tfc/options/group.title
+#: tfc/ui[1][2].label
+msgid "Groups to compare"
+msgstr ""
+
+#: R/texts.R
+msgid "Groups with fewer than 500 persons: %s. The comparison then misses differences that are not large, so finding none is not proof that there are none."
+msgstr ""
+
+#: R/texts.R
+msgid "Half or more of the blocks work differently in %s, so too few are left to put the traits of both groups on one scale. Do not compare the means of these groups."
+msgstr ""
+
 #: tfc/options/rankOrder/highest.title
 msgid "Highest number"
 msgstr ""
 
-#: tfc/ui[8][0][0].label
+#: tfc/ui[9][0][0].label
 msgid "How good each statement sounds (optional, one per line, as statement: value)"
+msgstr ""
+
+#: tfc/results/invariance.columns.title
+msgid "Hypothesis"
 msgstr ""
 
 #: R/texts.R
@@ -570,6 +721,10 @@ msgstr ""
 
 #: R/tfc.b.R
 msgid "Impossible values: check the columns and the format"
+msgstr ""
+
+#: R/texts.R
+msgid "In standard deviations of %s. Ratio of SD: standard deviation of the group divided by that of the reference. Blocks that work differently are left out, except in With every block."
 msgstr ""
 
 #: tfc/results/blockTable.columns.title
@@ -600,6 +755,22 @@ msgstr ""
 msgid "Introduction"
 msgstr ""
 
+#: tfc/results/invariance.title
+msgid "Invariance between groups"
+msgstr ""
+
+#: R/texts.R
+msgid "It has %d persons with a valid answer in every block, and the comparison needs at least 200."
+msgstr ""
+
+#: R/texts.R
+msgid "Its comparison with the reference could not be computed."
+msgstr ""
+
+#: R/texts.R
+msgid "Its solution cannot be used, so it is not compared. Usually the group is too small for the number of statements. %s"
+msgstr ""
+
 #: R/texts.R
 #: tfc/results/keySummary.title
 msgid "Key findings"
@@ -611,6 +782,10 @@ msgstr ""
 
 #: tfc/options/desirabilityGap.title
 msgid "Largest acceptable range in a block"
+msgstr ""
+
+#: tfc/results/dif.columns.title
+msgid "Largest change in"
 msgstr ""
 
 #: R/tfc.b.R
@@ -653,6 +828,15 @@ msgstr ""
 msgid "List the statements"
 msgstr ""
 
+#: R/tfc.b.R
+#: tfc/results/dif.columns.superTitle
+msgid "Loadings"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Loadings and thresholds"
+msgstr ""
+
 #: tfc/results/loadings.title
 msgid "Loadings of the statements"
 msgstr ""
@@ -674,6 +858,7 @@ msgstr ""
 #: tfc/results/loadings.columns.title
 #: tfc/results/utilities.columns.title
 #: tfc/results/thresholds.columns.title
+#: tfc/results/impact.columns.title
 msgid "Lower"
 msgstr ""
 
@@ -770,7 +955,7 @@ msgstr ""
 msgid "No problem was found in the declaration."
 msgstr ""
 
-#: jamovi/js/tfc.events.js:205
+#: jamovi/js/tfc.events.js:254
 msgid "no trait"
 msgstr ""
 
@@ -811,6 +996,10 @@ msgid "not identified, because it needs all the blocks linked by shared statemen
 msgstr ""
 
 #: R/tfc.b.R
+msgid "Not rejected"
+msgstr ""
+
+#: R/tfc.b.R
 msgid "Observed"
 msgstr ""
 
@@ -846,8 +1035,12 @@ msgstr ""
 msgid "Order"
 msgstr ""
 
-#: tfc/ui[9].label
+#: tfc/ui[10].label
 msgid "Output"
+msgstr ""
+
+#: R/texts.R
+msgid "p adjusted with Holm's method over all the tests of each pair of groups. Change: for persons with the same traits, how much the probability of preferring one statement to the other changes between the groups, on average and without its sign (0.10 is 10 points in 100). The difference belongs to the block: the data cannot tell which of its statements causes it."
 msgstr ""
 
 #: tfc/options/format/pairs.title
@@ -862,7 +1055,12 @@ msgstr ""
 #: tfc/results/choices.columns.title
 #: tfc/results/fit.columns.title
 #: tfc/results/scores.columns.title
+#: tfc/results/groupFit.columns.title
 msgid "Persons"
+msgstr ""
+
+#: R/texts.R
+msgid "Persons without a group, left out of the comparison: %d."
 msgstr ""
 
 #: R/texts.R
@@ -873,12 +1071,30 @@ msgstr ""
 msgid "Persons: those whose answer tells this comparison. They are not a random part of the sample, so the proportion does not describe all of it."
 msgstr ""
 
+#: tfc/options/showDifPlot.title
+msgid "Plot of the differences by comparison"
+msgstr ""
+
+#: tfc/options/showImpactPlot.title
+msgid "Plot of the differences in the traits"
+msgstr ""
+
 #: R/tfc.b.R
 msgid "Positive"
 msgstr ""
 
 #: tfc/ui[1][0]/traits.template[1].label
 msgid "Positive statements"
+msgstr ""
+
+#: tfc/options/showPrecisionCurve.title
+#: tfc/results/precisionTable.title
+#: tfc/results/curvePlot.title
+msgid "Precision along the trait"
+msgstr ""
+
+#: R/texts.R
+msgid "Precision along the trait. Scores with a reliability of at least .70, a rough guideline: %s. Outside those scores each person is measured with more error, so a cut-off point there separates persons badly. To gain precision at one end, add blocks whose choices are still in doubt for persons at that end."
 msgstr ""
 
 #: tfc/options/showPrecision.title
@@ -928,6 +1144,10 @@ msgstr ""
 msgid "Range"
 msgstr ""
 
+#: tfc/results/impact.columns.title
+msgid "Ratio of SD"
+msgstr ""
+
 #: tfc/results/loadings.columns.title
 msgid "Raw loading"
 msgstr ""
@@ -949,8 +1169,16 @@ msgid "Reading the model"
 msgstr ""
 
 #: R/tfc.b.R
+msgid "Rejected"
+msgstr ""
+
+#: R/tfc.b.R
 #: tfc/results/scores.columns.title
 msgid "Reliability"
+msgstr ""
+
+#: tfc/results/precisionTable.columns.title
+msgid "Reliability of .70 or more"
 msgstr ""
 
 #: R/texts.R
@@ -965,6 +1193,10 @@ msgstr ""
 msgid "Residuals of the comparisons and blocks"
 msgstr ""
 
+#: tfc/results/invariance.columns.title
+msgid "Result"
+msgstr ""
+
 #: R/tfc.b.R
 msgid "Reverse"
 msgstr ""
@@ -976,11 +1208,13 @@ msgstr ""
 #: tfc/results/desirabilityTable.columns.title
 #: tfc/results/choices.columns.title
 #: tfc/results/loadings.columns.title
+#: tfc/results/dif.columns.title
 msgid "Review"
 msgstr ""
 
 #: tfc/results/fit.columns.title
 #: tfc/results/modelsTable.columns.title
+#: tfc/results/groupFit.columns.title
 msgid "RMSEA"
 msgstr ""
 
@@ -1016,7 +1250,7 @@ msgstr ""
 msgid "Same trait in the whole block"
 msgstr ""
 
-#: tfc/ui[7][0][5].label
+#: tfc/ui[7][0][6].label
 msgid "Save to the data"
 msgstr ""
 
@@ -1054,7 +1288,12 @@ msgstr ""
 #: tfc/results/loadings.columns.title
 #: tfc/results/utilities.columns.title
 #: tfc/results/thresholds.columns.title
+#: tfc/results/impact.columns.title
 msgid "SE"
+msgstr ""
+
+#: package/datasets/Simulatedforced-choiceblocksintwogroups(n=1200).name
+msgid "Simulated forced-choice blocks in two groups (n=1200)"
 msgstr ""
 
 #: package/datasets/Simulatedforced-choiceblocksofthree(n=1000).name
@@ -1080,6 +1319,14 @@ msgstr ""
 #: tfc/results/fit.columns.title
 #: tfc/results/modelsTable.columns.title
 msgid "SRMR"
+msgstr ""
+
+#: R/tfc.b.R
+msgid "Standard error"
+msgstr ""
+
+#: tfc/results/precisionTable.columns.superTitle
+msgid "Standard error at a score of"
 msgstr ""
 
 #: R/tfc.b.R
@@ -1220,6 +1467,22 @@ msgid "The fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3
 msgstr ""
 
 #: R/texts.R
+msgid "The groups %s were compared with %s as the reference. The model was estimated in each group separately (free baseline; Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests adjusted with Holm's method, with the remaining blocks as anchors."
+msgstr ""
+
+#: R/texts.R
+msgid "The groups were not compared. The comparison needs the complete order of each block, and these answers leave comparisons unknown."
+msgstr ""
+
+#: R/texts.R
+msgid "The groups were not compared. The variable has a single group."
+msgstr ""
+
+#: R/texts.R
+msgid "The groups were not compared. The variable has more than ten groups; use one with fewer."
+msgstr ""
+
+#: R/texts.R
 msgid "The highest number marked the most preferred statement."
 msgstr ""
 
@@ -1279,8 +1542,16 @@ msgstr ""
 msgid "The most and the least preferred"
 msgstr ""
 
+#: R/texts.R
+msgid "The precision along each trait was computed from the information of the complete answer to each block (Frick, 2023) and of the prior."
+msgstr ""
+
 #: tfc/options/format/ranks.title
 msgid "The rank of each statement"
+msgstr ""
+
+#: R/texts.R
+msgid "The reference is %s, the first level of the variable. To change it, reorder the levels in the data. The fit is that of the model estimated in each group on its own."
 msgstr ""
 
 #: R/tfc.b.R
@@ -1289,6 +1560,14 @@ msgstr ""
 
 #: R/texts.R
 msgid "The same statement brings the same error to all its blocks, so the standard errors were corrected by simulation (multiplied by up to %.2f)."
+msgstr ""
+
+#: package/datasets/Simulatedforced-choiceblocksintwogroups(n=1200).description
+msgid "The same thirty statements ranked by two groups of 600 simulated persons, with one block that works differently in the second group - see data/README.md"
+msgstr ""
+
+#: R/texts.R
+msgid "The scores in the data take every block as equal in all the groups. If some blocks work differently, do not compare persons of different groups with them."
 msgstr ""
 
 #: R/texts.R
@@ -1363,6 +1642,11 @@ msgstr ""
 msgid "Threshold"
 msgstr ""
 
+#: R/tfc.b.R
+#: tfc/results/dif.columns.superTitle
+msgid "Thresholds"
+msgstr ""
+
 #: tfc/options/showThresholds.title
 #: tfc/results/thresholds.title
 msgid "Thresholds of the comparisons"
@@ -1413,11 +1697,13 @@ msgstr ""
 #: tfc/results/loadings.columns.title
 #: tfc/results/utilities.columns.title
 #: tfc/results/scores.columns.title
+#: tfc/results/precisionTable.columns.title
+#: tfc/results/impact.columns.title
 msgid "Trait"
 msgstr ""
 
-#: jamovi/js/tfc.events.js:175
-#: jamovi/js/tfc.events.js:342
+#: jamovi/js/tfc.events.js:179
+#: jamovi/js/tfc.events.js:391
 msgid "Trait {0}"
 msgstr ""
 
@@ -1480,6 +1766,10 @@ msgstr ""
 msgid "Typical SE %.2f"
 msgstr ""
 
+#: R/texts.R
+msgid "Typical standard error of the persons with each score; empty where nobody in this sample has that score. The reliability at a score is 1 minus the square of its error, and .70 is a rough guideline."
+msgstr ""
+
 #: tfc/options/estimator/ULSMV.title
 msgid "ULSMV"
 msgstr ""
@@ -1502,6 +1792,7 @@ msgstr ""
 #: tfc/results/loadings.columns.title
 #: tfc/results/utilities.columns.title
 #: tfc/results/thresholds.columns.title
+#: tfc/results/impact.columns.title
 msgid "Upper"
 msgstr ""
 
@@ -1539,6 +1830,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "With degrees of freedom corrected for redundant comparisons (Jansen & Schulze, 2024), the fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f."
+msgstr ""
+
+#: tfc/results/impact.columns.title
+msgid "With every block"
 msgstr ""
 
 #: tfc/results/blockTable.columns.title

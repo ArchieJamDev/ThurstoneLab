@@ -7,8 +7,9 @@ Description: A jamovi module for forced-choice questionnaires. It declares and
     two, three or four, also linked), reads ranks, paired comparisons,
     most/least and single choices, estimates the Thurstonian IRT model with
     fit corrected for redundant comparisons, compares it with other models of
-    Thurstone, and gives trait scores with their standard errors and
-    reliability, plain-language interpretation and equivalent R code.
+    Thurstone, gives trait scores with their standard errors, reliability and
+    precision along each trait, and compares groups (invariance, differential
+    item functioning and differences in the traits), with plain-language interpretation and equivalent R code.
 License: GPL-3
 Depends:
     R (>= 4.3.0)

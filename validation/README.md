@@ -10,6 +10,7 @@ implementation.
 | `estimation_equivalence.R` | The tables of the model against the R code that the report shows, run with ThurMod and lavaan; the RMSEA interval against lavaan's; recovery of the simulated loadings; and `FC` of ThurMod in five unlinked blocks, which must give no scores |
 | `formats_equivalence.R` | Blocks of two, three and four, linked or not, in every complete format: the tables against the R code of the report; the other models against `fit.lavaan()`; and the probabilities of the orders against mvtnorm |
 | `partial_formats.R` | Bias and coverage in simulated data where the module uses its own methods: unknown comparisons and repeated statements |
+| `group_comparison.R` | The differences between groups against a joint model in lavaan; false alarms, detections and coverage in simulated groups; and the precision along the trait against the real error of simulated persons |
 | `scores_equivalence.R` | The scores against a corrected copy of `get.scores()`, and against the traits that generated the example |
 
 Run from the repository root after installing the module as an R package, with
@@ -22,6 +23,7 @@ Rscript validation/estimation_equivalence.R
 Rscript validation/scores_equivalence.R
 Rscript validation/formats_equivalence.R
 Rscript validation/partial_formats.R
+Rscript validation/group_comparison.R
 ```
 
 They also run in the `Validate jamovi module` workflow on every push and pull
@@ -61,6 +63,40 @@ Ten simulated samples of 1000 persons for each partial format, three traits:
 | Most/least, 6 blocks of four | 0.005 | 0.042 | 95.4% | 94.0% |
 | Single choice, 10 blocks of three | 0.008 | 0.072 | 98.3% | 94.0% |
 | Single choice, 6 blocks of four | 0.010 | 0.083 | 94.1% | 93.6% |
+
+## Precision and comparison between groups, 2026-12-26
+
+- **Precision along the trait.** With 5000 to 6000 simulated persons, the line differs
+  by less than .03 from the standard errors of the persons with that score, and by less
+  than .05 from their real error.
+- **Joint model.** With the nine blocks that work the same in the example of two groups,
+  the module and a multiple-group model in lavaan give differences in means of .58 and
+  .53, −.04 and −.03, and −.05 and −.03, and ratios of standard deviations of 1.19 and
+  1.21, .96 and .95, and 1.03 and 1.00.
+
+Simulated pairs of groups, ten blocks of three and three traits. *Usable* are the pairs
+in which both groups gave a solution that can be compared; the rest is computed with
+them.
+
+| Persons per group | Difference in the statements | Usable | A block flagged by mistake | Changed block found | Coverage of the 95% intervals |
+| --- | --- | --- | --- | --- | --- |
+| 250 | None | 76 of 100 | 2.6% | | 93–97% |
+| 500 | None | 98 of 100 | 2% | | 93–97% |
+| 500 | One threshold, 0.5 | 58 of 60 | 1.7% | 95% | 88–98% |
+| 1000 | One loading, 60% lower | 60 of 60 | 3.3% | 87% | 92–100% |
+
+The intervals are those of the differences in means and ratios of standard deviations.
+Equal loadings were rejected in none of the 98 pairs of 500 without a difference, so that
+overall test is conservative; equal thresholds were rejected in 5.1%.
+
+With three blocks changed in 500 persons per group, 2.4 of the 3 were found on average,
+and the difference in the first trait came out as .47 instead of .40: several blocks that
+change together bias the comparison.
+
+- **Real data.** With random halves of the HEXACO-60 samples (about 270 persons per
+  group, 60 statements), 4 of 8 pairs could be compared and no block was flagged, which
+  is right, because the halves do not differ. The other 4 were withheld because one
+  group had no usable solution. There was no real group variable to try.
 
 The example was simulated with the same model that is fitted, so this shows that
 the estimation works, not that the model suits real questionnaires.

@@ -508,6 +508,93 @@
 }
 
 # -----------------------------------------------------------------------------
+# .tl_plot_curve()
+#
+# Standard error of the scores along each trait (G13). The lines also differ in
+# their stroke, not only in color. Dashed line: the error of a reliability of .70.
+# ES: Error estándar de las puntuaciones a lo largo de cada rasgo (G13). Las líneas
+# también se distinguen por su trazo, no solo por el color. Línea discontinua: el
+# error de una fiabilidad de 0,70.
+# -----------------------------------------------------------------------------
+.tl_plot_curve <- function(state, ggtheme = NULL, palette = NULL) {
+    d <- state$curve
+    d$trait <- factor(d$trait, levels = state$traits)
+    strokes <- c("solid", "longdash", "dotdash", "twodash", "dotted")
+    plot <- ggplot2::ggplot(d, ggplot2::aes(x = level, y = se, colour = trait, linetype = trait)) +
+        ggplot2::geom_hline(yintercept = sqrt(0.30), colour = "grey40", linetype = "dashed",
+                            linewidth = 0.5) +
+        ggplot2::geom_line(linewidth = 1.1) +
+        ggplot2::scale_y_continuous(limits = c(0, max(0.75, d$se))) +
+        ggplot2::scale_linetype_manual(values = rep_len(strokes, length(state$traits)),
+                                       drop = FALSE) +
+        ggplot2::labs(x = state$labels$x, y = state$labels$y, colour = state$labels$trait,
+                      linetype = state$labels$trait, caption = state$labels$caption)
+    plot <- .tl_finish(plot, ggtheme, legend.key.width = ggplot2::unit(2.2, "lines"))
+    if (!is.null(palette))
+        plot <- plot + ggplot2::scale_colour_manual(
+            values = rep_len(palette, length(state$traits)), drop = FALSE)
+    plot
+}
+
+# -----------------------------------------------------------------------------
+# .tl_plot_impact()
+#
+# Difference in the mean of each trait between each group and the reference, with
+# its interval.
+# ES: Diferencia en la media de cada rasgo entre cada grupo y la referencia, con su
+# intervalo.
+# -----------------------------------------------------------------------------
+.tl_plot_impact <- function(state, ggtheme = NULL, palette = NULL) {
+    d <- state$impact
+    d$trait <- factor(d$trait, levels = rev(state$traits))
+    d$pair <- factor(d$pair, levels = unique(d$pair))
+    plot <- ggplot2::ggplot(d, ggplot2::aes(x = difference, y = trait)) +
+        ggplot2::geom_vline(xintercept = 0, colour = "grey45", linewidth = 0.5) +
+        ggplot2::geom_segment(ggplot2::aes(x = lower, xend = upper, yend = trait),
+                              linewidth = 1, colour = .tl_two(palette)[1]) +
+        ggplot2::geom_point(size = 3.2, colour = .tl_two(palette)[1]) +
+        ggplot2::facet_grid(pair ~ .) +
+        ggplot2::expand_limits(x = c(-0.5, 0.5)) +
+        ggplot2::labs(x = state$labels$x, y = NULL, caption = state$labels$caption)
+    if (nlevels(d$pair) == 1)
+        plot <- plot + ggplot2::facet_null()
+    .tl_finish(plot, ggtheme)
+}
+
+# -----------------------------------------------------------------------------
+# .tl_plot_dif()
+#
+# Change in the probability of preferring the first statement of each comparison,
+# for persons with the same traits. The blocks that work differently have another
+# color and another shape.
+# ES: Cambio en la probabilidad de preferir la primera afirmación de cada
+# comparación, en personas con los mismos rasgos. Los bloques que funcionan
+# distinto tienen otro color y otra forma.
+# -----------------------------------------------------------------------------
+.tl_plot_dif <- function(state, ggtheme = NULL, palette = NULL) {
+    d <- state$size
+    name <- function(x) .tl_short(x, 14)
+    label <- sprintf("%d: %s > %s", d$block, name(d$first), name(d$second))
+    d$row <- factor(label, levels = rev(unique(label)))
+    d$pair <- factor(d$pair, levels = unique(d$pair))
+    kind <- c(state$labels$fine, state$labels$flagged)
+    d$kind <- factor(ifelse(d$flagged, kind[2], kind[1]), levels = kind)
+    colors <- if (is.null(palette)) c("grey35", "grey35") else rep_len(palette, 2)
+    plot <- ggplot2::ggplot(d, ggplot2::aes(y = row, colour = kind)) +
+        ggplot2::geom_vline(xintercept = 0, colour = "grey40", linewidth = 0.5) +
+        ggplot2::geom_segment(ggplot2::aes(x = 0, xend = difference, yend = row), linewidth = 0.7) +
+        ggplot2::geom_point(ggplot2::aes(x = difference, shape = kind), size = 2.8) +
+        ggplot2::scale_shape_manual(values = stats::setNames(c(16, 17), kind), drop = TRUE) +
+        ggplot2::scale_colour_manual(values = stats::setNames(colors, kind), drop = TRUE) +
+        ggplot2::expand_limits(x = c(-0.2, 0.2)) +
+        ggplot2::labs(x = state$labels$x, y = NULL, colour = NULL, shape = NULL,
+                      caption = state$labels$caption)
+    if (nlevels(d$pair) > 1)
+        plot <- plot + ggplot2::facet_wrap(~pair, ncol = min(3, nlevels(d$pair)))
+    .tl_finish(plot, ggtheme, axis.text.y = ggplot2::element_text(size = 9))
+}
+
+# -----------------------------------------------------------------------------
 # .tl_plot_classical()
 #
 # Classical score against the Thurstonian score of each person (G7), with their

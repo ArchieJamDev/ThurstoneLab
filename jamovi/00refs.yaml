@@ -24,6 +24,14 @@
 
 ---
 refs:
+    asparouhov_2010:
+        type: 'report'
+        author: 'Asparouhov, T., & Muthén, B.'
+        year: 2010
+        title: 'Simple second order chi-square correction'
+        publisher: 'Mplus Technical Appendix'
+        url: https://www.statmodel.com/download/WLSMV_new_chi21.pdf
+
     brown_2011:
         type: 'article'
         author: 'Brown, A., & Maydeu-Olivares, A.'
@@ -79,6 +87,17 @@ refs:
         pages: '1-55'
         url: https://doi.org/10.1080/10705519909540118
 
+    frick_2023:
+        type: 'article'
+        author: 'Frick, S.'
+        year: 2023
+        title: 'Estimating and using block information in the Thurstonian IRT model'
+        publisher: 'Psychometrika'
+        volume: '88'
+        issue: '4'
+        pages: '1556-1589'
+        url: https://doi.org/10.1007/s11336-023-09931-8
+
     jansen_2024:
         type: 'article'
         author: 'Jansen, M. T., & Schulze, R.'
@@ -100,6 +119,17 @@ refs:
         issue: '2'
         pages: '1-36'
         url: https://doi.org/10.18637/jss.v048.i02
+
+    lee_2021:
+        type: 'article'
+        author: 'Lee, P., Joo, S.-H., & Stark, S.'
+        year: 2021
+        title: 'Detecting DIF in multidimensional forced choice measures using the Thurstonian item response theory model'
+        publisher: 'Organizational Research Methods'
+        volume: '24'
+        issue: '4'
+        pages: '739-771'
+        url: https://doi.org/10.1177/1094428120959822
 
     maydeu_2005:
         type: 'article'

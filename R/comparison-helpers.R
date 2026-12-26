@@ -140,15 +140,18 @@
 # -----------------------------------------------------------------------------
 # .tl_classical()
 #
-# Classical (ipsative) score: in each block, a statement earns one point for each
+# Classical score: in each block, a statement earns one point for each
 # statement it beats, so 0 to k - 1; a reverse-keyed statement earns the points
 # the other way round. When a comparison is unknown it counts half a point for
 # each of the two. Output: persons x traits, NA without a valid answer in every
-# block.
-# ES: Puntuación clásica (ipsativa): en cada bloque, una afirmación gana un punto
+# block. It is ipsative (the same sum for every person) only if all the
+# statements go in the same direction: see .tl_directions().
+# ES: Puntuación clásica: en cada bloque, una afirmación gana un punto
 # por cada afirmación a la que supera, así que de 0 a k - 1; una inversa gana los
 # puntos al revés. Una comparación sin conocer cuenta medio punto para cada una.
-# Salida: personas x rasgos, NA sin una respuesta válida en todos los bloques.
+# Salida: personas x rasgos, NA sin una respuesta válida en todos los bloques. Solo
+# es ipsativa (la misma suma en todas las personas) si todas las afirmaciones van
+# en la misma dirección: vea .tl_directions().
 # -----------------------------------------------------------------------------
 .tl_classical <- function(input) {
     y <- input$y
@@ -165,6 +168,23 @@
     }
     out[setdiff(seq_len(nrow(y)), input$used), ] <- NA
     out
+}
+
+# -----------------------------------------------------------------------------
+# .tl_directions()
+#
+# Number of comparisons between traits that join statements of the same and of
+# opposite direction. In classical scoring, the first give a point to one of the
+# two traits and push their correlation down; the second give it to both or to
+# neither, and push it up.
+# ES: Número de comparaciones entre rasgos que unen afirmaciones de la misma
+# dirección y de dirección opuesta. En la puntuación clásica, las primeras dan un
+# punto a uno de los dos rasgos y bajan su correlación; las segundas lo dan a los
+# dos o a ninguno, y la suben.
+# -----------------------------------------------------------------------------
+.tl_directions <- function(design) {
+    opposite <- design$pairs$opposite[design$pairs$between]
+    c(same = sum(!opposite), opposite = sum(opposite))
 }
 
 # -----------------------------------------------------------------------------

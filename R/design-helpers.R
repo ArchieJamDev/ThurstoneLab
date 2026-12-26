@@ -142,6 +142,9 @@
 .tl_read_values <- function(text) {
     lines <- trimws(unlist(strsplit(paste(text, collapse = "\n"), "[\r\n]+")))
     lines <- lines[nzchar(lines) & !startsWith(lines, "#")]
+    # "name:", as the button writes it, still waits for its value.
+    # ES: "nombre:", como lo escribe el botón, todavía espera su valor.
+    lines <- lines[!endsWith(lines, ":")]
     # The last separator: a name may hold a colon, and a value a decimal comma.
     # ES: El último separador: un nombre puede tener dos puntos, y un valor una
     # coma decimal.

@@ -128,6 +128,7 @@ o3, c3, r3
   afirmación la marca como inversa.
 - Una línea por bloque, con sus afirmaciones en el orden en que se mostraron.
 - Los nombres de las afirmaciones son libres: no tienen que ser columnas.
+- Los resultados cambian al hacer clic fuera del editor.
 
 Después elija el formato en **Cada bloque tiene** y ponga las columnas en **Columnas de
 las respuestas**, bloque tras bloque. El orden de las columnas es lo único que une los
@@ -165,8 +166,17 @@ optimista, y los errores estándar son mayores que con rangos completos.
 | Puntuaciones, precisión y perfil | ¿Qué seguridad hay en la puntuación de cada persona? |
 | Puntuaciones clásicas y thurstonianas | ¿Cuánto cambia la puntuación corriente el orden y las correlaciones? |
 
-Las puntuaciones clásicas cuentan puntos, así que lo que gana un rasgo lo pierde otro.
-Solo describen el orden de los rasgos dentro de una persona.
+Debajo de cada gráfico, un texto breve dice qué es cada barra, punto, línea o color y
+cómo se lee.
+
+Las puntuaciones clásicas cuentan los puntos que gana cada rasgo en sus bloques, y sus
+correlaciones dependen de cómo se construyeron los bloques. Si todas las afirmaciones
+van en la misma dirección, lo que gana un rasgo lo pierde otro: las correlaciones bajan
+y las puntuaciones solo describen el orden de los rasgos dentro de una persona. En una
+comparación entre una afirmación positiva y una inversa, los dos rasgos ganan el punto
+o no lo gana ninguno, lo que sube las correlaciones. Por eso, en el ejemplo, las
+correlaciones clásicas van de 0.28 a 0.40, aunque los rasgos se simularon sin
+correlación.
 
 ## 6. Redactar el informe
 
@@ -205,13 +215,22 @@ lo incluye.
 | Distribución, puntuaciones clásicas | Sí | Gráficos de las puntuaciones |
 | Precisión, contraste de correlaciones, perfil de una fila | No | Más gráficos de las puntuaciones |
 | Puntuaciones y errores estándar; puntuaciones clásicas | No | Añaden columnas a los datos |
-| Deseabilidad de las afirmaciones | Vacía | Una línea por afirmación: nombre y valor |
+| Deseabilidad de las afirmaciones | Vacía | Una línea por afirmación, como `nombre: valor` |
 | Mayor amplitud aceptable | 1 | A partir de la cual un bloque se llama desequilibrado |
 | Guías de lectura | No | Explicaciones breves antes de las tablas |
 
 El modelo sin rasgos con covarianzas libres (caso II) solo se estima con bloques
 enlazados y hasta 15 afirmaciones. Los de los casos II y III no están identificados con
 bloques de dos.
+
+**Qué es la deseabilidad.** Dice lo bien que suena cada afirmación a cualquier persona,
+mida el rasgo que mida. No sale de sus datos: unos jueces valoran cada afirmación, por
+ejemplo de 1 (suena muy mal) a 5 (suena muy bien), y usted escribe la media de cada una.
+Si una afirmación de un bloque suena mucho mejor que las demás, mucha gente la elige por
+eso. Es opcional: sin ella no cambia nada más, y con ella no cambian ni el modelo ni las
+puntuaciones. Solo señala los bloques que conviene revisar. En **Deseabilidad**, pulse
+**Escribir los nombres de las afirmaciones** y escriba cada número después de sus dos
+puntos. Los resultados cambian al hacer clic fuera del editor.
 
 ## 8. Advertencias y qué hacer
 
@@ -234,7 +253,8 @@ erróneos sin ninguna señal.
 ## 9. Tiempo y peso
 
 Medido el 25 de diciembre de 2026 en un servidor Linux con jamovi 28.21, un núcleo por
-análisis. Un equipo corriente puede tardar hasta tres veces más.
+análisis. En un portátil con Windows el primer diseño tardó 43 s: un equipo corriente
+puede tardar unas cuatro veces más.
 
 | Diseño | Personas | Tiempo |
 | --- | --- | --- |
@@ -245,7 +265,7 @@ análisis. Un equipo corriente puede tardar hasta tres veces más.
 | 10 bloques de tres o 6 de cuatro, elección única | 1000 | 35 a 70 s |
 
 Después, mostrar u ocultar un resultado no vuelve a estimar. El módulo para Windows
-(`.jmo`) pesa unos 0.65 MB.
+(`.jmo`) pesa unos 0.95 MB.
 
 **Qué se ha comprobado.** Las cargas, las correlaciones y el ajuste son iguales a los
 de ThurMod y lavaan con bloques de dos, tres y cuatro, enlazados o no. Con datos

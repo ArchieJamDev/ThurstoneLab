@@ -154,13 +154,13 @@ test_that("each condition that prevents the estimation is explained", {
     }
     expect_problem(runModel(blocks = c(s$blocks[1:5], list(block("q16", "q17")))), "correct blocks 6")
     expect_problem(runModel(blocks = c(s$blocks, list(block("q1", "q6", "q7")))),
-                   "more than one block: q1, q7, q6")
+                   "more than one block: q1, q7 and q6")
     shifted <- lapply(1:5, function(b) block(paste0("q", 3 * b - 1), paste0("q", 3 * b),
                                              paste0("q", 3 * b + 1)))
     expect_problem(runModel(blocks = shifted), "valid answer in every block")
     constant <- s$data
     constant[c("q1", "q2", "q3")] <- list(1, 2, 3)
-    expect_problem(runModel(data = constant), "q1 – q2, q1 – q3, q2 – q3")
+    expect_problem(runModel(data = constant), "q1 – q2, q1 – q3 and q2 – q3")
     expect_problem(runModel(data = s$data[1:8, ]), "Only 8 persons")
     expect_problem(runModel(data = s$data[0, ]), "no answers to read")
     expect_problem(runTfc(estimate = TRUE), "same way")

@@ -127,6 +127,7 @@ o3, c3, r3
   statement marks it as reverse-keyed.
 - One line per block, with its statements in the order in which they were shown.
 - The names of the statements are free: they do not have to be columns.
+- The results change when you click outside the editor.
 
 Then choose the format in **Each block has** and put the columns in **Columns of
 the answers**, block after block. The order of the columns is the only link between
@@ -163,8 +164,16 @@ the standard errors are larger than with complete ranks.
 | Scores, precision and profile | How sure are we of the score of each person? |
 | Classical and Thurstonian scores | How much does ordinary scoring distort the order and the correlations? |
 
-Classical scores count points, so what one trait wins another loses. They only
-describe the order of the traits within a person.
+Under every plot, a short text says what each bar, point, line or color is and how to
+read it.
+
+Classical scores count the points that each trait wins in its blocks, and their
+correlations depend on how the blocks were built. If all the statements go in the same
+direction, what one trait wins another loses: the correlations are pushed down and the
+scores only describe the order of the traits within a person. In a comparison between a
+positive and a reverse-keyed statement both traits win the point or neither does, which
+pushes the correlations up. That is why, in the example, the classical correlations are
+0.28 to 0.40, although the traits were simulated without correlation.
 
 ## 6. Writing it up
 
@@ -203,13 +212,22 @@ paragraph includes it.
 | Distribution, classical scores | On | Plots of the scores |
 | Precision, correlations contrast, profile of a row | Off | Extra plots of the scores |
 | Scores and standard errors; classical scores | Off | Add columns to the data |
-| Desirability of the statements | Empty | One line per statement: name and value |
+| Desirability of the statements | Empty | One line per statement, as `name: value` |
 | Largest acceptable range | 1 | From which a block is called unbalanced |
 | Reading guides | Off | Short explanations before the tables |
 
 The model without traits with free covariances (case II) is estimated only with
 linked blocks and up to 15 statements. Those of cases II and III are not identified
 with blocks of two.
+
+**What the desirability is.** It says how good each statement sounds to anyone,
+whatever trait it measures. It does not come from your data: a few judges rate each
+statement, for example from 1 (it sounds very bad) to 5 (it sounds very good), and you
+write the mean of each one. If one statement of a block sounds much better than the
+others, many people choose it for that reason. It is optional: without it nothing else
+changes, and with it neither the model nor the scores do. It only marks the blocks to
+review. In **Desirability**, press **List the statements** to write all the names, and
+type each number after its colon. The results change when you click outside the editor.
 
 ## 8. Warnings and what to do
 
@@ -232,7 +250,8 @@ without any sign.
 ## 9. Time and size
 
 Measured on 25 December 2026 on a Linux server with jamovi 28.21, one core per
-analysis. An ordinary computer can take up to three times as long.
+analysis. On a Windows laptop the first design took 43 s: an ordinary computer can
+take about four times as long.
 
 | Design | Persons | Time |
 | --- | --- | --- |
@@ -243,7 +262,7 @@ analysis. An ordinary computer can take up to three times as long.
 | 10 blocks of three or 6 of four, single choice | 1000 | 35 to 70 s |
 
 After that, showing or hiding a result does not estimate again. The Windows module
-(`.jmo`) weighs about 0.65 MB.
+(`.jmo`) weighs about 0.95 MB.
 
 **What has been checked.** Loadings, correlations and fit equal those of ThurMod
 and lavaan with blocks of two, three and four, linked or not. With simulated data

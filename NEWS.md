@@ -13,7 +13,8 @@ All block sizes and answer formats, comparison of models and a manual.
   statements.
 * **New results**: proportions of the choices, desirability within the blocks,
   trait correlations, residuals by comparison and block, precision, profile of a
-  person, and classical scores against the Thurstonian ones.
+  person, and classical scores against the Thurstonian ones. Every plot has its
+  explanation underneath.
 * **Linked blocks**: the standard errors of the scores are corrected for the error
   that a repeated statement brings to all its blocks.
 * **More reliable estimation.** Several starting points avoid the local solutions
@@ -21,6 +22,9 @@ All block sizes and answer formats, comparison of models and a manual.
   at 0.05, with a warning, instead of withholding every score. A solution that the
   data do not determine gives no scores, even if it fits well.
 * **Faster**: about four times with the example, and the same solution.
+* **Editor with line numbers** for the design as text and for the desirability of the
+  statements, and a button that writes the names of the statements.
+* The list of blocks shows only the columns of the block size, and all fit in the panel.
 * The drop-downs of the blocks are filled when a saved analysis is opened.
 * **Manual** in English and Spanish, in `docs/manual/`.
 

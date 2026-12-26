@@ -262,7 +262,7 @@ take about four times as long.
 | 10 blocks of three or 6 of four, single choice | 1000 | 35 to 70 s |
 
 After that, showing or hiding a result does not estimate again. The Windows module
-(`.jmo`) weighs about 0.8 MB.
+(`.jmo`) weighs about 0.95 MB.
 
 **What has been checked.** Loadings, correlations and fit equal those of ThurMod
 and lavaan with blocks of two, three and four, linked or not. With simulated data

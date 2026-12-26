@@ -265,7 +265,7 @@ puede tardar unas cuatro veces más.
 | 10 bloques de tres o 6 de cuatro, elección única | 1000 | 35 a 70 s |
 
 Después, mostrar u ocultar un resultado no vuelve a estimar. El módulo para Windows
-(`.jmo`) pesa unos 0.8 MB.
+(`.jmo`) pesa unos 0.95 MB.
 
 **Qué se ha comprobado.** Las cargas, las correlaciones y el ajuste son iguales a los
 de ThurMod y lavaan con bloques de dos, tres y cuatro, enlazados o no. Con datos

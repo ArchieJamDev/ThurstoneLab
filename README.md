@@ -96,20 +96,54 @@ ThurstoneLab starts there:
 
 ## Screenshots
 
-<p align="center">
-  <img src="docs/screenshots/manual-en.png" width="100%" alt="Traits, blocks and key findings in jamovi">
-</p>
-<p align="center"><em>The bundled example: the design on the left, key findings and checks on the right</em></p>
+The module in jamovi, in Spanish, with a simulated questionnaire.
 
 <p align="center">
-  <img src="docs/screenshots/block-map.png" width="70%" alt="Block map">
+  <img src="docs/screenshots/demo.gif" width="100%" alt="ThurstoneLab demo">
 </p>
-<p align="center"><em>Block map: each number is a block, the color is the trait and a triangle is a reverse-keyed statement</em></p>
 
-<p align="center">
-  <img src="docs/screenshots/scores.png" width="70%" alt="Scores of each trait and their distribution">
-</p>
-<p align="center"><em>Scores of the bundled example, in Spanish: reliability and distribution of each trait; the shading is one typical standard error to each side of the mean</em></p>
+<table width="100%">
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/declare-block-map.png" width="100%" alt="Declaring the traits and the block map">
+      <p><em>Each statement in its trait, and the block map</em></p>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/comparison-matrix.png" width="100%" alt="Comparison matrix">
+      <p><em>Comparison matrix: what was compared with what</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/desirability.png" width="100%" alt="Desirability within the blocks">
+      <p><em>Desirability within the blocks</em></p>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/choice-proportions.png" width="100%" alt="Proportions of the choices">
+      <p><em>Proportions of the choices</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/loadings.png" width="100%" alt="Standardized loadings">
+      <p><em>Standardized loadings with their intervals</em></p>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/observed-expected.png" width="100%" alt="Observed and expected correlations">
+      <p><em>Observed and expected correlations of the comparisons</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/score-precision.png" width="100%" alt="Distribution and precision of the scores">
+      <p><em>Distribution of the scores and precision of each trait</em></p>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/classical-scores.png" width="100%" alt="Classical and Thurstonian scores">
+      <p><em>Classical and Thurstonian scores and correlations</em></p>
+    </td>
+  </tr>
+</table>
 
 ---
 

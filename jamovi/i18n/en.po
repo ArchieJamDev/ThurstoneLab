@@ -417,6 +417,10 @@ msgid "Answers"
 msgstr ""
 
 #: R/texts.R
+msgid "Answers in boxes"
+msgstr ""
+
+#: R/texts.R
 msgid "Any claim about validity: the persons are simulated, and they follow the model by construction."
 msgstr ""
 
@@ -442,10 +446,6 @@ msgstr ""
 #: tfplan/results/recoveryInterp.title
 #: tfplan/results/designsInterp.title
 msgid "Applied interpretation"
-msgstr ""
-
-#: R/texts.R
-msgid "As text"
 msgstr ""
 
 #: tfc/options/declare/text.title
@@ -600,6 +600,10 @@ msgstr ""
 
 #: R/tfc.b.R
 msgid "Blocks %s"
+msgstr ""
+
+#: R/texts.R
+msgid "Blocks in order"
 msgstr ""
 
 #: R/texts.R
@@ -1092,6 +1096,7 @@ msgstr ""
 msgid "Design and reachable reliability"
 msgstr ""
 
+#: R/texts.R
 #: R/tfplan.b.R
 #: tfplan/options/showText.title
 #: tfplan/results/text.title
@@ -1189,6 +1194,10 @@ msgstr ""
 
 #: tfc/options/format.title
 msgid "Each block has"
+msgstr ""
+
+#: R/texts.R
+msgid "Each column holds the rank its statement received within its block (for example 1, 2 or 3). Blocks can have two, three or four statements, the same number in all."
 msgstr ""
 
 #: R/texts.R
@@ -3495,10 +3504,6 @@ msgid "Their standard errors were multiplied by a factor obtained by simulation,
 msgstr ""
 
 #: R/texts.R
-msgid "Then"
-msgstr ""
-
-#: R/texts.R
 msgid "There are %.1f persons per free parameter."
 msgstr ""
 
@@ -3975,16 +3980,8 @@ msgstr ""
 msgid "With about %d statements, the highest reliability per minute is that of %s: %.2f in %.1f minutes."
 msgstr ""
 
-#: R/texts.R
-msgid "With boxes"
-msgstr ""
-
 #: tfc/options/declare/boxes.title
 msgid "With boxes (one column of ranks per statement)"
-msgstr ""
-
-#: R/texts.R
-msgid "With boxes, each column holds the rank its statement received within its block (for example 1, 2 or 3). Blocks can have two, three or four statements, the same number in all."
 msgstr ""
 
 #: R/texts.R

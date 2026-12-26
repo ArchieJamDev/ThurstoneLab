@@ -263,9 +263,11 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         .fillIntro = function() {
             txt <- function(key) .tl_text(self, "intro", key)
             self$results$intro$setContent(.tl_html_block(txt("title"), raw = TRUE, text = c(
-                .tl_html_list(c(txt("step1"), txt("step2"), txt("step3")), ordered = TRUE),
+                .tl_html_list(.tl_titled(self, list(
+                    traits = txt("step1"), direction = txt("step2"), generate = txt("step3"))),
+                    ordered = TRUE, escape = FALSE),
                 .tl_titled_paragraphs(self, NULL, list(
-                    by_boxes = txt("data"), as_text = txt("text"), after = txt("scope"))))))
+                    by_boxes = txt("data"), as_text = txt("text"), estimation = txt("scope"))))))
         },
 
         # ---------------------------------------------------------------------

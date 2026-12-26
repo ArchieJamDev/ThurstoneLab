@@ -417,6 +417,10 @@ msgid "Answers"
 msgstr "Respuestas"
 
 #: R/texts.R
+msgid "Answers in boxes"
+msgstr "Respuestas con cajas"
+
+#: R/texts.R
 msgid "Any claim about validity: the persons are simulated, and they follow the model by construction."
 msgstr "Cualquier afirmación sobre la validez: las personas son simuladas y siguen el modelo por construcción."
 
@@ -443,10 +447,6 @@ msgstr "Cualquier afirmación sobre la validez: las personas son simuladas y sig
 #: tfplan/results/designsInterp.title
 msgid "Applied interpretation"
 msgstr "Interpretación aplicada"
-
-#: R/texts.R
-msgid "As text"
-msgstr "Como texto"
 
 #: tfc/options/declare/text.title
 msgid "As text (any format of answers)"
@@ -601,6 +601,10 @@ msgstr "Bloques"
 #: R/tfc.b.R
 msgid "Blocks %s"
 msgstr "Bloques %s"
+
+#: R/texts.R
+msgid "Blocks in order"
+msgstr "Bloques en orden"
 
 #: R/texts.R
 msgid "Blocks in which persons with the same traits choose differently: %s."
@@ -1092,6 +1096,7 @@ msgstr "Diseño"
 msgid "Design and reachable reliability"
 msgstr "Diseño y fiabilidad alcanzable"
 
+#: R/texts.R
 #: R/tfplan.b.R
 #: tfplan/options/showText.title
 #: tfplan/results/text.title
@@ -1190,6 +1195,10 @@ msgstr "arrastre aquí las inversas"
 #: tfc/options/format.title
 msgid "Each block has"
 msgstr "Cada bloque tiene"
+
+#: R/texts.R
+msgid "Each column holds the rank its statement received within its block (for example 1, 2 or 3). Blocks can have two, three or four statements, the same number in all."
+msgstr "Cada columna contiene el rango que recibió su afirmación dentro de su bloque (por ejemplo, 1, 2 o 3). Los bloques pueden tener dos, tres o cuatro afirmaciones, el mismo número en todos."
 
 #: R/texts.R
 msgid "Each model"
@@ -3495,10 +3504,6 @@ msgid "Their standard errors were multiplied by a factor obtained by simulation,
 msgstr "Sus errores estándar se multiplicaron por un factor obtenido por simulación, porque las afirmaciones repetidas llevan el mismo error a varios bloques."
 
 #: R/texts.R
-msgid "Then"
-msgstr "Después"
-
-#: R/texts.R
 msgid "There are %.1f persons per free parameter."
 msgstr "Hay %.1f personas por parámetro libre."
 
@@ -3975,17 +3980,9 @@ msgstr "Con %d rasgos, ningún cuestionario puede tener una correlación de %s e
 msgid "With about %d statements, the highest reliability per minute is that of %s: %.2f in %.1f minutes."
 msgstr "Con unas %d afirmaciones, la mayor fiabilidad por minuto es la de %s: %.2f en %.1f minutos."
 
-#: R/texts.R
-msgid "With boxes"
-msgstr "Con cajas"
-
 #: tfc/options/declare/boxes.title
 msgid "With boxes (one column of ranks per statement)"
 msgstr "Con cajas (una columna de rangos por afirmación)"
-
-#: R/texts.R
-msgid "With boxes, each column holds the rank its statement received within its block (for example 1, 2 or 3). Blocks can have two, three or four statements, the same number in all."
-msgstr "Con cajas, cada columna contiene el rango que recibió su afirmación dentro de su bloque (por ejemplo, 1, 2 o 3). Los bloques pueden tener dos, tres o cuatro afirmaciones, el mismo número en todos."
 
 #: R/texts.R
 msgid "With degrees of freedom corrected for redundant comparisons (Jansen & Schulze, 2024), the fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f."

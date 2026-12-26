@@ -314,14 +314,14 @@
             "Answers": [
                 "Respuestas"
             ],
+            "Answers in boxes": [
+                "Respuestas con cajas"
+            ],
             "Any claim about validity: the persons are simulated, and they follow the model by construction.": [
                 "Cualquier afirmación sobre la validez: las personas son simuladas y siguen el modelo por construcción."
             ],
             "Applied interpretation": [
                 "Interpretación aplicada"
-            ],
-            "As text": [
-                "Como texto"
             ],
             "As text (any format of answers)": [
                 "Como texto (cualquier formato de respuesta)"
@@ -424,6 +424,9 @@
             ],
             "Blocks %s": [
                 "Bloques %s"
+            ],
+            "Blocks in order": [
+                "Bloques en orden"
             ],
             "Blocks in which persons with the same traits choose differently: %s.": [
                 "Bloques en los que personas con los mismos rasgos eligen distinto: %s."
@@ -826,6 +829,9 @@
             ],
             "Each block has": [
                 "Cada bloque tiene"
+            ],
+            "Each column holds the rank its statement received within its block (for example 1, 2 or 3). Blocks can have two, three or four statements, the same number in all.": [
+                "Cada columna contiene el rango que recibió su afirmación dentro de su bloque (por ejemplo, 1, 2 o 3). Los bloques pueden tener dos, tres o cuatro afirmaciones, el mismo número en todos."
             ],
             "Each model": [
                 "Cada modelo"
@@ -2471,9 +2477,6 @@
             "Their standard errors were multiplied by a factor obtained by simulation, because repeated statements bring the same error to several blocks.": [
                 "Sus errores estándar se multiplicaron por un factor obtenido por simulación, porque las afirmaciones repetidas llevan el mismo error a varios bloques."
             ],
-            "Then": [
-                "Después"
-            ],
             "There are %.1f persons per free parameter.": [
                 "Hay %.1f personas por parámetro libre."
             ],
@@ -2801,14 +2804,8 @@
             "With about %d statements, the highest reliability per minute is that of %s: %.2f in %.1f minutes.": [
                 "Con unas %d afirmaciones, la mayor fiabilidad por minuto es la de %s: %.2f en %.1f minutos."
             ],
-            "With boxes": [
-                "Con cajas"
-            ],
             "With boxes (one column of ranks per statement)": [
                 "Con cajas (una columna de rangos por afirmación)"
-            ],
-            "With boxes, each column holds the rank its statement received within its block (for example 1, 2 or 3). Blocks can have two, three or four statements, the same number in all.": [
-                "Con cajas, cada columna contiene el rango que recibió su afirmación dentro de su bloque (por ejemplo, 1, 2 o 3). Los bloques pueden tener dos, tres o cuatro afirmaciones, el mismo número en todos."
             ],
             "With degrees of freedom corrected for redundant comparisons (Jansen & Schulze, 2024), the fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f.": [
                 "Con los grados de libertad corregidos por las comparaciones redundantes (Jansen & Schulze, 2024), el ajuste fue χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, IC 90 %% [%.3f, %.3f], SRMR = %.3f."

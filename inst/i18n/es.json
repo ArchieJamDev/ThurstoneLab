@@ -777,7 +777,7 @@
                 "Precisión a lo largo del rasgo"
             ],
             "Precision along the trait. Scores with a reliability of at least .70, a rough guideline: %s. Outside those scores each person is measured with more error, so a cut-off point there separates persons badly. To gain precision at one end, add blocks whose choices are still in doubt for persons at that end.": [
-                "Precisión a lo largo del rasgo. Puntuaciones con una fiabilidad de al menos .70, un valor orientativo: %s. Fuera de ellas cada persona se mide con más error, así que un punto de corte allí separa mal a las personas. Para ganar precisión en un extremo, agregue bloques cuya elección siga en duda para las personas de ese extremo."
+                "Precisión a lo largo del rasgo. Puntuaciones con una fiabilidad de al menos 0.70, un valor orientativo: %s. Fuera de ellas cada persona se mide con más error, así que un punto de corte allí separa mal a las personas. Para ganar precisión en un extremo, agregue bloques cuya elección siga en duda para las personas de ese extremo."
             ],
             "Precision of each trait": [
                 "Precisión de cada rasgo"
@@ -1251,7 +1251,7 @@
                 "EE típico %.2f"
             ],
             "Typical standard error of the persons with each score; empty where nobody in this sample has that score. The reliability at a score is 1 minus the square of its error, and .70 is a rough guideline.": [
-                "Error estándar típico de las personas con cada puntuación; vacío donde nadie de esta muestra tiene esa puntuación. La fiabilidad en una puntuación es 1 menos el cuadrado de su error, y .70 es un valor orientativo."
+                "Error estándar típico de las personas con cada puntuación; vacío donde nadie de esta muestra tiene esa puntuación. La fiabilidad en una puntuación es 1 menos el cuadrado de su error, y 0.70 es un valor orientativo."
             ],
             "ULSMV": [
                 "ULSMV"

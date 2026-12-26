@@ -28,6 +28,10 @@ ordena o elige entre las afirmaciones de un bloque en lugar de valorar cada una.
 - Estima el modelo IRT thurstoniano (Brown y Maydeu-Olivares, 2011), con el ajuste
   corregido por las comparaciones redundantes (Jansen y Schulze, 2024).
 - Da a cada persona una puntuación y un error estándar por rasgo, y los guarda.
+- Muestra la precisión de las puntuaciones a lo largo de cada rasgo, y no solo en
+  promedio.
+- Compara grupos: si los bloques funcionan igual en todos (invarianza y DIF) y cuánto
+  difieren sus rasgos.
 - Compara el modelo con otros de la misma familia y da utilidades medias.
 - Explica en lenguaje llano qué significan los resultados y qué conviene revisar.
 
@@ -36,7 +40,10 @@ ordena o elige entre las afirmaciones de un bloque en lugar de valorar cada una.
 - Mezclar bloques de distinto tamaño en un mismo análisis.
 - Medir lo deseable que es una afirmación. Usa los valores que usted escribe.
 - Dar baremos ni puntos de corte. Las puntuaciones son relativas a su muestra.
-- Comprobar si el modelo funciona igual en varios grupos.
+- Decir qué afirmación de un bloque causa una diferencia entre grupos. Los datos solo
+  muestran que el bloque funciona distinto.
+- Corregir las puntuaciones guardadas por los bloques que funcionan distinto entre
+  grupos.
 - Sustituir un cuestionario bien construido. Con pocos rasgos y solo afirmaciones
   positivas, las puntuaciones pueden no comparar bien a las personas aunque el ajuste
   sea excelente.
@@ -164,6 +171,9 @@ optimista, y los errores estándar son mayores que con rangos completos.
 | Utilidades medias | ¿Cuánto atrae cada afirmación, aparte de los rasgos? |
 | Residuos | ¿Qué bloques reproduce peor el modelo? |
 | Puntuaciones, precisión y perfil | ¿Qué seguridad hay en la puntuación de cada persona? |
+| Precisión a lo largo del rasgo | ¿En qué puntuaciones mide bien el cuestionario? |
+| Invarianza entre grupos y DIF | ¿Funcionan igual los bloques en todos los grupos? |
+| Diferencias entre grupos en los rasgos | ¿Cuánto difieren los grupos? |
 | Puntuaciones clásicas y thurstonianas | ¿Cuánto cambia la puntuación corriente el orden y las correlaciones? |
 
 Debajo de cada gráfico, un texto breve dice qué es cada barra, punto, línea o color y
@@ -177,6 +187,57 @@ comparación entre una afirmación positiva y una inversa, los dos rasgos ganan 
 o no lo gana ninguno, lo que sube las correlaciones. Por eso, en el ejemplo, las
 correlaciones clásicas van de 0.28 a 0.40, aunque los rasgos se simularon sin
 correlación.
+
+### Precisión a lo largo del rasgo
+
+Una sola fiabilidad oculta que un cuestionario puede medir mejor a unas personas que a
+otras. La tabla da el error estándar típico de las personas con una puntuación de −2,
+−1, 0, 1 y 2, y las puntuaciones que alcanzan una fiabilidad de 0.70. El gráfico dibuja
+la línea completa. Si va a usar un punto de corte, mire el error en ese punto. La línea
+describe el cuestionario con los parámetros estimados: no incluye el error de
+estimarlos.
+
+### Comparación entre grupos
+
+Ponga una variable nominal, como el sexo o el país, en **Grupos que se comparan**. Su
+primer nivel es la referencia y los demás se comparan con él. Lea los resultados en este
+orden:
+
+1. **Grupos comparados.** El modelo debe poder usarse en cada grupo por separado.
+2. **Invarianza entre grupos.** Comprueba si son iguales las cargas y, después, los
+   umbrales. Admite que las medias y las desviaciones estándar de los rasgos difieran.
+3. **Bloques que funcionan distinto (DIF).** Qué bloques son la causa y cuánto cambian
+   las elecciones en personas con los mismos rasgos. Un cambio de 0.10 son 10 personas
+   más de cada 100 con la misma elección.
+4. **Diferencias entre grupos en los rasgos.** Medias y desviaciones estándar, sin los
+   bloques que funcionan distinto. La última columna da la diferencia con todos los
+   bloques, para ver cuánto importan esos bloques.
+
+Para probarlo, abra el segundo ejemplo de la biblioteca de datos, *Bloques de elección
+forzada simulados en dos grupos*, declárelo como en la sección 3 y ponga `group` en
+**Grupos que se comparan**. Solo el bloque 5 debe aparecer para revisar, en los umbrales.
+La media del rasgo A es 0.58 más alta en el grupo B; con el bloque 5 incluido sería 0.72.
+
+![Bloques que funcionan distinto en el ejemplo de dos grupos](../screenshots/groups-es.png)
+
+**Hasta dónde se puede confiar**
+
+- Hacen falta al menos 200 personas por grupo, y conviene tener 500 o más. Con 250
+  personas por grupo y 30 afirmaciones, 1 de cada 4 comparaciones no fue posible; con 270
+  y 60 afirmaciones, no lo fue la mitad.
+- En simulaciones sin ninguna diferencia, unas 2 comparaciones de cada 100 señalaron un
+  bloque. Con 500 personas por grupo, un cambio de 0.5 en un umbral se encontró 95 veces
+  de cada 100. Los cambios en una carga se ven peor: una que bajó un 60 % se encontró 87
+  veces de cada 100 con 1000 personas por grupo. Los cambios menores, o los grupos más pequeños, se escapan más: no
+  encontrar nada no prueba que los grupos sean iguales.
+- Los rasgos de dos grupos solo son comparables si la mayoría de los bloques funciona
+  igual. Si varios cambian en la misma dirección, las diferencias en los rasgos salen
+  sesgadas. Si se señala la mitad o más, el módulo advierte que no se comparen las
+  medias.
+- Necesita el orden completo de cada bloque. Con más/menos en bloques de cuatro, o una
+  elección única en bloques de tres o cuatro, los grupos no se comparan.
+- Las puntuaciones guardadas tratan todos los bloques como iguales. Si un bloque
+  funciona distinto, no compare con ellas a personas de grupos diferentes.
 
 ## 6. Redactar el informe
 
@@ -214,6 +275,9 @@ lo incluye.
 | Comparación de modelos | No | Medias latentes, umbrales sin restricción y casos II, III y V de Thurstone |
 | Distribución, puntuaciones clásicas | Sí | Gráficos de las puntuaciones |
 | Precisión, contraste de correlaciones, perfil de una fila | No | Más gráficos de las puntuaciones |
+| Precisión a lo largo del rasgo | Sí | Tabla y gráfico del error en cada puntuación |
+| Grupos que se comparan | Vacía | Variable nominal; el primer nivel es la referencia |
+| Gráficos de las diferencias en los rasgos y por comparación | Sí | Gráficos de la comparación entre grupos |
 | Puntuaciones y errores estándar; puntuaciones clásicas | No | Añaden columnas a los datos |
 | Deseabilidad de las afirmaciones | Vacía | Una línea por afirmación, como `nombre: valor` |
 | Mayor amplitud aceptable | 1 | A partir de la cual un bloque se llama desequilibrado |
@@ -244,6 +308,9 @@ puntos. Los resultados cambian al hacer clic fuera del editor.
 | Afirmaciones claramente contra su dirección | Compruebe si están en la lista correcta y cómo se codificaron los rangos |
 | Varianza única mantenida en 0.05 | La estimación cayó justo por debajo de cero, lo que puede deberse al error de muestreo. Mire esa afirmación con cautela |
 | Menos de cinco personas por parámetro | Lea los resultados como provisionales |
+| Un grupo con menos de 200 personas, o cuya solución no se puede usar | Ese grupo no se compara. Junte categorías, si tiene sentido, o añada personas |
+| Grupos con menos de 500 personas | Solo se encuentran diferencias grandes. No lea su ausencia como una prueba |
+| La mitad o más de los bloques funciona distinto | No compare las medias de esos grupos |
 
 **Dos errores que ninguna advertencia puede detectar.** Si la primera elección es el
 rango más alto y usted no lo indica, el ajuste es el mismo y todas las puntuaciones
@@ -263,6 +330,8 @@ puede tardar unas cuatro veces más.
 | 20 bloques de tres, seis rasgos, rangos completos (datos reales) | 540 | 18 a 27 s |
 | 6 bloques de cuatro, más/menos | 1000 | 35 a 55 s |
 | 10 bloques de tres o 6 de cuatro, elección única | 1000 | 35 a 70 s |
+| 10 bloques de tres, dos grupos de 600 | 1200 | 11 s |
+| 20 bloques de tres, seis rasgos, dos grupos de 270 (datos reales) | 540 | 1 a 3.5 min |
 
 Después, mostrar u ocultar un resultado no vuelve a estimar. El módulo para Windows
 (`.jmo`) pesa unos 0.95 MB.
@@ -274,17 +343,25 @@ unas 95 veces de cada 100, y unas 94 si hubo que completar comparaciones
 desconocidas. Con las respuestas públicas de 2166 personas a cuatro versiones de un
 cuestionario HEXACO-60 en bloques de tres (Li et al., 2025), el módulo dio
 puntuaciones en tres. En la cuarta las retuvo, porque dos rasgos no se podían
-distinguir. Los detalles están en [`validation/`](../../validation/README.md).
+distinguir. La comparación entre grupos da las mismas diferencias que un modelo conjunto
+en lavaan, pero solo se ha probado con grupos simulados y con mitades al azar de datos
+reales, no con grupos reales que difieran. Los detalles están en [`validation/`](../../validation/README.md).
 
 ## 10. Referencias
+
+Asparouhov, T., & Muthén, B. (2010). *Simple second order chi-square correction* [Mplus Technical Appendix]. https://www.statmodel.com/download/WLSMV_new_chi21.pdf
 
 Brown, A., & Maydeu-Olivares, A. (2011). Item response modeling of forced-choice questionnaires. *Educational and Psychological Measurement, 71*(3), 460–502. https://doi.org/10.1177/0013164410375112
 
 Brown, A., & Maydeu-Olivares, A. (2012). Fitting a Thurstonian IRT model to forced-choice data using Mplus. *Behavior Research Methods, 44*(4), 1135–1147. https://doi.org/10.3758/s13428-012-0217-x
 
+Frick, S. (2023). Estimating and using block information in the Thurstonian IRT model. *Psychometrika, 88*(4), 1556–1589. https://doi.org/10.1007/s11336-023-09931-8
+
 Jansen, M. T. *ThurMod: Thurstonian CFA and Thurstonian IRT modeling* (Version 1.1.20) [R package]. https://CRAN.R-project.org/package=ThurMod
 
 Jansen, M. T., & Schulze, R. (2024). Linear factor analytic Thurstonian forced-choice models: Current status and issues. *Educational and Psychological Measurement, 84*(4), 660–690. https://doi.org/10.1177/00131644231205011
+
+Lee, P., Joo, S.-H., & Stark, S. (2021). Detecting DIF in multidimensional forced choice measures using the Thurstonian item response theory model. *Organizational Research Methods, 24*(4), 739–771. https://doi.org/10.1177/1094428120959822
 
 Li, M., Zhang, B., Li, L., Sun, T., & Brown, A. (2025). Mixed-keying or desirability-matching in the construction of forced-choice measures? *Organizational Research Methods, 28*(2), 296–329. https://doi.org/10.1177/10944281241229784
 

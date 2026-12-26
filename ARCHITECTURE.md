@@ -233,6 +233,8 @@ ThurstoneLab/
 | `partial-helpers.R` | Multiple imputation of unknown comparisons and corrected errors of linked blocks |
 | `comparison-helpers.R` | Other models, mean utilities, classical scores, choices, residuals and desirability |
 | `scores-helpers.R` | Scores, standard errors and reliability |
+| `precision-helpers.R` | Expected error of the scores along each trait |
+| `group-helpers.R` | Comparison between groups: invariance, DIF by block and differences in the traits |
 | `plot-helpers.R` | All the plots |
 | `texts.R` | Report text, read with `.tl_text(self, section, key)` |
 | `shared-helpers.R` | Small helpers of the suite: HTML blocks, palettes, notices |
@@ -259,9 +261,9 @@ metadata (`meta$Version`).
 
 ### data/ and data-raw/
 
-`data/` ships the simulated example shown inside jamovi (registered under
+`data/` ships the two simulated examples shown inside jamovi (registered under
 `datasets:` in `jamovi/0000.yaml`); `data-raw/` holds the script that
-simulates it.
+simulates them.
 
 ### docs/
 
@@ -397,6 +399,15 @@ solution
 ↓
 
 Scores and their standard errors, only if the solution can be used
+
+↓
+
+Precision along the trait, from the same solution
+
+↓
+
+Comparison between groups, if there is a group variable: the same estimation in each
+group, and the comparison of their parameters
 
 ↓
 
@@ -784,7 +795,7 @@ No un elemento accesorio.
 
 # 14. Future Expansion
 
-Phases 1 to 4 exist. Phase 5 is a plan:
+Phases 1 to 5 exist. Phase 6 is a plan:
 
 | Phase | Content | Functions |
 | --- | --- | --- |
@@ -792,16 +803,16 @@ Phases 1 to 4 exist. Phase 5 is a plan:
 | 2 (0.2.0) | Estimation of the Thurstonian model, with fit corrected for the redundancy of the comparisons | ThurMod and lavaan |
 | 3 (0.2.0) | Scores and their precision, saved to the data | own code, checked against a corrected `get.scores()` of ThurMod |
 | 4 (1.0.0) | Every answer format, linked blocks, blocks of two and four, and comparison of models | own code for the unknown comparisons, checked in `validation/` |
-| 5 | Simulation of designs, comparison between groups and precision along the trait | to be decided |
+| 5 (1.0.0) | Precision along the trait and comparison between groups (invariance, DIF and differences in the traits) | own code, checked against a joint model in lavaan and in simulated data |
+| 6 | Simulation of designs | to be decided |
 
 -------------------------------------------------------------------------------
 
 # Expansión futura
 
-Existen las fases 1 a 4: declarar y revisar el diseño de bloques, estimar el
-modelo, dar puntuaciones con su precisión y leer todos los formatos y tamaños de
-bloque. La fase 5 (simular diseños, comparar grupos y precisión a lo largo del
-rasgo) es un plan.
+Existen las fases 1 a 5: declarar y revisar el diseño de bloques, estimar el
+modelo, dar puntuaciones con su precisión, leer todos los formatos y tamaños de
+bloque y comparar grupos. La fase 6 (simular diseños) es un plan.
 
 -------------------------------------------------------------------------------
 
@@ -859,7 +870,7 @@ Estos principios deberán preservarse durante toda la evolución del proyecto.
 
 # 16. Forced-Choice Architecture
 
-Eight conditions of forced-choice data shape the module.
+Nine conditions of forced-choice data shape the module.
 
 **The design is not in the data.** Which statements were ranked together, what
 trait each one measures and its direction cannot be read from the columns. A
@@ -893,6 +904,12 @@ differs from zero is one of them.
 **The coding of the ranks cannot be checked.** If the highest number is the first
 choice and the module reads the lowest, the fit is the same and every score is
 reversed. So the coding is an option, and a note under the scores names it.
+
+**A difference between groups belongs to a block.** Only differences between
+statements are observed, and each group has its own scale. So every group is estimated
+separately, its parameters are put on units that do not depend on the statement that
+fixes the scale, and whole blocks are tested. The remaining blocks are the anchors, and
+if half or more are flagged there is no safe anchor and the module says so.
 
 **The estimation is stored, not the lavaan object.** The state of the fit table
 keeps plain tables and scores, so changing what is shown does not estimate again.

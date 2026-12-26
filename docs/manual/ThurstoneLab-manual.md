@@ -28,6 +28,9 @@ chooses among the statements of a block instead of rating each one.
 - Estimate the Thurstonian IRT model (Brown & Maydeu-Olivares, 2011), with fit
   corrected for redundant comparisons (Jansen & Schulze, 2024).
 - Give each person a score and a standard error per trait, and save them.
+- Show how precise the scores are along each trait, and not only on average.
+- Compare groups: whether the blocks work the same in all of them (invariance and
+  DIF) and how much their traits differ.
 - Compare the model with others of the same family and give mean utilities.
 - Say in plain words what the results mean and what to review.
 
@@ -36,7 +39,9 @@ chooses among the statements of a block instead of rating each one.
 - Mix blocks of different sizes in one analysis.
 - Measure how desirable a statement is. It uses the values that you enter.
 - Give norms or cut-off scores. The scores are relative to your sample.
-- Test whether the model holds equally in several groups.
+- Say which statement of a block causes a difference between groups. The data only
+  show that the block works differently.
+- Correct the saved scores for blocks that work differently between groups.
 - Replace a well-built questionnaire. With few traits and only positive
   statements, the scores may not compare persons well even if the fit is
   excellent.
@@ -162,6 +167,9 @@ the standard errors are larger than with complete ranks.
 | Mean utilities | How much does each statement attract, apart from the traits? |
 | Residuals | Which blocks does the model reproduce worst? |
 | Scores, precision and profile | How sure are we of the score of each person? |
+| Precision along the trait | At which scores does the questionnaire measure well? |
+| Invariance between groups and DIF | Do the blocks work the same in every group? |
+| Differences between groups in the traits | How much do the groups differ? |
 | Classical and Thurstonian scores | How much does ordinary scoring distort the order and the correlations? |
 
 Under every plot, a short text says what each bar, point, line or color is and how to
@@ -174,6 +182,57 @@ scores only describe the order of the traits within a person. In a comparison be
 positive and a reverse-keyed statement both traits win the point or neither does, which
 pushes the correlations up. That is why, in the example, the classical correlations are
 0.28 to 0.40, although the traits were simulated without correlation.
+
+### Precision along the trait
+
+A single reliability hides that a questionnaire can measure some persons better than
+others. The table gives the typical standard error of the persons with a score of −2,
+−1, 0, 1 and 2, and the scores that reach a reliability of .70. The plot draws the whole
+line. If you will use a cut-off point, look at the error there. The line describes the
+questionnaire with the estimated parameters: it does not include the error of
+estimating them.
+
+### Comparison between groups
+
+Put a nominal variable, such as sex or country, in **Groups to compare**. Its first
+level is the reference and the others are compared with it. Read the results in this
+order:
+
+1. **Groups compared.** The model must be usable in each group on its own.
+2. **Invariance between groups.** Tests whether the loadings, and then the thresholds,
+   are equal. It allows for different means and standard deviations of the traits.
+3. **Blocks that work differently (DIF).** Which blocks are the reason, and how much
+   the choices change in persons with the same traits. A change of 0.10 is 10 more
+   persons in 100 with the same choice.
+4. **Differences between groups in the traits.** Means and standard deviations, without
+   the blocks that work differently. The last column gives the difference with every
+   block, to see how much those blocks matter.
+
+To try it, open the second example of the data library, *Simulated forced-choice blocks
+in two groups*, declare it as in section 3 and put `group` in **Groups to compare**. Only
+block 5 must appear for review, in the thresholds. The mean of trait A is 0.58 higher in
+group B; with block 5 included it would be 0.72.
+
+![Blocks that work differently in the example of two groups](../screenshots/groups-en.png)
+
+**How far it can be trusted**
+
+- At least 200 persons per group are required, and 500 or more are advisable. With 250
+  persons per group and 30 statements, 1 comparison in 4 was not possible; with 270 and
+  60 statements, half of them were not.
+- In simulations without any difference, about 2 comparisons in 100 flagged a block.
+  With 500 persons per group, a change of 0.5 in one threshold was found 95 times in 100.
+  Changes in a loading are harder to see: one that fell by 60% was found 87 times in 100
+  with 1000 persons per group.
+  Smaller changes, or smaller groups, are missed more often: finding nothing does not
+  prove that the groups are equal.
+- The traits of two groups are only comparable if most blocks work the same. If several
+  change in the same direction, the differences in the traits are biased. If half or
+  more are flagged, the module warns against comparing the means.
+- It needs the complete order of each block. With most/least in blocks of four, or a
+  single choice in blocks of three or four, the groups are not compared.
+- The saved scores take every block as equal. If a block works differently, do not
+  compare persons of different groups with them.
 
 ## 6. Writing it up
 
@@ -211,6 +270,9 @@ paragraph includes it.
 | Model Comparison | Off | Latent means, unrestricted thresholds and Thurstone's cases II, III and V |
 | Distribution, classical scores | On | Plots of the scores |
 | Precision, correlations contrast, profile of a row | Off | Extra plots of the scores |
+| Precision along the trait | On | Table and plot of the error at each score |
+| Groups to compare | Empty | Nominal variable; the first level is the reference |
+| Plots of the differences in the traits and by comparison | On | Plots of the comparison between groups |
 | Scores and standard errors; classical scores | Off | Add columns to the data |
 | Desirability of the statements | Empty | One line per statement, as `name: value` |
 | Largest acceptable range | 1 | From which a block is called unbalanced |
@@ -241,6 +303,9 @@ type each number after its colon. The results change when you click outside the 
 | Statements clearly against their direction | Check whether they are in the right list, and the coding of the ranks |
 | Unique variance kept at 0.05 | The estimate fell just below zero, which can come from sampling error. Look at that statement with care |
 | Fewer than five persons per parameter | Read the results as provisional |
+| A group with fewer than 200 persons, or whose solution cannot be used | That group is not compared. Join categories, if it makes sense, or add persons |
+| Groups with fewer than 500 persons | Only large differences are found. Do not read their absence as proof |
+| Half or more of the blocks work differently | Do not compare the means of those groups |
 
 **Two mistakes that no warning can detect.** If the highest rank is the first choice
 and you do not say so, the fit is the same and every score comes out reversed. And
@@ -260,6 +325,8 @@ take about four times as long.
 | 20 blocks of three, six traits, complete ranks (real data) | 540 | 18 to 27 s |
 | 6 blocks of four, most/least | 1000 | 35 to 55 s |
 | 10 blocks of three or 6 of four, single choice | 1000 | 35 to 70 s |
+| 10 blocks of three, two groups of 600 | 1200 | 11 s |
+| 20 blocks of three, six traits, two groups of 270 (real data) | 540 | 1 to 3.5 min |
 
 After that, showing or hiding a result does not estimate again. The Windows module
 (`.jmo`) weighs about 0.95 MB.
@@ -270,17 +337,25 @@ the 95% intervals of the scores hold the true value about 95 times in 100, and
 about 94 when unknown comparisons had to be completed. With the public responses of 2166 persons to four versions
 of a HEXACO-60 questionnaire in blocks of three (Li et al., 2025), the module gave
 scores in three. In the fourth it withheld them, because two traits could not be told
-apart. The details are in [`validation/`](../../validation/README.md).
+apart. The comparison between groups gives the same differences as a joint model in
+lavaan, but it has only been tried with simulated groups and with random halves of real
+data, not with real groups that differ. The details are in [`validation/`](../../validation/README.md).
 
 ## 10. References
+
+Asparouhov, T., & Muthén, B. (2010). *Simple second order chi-square correction* [Mplus Technical Appendix]. https://www.statmodel.com/download/WLSMV_new_chi21.pdf
 
 Brown, A., & Maydeu-Olivares, A. (2011). Item response modeling of forced-choice questionnaires. *Educational and Psychological Measurement, 71*(3), 460–502. https://doi.org/10.1177/0013164410375112
 
 Brown, A., & Maydeu-Olivares, A. (2012). Fitting a Thurstonian IRT model to forced-choice data using Mplus. *Behavior Research Methods, 44*(4), 1135–1147. https://doi.org/10.3758/s13428-012-0217-x
 
+Frick, S. (2023). Estimating and using block information in the Thurstonian IRT model. *Psychometrika, 88*(4), 1556–1589. https://doi.org/10.1007/s11336-023-09931-8
+
 Jansen, M. T. *ThurMod: Thurstonian CFA and Thurstonian IRT modeling* (Version 1.1.20) [R package]. https://CRAN.R-project.org/package=ThurMod
 
 Jansen, M. T., & Schulze, R. (2024). Linear factor analytic Thurstonian forced-choice models: Current status and issues. *Educational and Psychological Measurement, 84*(4), 660–690. https://doi.org/10.1177/00131644231205011
+
+Lee, P., Joo, S.-H., & Stark, S. (2021). Detecting DIF in multidimensional forced choice measures using the Thurstonian item response theory model. *Organizational Research Methods, 24*(4), 739–771. https://doi.org/10.1177/1094428120959822
 
 Li, M., Zhang, B., Li, L., Sun, T., & Brown, A. (2025). Mixed-keying or desirability-matching in the construction of forced-choice measures? *Organizational Research Methods, 28*(2), 296–329. https://doi.org/10.1177/10944281241229784
 

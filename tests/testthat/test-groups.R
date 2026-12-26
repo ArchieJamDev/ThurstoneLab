@@ -138,7 +138,7 @@ test_that("a block that works differently is found and left out of the differenc
     expect_equal(one$flagged, 2)
     review <- as.character(res$dif$asDF$review)
     expect_equal(review[2], "Thresholds")
-    expect_false(any(nzchar(review[-2]), na.rm = TRUE))
+    expect_true(all(is.na(review[-2]) | review[-2] == ""))
     expect_lt(one$levels$p[2], 0.01)
     expect_lt(abs(one$impact$difference[1] - 0.6), 0.25)
     size <- one$size[one$size$block == 2, ]

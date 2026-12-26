@@ -22,6 +22,12 @@ All block sizes and answer formats, comparison of models and a manual.
   at 0.05, with a warning, instead of withholding every score. A solution that the
   data do not determine gives no scores, even if it fits well.
 * **Faster**: about four times with the example, and the same solution.
+* **Precision along the trait**: typical standard error at each score, and the scores
+  that reach a reliability of .70.
+* **Comparison between groups**: invariance of loadings and thresholds, blocks that
+  work differently (DIF) with the size of the change, and differences in the means and
+  standard deviations of the traits without those blocks. It needs 200 persons per
+  group and the complete order of each block. A second example has two groups.
 * **Editor with line numbers** for the design as text and for the desirability of the
   statements, and a button that writes the names of the statements.
 * The list of blocks shows only the columns of the block size, and all fit in the panel.

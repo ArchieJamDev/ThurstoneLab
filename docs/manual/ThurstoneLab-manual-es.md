@@ -196,6 +196,10 @@ El informe tiene dos clases de texto:
   resultado, cómo se lee y el error común; debajo de cada gráfico, su objetivo, ejes,
   colores, patrón esperado, señal de alerta y decisión posible.
 
+Cada párrafo y cada punto empieza con un título en negrita que dice de qué trata. En el
+**párrafo de métodos** esos títulos separan sus partes; bórrelos si no los necesita en su
+artículo.
+
 Las ayudas están activadas al principio. Para un informe más corto, desmarque **Ayudas
 (texto fijo)** en **Contenido del reporte**. Las interpretaciones son un apoyo para redactar y revisar, no
 sustituyen su juicio sobre el contenido de las afirmaciones.

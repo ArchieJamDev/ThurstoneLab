@@ -128,7 +128,9 @@ test_that("groups that only differ in the traits show no block that works differ
     expect_equal(one$impact, one$impact_all)
     expect_match(res$keySummary$content, "no block works clearly differently")
     expect_match(res$methods$content, "free baseline")
-    expect_match(res$report$content, "group.equal")
+    # Without the intercepts, the means of the traits would have no single solution.
+    # ES: Sin los interceptos, las medias de los rasgos no tendrían solución única.
+    expect_match(res$report$content, "&quot;intercepts&quot;", fixed = TRUE)
     expect_equal(nrow(res$dif$asDF), 8)
 })
 

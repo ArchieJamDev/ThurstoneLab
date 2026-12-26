@@ -163,6 +163,13 @@ test_that("the plan shows its tables, texts, plots and code", {
             expect_match(guide$content, point, fixed = TRUE, info = image$name)
         expect_equal(match(paste0(image$name, "Guide"), names), match(image$name, names) + 1)
     }
+    # No paragraph or point goes without a title in bold.
+    # ES: Ningún párrafo ni punto va sin un título en negrita.
+    for (item in Filter(function(item) inherits(item, "Html") && item$visible, res$items)) {
+        texts <- regmatches(item$content, gregexpr("<(p|li) [^>]*>[^\n]*", item$content))[[1]]
+        expect_equal(texts[!grepl("^<[^>]*>[[:space:]]*<b>|font-weight: bold", texts)],
+                     character(0), info = item$name)
+    }
     draw <- c(sizePlot = ".tl_plot_sizes", recoveryPlot = ".tl_plot_recovery",
               designPlot = ".tl_plot_designs")
     withr::local_pdf(NULL)
@@ -249,5 +256,7 @@ test_that("the syntax for Mplus has the comparisons and signs of the model", {
     expect_true(res$mplus$visible)
     expect_match(res$mplus$content, "i1i2")
     expect_match(res$mplus$content, "answers.dat")
+    for (title in c("File", "Starting values", "Numbers", "Answers"))
+        expect_match(res$mplus$content, paste0("<b>", title, ":</b>"), fixed = TRUE)
     expect_false(runText(threeByThree(5, 400), "ranks", showMplus = TRUE)$mplus$visible)
 })

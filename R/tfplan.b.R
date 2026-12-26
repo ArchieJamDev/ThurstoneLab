@@ -229,11 +229,11 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             self$results$text$setVisible(on)
             if (on)
                 self$results$text$setContent(private$.pre(
-                    .("Design as text"), private$.txt("paste"), one$text))
+                    .("Design as text"), list(todo = private$.txt("paste")), one$text))
         },
 
-        .pre = function(title, text, code) paste0(
-            .tl_html_block(title, text), "<pre style=\"white-space: pre-wrap;\">",
+        .pre = function(title, parts, code) paste0(
+            .tl_titled_paragraphs(self, title, parts), "<pre style=\"white-space: pre-wrap;\">",
             .tl_html_escape(code), "</pre>"),
 
         # ---------------------------------------------------------------------
@@ -448,32 +448,34 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             opposite <- .tl_directions(d)[["opposite"]]
             written <- private$.sizes()
             findings <- c(
-                sprintf(txt("size"), length(one$plan$std), length(one$plan$input$traits),
+                design = sprintf(txt("size"), length(one$plan$std), length(one$plan$input$traits),
                         nrow(d$blocks), d$size, nrow(d$pairs), opposite),
-                sprintf(txt("reach"), mean(reach$reliability), o$reliabilityTarget),
-                if (length(sizes) > 0) {
+                reliability = sprintf(txt("reach"), mean(reach$reliability), o$reliabilityTarget),
+                sample = if (length(sizes) > 0) {
                     if (is.na(advice$n)) txt("advice_none")
                     else sprintf(txt("advice"), as.integer(advice$n))
                 },
-                if (!is.null(designs)) sprintf(txt("best"), designs$name[which.min(designs$needed)]))
+                blocks = if (!is.null(designs)) sprintf(txt("best"), designs$name[which.min(designs$needed)]))
             warnings <- c(
-                txt("synthetic"),
-                if (length(one$unread) > 0) sprintf(txt("unread"), private$.list(one$unread)),
-                if (o$simulate && length(written$wrong) > 0)
+                simulation = txt("synthetic"),
+                design = if (length(one$unread) > 0) sprintf(txt("unread"), private$.list(one$unread)),
+                sample = if (o$simulate && length(written$wrong) > 0)
                     sprintf(txt("bad_sizes"), private$.list(written$wrong)),
-                if (o$simulate && written$cut) sprintf(txt("many_sizes"), length(written$n)),
-                if (length(sizes) == 0) txt("not_run"),
-                if (length(sizes) > 0 && o$samples < 100)
+                sample = if (o$simulate && written$cut) sprintf(txt("many_sizes"), length(written$n)),
+                sample = if (length(sizes) == 0) txt("not_run"),
+                simulation = if (length(sizes) > 0 && o$samples < 100)
                     sprintf(txt("small_steps"), as.integer(o$samples),
                             196 * sqrt(0.95 * 0.05 / o$samples)),
-                if (opposite == 0) txt("all_same"))
+                direction = if (opposite == 0) txt("all_same"))
             heading <- function(text) paste0(
                 "<p style=\"margin: 0.65em 0 0.20em 0; font-weight: bold;\">",
                 .tl_html_escape(text), "</p>")
             self$results$keySummary$setContent(.tl_html_block(
                 .tl_text(self, "key", "title"), raw = TRUE, text = c(
-                    heading(.tl_text(self, "key", "h_findings")), .tl_html_list(findings),
-                    heading(.tl_text(self, "key", "h_warnings")), .tl_html_list(warnings))))
+                    heading(.tl_text(self, "key", "h_findings")),
+                        .tl_html_list(.tl_titled(self, findings), escape = FALSE),
+                    heading(.tl_text(self, "key", "h_warnings")),
+                        .tl_html_list(.tl_titled(self, warnings), escape = FALSE))))
         },
 
         .fillMethods = function(one, reach, sizes, advice) {
@@ -484,20 +486,21 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 return()
             txt <- function(key) .tl_text(self, "plan_methods", key)
             d <- one$design
-            self$results$methods$setContent(.tl_html_block(
-                .("Methods paragraph"), paragraphs = FALSE, text = c(
-                    sprintf(txt("design"), length(one$plan$std), length(one$plan$input$traits),
-                            nrow(d$blocks), d$size, sum(one$plan$input$direction < 0)),
-                    sprintf(txt("assumed"), o$loadingLow, o$loadingHigh, format(o$traitR),
-                            format(-o$attraction), format(o$attraction)),
+            self$results$methods$setContent(.tl_titled_paragraphs(self, .("Methods paragraph"), list(
+                design = sprintf(txt("design"), length(one$plan$std), length(one$plan$input$traits),
+                                 nrow(d$blocks), d$size, sum(one$plan$input$direction < 0)),
+                assumed = sprintf(txt("assumed"), o$loadingLow, o$loadingHigh, format(o$traitR),
+                                  format(-o$attraction), format(o$attraction)),
+                simulation = c(
                     sprintf(txt("samples"), private$.list(vapply(
                         sizes, function(s) format(s$n), character(1))), as.integer(o$samples),
                         as.integer(o$seed)),
+                    if (any(vapply(sizes, `[[`, logical(1), "stopped"))) txt("stopped")),
+                rule = c(
                     sprintf(txt("rule"), format(o$usableTarget), format(o$errorTarget)),
-                    if (any(vapply(sizes, `[[`, logical(1), "stopped"))) txt("stopped"),
                     if (is.na(advice$n)) txt("not_found")
-                    else sprintf(txt("found"), as.integer(advice$n)),
-                    sprintf(txt("reach"), mean(reach$reliability)))))
+                    else sprintf(txt("found"), as.integer(advice$n))),
+                reliability = sprintf(txt("reach"), mean(reach$reliability)))))
         },
 
         # One simulated sample and its estimation, as R code.
@@ -511,7 +514,7 @@ tfplanClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 else if (length(sizes) > 0) sizes[[length(sizes)]]$n else 500
             made <- .tl_plan_code(one$plan, one$design, n, self$options$seed)
             self$results$report$setContent(private$.pre(
-                .("Equivalent R code"), .tl_text(self, "plan_methods", "code"),
+                .("Equivalent R code"), list(what = .tl_text(self, "plan_methods", "code")),
                 paste(.tl_design_code(one$design), made$code,
                       .tl_estimation_code("ULSMV", columns = made$columns), sep = "\n\n")))
         },

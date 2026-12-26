@@ -311,11 +311,17 @@
             "Another design needs less than 10%% more time: %s. Choose between them by what is easier to write and to answer.": [
                 "Otro diseño necesita menos de un 10 %% más de tiempo: %s. Elija entre ellos según cuál sea más fácil de redactar y de responder."
             ],
+            "Answers": [
+                "Respuestas"
+            ],
             "Any claim about validity: the persons are simulated, and they follow the model by construction.": [
                 "Cualquier afirmación sobre la validez: las personas son simuladas y siguen el modelo por construcción."
             ],
             "Applied interpretation": [
                 "Interpretación aplicada"
+            ],
+            "As text": [
+                "Como texto"
             ],
             "As text (any format of answers)": [
                 "Como texto (cualquier formato de respuesta)"
@@ -331,6 +337,9 @@
             ],
             "assumed loading.": [
                 "carga supuesta."
+            ],
+            "Assumed values": [
+                "Valores supuestos"
             ],
             "Assumed Values": [
                 "Valores supuestos"
@@ -382,6 +391,9 @@
             ],
             "Between traits": [
                 "Entre rasgos"
+            ],
+            "Bias": [
+                "Sesgo"
             ],
             "Bias (%)": [
                 "Sesgo (%)"
@@ -671,6 +683,9 @@
             "correct the list of blocks before reading anything else.": [
                 "corrija la lista de bloques antes de leer nada más."
             ],
+            "Corrected values": [
+                "Valores corregidos"
+            ],
             "Correlation": [
                 "Correlación"
             ],
@@ -694,6 +709,9 @@
             ],
             "Coverage": [
                 "Cobertura"
+            ],
+            "Criterion": [
+                "Criterio"
             ],
             "dashed line: 0.10, a rough guideline.": [
                 "línea discontinua: 0.10, un valor orientativo."
@@ -809,6 +827,9 @@
             "Each block has": [
                 "Cada bloque tiene"
             ],
+            "Each model": [
+                "Cada modelo"
+            ],
             "each number is a block, joined to its statements; the color is the trait and a triangle, a reverse-keyed statement. Dark lines: a statement that appears in several blocks and links them.": [
                 "cada número es un bloque, unido a sus afirmaciones; el color es el rasgo y un triángulo, una afirmación inversa. Líneas oscuras: una afirmación que aparece en varios bloques y los enlaza."
             ],
@@ -872,6 +893,9 @@
             "estimated loading: average of the samples.": [
                 "carga estimada: media de las muestras."
             ],
+            "Estimation": [
+                "Estimación"
+            ],
             "Estimator": [
                 "Estimador"
             ],
@@ -896,6 +920,9 @@
             "Few usable solutions": [
                 "Pocas soluciones utilizables"
             ],
+            "File": [
+                "Archivo"
+            ],
             "find the blocks that the model reproduces worst.": [
                 "encontrar los bloques que el modelo reproduce peor."
             ],
@@ -907,6 +934,9 @@
             ],
             "Findings": [
                 "Hallazgos"
+            ],
+            "Fit": [
+                "Ajuste"
             ],
             "Fit asks whether the model reproduces the choices, that is, whether the comparisons relate to each other as the declared traits predict. A CFI near 1 and an RMSEA and an SRMR near 0 are better.": [
                 "El ajuste pregunta si el modelo reproduce las elecciones, es decir, si las comparaciones se relacionan entre sí como predicen los rasgos declarados. Es mejor un CFI cercano a 1, y un RMSEA y un SRMR cercanos a 0."
@@ -988,6 +1018,12 @@
             ],
             "How good each statement sounds (optional, one per line, as statement: value)": [
                 "Lo bien que suena cada afirmación (opcional, una por línea, como afirmación: valor)"
+            ],
+            "How to improve it": [
+                "Cómo mejorarla"
+            ],
+            "How to read it": [
+                "Cómo se lee"
             ],
             "Hypothesis": [
                 "Hipótesis"
@@ -1100,6 +1136,9 @@
             "Justifying a cut-off point with the average reliability, without looking at the error at that point.": [
                 "Justificar un punto de corte con la fiabilidad media, sin mirar el error en ese punto."
             ],
+            "Keep in mind": [
+                "Qué tener en cuenta"
+            ],
             "Key findings": [
                 "Hallazgos clave"
             ],
@@ -1153,6 +1192,9 @@
             ],
             "Linked or not, the design that needs the fewest minutes is unlinked: the same time is better spent on blocks with new statements.": [
                 "Enlazados o no, el diseño que necesita menos minutos es uno sin enlazar: el mismo tiempo se aprovecha mejor en bloques con afirmaciones nuevas."
+            ],
+            "Linking": [
+                "Enlace"
             ],
             "Linking all the blocks changes the reliability by %s and the time by %s minutes.": [
                 "Enlazar todos los bloques cambia la fiabilidad en %s y el tiempo en %s minutos."
@@ -1379,6 +1421,9 @@
             "number of persons.": [
                 "número de personas."
             ],
+            "Numbers": [
+                "Números"
+            ],
             "Numbers of the statements in the names: %s.": [
                 "Números de las afirmaciones en los nombres: %s."
             ],
@@ -1450,6 +1495,9 @@
             ],
             "Partially linked blocks": [
                 "Bloques parcialmente enlazados"
+            ],
+            "Participants and questionnaire": [
+                "Participantes y cuestionario"
             ],
             "Persons": [
                 "Personas"
@@ -1532,6 +1580,9 @@
             "Possible decision": [
                 "Decisión posible"
             ],
+            "Precision": [
+                "Precisión"
+            ],
             "Precision along the trait": [
                 "Precisión a lo largo del rasgo"
             ],
@@ -1595,6 +1646,9 @@
             "Read the results in this order: the fit in each group, the tests of equality, the blocks that work differently (DIF) and, last, the differences in the traits.": [
                 "Lea los resultados en este orden: el ajuste en cada grupo, los contrastes de igualdad, los bloques que funcionan distinto (DIF) y, al final, las diferencias en los rasgos."
             ],
+            "Reading order": [
+                "Orden de lectura"
+            ],
             "Real": [
                 "Real"
             ],
@@ -1606,6 +1660,9 @@
             ],
             "Recovery of the loadings": [
                 "Recuperación de las cargas"
+            ],
+            "Reference values": [
+                "Valores orientativos"
             ],
             "Regular (built by the module)": [
                 "Regular (lo construye el módulo)"
@@ -1907,6 +1964,9 @@
             "Simulated forced-choice blocks of three (n=1000)": [
                 "Bloques de tres de elección forzada, simulados (n=1000)"
             ],
+            "Simulation": [
+                "Simulación"
+            ],
             "Simulation and Sample Size": [
                 "Simulación y tamaño muestral"
             ],
@@ -1960,6 +2020,9 @@
             ],
             "Start with the statements marked in the table of loadings, and take the scores with caution.": [
                 "Empiece por las afirmaciones marcadas en la tabla de cargas, y tome las puntuaciones con cautela."
+            ],
+            "Starting values": [
+                "Valores iniciales"
             ],
             "Statement": [
                 "Afirmación"
@@ -2408,6 +2471,9 @@
             "Their standard errors were multiplied by a factor obtained by simulation, because repeated statements bring the same error to several blocks.": [
                 "Sus errores estándar se multiplicaron por un factor obtenido por simulación, porque las afirmaciones repetidas llevan el mismo error a varios bloques."
             ],
+            "Then": [
+                "Después"
+            ],
             "There are %.1f persons per free parameter.": [
                 "Hay %.1f personas por parámetro libre."
             ],
@@ -2513,6 +2579,9 @@
             "Ties: check these statements": [
                 "Empates: revise estas afirmaciones"
             ],
+            "Time": [
+                "Tiempo"
+            ],
             "time real blocks in a pilot before deciding between close designs.": [
                 "cronometrar bloques reales en un piloto antes de decidir entre diseños parecidos."
             ],
@@ -2612,6 +2681,9 @@
             "Unequal declared desirability in these blocks: %s. Review them in a new pilot; it does not show that desirability moved the choices.": [
                 "Deseabilidad declarada desigual en estos bloques: %s. Revíselos en un nuevo piloto; esto no demuestra que la deseabilidad haya movido las elecciones."
             ],
+            "Unknown comparisons": [
+                "Comparaciones sin conocer"
+            ],
             "Unlinked blocks": [
                 "Bloques sin enlazar"
             ],
@@ -2632,6 +2704,9 @@
             ],
             "Usable is the percentage of samples whose solution would give scores. The note under the table gives its uncertainty, because the number of simulated samples is limited.": [
                 "Utilizables es el porcentaje de muestras cuya solución daría puntuaciones. La nota bajo la tabla da su incertidumbre, porque el número de muestras simuladas es limitado."
+            ],
+            "Usable solutions": [
+                "Soluciones utilizables"
             ],
             "Usable solutions wanted (%)": [
                 "Soluciones utilizables deseadas (%)"
@@ -2675,11 +2750,20 @@
             "Warnings": [
                 "Advertencias"
             ],
+            "What it does not say": [
+                "Qué no dice"
+            ],
+            "What it is": [
+                "Qué es"
+            ],
             "What it means": [
                 "Qué significa"
             ],
             "What matters is the precision where decisions are made. If you are going to use a cut-off point, look at the error there.": [
                 "Lo que importa es la precisión donde se toman las decisiones. Si va a usar un punto de corte, mire el error en ese punto."
+            ],
+            "What research says": [
+                "Qué dice la investigación"
             ],
             "What the choices say": [
                 "Qué dicen las elecciones"
@@ -2716,6 +2800,9 @@
             ],
             "With about %d statements, the highest reliability per minute is that of %s: %.2f in %.1f minutes.": [
                 "Con unas %d afirmaciones, la mayor fiabilidad por minuto es la de %s: %.2f en %.1f minutos."
+            ],
+            "With boxes": [
+                "Con cajas"
             ],
             "With boxes (one column of ranks per statement)": [
                 "Con cajas (una columna de rangos por afirmación)"

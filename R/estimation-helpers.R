@@ -1018,7 +1018,8 @@
                    strrep(", NA", group$n - 1)),
            "        syntax_groups, fixed = TRUE)",
            "fit_groups <- lavaan(syntax_groups, data = data.frame(y, group = group[strict]),",
-           "    group = \"group\", group.label = levels(group), group.equal = \"thresholds\",",
+           "    group = \"group\", group.label = levels(group),",
+           "    group.equal = c(\"thresholds\", \"intercepts\"),",
            "    ordered = names(y), auto.fix.first = FALSE, auto.th = TRUE,",
            sprintf("    parameterization = \"theta\", estimator = \"%s\")", estimator)))
 }

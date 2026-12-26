@@ -40,6 +40,8 @@ All block sizes and answer formats, comparison of models and a manual.
   a suggested decision with every reason found.
 * **Help, the fixed text**, apart from them: what each section and plot is, how to read it
   and its common error. It is on by default; untick *Help (fixed text)* for a compact report.
+* **A title for every text**: each finding, warning, point of the help and part of the
+  methods text starts with a short title in bold.
 * **How far apart two persons must be** to be told apart with 95% confidence, about 2.8
   standard errors, is given for each trait. The previous text asked for only one.
 * **First page**: warns that the scores include the blocks that work differently between

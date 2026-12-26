@@ -127,6 +127,7 @@ o3, c3, r3
   statement marks it as reverse-keyed.
 - One line per block, with its statements in the order in which they were shown.
 - The names of the statements are free: they do not have to be columns.
+- The results change when you click outside the editor.
 
 Then choose the format in **Each block has** and put the columns in **Columns of
 the answers**, block after block. The order of the columns is the only link between
@@ -211,13 +212,22 @@ paragraph includes it.
 | Distribution, classical scores | On | Plots of the scores |
 | Precision, correlations contrast, profile of a row | Off | Extra plots of the scores |
 | Scores and standard errors; classical scores | Off | Add columns to the data |
-| Desirability of the statements | Empty | One line per statement: name and value |
+| Desirability of the statements | Empty | One line per statement, as `name: value` |
 | Largest acceptable range | 1 | From which a block is called unbalanced |
 | Reading guides | Off | Short explanations before the tables |
 
 The model without traits with free covariances (case II) is estimated only with
 linked blocks and up to 15 statements. Those of cases II and III are not identified
 with blocks of two.
+
+**What the desirability is.** It says how good each statement sounds to anyone,
+whatever trait it measures. It does not come from your data: a few judges rate each
+statement, for example from 1 (it sounds very bad) to 5 (it sounds very good), and you
+write the mean of each one. If one statement of a block sounds much better than the
+others, many people choose it for that reason. It is optional: without it nothing else
+changes, and with it neither the model nor the scores do. It only marks the blocks to
+review. In **Desirability**, press **List the statements** to write all the names, and
+type each number after its colon. The results change when you click outside the editor.
 
 ## 8. Warnings and what to do
 
@@ -252,7 +262,7 @@ take about four times as long.
 | 10 blocks of three or 6 of four, single choice | 1000 | 35 to 70 s |
 
 After that, showing or hiding a result does not estimate again. The Windows module
-(`.jmo`) weighs about 0.65 MB.
+(`.jmo`) weighs about 0.8 MB.
 
 **What has been checked.** Loadings, correlations and fit equal those of ThurMod
 and lavaan with blocks of two, three and four, linked or not. With simulated data

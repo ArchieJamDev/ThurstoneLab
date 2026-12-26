@@ -36,6 +36,7 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showClassical = TRUE,
             showContrast = FALSE,
             person = 0,
+            listStatements = FALSE,
             desirability = "",
             desirabilityGap = 1,
             showChoices = TRUE,
@@ -103,6 +104,7 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..designText <- jmvcore::OptionString$new(
                 "designText",
                 designText,
+                hidden=TRUE,
                 default="")
             private$..answers <- jmvcore::OptionVariables$new(
                 "answers",
@@ -240,9 +242,14 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "scoresOV")
             private$..classicalOV <- jmvcore::OptionOutput$new(
                 "classicalOV")
+            private$..listStatements <- jmvcore::OptionAction$new(
+                "listStatements",
+                listStatements,
+                default=FALSE)
             private$..desirability <- jmvcore::OptionString$new(
                 "desirability",
                 desirability,
+                hidden=TRUE,
                 default="")
             private$..desirabilityGap <- jmvcore::OptionNumber$new(
                 "desirabilityGap",
@@ -311,6 +318,7 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..person)
             self$.addOption(private$..scoresOV)
             self$.addOption(private$..classicalOV)
+            self$.addOption(private$..listStatements)
             self$.addOption(private$..desirability)
             self$.addOption(private$..desirabilityGap)
             self$.addOption(private$..showChoices)
@@ -352,6 +360,7 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         person = function() private$..person$value,
         scoresOV = function() private$..scoresOV$value,
         classicalOV = function() private$..classicalOV$value,
+        listStatements = function() private$..listStatements$value,
         desirability = function() private$..desirability$value,
         desirabilityGap = function() private$..desirabilityGap$value,
         showChoices = function() private$..showChoices$value,
@@ -392,6 +401,7 @@ tfcOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..person = NA,
         ..scoresOV = NA,
         ..classicalOV = NA,
+        ..listStatements = NA,
         ..desirability = NA,
         ..desirabilityGap = NA,
         ..showChoices = NA,
@@ -1463,6 +1473,7 @@ tfcBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showClassical .
 #' @param showContrast .
 #' @param person .
+#' @param listStatements .
 #' @param desirability .
 #' @param desirabilityGap .
 #' @param showChoices .
@@ -1551,6 +1562,7 @@ tfc <- function(
     showClassical = TRUE,
     showContrast = FALSE,
     person = 0,
+    listStatements = FALSE,
     desirability = "",
     desirabilityGap = 1,
     showChoices = TRUE,
@@ -1600,6 +1612,7 @@ tfc <- function(
         showClassical = showClassical,
         showContrast = showContrast,
         person = person,
+        listStatements = listStatements,
         desirability = desirability,
         desirabilityGap = desirabilityGap,
         showChoices = showChoices,

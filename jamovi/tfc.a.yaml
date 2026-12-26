@@ -125,6 +125,7 @@ options:
   # ES: El diseño como texto: "Rasgo: afirmación, -afirmación inversa" y una línea
   # por bloque. Véase .tl_read_text().
   - name: designText
+    hidden: true
     title: Design
     type: String
     default: ''
@@ -326,9 +327,19 @@ options:
     title: Classical scores
     type: Output
 
-  # Desirability of the statements, one line each: "statement, value".
-  # ES: Deseabilidad de las afirmaciones, una por línea: "afirmación, valor".
+  # Button. The panel script writes one line per statement in the editor below and
+  # turns this option off again; the analysis never reads it.
+  # ES: Botón. El script del panel escribe una línea por afirmación en el editor y
+  # vuelve a apagar esta opción; el análisis nunca la lee.
+  - name: listStatements
+    title: List the statements
+    type: Action
+    default: false
+
+  # Desirability of the statements, one line each: "statement: value".
+  # ES: Deseabilidad de las afirmaciones, una por línea: "afirmación: valor".
   - name: desirability
+    hidden: true
     title: Desirability of the statements
     type: String
     default: ''

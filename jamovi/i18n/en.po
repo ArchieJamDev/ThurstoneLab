@@ -556,6 +556,10 @@ msgstr ""
 msgid "Highest number"
 msgstr ""
 
+#: tfc/ui[8][0][0].label
+msgid "How good each statement sounds (optional, one per line, as statement: value)"
+msgstr ""
+
 #: R/texts.R
 msgid "If the columns are not statements, or a statement is in several blocks, choose As text in Declare the design. There you write the traits and the blocks, and the columns can hold ranks, places, paired comparisons, most/least choices or single choices."
 msgstr ""
@@ -643,6 +647,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Linking. Some statements are in more than one block. They were answered once in each block, so the data need one column per statement and block, and the boxes read only one column per statement. Choose As text in Declare the design to declare those columns."
+msgstr ""
+
+#: tfc/options/listStatements.title
+msgid "List the statements"
 msgstr ""
 
 #: tfc/results/loadings.title
@@ -762,7 +770,7 @@ msgstr ""
 msgid "No problem was found in the declaration."
 msgstr ""
 
-#: jamovi/js/tfc.events.js:102
+#: jamovi/js/tfc.events.js:205
 msgid "no trait"
 msgstr ""
 
@@ -808,10 +816,6 @@ msgstr ""
 
 #: tfc/results/residualPlot.title
 msgid "Observed and expected correlations of the comparisons"
-msgstr ""
-
-#: tfc/ui[8][0][0].label
-msgid "One line per statement: statement, value"
 msgstr ""
 
 #: tfc/ui/designTextBox[0][0].label
@@ -1412,8 +1416,8 @@ msgstr ""
 msgid "Trait"
 msgstr ""
 
-#: jamovi/js/tfc.events.js:219
-#: jamovi/js/tfc.events.js:72
+#: jamovi/js/tfc.events.js:175
+#: jamovi/js/tfc.events.js:342
 msgid "Trait {0}"
 msgstr ""
 

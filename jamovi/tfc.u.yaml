@@ -108,12 +108,13 @@ children:
         children:
           - type: Label
             label: One line per trait, one line per block, "-" before a reverse-keyed statement
-          - type: TextBox
-            name: designText
-            format: string
             stretchFactor: 1
-            width: largest
-            enable: (declare:text)
+            children:
+              - type: CustomControl
+                name: designEditor
+                stretchFactor: 1
+                events:
+                  creating: './tfc.events::creatingDesign'
           - type: ComboBox
             name: format
             enable: (declare:text)
@@ -273,12 +274,18 @@ children:
         stretchFactor: 1
         children:
           - type: Label
-            label: "One line per statement: statement, value"
-          - type: TextBox
-            name: desirability
-            format: string
+            label: "How good each statement sounds (optional, one per line, as statement: value)"
             stretchFactor: 1
-            width: largest
+            children:
+              - type: CustomControl
+                name: desirabilityEditor
+                stretchFactor: 1
+                events:
+                  creating: './tfc.events::creatingDesirability'
+              - type: ActionButton
+                name: listStatements
+                events:
+                  change: './tfc.events::onListStatements'
           - type: TextBox
             name: desirabilityGap
             format: number

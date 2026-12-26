@@ -1632,10 +1632,6 @@ msgstr "Dirección opuesta cuenta las comparaciones entre rasgos que unen una af
 msgid "Order"
 msgstr "Orden"
 
-#: tfc/ui[10].label
-msgid "Output"
-msgstr "Salida"
-
 #: R/texts.R
 msgid "p adjusted with Holm's method over all the tests of each pair of groups. Change: for persons with the same traits, how much the probability of preferring one statement to the other changes between the groups, on average and without its sign (0.10 is 10 points in 100). The difference belongs to the block: the data cannot tell which of its statements causes it."
 msgstr "p ajustada con el método de Holm sobre todos los contrastes de cada pareja de grupos. Cambio: en personas con los mismos rasgos, cuánto cambia entre los grupos la probabilidad de preferir una afirmación a la otra, en promedio y sin su signo (0.10 son 10 puntos de cada 100). La diferencia es del bloque: los datos no pueden decir cuál de sus afirmaciones la causa."
@@ -1858,6 +1854,10 @@ msgstr "Fiabilidad de las puntuaciones: %s. El rasgo menos preciso es %s, con un
 #: R/help-texts.R
 msgid "Removing a statement only because it has the lowest loading. Its whole block changes with it, and so do the comparisons of the other statements."
 msgstr "Eliminar una afirmación solo porque tiene la carga más baja. Con ella cambia todo su bloque, y también las comparaciones de las demás."
+
+#: tfc/ui[10].label
+msgid "Report Content"
+msgstr "Contenido del reporte"
 
 #: R/help-texts.R
 msgid "report the correlations of the model."

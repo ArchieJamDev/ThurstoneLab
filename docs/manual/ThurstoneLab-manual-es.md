@@ -191,7 +191,7 @@ El informe tiene dos clases de texto:
   colores, patrón esperado, señal de alerta y decisión posible.
 
 Las ayudas están activadas al principio. Para un informe más corto, desmarque **Ayudas
-(texto fijo)** en **Salida**. Las interpretaciones son un apoyo para redactar y revisar, no
+(texto fijo)** en **Contenido del reporte**. Las interpretaciones son un apoyo para redactar y revisar, no
 sustituyen su juicio sobre el contenido de las afirmaciones.
 
 **¿Son distintas dos personas?** Un error estándar no basta para decirlo. Con un 95 % de

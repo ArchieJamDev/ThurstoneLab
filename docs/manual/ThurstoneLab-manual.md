@@ -185,7 +185,7 @@ The report has two kinds of text:
   how to read it and the common error; under each plot, its objective, axes, colors,
   expected pattern, warning sign and possible decision.
 
-Help is on at first. For a shorter report untick **Help (fixed text)** under **Output**.
+Help is on at first. For a shorter report untick **Help (fixed text)** under **Report Content**.
 The interpretations help to write and review; they do not replace your judgment of what
 the statements say.
 

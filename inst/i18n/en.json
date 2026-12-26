@@ -1157,9 +1157,6 @@
             "Order": [
                 ""
             ],
-            "Output": [
-                ""
-            ],
             "p adjusted with Holm's method over all the tests of each pair of groups. Change: for persons with the same traits, how much the probability of preferring one statement to the other changes between the groups, on average and without its sign (0.10 is 10 points in 100). The difference belongs to the block: the data cannot tell which of its statements causes it.": [
                 ""
             ],
@@ -1314,6 +1311,9 @@
                 ""
             ],
             "Removing a statement only because it has the lowest loading. Its whole block changes with it, and so do the comparisons of the other statements.": [
+                ""
+            ],
+            "Report Content": [
                 ""
             ],
             "report the correlations of the model.": [

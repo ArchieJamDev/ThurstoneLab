@@ -187,6 +187,50 @@ const declaredStatements = function(ui) {
     return statements;
 };
 
+// The list of blocks shows only the columns of the block size, all inside the panel:
+// jamovi gives each column the width of its longest text, which cut the last one. A
+// column beyond the size stays while a block keeps a statement there. A name that
+// does not fit is shown in full when the pointer rests on it.
+// ES: La lista de bloques muestra solo las columnas del tamaño de bloque, todas dentro
+// del panel: jamovi da a cada columna el ancho de su texto más largo, y cortaba la
+// última. Una columna que sobra se conserva mientras un bloque tenga ahí una
+// afirmación. Un nombre que no cabe se ve entero al dejar el puntero encima.
+const BLOCK_STYLE = [2, 3, 4].map((size) => `
+    .tl-blocks-${ size } { grid-template-columns:
+        repeat(${ size }, minmax(0, 1fr)) repeat(${ 4 - size }, 0px) !important; }`
+    .replace(' repeat(0, 0px)', '')).join('') + `
+    .tl-blocks-2 > [style*="/ 3 / span"], .tl-blocks-2 > [style*="/ 4 / span"],
+    .tl-blocks-3 > [style*="/ 4 / span"] { display: none !important; }
+    .tl-blocks .multi-cell-wrapper {
+        grid-template-columns: minmax(0, 1fr) !important; min-width: 0; }
+    .tl-blocks .silky-layout-cell { min-width: 0; }
+    .tl-blocks select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+    .tl-blocks-2 > [style*="/ 2 / span"] select, .tl-blocks-3 > [style*="/ 3 / span"] select,
+    .tl-blocks-4 > [style*="/ 4 / span"] select { width: calc(100% - 9px); }
+    .tl-blocks-4 .multi-cell-wrapper, .tl-blocks-4 .multi-cell-wrapper > * {
+        margin-left: 0; margin-right: 0; padding-left: 1px; padding-right: 1px; }
+    .tl-blocks-4 select { font-size: 11px; padding-left: 0; padding-right: 0; }`;
+
+const fitBlocks = function(ui, size) {
+    const list = ui.blocks.el;
+    if ( ! document.getElementById('tl-blocks-style')) {
+        const style = document.createElement('style');
+        style.id = 'tl-blocks-style';
+        style.textContent = BLOCK_STYLE;
+        document.head.appendChild(style);
+    }
+    const used = (ui.blocks.value() || []).reduce((most, block) =>
+        Math.max(most, ...SLOTS.map((slot, i) => (block && block[slot] ? i + 1 : 0))), size);
+    list.classList.add('tl-blocks');
+    [2, 3, 4].forEach((n) => list.classList.toggle(`tl-blocks-${ n }`, n === used));
+    list.onmouseover = (event) => {
+        const select = event.target;
+        if (select.tagName === 'SELECT' && select.selectedIndex >= 0)
+            select.title = select.options[select.selectedIndex].text;
+    };
+};
+
+
 // Offer only declared statements in every drop-down. A statement that is in a
 // block but no longer in any trait stays listed and marked, so removing it
 // from a trait never changes a block silently.
@@ -199,6 +243,7 @@ const refreshChoices = function(ui) {
     const names = new Set(choices.map((c) => c.name));
     const blocks = ui.blocks.value() || [];
     const size = blockSize(ui);
+    fitBlocks(ui, size);
 
     ui.blocks.applyToItems(0, (item, row, column) => {
         const current = blocks[row] ? blocks[row][SLOTS[column]] : null;

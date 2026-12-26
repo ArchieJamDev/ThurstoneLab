@@ -24,6 +24,7 @@ All block sizes and answer formats, comparison of models and a manual.
 * **Faster**: about four times with the example, and the same solution.
 * **Editor with line numbers** for the design as text and for the desirability of the
   statements, and a button that writes the names of the statements.
+* The list of blocks shows only the columns of the block size, and all fit in the panel.
 * The drop-downs of the blocks are filled when a saved analysis is opened.
 * **Manual** in English and Spanish, in `docs/manual/`.
 

@@ -175,9 +175,10 @@ test_that("every plot has its explanation", {
 
     # No paragraph or point goes without a title in bold.
     # ES: Ningún párrafo ni punto va sin un título en negrita.
-    for (item in Filter(function(item) inherits(item, "Html") && item$visible, res$items)) {
-        texts <- regmatches(item$content, gregexpr("<(p|li) [^>]*>[^\n]*", item$content))[[1]]
-        expect_equal(texts[!grepl("^<[^>]*>[[:space:]]*<b>|font-weight: bold", texts)], character(0),
+    for (item in Filter(function(item) inherits(item, "Text") && item$visible, res$items)) {
+        texts <- strsplit(item$content, "\n+")[[1]]
+        expect_gt(length(texts), 0, label = item$name)
+        expect_equal(texts[!grepl("^(- |[0-9]+[.] )?[*][*]", texts)], character(0),
                      info = item$name)
     }
 

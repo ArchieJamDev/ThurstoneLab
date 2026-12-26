@@ -169,10 +169,11 @@ test_that("the plan shows its tables, texts, plots and code", {
     }
     # No paragraph or point goes without a title in bold.
     # ES: Ningún párrafo ni punto va sin un título en negrita.
-    for (item in Filter(function(item) inherits(item, "Html") && item$visible, res$items)) {
-        texts <- regmatches(item$content, gregexpr("<(p|li) [^>]*>[^\n]*", item$content))[[1]]
-        expect_equal(texts[!grepl("^<[^>]*>[[:space:]]*<b>|font-weight: bold", texts)],
-                     character(0), info = item$name)
+    for (item in Filter(function(item) inherits(item, "Text") && item$visible, res$items)) {
+        texts <- strsplit(item$content, "\n+")[[1]]
+        expect_gt(length(texts), 0, label = item$name)
+        expect_equal(texts[!grepl("^(- |[0-9]+[.] )?[*][*]", texts)], character(0),
+                     info = item$name)
     }
     draw <- c(sizePlot = ".tl_plot_sizes", recoveryPlot = ".tl_plot_recovery",
               designPlot = ".tl_plot_designs")
@@ -261,6 +262,6 @@ test_that("the syntax for Mplus has the comparisons and signs of the model", {
     expect_match(res$mplusCode$content, "i1i2")
     expect_match(res$mplusCode$content, "^! R: write.table.*answers.dat")
     for (title in c("File", "Starting values", "Numbers", "Answers"))
-        expect_match(res$mplus$content, paste0("<b>", title, ":</b>"), fixed = TRUE)
+        expect_match(res$mplus$content, paste0("**", title, ":**"), fixed = TRUE)
     expect_false(runText(threeByThree(5, 400), "ranks", showMplus = TRUE)$mplus$visible)
 })

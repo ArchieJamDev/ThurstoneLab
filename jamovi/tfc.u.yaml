@@ -31,17 +31,6 @@ events:
   loaded: './tfc.events::loaded'
   update: './tfc.events::update'
 children:
-  - type: LayoutBox
-    margin: large
-    children:
-      - type: ComboBox
-        name: declare
-        events:
-          change: './tfc.events::onDeclareChanged'
-      - type: ComboBox
-        name: blockSize
-        events:
-          change: './tfc.events::onBlocksChanged'
   - type: VariableSupplier
     persistentItems: true
     stretchFactor: 1
@@ -105,6 +94,17 @@ children:
             isTarget: true
             maxItemCount: 1
             enable: (estimate)
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: ComboBox
+        name: declare
+        events:
+          change: './tfc.events::onDeclareChanged'
+      - type: ComboBox
+        name: blockSize
+        events:
+          change: './tfc.events::onBlocksChanged'
   - type: CollapseBox
     label: Design as Text
     name: designTextBox
@@ -129,7 +129,7 @@ children:
   - type: CollapseBox
     label: Blocks
     name: blocksBox
-    collapsed: false
+    collapsed: true
     children:
       - type: LayoutBox
         margin: large

@@ -28,12 +28,12 @@ jrs: '1.1'
 items:
   - name: keySummary
     title: Key findings
-    type: Html
+    type: Text
     visible: (showKeySummary)
 
   - name: reachGuide
-    title: Design and reachable reliability
-    type: Html
+    title: 'Help: Design and reachable reliability'
+    type: Text
     visible: (showGuides)
 
   - name: design
@@ -83,12 +83,12 @@ items:
 
   - name: reachInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: sizesGuide
-    title: Results by sample size
-    type: Html
+    title: 'Help: Results by sample size'
+    type: Text
     visible: (showGuides && simulate)
 
   - name: sizesTable
@@ -152,7 +152,7 @@ items:
 
   - name: sizesInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: sizePlot
@@ -183,13 +183,13 @@ items:
       - reliabilityTarget
 
   - name: sizePlotGuide
-    title: Error and reliability by sample size
-    type: Html
+    title: 'Help: Error and reliability by sample size'
+    type: Text
     visible: (showGuides && simulate && showSizePlot)
 
   - name: recoveryGuide
-    title: Recovery of the loadings
-    type: Html
+    title: 'Help: Recovery of the loadings'
+    type: Text
     visible: (showGuides && simulate)
 
   - name: recovery
@@ -242,7 +242,7 @@ items:
 
   - name: recoveryInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: recoveryPlot
@@ -272,13 +272,13 @@ items:
       - errorTarget
 
   - name: recoveryPlotGuide
-    title: Assumed and estimated loadings
-    type: Html
+    title: 'Help: Assumed and estimated loadings'
+    type: Text
     visible: (showGuides && simulate && showRecoveryPlot)
 
   - name: designsGuide
-    title: Comparison of designs
-    type: Html
+    title: 'Help: Comparison of designs'
+    type: Text
     visible: (showGuides && compare)
 
   - name: designs
@@ -332,7 +332,7 @@ items:
 
   - name: designsInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: designPlot
@@ -362,17 +362,17 @@ items:
       - reliabilityTarget
 
   - name: designPlotGuide
-    title: Reliability and time of each design
-    type: Html
+    title: 'Help: Reliability and time of each design'
+    type: Text
     visible: (showGuides && compare && showDesignPlot)
 
   - name: decision
     title: Suggested decision
-    type: Html
+    type: Text
 
   - name: text
     title: Design as text
-    type: Html
+    type: Text
     visible: (showText && declare:regular)
 
   - name: textCode
@@ -382,12 +382,12 @@ items:
 
   - name: methods
     title: Methods paragraph
-    type: Html
+    type: Text
     visible: (simulate && showMethods)
 
   - name: report
     title: Equivalent R code
-    type: Html
+    type: Text
     visible: (showReport)
 
   - name: reportCode

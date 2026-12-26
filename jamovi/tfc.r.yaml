@@ -36,17 +36,17 @@ jrs: '1.1'
 # la declaración o de los resultados: el diseño, sus bloques y las interpretaciones.
 items:
   - name: intro
-    title: Introduction
-    type: Html
+    title: Declare the questionnaire
+    type: Text
 
   - name: keySummary
     title: Key findings
-    type: Html
+    type: Text
     visible: (showKeySummary)
 
   - name: designGuide
-    title: Design
-    type: Html
+    title: 'Help: Design'
+    type: Text
     visible: (showGuides)
 
   - name: design
@@ -70,7 +70,7 @@ items:
         type: text
       - name: value
         title: Value
-        type: text
+        type: integer
 
   - name: blockTable
     title: Blocks
@@ -159,7 +159,7 @@ items:
 
   - name: designInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: blockMap
@@ -177,8 +177,8 @@ items:
       - designText
 
   - name: blockMapGuide
-    title: Block map
-    type: Html
+    title: 'Help: Block map'
+    type: Text
     visible: (showGuides && showBlockMap)
 
   - name: pairMatrix
@@ -196,13 +196,13 @@ items:
       - designText
 
   - name: pairMatrixGuide
-    title: Comparison matrix
-    type: Html
+    title: 'Help: Comparison matrix'
+    type: Text
     visible: (showGuides && showPairMatrix)
 
   - name: desirabilityGuide
-    title: Desirability within the blocks
-    type: Html
+    title: 'Help: Desirability within the blocks'
+    type: Text
     visible: (showGuides && desirability != "")
 
   - name: desirabilityTable
@@ -239,7 +239,7 @@ items:
 
   - name: desirabilityInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: desirabilityPlot
@@ -259,13 +259,13 @@ items:
       - desirabilityGap
 
   - name: desirabilityPlotGuide
-    title: Desirability within the blocks
-    type: Html
+    title: 'Help: Desirability within the blocks'
+    type: Text
     visible: (showGuides && desirability != "")
 
   - name: choicesGuide
-    title: Choices
-    type: Html
+    title: 'Help: Choices'
+    type: Text
     visible: (showGuides && showChoices)
 
   - name: choices
@@ -305,7 +305,7 @@ items:
 
   - name: choicesInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: choicePlot
@@ -326,13 +326,13 @@ items:
       - rankOrder
 
   - name: choicePlotGuide
-    title: Proportions of the choices
-    type: Html
+    title: 'Help: Proportions of the choices'
+    type: Text
     visible: (showGuides && showChoices)
 
   - name: fitGuide
-    title: Model fit
-    type: Html
+    title: 'Help: Model fit'
+    type: Text
     visible: (showGuides && estimate)
 
   - name: fit
@@ -399,12 +399,12 @@ items:
 
   - name: fitInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: modelsGuide
-    title: Comparison of models
-    type: Html
+    title: 'Help: Comparison of models'
+    type: Text
     visible: (showGuides && estimate && (modelLmean || modelUc || modelSimple2 || modelSimple3 || modelSimple5))
 
   - name: modelsTable
@@ -464,12 +464,12 @@ items:
 
   - name: modelsInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: correlationsGuide
-    title: Trait correlations
-    type: Html
+    title: 'Help: Trait correlations'
+    type: Text
     visible: (showGuides && estimate)
 
   - name: correlations
@@ -520,7 +520,7 @@ items:
 
   - name: correlationsInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: correlationPlot
@@ -544,13 +544,13 @@ items:
       - ciWidth
 
   - name: correlationPlotGuide
-    title: Trait correlations
-    type: Html
+    title: 'Help: Trait correlations'
+    type: Text
     visible: (showGuides && estimate && showCorrelationPlot)
 
   - name: loadingsGuide
-    title: Loadings of the statements
-    type: Html
+    title: 'Help: Loadings of the statements'
+    type: Text
     visible: (showGuides && estimate)
 
   - name: loadings
@@ -613,7 +613,7 @@ items:
 
   - name: loadingsInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: loadingPlot
@@ -637,13 +637,13 @@ items:
       - ciWidth
 
   - name: loadingPlotGuide
-    title: Standardized loadings
-    type: Html
+    title: 'Help: Standardized loadings'
+    type: Text
     visible: (showGuides && estimate && showLoadingPlot)
 
   - name: utilitiesGuide
-    title: Mean utilities of the statements
-    type: Html
+    title: 'Help: Mean utilities of the statements'
+    type: Text
     visible: (showGuides && estimate && modelLmean)
 
   - name: utilities
@@ -691,7 +691,7 @@ items:
 
   - name: utilitiesInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: utilityPlot
@@ -716,13 +716,13 @@ items:
       - modelLmean
 
   - name: utilityPlotGuide
-    title: Mean utilities of the statements
-    type: Html
+    title: 'Help: Mean utilities of the statements'
+    type: Text
     visible: (showGuides && estimate && modelLmean)
 
   - name: thresholdsGuide
-    title: Thresholds of the comparisons
-    type: Html
+    title: 'Help: Thresholds of the comparisons'
+    type: Text
     visible: (showGuides && estimate && showThresholds)
 
   - name: thresholds
@@ -773,7 +773,7 @@ items:
 
   - name: thresholdsInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: residualPlot
@@ -797,8 +797,8 @@ items:
       - ciWidth
 
   - name: residualPlotGuide
-    title: Observed and expected correlations of the comparisons
-    type: Html
+    title: 'Help: Observed and expected correlations of the comparisons'
+    type: Text
     visible: (showGuides && estimate && showResiduals)
 
   - name: blockResidualPlot
@@ -822,18 +822,18 @@ items:
       - ciWidth
 
   - name: blockResidualPlotGuide
-    title: Residuals of each block
-    type: Html
+    title: 'Help: Residuals of each block'
+    type: Text
     visible: (showGuides && estimate && showResiduals)
 
   - name: residualsInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: scoresGuide
-    title: Scores
-    type: Html
+    title: 'Help: Scores'
+    type: Text
     visible: (showGuides && estimate)
 
   - name: scores
@@ -884,7 +884,7 @@ items:
 
   - name: scoresInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: scorePlot
@@ -908,8 +908,8 @@ items:
       - ciWidth
 
   - name: scorePlotGuide
-    title: Distribution of the scores
-    type: Html
+    title: 'Help: Distribution of the scores'
+    type: Text
     visible: (showGuides && estimate && showScorePlot)
 
   - name: precisionPlot
@@ -933,13 +933,13 @@ items:
       - ciWidth
 
   - name: precisionPlotGuide
-    title: Precision of each trait
-    type: Html
+    title: 'Help: Precision of each trait'
+    type: Text
     visible: (showGuides && estimate && showPrecision)
 
   - name: precisionGuide
-    title: Precision along the trait
-    type: Html
+    title: 'Help: Precision along the trait'
+    type: Text
     visible: (showGuides && estimate && showPrecisionCurve)
 
   - name: precisionTable
@@ -996,7 +996,7 @@ items:
 
   - name: precisionInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: curvePlot
@@ -1020,8 +1020,8 @@ items:
       - ciWidth
 
   - name: curvePlotGuide
-    title: Precision along the trait
-    type: Html
+    title: 'Help: Precision along the trait'
+    type: Text
     visible: (showGuides && estimate && showPrecisionCurve)
 
   - name: classicalPlot
@@ -1045,8 +1045,8 @@ items:
       - ciWidth
 
   - name: classicalPlotGuide
-    title: Classical and Thurstonian scores
-    type: Html
+    title: 'Help: Classical and Thurstonian scores'
+    type: Text
     visible: (showGuides && estimate && showClassical)
 
   - name: contrastPlot
@@ -1070,13 +1070,13 @@ items:
       - ciWidth
 
   - name: contrastPlotGuide
-    title: Classical and Thurstonian correlations
-    type: Html
+    title: 'Help: Classical and Thurstonian correlations'
+    type: Text
     visible: (showGuides && estimate && showContrast)
 
   - name: classicalInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: profilePlot
@@ -1101,18 +1101,18 @@ items:
       - person
 
   - name: profilePlotGuide
-    title: Profile of one person
-    type: Html
+    title: 'Help: Profile of one person'
+    type: Text
     visible: (showGuides && estimate && person > 0)
 
   - name: profileInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: groupsGuide
-    title: Comparison of groups
-    type: Html
+    title: 'Help: Comparison of groups'
+    type: Text
     visible: (showGuides && estimate && length(group) > 0)
 
   - name: groupFit
@@ -1266,7 +1266,7 @@ items:
 
   - name: difInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: difPlot
@@ -1291,8 +1291,8 @@ items:
       - group
 
   - name: difPlotGuide
-    title: Change in each comparison
-    type: Html
+    title: 'Help: Change in each comparison'
+    type: Text
     visible: (showGuides && estimate && length(group) > 0 && showDifPlot)
 
   - name: impact
@@ -1347,7 +1347,7 @@ items:
 
   - name: impactInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: impactPlot
@@ -1372,8 +1372,8 @@ items:
       - group
 
   - name: impactPlotGuide
-    title: Differences between groups in the traits
-    type: Html
+    title: 'Help: Differences between groups in the traits'
+    type: Text
     visible: (showGuides && estimate && length(group) > 0 && showImpactPlot)
 
   - name: scoresOV
@@ -1413,17 +1413,17 @@ items:
 
   - name: decision
     title: Suggested decision
-    type: Html
+    type: Text
     visible: false
 
   - name: methods
     title: Methods paragraph
-    type: Html
+    type: Text
     visible: (estimate && showMethods)
 
   - name: report
     title: Equivalent R code
-    type: Html
+    type: Text
     visible: (showReport)
 
   - name: reportCode
@@ -1433,7 +1433,7 @@ items:
 
   - name: mplus
     title: Syntax for Mplus
-    type: Html
+    type: Text
     visible: (estimate && showMplus)
 
   - name: mplusCode

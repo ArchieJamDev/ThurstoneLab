@@ -52,14 +52,15 @@ test_that("statements without blocks show the design and nothing to draw", {
 
 test_that("a complete design fills every result", {
     res <- runTfc()
-    expect_identical(designValue(res, "Statements"), "9 (1 reverse-keyed)")
-    expect_identical(designValue(res, "Comparisons"), "9 (9 between traits)")
-    expect_identical(designValue(res, "Complete blocks"), "3 of 3")
+    for (one in list(c("Statements", 9), c("Reverse-keyed statements", 1), c("Declared blocks", 3),
+                     c("Complete blocks", 3), c("Comparisons", 9), c("Comparisons between traits", 9)))
+        expect_equal(designValue(res, one[1]), as.numeric(one[2]), info = one[1])
+    expect_match(res$design$notes$type$note, "Unlinked blocks")
     b <- res$blockTable$asDF
     expect_equal(as.numeric(b$ordered), rep(20, 3))
     expect_equal(as.numeric(b$opposite), c(2, 0, 0))
     expect_equal(nrow(res$balance$asDF), 9)
-    expect_match(res$designInterp$content, "Applied interpretation")
+    expect_match(res$designInterp$content, "**Result:**", fixed = TRUE)
     expect_match(res$decision$content, "Estimate the model")
     expect_match(res$reportCode$content, "library(ThurMod)", fixed = TRUE)
 })
@@ -128,7 +129,7 @@ test_that("names with spaces, accents, quotes and HTML are kept and escaped", {
     # The code is a preformatted result, which jamovi shows as it is.
     # ES: El código es un resultado preformateado, que jamovi muestra tal cual.
     expect_match(res$reportCode$content, "me gusta <b>", fixed = TRUE)
-    for (item in Filter(function(item) inherits(item, "Html"), res$items))
+    for (item in Filter(function(item) inherits(item, "Text"), res$items))
         expect_no_match(item$content, "me gusta <b>", fixed = TRUE)
 })
 
@@ -159,8 +160,8 @@ test_that("a larger linked design is drawn too", {
 test_that("the report follows the language: Spanish", {
     withr::local_envvar(LANGUAGE = "es")
     res <- runTfc()
-    expect_match(res$keySummary$content, "Hallazgos clave")
-    expect_match(res$decision$content, "Decisión sugerida")
+    expect_match(res$keySummary$content, "**Hallazgos**", fixed = TRUE)
+    expect_match(res$decision$content, "**Qué hacer:**", fixed = TRUE)
     expect_true("Afirmaciones" %in% as.character(res$design$asDF$element))
 })
 

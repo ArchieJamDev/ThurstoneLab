@@ -335,15 +335,15 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="",
                 title="Simulation and Sample Size")
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="keySummary",
                 title="Key findings",
                 visible="(showKeySummary)"))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="reachGuide",
-                title="Design and reachable reliability",
+                title="Help: Design and reachable reliability",
                 visible="(showGuides)"))
             self$add(jmvcore::Table$new(
                 options=options,
@@ -397,15 +397,15 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="se", 
                         `title`="Standard error", 
                         `type`="number"))))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="reachInterp",
                 title="Applied interpretation",
                 visible=FALSE))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="sizesGuide",
-                title="Results by sample size",
+                title="Help: Results by sample size",
                 visible="(showGuides && simulate)"))
             self$add(jmvcore::Table$new(
                 options=options,
@@ -475,7 +475,7 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="verdict", 
                         `title`="Result", 
                         `type`="text"))))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="sizesInterp",
                 title="Applied interpretation",
@@ -507,15 +507,15 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "usableTarget",
                     "errorTarget",
                     "reliabilityTarget")))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="sizePlotGuide",
-                title="Error and reliability by sample size",
+                title="Help: Error and reliability by sample size",
                 visible="(showGuides && simulate && showSizePlot)"))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="recoveryGuide",
-                title="Recovery of the loadings",
+                title="Help: Recovery of the loadings",
                 visible="(showGuides && simulate)"))
             self$add(jmvcore::Table$new(
                 options=options,
@@ -571,7 +571,7 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `title`="Reported", 
                         `type`="number", 
                         `superTitle`="Reliability"))))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="recoveryInterp",
                 title="Applied interpretation",
@@ -602,15 +602,15 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "sizes",
                     "usableTarget",
                     "errorTarget")))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="recoveryPlotGuide",
-                title="Assumed and estimated loadings",
+                title="Help: Assumed and estimated loadings",
                 visible="(showGuides && simulate && showRecoveryPlot)"))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="designsGuide",
-                title="Comparison of designs",
+                title="Help: Comparison of designs",
                 visible="(showGuides && compare)"))
             self$add(jmvcore::Table$new(
                 options=options,
@@ -667,7 +667,7 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="number", 
                         `superTitle`="Minutes", 
                         `format`="dp:1"))))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="designsInterp",
                 title="Applied interpretation",
@@ -698,16 +698,16 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "seconds3",
                     "seconds4",
                     "reliabilityTarget")))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="designPlotGuide",
-                title="Reliability and time of each design",
+                title="Help: Reliability and time of each design",
                 visible="(showGuides && compare && showDesignPlot)"))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="decision",
                 title="Suggested decision"))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="text",
                 title="Design as text",
@@ -717,12 +717,12 @@ tfplanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="textCode",
                 title="Lines of the design",
                 visible="(showText && declare:regular)"))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="methods",
                 title="Methods paragraph",
                 visible="(simulate && showMethods)"))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="report",
                 title="Equivalent R code",
@@ -796,30 +796,30 @@ tfplanBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showReport .
 #' @return A results object containing:
 #' \tabular{llllll}{
-#'   \code{results$keySummary} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$reachGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$keySummary} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$reachGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$design} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$reachInterp} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$sizesGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$reachInterp} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$sizesGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$sizesTable} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$sizesInterp} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$sizesInterp} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$sizePlot} \tab \tab \tab \tab \tab an image \cr
-#'   \code{results$sizePlotGuide} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$recoveryGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$sizePlotGuide} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$recoveryGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$recovery} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$recoveryInterp} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$recoveryInterp} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$recoveryPlot} \tab \tab \tab \tab \tab an image \cr
-#'   \code{results$recoveryPlotGuide} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$designsGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$recoveryPlotGuide} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$designsGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$designs} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$designsInterp} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$designsInterp} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$designPlot} \tab \tab \tab \tab \tab an image \cr
-#'   \code{results$designPlotGuide} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$decision} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$text} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$designPlotGuide} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$decision} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$text} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$textCode} \tab \tab \tab \tab \tab a preformatted \cr
-#'   \code{results$methods} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$report} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$methods} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$report} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reportCode} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
 #'

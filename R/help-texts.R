@@ -315,19 +315,17 @@
 
 # Help of a section, before its table: every point has its title.
 # ES: Ayuda de una sección, antes de su tabla: cada punto lleva su título.
-.tl_help <- function(self, title, key)
-    .tl_labeled(self, sprintf(.tl_text(self, "label", "help"), title),
-                c(as.list(.tl_help_text(self, "guide", key)),
-                  error = .tl_help_text(self, "error", key)))
+.tl_help <- function(self, key) .tl_labeled(self, c(
+    as.list(.tl_help_text(self, "guide", key)), error = .tl_help_text(self, "error", key)))
 
 # Help of a plot: its six points, the marks and the common error if there is one.
 # ES: Ayuda de un gráfico: sus seis puntos, las marcas y el error común si lo hay.
-.tl_plot_help <- function(self, title, key) {
+.tl_plot_help <- function(self, key) {
     text <- as.list(.tl_help_text(self, "plot", key))
     names(text) <- c("objective", "x", "y", "marks", "expected", "warning", "decision")
     # The section of the same name already gives its common error.
     # ES: La sección del mismo nombre ya da su error común.
     if (key %in% c("block_residuals", "classical"))
         text$error <- .tl_help_text(self, "error", key)
-    .tl_labeled(self, sprintf(.tl_text(self, "label", "help"), title), text)
+    .tl_labeled(self, text)
 }

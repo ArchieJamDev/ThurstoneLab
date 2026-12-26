@@ -112,7 +112,7 @@ test_that("the precision along the trait agrees with the errors of the persons",
     expect_equal(nrow(table), 3)
     drawn <- res$curvePlot$state$curve
     expect_lte(max(drawn$level), max(state$scores$score))
-    expect_match(res$precisionInterp$content, "Applied interpretation")
+    expect_match(res$precisionInterp$content, "**Result:**", fixed = TRUE)
     expect_equal(helper(".tl_precise_range")(-2:2, c(0.6, 0.5, 0.4, 0.5, 0.6)), c(-1, 1))
     expect_null(helper(".tl_precise_range")(-2:2, rep(0.6, 5)))
 })

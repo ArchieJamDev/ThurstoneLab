@@ -182,105 +182,140 @@
 # -----------------------------------------------------------------------------
 .tl_fit_partial <- function(input, y, estimator, level, checkpoint,
                             rounds = 5, steps = 60, burn_in = 50, seed = 2026) {
-
-    n <- length(input$statements)
-    kinds <- c(loading = n, unique = n, std = n, threshold = ncol(y),
-               r = choose(length(input$traits), 2))
-    failed <- list(problems = list(list(code = "not_converged")))
-
-    # The scale of each linked group is fixed by one unique variance, which one
-    # imputation can make very different from the next. Along the chain and before
-    # averaging, each group is on the scale where its mean unique variance is 1.
-    # ES: La escala de cada grupo enlazado la fija una sola varianza única, que
-    # puede cambiar mucho de una imputación a otra. A lo largo de la cadena y
-    # antes de promediar, cada grupo está en la escala en la que su varianza única
-    # media es 1.
+    # The linked group of blocks of each statement and of each comparison.
+    # ES: El grupo de bloques enlazados de cada afirmación y de cada comparación.
     block_group <- .tl_block_groups(input$blocks)
-    item_group <- block_group[vapply(seq_len(n), function(i)
-        which(rowSums(input$blocks == i) > 0)[1], integer(1))]
-    pair_group <- block_group[input$pairs$block]
-    rescale <- function(pars) {
-        size <- as.vector(tapply(pars$unique, item_group, mean))
-        pars$loading <- pars$loading / sqrt(size[item_group])
-        pars$unique <- pars$unique / size[item_group]
-        pars$threshold <- pars$threshold / sqrt(size[pair_group])
-        pars
+    groups <- list(
+        item = block_group[vapply(seq_along(input$statements), function(i)
+            which(rowSums(input$blocks == i) > 0)[1], integer(1))],
+        pair = block_group[input$pairs$block])
+    chain <- .tl_with_seed(seed, .tl_partial_chain(
+        input, y, estimator, checkpoint, groups, rounds, steps, burn_in))
+    if (length(chain$fits) < rounds)
+        return(list(problems = list(list(code = "not_converged"))))
+    pooled <- .tl_partial_pool(input, chain, groups)
+    fits <- chain$fits
+    average <- function(part) Reduce(`+`, lapply(fits, function(f) unlist(f[[part]]))) / length(fits)
+    residuals <- as.data.frame(matrix(average("residuals"), ncol = 2,
+                                      dimnames = list(NULL, c("observed", "expected"))))
+    out <- .tl_model_tables(input, y, pooled$estimates, as.list(average("measures")), residuals, level)
+    out$imputations <- length(chain$draws)
+    # Share of the loadings' uncertainty that comes from the unknown comparisons.
+    # ES: Parte de la incertidumbre de las cargas que viene de las comparaciones
+    # sin conocer.
+    out$missing <- mean(pooled$missing[pooled$estimates$kind == "std"])
+    # The proportions of the comparisons come from the completed data.
+    # ES: Las proporciones de las comparaciones salen de los datos completados.
+    total <- .tl_total_variance(input, out$pars, out$correlation)
+    out$thresholds$preferred <- stats::pnorm(-out$pars$threshold / sqrt(total))
+    out
+}
+
+# The scale of each linked group is fixed by one unique variance, which one
+# imputation can make very different from the next. Along the chain and before
+# averaging, each group is on the scale where its mean unique variance is 1.
+# ES: La escala de cada grupo enlazado la fija una sola varianza única, que
+# puede cambiar mucho de una imputación a otra. A lo largo de la cadena y
+# antes de promediar, cada grupo está en la escala en la que su varianza única
+# media es 1.
+.tl_partial_rescale <- function(pars, groups) {
+    size <- as.vector(tapply(pars$unique, groups$item, mean))
+    pars$loading <- pars$loading / sqrt(size[groups$item])
+    pars$unique <- pars$unique / size[groups$item]
+    pars$threshold <- pars$threshold / sqrt(size[groups$pair])
+    pars
+}
+
+# The chain of completions. Output: list(fits: one of lavaan per round, draws: the
+# parameters of every step after the first ones), or NULL when the data do not
+# hold the model.
+# ES: La cadena de compleciones. Salida: list(fits: uno de lavaan por ronda, draws:
+# los parámetros de cada paso después de los primeros), o NULL si los datos no
+# sostienen el modelo.
+.tl_partial_chain <- function(input, y, estimator, checkpoint, groups, rounds, steps, burn_in) {
+    n <- length(input$statements)
+    rescale <- function(pars) .tl_partial_rescale(pars, groups)
+    now <- list(loading = 0.7 * input$direction, unique = rep(0.5, n),
+                threshold = rep(0, ncol(y)), correlation = diag(length(input$traits)))
+    # One quick step: complete, then estimate. An extreme solution is brought
+    # back to the possible range, so one unlucky completion cannot stop the
+    # chain; if it happens often, the data do not hold the model.
+    # ES: Un paso rápido: completar y estimar. Una solución extrema se devuelve
+    # al rango posible, para que una compleción desafortunada no detenga la
+    # cadena; si ocurre a menudo, los datos no sostienen el modelo.
+    usable <- 0
+    utilities <- NULL
+    next_completion <- function(now) {
+        made <- .tl_complete(y, input, now, now$correlation, utilities,
+                             if (is.null(utilities)) 12 else 3)
+        utilities <<- made$utilities
+        made$y
     }
+    solution <- NULL
+    quick <- function(now) {
+        complete <- next_completion(now)
+        found <- tryCatch(.tl_start(.tl_tetrachoric(complete), input, solution),
+                          error = function(e) NULL)
+        if (is.null(found))
+            return(now)
+        usable <<- usable + found$usable
+        unique <- pmin(pmax(found$unique, 0.1), 5)
+        limit <- 3 * sqrt(unique)
+        loading <- found$loading * sqrt(unique / pmax(found$unique, 0.1))
+        found$loading <- pmin(pmax(loading, -limit), limit)
+        found$unique <- unique
+        if (min(eigen(found$correlation, TRUE, TRUE)$values) < 0.02)
+            found$correlation <- stats::cov2cor(found$correlation + diag(nrow(found$correlation)))
+        solution <<- found
+        found$threshold <- .tl_start_thresholds(complete, input, found)
+        rescale(found)
+    }
+    for (step in seq_len(burn_in)) {
+        checkpoint()
+        now <- quick(now)
+    }
+    if (usable < burn_in / 3)
+        return(NULL)
 
-    .tl_with_seed(seed, {
-        now <- list(loading = 0.7 * input$direction, unique = rep(0.5, n),
-                    threshold = rep(0, ncol(y)), correlation = diag(length(input$traits)))
-        # One quick step: complete, then estimate. An extreme solution is brought
-        # back to the possible range, so one unlucky completion cannot stop the
-        # chain; if it happens often, the data do not hold the model.
-        # ES: Un paso rápido: completar y estimar. Una solución extrema se devuelve
-        # al rango posible, para que una compleción desafortunada no detenga la
-        # cadena; si ocurre a menudo, los datos no sostienen el modelo.
-        usable <- 0
-        utilities <- NULL
-        next_completion <- function(now) {
-            made <- .tl_complete(y, input, now, now$correlation, utilities,
-                                 if (is.null(utilities)) 12 else 3)
-            utilities <<- made$utilities
-            made$y
-        }
-        solution <- NULL
-        quick <- function(now) {
-            complete <- next_completion(now)
-            found <- tryCatch(.tl_start(.tl_tetrachoric(complete), input, solution),
-                              error = function(e) NULL)
-            if (is.null(found))
-                return(now)
-            usable <<- usable + found$usable
-            unique <- pmin(pmax(found$unique, 0.1), 5)
-            limit <- 3 * sqrt(unique)
-            loading <- found$loading * sqrt(unique / pmax(found$unique, 0.1))
-            found$loading <- pmin(pmax(loading, -limit), limit)
-            found$unique <- unique
-            if (min(eigen(found$correlation, TRUE, TRUE)$values) < 0.02)
-                found$correlation <- stats::cov2cor(found$correlation + diag(nrow(found$correlation)))
-            solution <<- found
-            found$threshold <- .tl_start_thresholds(complete, input, found)
-            rescale(found)
-        }
-        for (step in seq_len(burn_in)) {
-            checkpoint()
+    # The covariance of the parameters comes from lavaan, once per round: it
+    # hardly changes from one completion to the next.
+    # ES: La covarianza de los parámetros viene de lavaan, una vez por ronda:
+    # apenas cambia de una compleción a otra.
+    fits <- list()
+    draws <- list()
+    for (attempt in seq_len(3 * rounds)) {
+        checkpoint()
+        complete <- next_completion(now)
+        fit <- .tl_estimate(input, complete, estimator, cold = FALSE)
+        if (is.null(fit$estimates) || any(!is.finite(fit$estimates$se))) {
             now <- quick(now)
+            next
         }
-        if (usable < burn_in / 3)
-            return(failed)
-
-        # The covariance of the parameters comes from lavaan, once per round: it
-        # hardly changes from one completion to the next.
-        # ES: La covarianza de los parámetros viene de lavaan, una vez por ronda:
-        # apenas cambia de una compleción a otra.
-        fits <- list()
-        draws <- list()
-        for (attempt in seq_len(3 * rounds)) {
-            checkpoint()
-            complete <- next_completion(now)
-            fit <- .tl_estimate(input, complete, estimator, cold = FALSE)
-            if (is.null(fit$estimates) || any(!is.finite(fit$estimates$se))) {
-                now <- quick(now)
-                next
-            }
-            fits[[length(fits) + 1]] <- fit
-            size <- as.vector(tapply(fit$estimates$est[fit$estimates$kind == "unique"],
-                                     item_group, mean))
-            change <- c(1 / sqrt(size[item_group]), 1 / size[item_group], 1 / sqrt(size[pair_group]),
-                        rep(1, kinds[["r"]]))
-            root <- .tl_root(fit$covariance * outer(change, change))
-            for (step in seq_len(steps)) {
-                now <- quick(rescale(.tl_draw(root, now, input)))
-                draws[[length(draws) + 1]] <- now
-            }
-            if (length(fits) == rounds)
-                break
+        fits[[length(fits) + 1]] <- fit
+        size <- as.vector(tapply(fit$estimates$est[fit$estimates$kind == "unique"],
+                                 groups$item, mean))
+        change <- c(1 / sqrt(size[groups$item]), 1 / size[groups$item], 1 / sqrt(size[groups$pair]),
+                    rep(1, choose(length(input$traits), 2)))
+        root <- .tl_root(fit$covariance * outer(change, change))
+        for (step in seq_len(steps)) {
+            now <- quick(rescale(.tl_draw(root, now, input)))
+            draws[[length(draws) + 1]] <- now
         }
-    })
-    if (length(fits) < rounds)
-        return(failed)
+        if (length(fits) == rounds)
+            break
+    }
+    list(fits = fits, draws = draws)
+}
 
+# One estimate per parameter: the average of the chain, with the error within a
+# completion and among them. Output: list(estimates, missing: share of the error of
+# each parameter that comes from the unknown comparisons).
+# ES: Una estimación por parámetro: la media de la cadena, con el error dentro de una
+# compleción y entre ellas. Salida: list(estimates, missing: parte del error de cada
+# parámetro que viene de las comparaciones sin conocer).
+.tl_partial_pool <- function(input, chain, groups) {
+    fits <- chain$fits
+    draws <- chain$draws
     pairs <- .tl_trait_pairs(length(input$traits))
     as_estimates <- function(d) {
         std <- d$loading / sqrt(d$loading^2 + d$unique)
@@ -290,16 +325,16 @@
     }
     kind <- fits[[1]]$estimates$kind
     scaled <- function(unique) function(value) {
-        size <- as.vector(tapply(unique, item_group, mean))
-        value[kind == "loading"] <- value[kind == "loading"] / sqrt(size[item_group])
+        size <- as.vector(tapply(unique, groups$item, mean))
+        value[kind == "loading"] <- value[kind == "loading"] / sqrt(size[groups$item])
         value[kind == "threshold"] <- value[kind == "threshold"] /
-            sqrt(size[pair_group])
-        value[kind == "unique"] <- value[kind == "unique"] / size[item_group]
+            sqrt(size[groups$pair])
+        value[kind == "unique"] <- value[kind == "unique"] / size[groups$item]
         value
     }
-    est <- vapply(draws, function(d) scaled(d$unique)(as_estimates(d)), numeric(sum(kinds)))
+    est <- vapply(draws, function(d) scaled(d$unique)(as_estimates(d)), numeric(length(kind)))
     within <- rowMeans(vapply(fits, function(f)
-        scaled(f$estimates$est[kind == "unique"])(f$estimates$se)^2, numeric(sum(kinds))))
+        scaled(f$estimates$est[kind == "unique"])(f$estimates$se)^2, numeric(length(kind))))
     among <- apply(est, 1, stats::var) * (1 + 1 / length(draws))
     estimates <- data.frame(kind = fits[[1]]$estimates$kind, est = rowMeans(est),
                             se = sqrt(within + among),
@@ -307,25 +342,11 @@
     # Back to the usual scale: the first unique variance of each group is 1.
     # ES: De vuelta a la escala habitual: la primera varianza única de cada grupo
     # es 1.
-    first <- estimates$est[kind == "unique"][.tl_first_of_group(input$blocks)][item_group]
+    first <- estimates$est[kind == "unique"][.tl_first_of_group(input$blocks)][groups$item]
     back <- scaled(first)
     estimates$est <- back(estimates$est)
     estimates$se <- back(estimates$se)
-    average <- function(part) Reduce(`+`, lapply(fits, function(f) unlist(f[[part]]))) / length(fits)
-    residuals <- as.data.frame(matrix(average("residuals"), ncol = 2,
-                                      dimnames = list(NULL, c("observed", "expected"))))
-    out <- .tl_model_tables(input, y, estimates, as.list(average("measures")), residuals, level)
-    out$imputations <- length(draws)
-    # Share of the loadings' uncertainty that comes from the unknown comparisons.
-    # ES: Parte de la incertidumbre de las cargas que viene de las comparaciones
-    # sin conocer.
-    std <- estimates$kind == "std"
-    out$missing <- mean((among / (within + among))[std])
-    # The proportions of the comparisons come from the completed data.
-    # ES: Las proporciones de las comparaciones salen de los datos completados.
-    total <- .tl_total_variance(input, out$pars, out$correlation)
-    out$thresholds$preferred <- stats::pnorm(-out$pars$threshold / sqrt(total))
-    out
+    list(estimates = estimates, missing = among / (within + among))
 }
 
 # Square root of a covariance matrix that may lack some dimension.

@@ -54,7 +54,7 @@ test_that("two persons are told apart with the error of a difference", {
     # 1.96 * sqrt(2) * 0.5 = 1.386
     said <- say("scores", modelWith(c(0.5, 0.6)), TRUE)
     expect_match(said$meaning, "1.4 (A) and 1.7 (B)", fixed = TRUE)
-    expect_match(helper(".tl_help")(self, "Scores", "scores"), "2.8", fixed = TRUE)
+    expect_match(helper(".tl_help")(self, "scores"), "2.8", fixed = TRUE)
     expect_match(said$todo, "B", fixed = TRUE)
 })
 

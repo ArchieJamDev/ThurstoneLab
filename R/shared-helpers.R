@@ -23,9 +23,9 @@
 # -----------------------------------------------------------------------------
 
 # -----------------------------------------------------------------------------
-# Helpers shared by the suite: HTML blocks, jamovi's palette and native
+# Helpers shared by the suite: Markdown texts, jamovi's palette and native
 # notices, with the same behavior as in the author's other modules.
-# ES: Ayudantes compartidos por la suite: bloques HTML, paleta de jamovi y
+# ES: Ayudantes compartidos por la suite: textos Markdown, paleta de jamovi y
 # avisos nativos, con el mismo comportamiento que en los otros módulos del
 # autor.
 # -----------------------------------------------------------------------------
@@ -37,77 +37,64 @@
     x[!is.na(x) & nzchar(trimws(x))]
 }
 
-# Names typed by the user are escaped before entering any HTML result.
-# ES: Los nombres que escribe el usuario se escapan antes de entrar en HTML.
-.tl_html_escape <- function(x) {
-    x <- as.character(x)
+# -----------------------------------------------------------------------------
+# Markdown for jamovi's Text results. jamovi gives the font, the width and the
+# colors, also in its dark theme, so no style is set here. Characters that
+# Markdown would read as format are escaped, because the names that the user
+# types can hold any of them.
+# ES: Markdown para los resultados Text de jamovi. jamovi pone la letra, el ancho
+# y los colores, también en su tema oscuro, así que aquí no se fija ningún estilo.
+# Se escapan los caracteres que Markdown leería como formato, porque los nombres
+# que escribe el usuario pueden llevar cualquiera de ellos.
+# -----------------------------------------------------------------------------
+.tl_md_escape <- function(x) {
+    x <- gsub("\\", "\\\\", as.character(x), fixed = TRUE)
+    x <- gsub("([*_~`\\[\\]|])", "\\\\\\1", x, perl = TRUE)
     x <- gsub("&", "&amp;", x, fixed = TRUE)
     x <- gsub("<", "&lt;", x, fixed = TRUE)
-    x <- gsub(">", "&gt;", x, fixed = TRUE)
-    x <- gsub("\"", "&quot;", x, fixed = TRUE)
-    x
+    x <- gsub("\r?\n", " ", x, perl = TRUE)
+    x <- sub("^(\\s*)([0-9]+)([.)])", "\\1\\2\\\\\\3", x, perl = TRUE)
+    sub("^(\\s*)([-+#>])", "\\1\\\\\\2", x, perl = TRUE)
 }
 
-# One HTML result: optional heading plus paragraphs.
-# ES: Un resultado HTML: encabezado opcional y párrafos.
-.tl_html_block <- function(title = NULL, text, paragraphs = TRUE, escape = TRUE, raw = FALSE) {
+.tl_md_strong <- function(x) paste0("**", .tl_md_escape(x), "**")
 
-    if (isTRUE(raw)) {
-        body <- paste(text, collapse = "\n")
-    } else {
-        parts <- .tl_clean_text(text)
-
-        # A section heading stays even when its text is hidden (Help
-        # unticked).
-        # ES: El encabezado de una sección se mantiene aunque su texto esté
-        # oculto (Ayudas desmarcada).
-        if (length(parts) == 0) {
-            if (is.null(title) || !nzchar(title))
-                return("")
-            parts <- character(0)
-        }
-
-        p_style <- "margin: 0.15em 0 0.65em 0; line-height: 1.40;"
-        maybe_escape <- if (isTRUE(escape)) .tl_html_escape else identity
-
-        if (length(parts) == 0) {
-            body <- ""
-        } else if (isTRUE(paragraphs)) {
-            body <- paste0("<p style=\"", p_style, "\">", maybe_escape(parts), "</p>", collapse = "\n")
-        } else {
-            body <- paste0("<p style=\"", p_style, "\">", maybe_escape(paste(parts, collapse = " ")), "</p>")
-        }
-    }
-
-    if (!nzchar(body) && (is.null(title) || !nzchar(title)))
+# `items` are already Markdown.
+# ES: `items` ya son Markdown.
+.tl_md_list <- function(items, ordered = FALSE) {
+    if (length(items) == 0)
         return("")
-
-    h_style <- "margin: 0.55em 0 0.50em 0; line-height: 1.25;"
-    div_style <- "max-width: 7.25in; width: 100%; box-sizing: border-box; text-align: justify;"
-
-    if (!is.null(title) && nzchar(title))
-        body <- paste0("<h3 style=\"", h_style, "\">", .tl_html_escape(title), "</h3>\n", body)
-
-    paste0("<div style=\"", div_style, "\">\n", body, "\n</div>")
+    paste0(if (ordered) paste0(seq_along(items), ". ") else "- ", items, collapse = "\n")
 }
 
-# Bulleted or numbered list.
-# ES: Lista con viñetas o numerada.
-.tl_html_list <- function(items, ordered = FALSE, escape = TRUE) {
-    parts <- .tl_clean_text(items)
+# Blocks apart from each other by a blank line; empty ones are left out.
+# ES: Bloques separados por una línea en blanco; los vacíos se omiten.
+.tl_md_join <- function(...) paste(Filter(nzchar, c(...)), collapse = "\n\n")
 
-    if (length(parts) == 0)
-        return("")
-
-    maybe_escape <- if (isTRUE(escape)) .tl_html_escape else identity
-    tag <- if (isTRUE(ordered)) "ol" else "ul"
-    li_style <- "margin: 0 0 0.30em 0; line-height: 1.40; text-align: justify;"
-    list_style <- "margin: 0.15em 0 0.65em 0; padding-left: 1.35em;"
-
-    items_html <- paste0("<li style=\"", li_style, "\">", maybe_escape(parts), "</li>", collapse = "\n")
-
-    paste0("<", tag, " style=\"", list_style, "\">\n", items_html, "\n</", tag, ">")
+# -----------------------------------------------------------------------------
+# .tl_fill() / .tl_num()
+#
+# Puts the values in a translated text with named placeholders, "{n} blocks of
+# {size}", so that a translator sees what each one is and can change their order.
+# Any text with more than one value is written so. As sprintf(), it accepts
+# vectors and gives one text per element. jmvcore::format() reads the text again
+# after each value, so the braces of a name typed by the user are protected.
+# ES: Pone los valores en un texto traducido con marcadores con nombre, para que
+# quien traduce vea qué es cada uno y pueda cambiar su orden. Así se escribe todo
+# texto con más de un valor. Como sprintf(), admite vectores y da un texto por
+# elemento. jmvcore::format() relee el texto después de cada valor, por lo que se
+# protegen las llaves de los nombres que escribe el usuario.
+# -----------------------------------------------------------------------------
+.tl_fill <- function(text, ...) {
+    values <- lapply(list(...), function(x) gsub("{", "\u0001", as.character(x), fixed = TRUE))
+    if (any(lengths(values) == 0))
+        return(character(0))
+    filled <- do.call(mapply, c(list(FUN = jmvcore::format, text), values,
+                                list(USE.NAMES = FALSE)))
+    gsub("\u0001", "{", filled, fixed = TRUE)
 }
+
+.tl_num <- function(x, digits) sprintf("%.*f", as.integer(digits), as.numeric(x))
 
 # n colors from the palette chosen in jamovi's settings, or NULL. `type` is
 # "fill" for areas and "color", darker, for points and lines.

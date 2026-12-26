@@ -268,9 +268,9 @@ Responsibilities
 
 • Images
 
-• HTML
+• Text (Markdown)
 
-• Text
+• Preformatted (code)
 
 • References
 
@@ -709,8 +709,8 @@ Prefer explicit names.
 
 Document methodological decisions.
 
-A small helper (formula-quoting, a `Table$addRow()` wrapper, an HTML
-block builder) declared identically as a local closure in two or more
+A small helper (formula-quoting, a `Table$addRow()` wrapper, a
+Markdown builder) declared identically as a local closure in two or more
 `.b.R` files belongs in `shared-helpers.R` instead, as a top-level `.tl_*()`
 function. This is not only style: a formula-quoting bug that crashed on
 variable names with spaces went unnoticed for months because one file's
@@ -728,7 +728,7 @@ El objetivo no es escribir menos código.
 El objetivo es escribir mejor código.
 
 Un ayudante pequeño (entrecomillado de fórmulas, un envoltorio de
-`Table$addRow()`, un constructor de bloque HTML) declarado idéntico como
+`Table$addRow()`, un constructor de Markdown) declarado idéntico como
 closure local en dos o más archivos `.b.R` pertenece en `shared-helpers.R`
 en su lugar, como función `.tl_*()` de nivel superior. Esto no es solo
 estilo: un bug de entrecomillado de fórmulas que se caía con nombres de

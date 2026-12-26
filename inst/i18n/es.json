@@ -8,41 +8,110 @@
                 "lang": "es",
                 "plural_forms": "nplurals=2; plural=(n!=1);"
             },
+            "{blocks} blocks of {size}": [
+                "{blocks} bloques de {size}"
+            ],
+            "{blocks} blocks of {size}, linked": [
+                "{blocks} bloques de {size}, enlazados"
+            ],
+            "{design}, {minutes}": [
+                "{design}, {minutes}"
+            ],
+            "{first} and {second} are hardly told apart: the interval reaches {limit}. Check whether they are two traits or one.": [
+                "{first} y {second} apenas se distinguen: el intervalo llega a {limit}. Compruebe si son dos rasgos o uno."
+            ],
+            "{first} higher than {second}": [
+                "{first} más alto que {second}"
+            ],
+            "{first} with {second}, {n} ({opposite} of opposite direction)": [
+                "{first} con {second}, {n} ({opposite} de dirección opuesta)"
+            ],
+            "{first} with {second}, {r} (from {lower} to {upper})": [
+                "{first} con {second}, {r} (de {lower} a {upper})"
+            ],
+            "{group} compared with {reference}": [
+                "{group} comparado con {reference}"
+            ],
+            "{groups}: {n} of {blocks} blocks work clearly differently: {which}.": [
+                "{groups}: bloques que funcionan claramente distinto, {n} de {blocks}: {which}."
+            ],
+            "{groups}. Equal loadings: {loadings} (p {ploadings}). Equal thresholds: {thresholds} (p {pthresholds}).": [
+                "{groups}. Igualdad de cargas: {loadings} (p {ploadings}). Igualdad de umbrales: {thresholds} (p {pthresholds})."
+            ],
+            "{groups}. Means that clearly differ, in standard deviations of {reference}: {means}.": [
+                "{groups}. Medias que difieren claramente, en desviaciones estándar de {reference}: {means}."
+            ],
+            "{held} of {usable} with {persons} persons": [
+                "{held} de {usable} con {persons} personas"
+            ],
+            "{items} and {last}": [
+                "{items} y {last}"
+            ],
+            "{model} fits as well as the IRT model, with {free} free parameters against {reference}.": [
+                "{model}: ajusta igual de bien que el modelo IRT, con {free} parámetros libres frente a {reference}."
+            ],
+            "{model} fits better (CFI = {cfi} against {refcfi}; RMSEA = {rmsea} against {refrmsea}).": [
+                "{model}: ajusta mejor (CFI = {cfi} frente a {refcfi}; RMSEA = {rmsea} frente a {refrmsea})."
+            ],
+            "{model} fits worse (CFI = {cfi} against {refcfi}; RMSEA = {rmsea} against {refrmsea}).": [
+                "{model}: ajusta peor (CFI = {cfi} frente a {refcfi}; RMSEA = {rmsea} frente a {refrmsea})."
+            ],
+            "{opposite} of the {n} comparisons between traits ({share}%) are of opposite direction, so the scores can recover the level of the traits and not only the differences between them.": [
+                "{opposite} de las {n} comparaciones entre rasgos ({share} %) son de dirección opuesta, así que las puntuaciones pueden recuperar el nivel de los rasgos y no solo las diferencias entre ellos."
+            ],
+            "{persons} persons answered {statements} statements of {traits} traits in {blocks} blocks of {size}; {reversed} statements were reverse-keyed.": [
+                "{persons} personas respondieron {statements} afirmaciones de {traits} rasgos en {blocks} bloques de {size}; {reversed} afirmaciones eran inversas."
+            ],
+            "{persons} persons are enough: {usable} of {samples} samples gave a usable solution and the typical error is {error}, within the {accepted} that you accept.": [
+                "{persons} personas son suficientes: {usable} de {samples} muestras dieron una solución utilizable y el error típico es {error}, dentro del {accepted} que usted acepta."
+            ],
+            "{score} in {trait} ({se})": [
+                "{score} en {trait} ({se})"
+            ],
+            "{share}% against {rival}": [
+                "el {share} % frente a {rival}"
+            ],
+            "{statement} ({loading}, against its declared direction)": [
+                "{statement} ({loading}, contra su dirección declarada)"
+            ],
+            "{statement} ({loading}, below .30)": [
+                "{statement} ({loading}, menor que 0.30)"
+            ],
+            "{statement} ({loading}, its interval includes zero)": [
+                "{statement} ({loading}, su intervalo incluye el cero)"
+            ],
+            "{statements} statements of {traits} traits are declared, but none of the {blocks} blocks can be used yet. The warnings say what to correct.": [
+                "Hay {statements} afirmaciones de {traits} rasgos declaradas, pero todavía no se puede usar ninguno de los {blocks} bloques. Las advertencias dicen qué corregir."
+            ],
+            "{statements} statements of {traits} traits are declared, but there are no complete blocks yet. Press Generate blocks in order or add them by hand.": [
+                "Hay {statements} afirmaciones de {traits} rasgos declaradas, pero todavía ningún bloque completo. Pulse Generar bloques en orden o agréguelos a mano."
+            ],
+            "{statements} statements of {traits} traits in {blocks} blocks of {size}, which give {comparisons} comparisons, {opposite} of them of opposite direction.": [
+                "{statements} afirmaciones de {traits} rasgos en {blocks} bloques de {size}, que dan {comparisons} comparaciones, {opposite} de ellas de dirección opuesta."
+            ],
+            "{statements} statements of {traits} traits in {blocks} blocks of {size}, which give {comparisons} comparisons.": [
+                "{statements} afirmaciones de {traits} rasgos en {blocks} bloques de {size}, que dan {comparisons} comparaciones."
+            ],
+            "{trait}, {average} ({weakest}, {loading})": [
+                "{trait}, {average} ({weakest}, {loading})"
+            ],
+            "{trait}, {difference} higher (from {lower} to {upper})": [
+                "{trait}, {difference} más alta (de {lower} a {upper})"
+            ],
+            "{trait}, {difference} lower (from {lower} to {upper})": [
+                "{trait}, {difference} más baja (de {lower} a {upper})"
+            ],
+            "{trait}, {n} ({reversed} reverse-keyed)": [
+                "{trait}, {n} ({reversed} inversas)"
+            ],
+            "{trait}, {score} (from {lower} to {upper}), above {share}% of the sample": [
+                "{trait}, {score} (de {lower} a {upper}), por encima del {share} % de la muestra"
+            ],
+            "{trait}: from {from} to {to}": [
+                "{trait}: de {from} a {to}"
+            ],
             "%.0f%%": [
                 "%.0f %%"
-            ],
-            "%.0f%% against %s": [
-                "el %.0f %% frente a %s"
-            ],
-            "%.1f in %s (%.2f)": [
-                "%.1f en %s (%.2f)"
-            ],
-            "%d (%d between traits)": [
-                "%d (%d entre rasgos)"
-            ],
-            "%d (%d reverse-keyed)": [
-                "%d (%d inversas)"
-            ],
-            "%d blocks of %d": [
-                "%d bloques de %d"
-            ],
-            "%d blocks of %d, linked": [
-                "%d bloques de %d, enlazados"
-            ],
-            "%d of %d": [
-                "%d de %d"
-            ],
-            "%d of %d with %d persons": [
-                "%d de %d con %d personas"
-            ],
-            "%d of the %d comparisons between traits (%.0f%%) are of opposite direction, so the scores can recover the level of the traits and not only the differences between them.": [
-                "%d de las %d comparaciones entre rasgos (%.0f %%) son de dirección opuesta, así que las puntuaciones pueden recuperar el nivel de los rasgos y no solo las diferencias entre ellos."
-            ],
-            "%d persons answered %d statements of %d traits in %d blocks of %d; %d statements were reverse-keyed.": [
-                "%d personas respondieron %d afirmaciones de %d rasgos en %d bloques de %d; %d afirmaciones eran inversas."
-            ],
-            "%d persons are enough: %d of %d samples gave a usable solution and the typical error is %.3f, within the %s that you accept.": [
-                "%d personas son suficientes: %d de %d muestras dieron una solución utilizable y el error típico es %.3f, dentro del %s que usted acepta."
             ],
             "%d persons were not clearly enough, so the size needed is between the two.": [
                 "%d personas no fueron claramente suficientes, así que el tamaño necesario está entre los dos."
@@ -53,50 +122,8 @@
             "%d statements are in several blocks and link them.": [
                 "%d afirmaciones están en varios bloques y los enlazan."
             ],
-            "%d statements of %d traits are declared, but none of the %d blocks can be used yet. The warnings say what to correct.": [
-                "Hay %d afirmaciones de %d rasgos declaradas, pero todavía no se puede usar ninguno de los %d bloques. Las advertencias dicen qué corregir."
-            ],
-            "%d statements of %d traits are declared, but there are no complete blocks yet. Press Generate blocks in order or add them by hand.": [
-                "Hay %d afirmaciones de %d rasgos declaradas, pero todavía ningún bloque completo. Pulse Generar bloques en orden o agréguelos a mano."
-            ],
-            "%d statements of %d traits in %d blocks of %d, which give %d comparisons, %d of them of opposite direction.": [
-                "%d afirmaciones de %d rasgos en %d bloques de %d, que dan %d comparaciones, %d de ellas de dirección opuesta."
-            ],
-            "%d statements of %d traits in %d blocks of %d, which give %d comparisons.": [
-                "%d afirmaciones de %d rasgos en %d bloques de %d, que dan %d comparaciones."
-            ],
-            "%s (%.2f, against its declared direction)": [
-                "%s (%.2f, contra su dirección declarada)"
-            ],
-            "%s (%.2f, below .30)": [
-                "%s (%.2f, menor que 0.30)"
-            ],
-            "%s (%.2f, its interval includes zero)": [
-                "%s (%.2f, su intervalo incluye el cero)"
-            ],
-            "%s and %s": [
-                "%s y %s"
-            ],
-            "%s and %s are hardly told apart: the interval reaches %.2f. Check whether they are two traits or one.": [
-                "%s y %s apenas se distinguen: el intervalo llega a %.2f. Compruebe si son dos rasgos o uno."
-            ],
             "%s classical": [
                 "%s, clásica"
-            ],
-            "%s compared with %s": [
-                "%s comparado con %s"
-            ],
-            "%s fits as well as the IRT model, with %d free parameters against %d.": [
-                "%s: ajusta igual de bien que el modelo IRT, con %d parámetros libres frente a %d."
-            ],
-            "%s fits better (CFI = %.3f against %.3f; RMSEA = %.3f against %.3f).": [
-                "%s: ajusta mejor (CFI = %.3f frente a %.3f; RMSEA = %.3f frente a %.3f)."
-            ],
-            "%s fits worse (CFI = %.3f against %.3f; RMSEA = %.3f against %.3f).": [
-                "%s: ajusta peor (CFI = %.3f frente a %.3f; RMSEA = %.3f frente a %.3f)."
-            ],
-            "%s higher than %s": [
-                "%s más alto que %s"
             ],
             "%s is the trait with the weakest statements, and also the one with the least reliable scores.": [
                 "%s es el rasgo con las afirmaciones más débiles, y también el de puntuaciones menos fiables."
@@ -110,47 +137,11 @@
             "%s SE": [
                 "EE %s"
             ],
-            "%s with %s, %.2f (from %.2f to %.2f)": [
-                "%s con %s, %.2f (de %.2f a %.2f)"
-            ],
-            "%s with %s, %d (%d of opposite direction)": [
-                "%s con %s, %d (%d de dirección opuesta)"
-            ],
-            "%s, %.1f": [
-                "%s, %.1f"
-            ],
-            "%s, %.2f (%s, %.2f)": [
-                "%s, %.2f (%s, %.2f)"
-            ],
-            "%s, %.2f (from %.2f to %.2f), above %.0f%% of the sample": [
-                "%s, %.2f (de %.2f a %.2f), por encima del %.0f %% de la muestra"
-            ],
-            "%s, %.2f higher (from %.2f to %.2f)": [
-                "%s, %.2f más alta (de %.2f a %.2f)"
-            ],
-            "%s, %.2f lower (from %.2f to %.2f)": [
-                "%s, %.2f más baja (de %.2f a %.2f)"
-            ],
-            "%s, %d (%d reverse-keyed)": [
-                "%s, %d (%d inversas)"
-            ],
-            "%s: %d of %d blocks work clearly differently: %s.": [
-                "%s: bloques que funcionan claramente distinto, %d de %d: %s."
-            ],
             "%s: at no score": [
                 "%s: en ninguna puntuación"
             ],
-            "%s: from %s to %s": [
-                "%s: de %s a %s"
-            ],
             "%s: no block works clearly differently.": [
                 "%s: ningún bloque funciona claramente distinto."
-            ],
-            "%s. Equal loadings: %s (p %s). Equal thresholds: %s (p %s).": [
-                "%s. Igualdad de cargas: %s (p %s). Igualdad de umbrales: %s (p %s)."
-            ],
-            "%s. Means that clearly differ, in standard deviations of %s: %s.": [
-                "%s. Medias que difieren claramente, en desviaciones estándar de %s: %s."
             ],
             "%s. No difference in means is clearly different from zero.": [
                 "%s. Ninguna diferencia de medias se distingue claramente de cero."
@@ -215,8 +206,8 @@
             "A model without traits fits no worse, so these answers give little support to the declared traits.": [
                 "Un modelo sin rasgos no ajusta peor, así que estas respuestas apoyan poco los rasgos declarados."
             ],
-            "A person with average traits tends to choose %s there, and %s rarely wins.": [
-                "Ahí, una persona con rasgos medios tiende a elegir %s, y %s gana pocas veces."
+            "A person with average traits tends to choose {high} there, and {low} rarely wins.": [
+                "Ahí, una persona con rasgos medios tiende a elegir {high}, y {low} gana pocas veces."
             ],
             "a point far from the others of its scale: it tends to win or to lose always.": [
                 "un punto alejado de los demás de su escala: tiende a ganar o a perder siempre."
@@ -224,8 +215,8 @@
             "A single reliability hides that a questionnaire can measure some persons better than others. This table gives the standard error at several scores.": [
                 "Una sola fiabilidad oculta que un cuestionario puede medir mejor a unas personas que a otras. Esta tabla da el error estándar en varias puntuaciones."
             ],
-            "A size was enough if at least %s%% of the samples gave a usable solution, the typical error (root mean square) of loadings and correlations did not exceed %s and the coverage of the 95%% intervals was between .91 and .98 (Muthén & Muthén, 2002), taking into account the error of the simulation.": [
-                "Un tamaño era suficiente si al menos el %s %% de las muestras daba una solución utilizable, el error típico (raíz del error cuadrático medio) de cargas y correlaciones no superaba %s y la cobertura de los intervalos al 95 %% estaba entre .91 y .98 (Muthén y Muthén, 2002), teniendo en cuenta el error de la simulación."
+            "A size was enough if at least {usable}% of the samples gave a usable solution, the typical error (root mean square) of loadings and correlations did not exceed {error} and the coverage of the 95% intervals was between .91 and .98 (Muthén & Muthén, 2002), taking into account the error of the simulation.": [
+                "Un tamaño era suficiente si al menos el {usable} % de las muestras daba una solución utilizable, el error típico (raíz del error cuadrático medio) de cargas y correlaciones no superaba {error} y la cobertura de los intervalos al 95 % estaba entre .91 y .98 (Muthén y Muthén, 2002), teniendo en cuenta el error de la simulación."
             ],
             "A test of equality is rejected, but no block accounts for it on its own: there may be small differences spread over several blocks.": [
                 "Se rechaza un contraste de igualdad, pero ningún bloque lo explica por sí solo: puede haber diferencias pequeñas repartidas entre varios bloques."
@@ -245,11 +236,11 @@
             "a wide, dark band.": [
                 "una banda ancha y oscura."
             ],
-            "About %d blocks like these, %d fewer than now, could still reach the target: the simulation gives an average of %.2f with them and of %.2f with the %d of now. One or two hundredths of difference can be simulation error, so check it before removing blocks.": [
-                "Unos %d bloques como estos, %d menos que ahora, aún podrían alcanzar el objetivo: la simulación da una media de %.2f con ellos y de %.2f con los %d actuales. Una o dos centésimas de diferencia pueden ser error de simulación, así que compruébelo antes de quitar bloques."
+            "About {blocks} blocks like these, {fewer} fewer than now, could still reach the target: the simulation gives an average of {reliability} with them and of {average} with the {now} of now. One or two hundredths of difference can be simulation error, so check it before removing blocks.": [
+                "Unos {blocks} bloques como estos, {fewer} menos que ahora, aún podrían alcanzar el objetivo: la simulación da una media de {reliability} con ellos y de {average} con los {now} actuales. Una o dos centésimas de diferencia pueden ser error de simulación, así que compruébelo antes de quitar bloques."
             ],
-            "About %d blocks like these, %d more than now, would give an average of %.2f.": [
-                "Unos %d bloques como estos, %d más que ahora, darían una media de %.2f."
+            "About {blocks} blocks like these, {more} more than now, would give an average of {reliability}.": [
+                "Unos {blocks} bloques como estos, {more} más que ahora, darían una media de {reliability}."
             ],
             "add blocks for that trait, or use its scores only for groups.": [
                 "añada bloques para ese rasgo, o use sus puntuaciones solo para grupos."
@@ -278,8 +269,8 @@
             "Adjusted p": [
                 "p ajustada"
             ],
-            "after %d samples with %d persons": [
-                "tras %d muestras con %d personas"
+            "after {samples} samples with {persons} persons": [
+                "tras {samples} muestras con {persons} personas"
             ],
             "Against its direction": [
                 "Contraria a su dirección"
@@ -323,8 +314,8 @@
             "Applied interpretation": [
                 "Interpretación aplicada"
             ],
-            "As it is compared here, it takes %.1f minutes and reaches %.2f.": [
-                "Tal como se compara aquí, ocupa %.1f minutos y llega a %.2f."
+            "As it is compared here, it takes {minutes} minutes and reaches {reliability}.": [
+                "Tal como se compara aquí, ocupa {minutes} minutos y llega a {reliability}."
             ],
             "As text (any format of answers)": [
                 "Como texto (cualquier formato de respuesta)"
@@ -389,8 +380,8 @@
             "Below .30": [
                 "Menor que 0.30"
             ],
-            "Between %s and %s": [
-                "Entre %s y %s"
+            "Between {low} and {high}": [
+                "Entre {low} y {high}"
             ],
             "Between traits": [
                 "Entre rasgos"
@@ -407,8 +398,8 @@
             "Block": [
                 "Bloque"
             ],
-            "Block %d: %s, the most desirable, is preferred by %s.": [
-                "Bloque %d: %s, la más deseable, es la preferida para %s."
+            "Block {block}: {statement}, the most desirable, is preferred by {rivals}.": [
+                "Bloque {block}: {statement}, la más deseable, es la preferida para {rivals}."
             ],
             "Block %s": [
                 "Bloque %s"
@@ -449,20 +440,20 @@
             "Blocks whose statements do not measure their traits equally well in both groups: %s.": [
                 "Bloques cuyas afirmaciones no miden sus rasgos igual de bien en ambos grupos: %s."
             ],
-            "Blocks with a range of declared desirability larger than %s: %s.": [
-                "Bloques con una amplitud de deseabilidad declarada mayor que %s: %s."
+            "Blocks with a range of declared desirability larger than {gap}: {blocks}.": [
+                "Bloques con una amplitud de deseabilidad declarada mayor que {gap}: {blocks}."
             ],
             "Blocks with a statement that is in no trait, left out of the preview: %s. Put the statement in a trait box or change it.": [
                 "Bloques con una afirmación que no está en ningún rasgo, fuera de la vista previa: %s. Ponga la afirmación en la caja de un rasgo o cámbiela."
             ],
-            "Blocks with a typical residual above 0.10, a rough guideline: %s. The largest is that of block %d (%.3f).": [
-                "Bloques con un residuo típico mayor que 0.10, un valor orientativo: %s. El mayor es el del bloque %d (%.3f)."
+            "Blocks with a typical residual above 0.10, a rough guideline: {blocks}. The largest is that of block {block} ({residual}).": [
+                "Bloques con un residuo típico mayor que 0.10, un valor orientativo: {blocks}. El mayor es el del bloque {block} ({residual})."
             ],
             "Blocks with circular answers (A over B, B over C and C over A): %s. They give no order, so those persons are left out.": [
                 "Bloques con respuestas circulares (A sobre B, B sobre C y C sobre A): %s. No dan ningún orden, así que esas personas quedan fuera."
             ],
-            "Blocks with more statements than the block size, left out of the preview: %s. The size is %d, the same for all the blocks.": [
-                "Bloques con más afirmaciones que el tamaño de bloque, fuera de la vista previa: %s. El tamaño es %d, el mismo para todos los bloques."
+            "Blocks with more statements than the block size, left out of the preview: {blocks}. The size is {size}, the same for all the blocks.": [
+                "Bloques con más afirmaciones que el tamaño de bloque, fuera de la vista previa: {blocks}. El tamaño es {size}, el mismo para todos los bloques."
             ],
             "Blocks with the same statement twice, left out of the preview: %s. Change one of the two.": [
                 "Bloques con la misma afirmación dos veces, fuera de la vista previa: %s. Cambie una de las dos."
@@ -536,8 +527,8 @@
             "Check the scores for the intended use in another sample, independent of these %d persons.": [
                 "Compruebe las puntuaciones para el uso previsto en otra muestra, independiente de estas %d personas."
             ],
-            "Check whether %s sounds better or is more common than %s. If so, reword it or move it to a block with others as attractive.": [
-                "Compruebe si %s suena mejor o es más frecuente que %s. Si es así, reformúlela o llévela a un bloque con otras igual de atractivas."
+            "Check whether {high} sounds better or is more common than {low}. If so, reword it or move it to a block with others as attractive.": [
+                "Compruebe si {high} suena mejor o es más frecuente que {low}. Si es así, reformúlela o llévela a un bloque con otras igual de atractivas."
             ],
             "Check whether one of the two statements is much more desirable, and reword it or move it to another block.": [
                 "Compruebe si una de las dos afirmaciones es mucho más deseable, y reformúlela o llévela a otro bloque."
@@ -581,8 +572,8 @@
             "Classical scores": [
                 "Puntuaciones clásicas"
             ],
-            "Clearly above the mean: %s. Clearly below it: %s.": [
-                "Claramente por encima de la media: %s. Claramente por debajo: %s."
+            "Clearly above the mean: {high}. Clearly below it: {low}.": [
+                "Claramente por encima de la media: {high}. Claramente por debajo: {low}."
             ],
             "Collecting data with this design and %d valid persons or more, if the assumed values are reasonable.": [
                 "Recoger datos con este diseño y %d personas válidas o más, si los valores supuestos son razonables."
@@ -644,14 +635,14 @@
             "Comparison of Groups": [
                 "Comparación de grupos"
             ],
-            "Comparison of groups": [
-                "Comparación de grupos"
-            ],
             "Comparison of models": [
                 "Comparación de modelos"
             ],
             "Comparisons": [
                 "Comparaciones"
+            ],
+            "Comparisons between traits": [
+                "Comparaciones entre rasgos"
             ],
             "Comparisons between traits: %s.": [
                 "Comparaciones entre rasgos: %s."
@@ -659,8 +650,8 @@
             "Comparisons in which almost everyone agrees (95%% or more): %s. They say little about the traits.": [
                 "Comparaciones en las que casi todos coinciden (95 %% o más): %s. Dicen poco sobre los rasgos."
             ],
-            "Comparisons in which almost everyone prefers the same statement: %d of %d (%s).": [
-                "Comparaciones en las que casi todos prefieren la misma afirmación: %d de %d (%s)."
+            "Comparisons in which almost everyone prefers the same statement: {extreme} of {n} ({pairs}).": [
+                "Comparaciones en las que casi todos prefieren la misma afirmación: {extreme} de {n} ({pairs})."
             ],
             "comparisons, named block: first > second statement.": [
                 "comparaciones, con el nombre bloque: primera > segunda afirmación."
@@ -731,14 +722,17 @@
             "Deciding the sample size: %s": [
                 "Decidir el tamaño de la muestra: %s"
             ],
-            "Decisions on single persons: the average reliability would be %.2f, below the target of %.2f.": [
-                "Decisiones sobre personas concretas: la fiabilidad media sería %.2f, por debajo del objetivo de %.2f."
+            "Decisions on single persons: the average reliability would be {average}, below the target of {target}.": [
+                "Decisiones sobre personas concretas: la fiabilidad media sería {average}, por debajo del objetivo de {target}."
             ],
             "Declare the design": [
                 "Declarar el diseño"
             ],
             "Declare the questionnaire": [
                 "Declare el cuestionario"
+            ],
+            "Declared blocks": [
+                "Bloques declarados"
             ],
             "Declared desirability": [
                 "Deseabilidad declarada"
@@ -863,8 +857,8 @@
             "Each trait box has two lists: positive and reverse-keyed statements. A statement is reverse-keyed when agreeing with it means less of the trait.": [
                 "Cada caja de rasgo tiene dos listas: afirmaciones positivas y afirmaciones inversas. Una afirmación es inversa cuando estar de acuerdo con ella significa menos del rasgo."
             ],
-            "Effect of linking all the blocks: reliability, %s; minutes to answer, %s.": [
-                "Efecto de enlazar todos los bloques: fiabilidad, %s; minutos para responder, %s."
+            "Effect of linking all the blocks: reliability, {reliability}; minutes to answer, {minutes}.": [
+                "Efecto de enlazar todos los bloques: fiabilidad, {reliability}; minutos para responder, {minutes}."
             ],
             "Element": [
                 "Elemento"
@@ -878,8 +872,8 @@
             "Enough": [
                 "Suficiente"
             ],
-            "Enough: at least %s%% of usable solutions, a typical error of %s or less in loadings and correlations, and a coverage of the loadings from .91 to .98. Borderline: the simulated samples are too few to tell.": [
-                "Suficiente: al menos un %s %% de soluciones utilizables, un error típico de %s o menos en cargas y correlaciones, y una cobertura de las cargas de .91 a .98. Dudoso: las muestras simuladas son pocas para decidir."
+            "Enough: at least {usable}% of usable solutions, a typical error of {error} or less in loadings and correlations, and a coverage of the loadings from .91 to .98. Borderline: the simulated samples are too few to tell.": [
+                "Suficiente: al menos un {usable} % de soluciones utilizables, un error típico de {error} o menos en cargas y correlaciones, y una cobertura de las cargas de .91 a .98. Dudoso: las muestras simuladas son pocas para decidir."
             ],
             "Equal loadings": [
                 "Cargas iguales"
@@ -965,11 +959,11 @@
             "Fits worse": [
                 "Ajusta peor"
             ],
-            "fixed": [
-                "fija"
+            "Fixed to set the scale": [
+                "Fijada para definir la escala"
             ],
-            "For each sample size (%s) %d samples were simulated from the Thurstonian IRT model (Brown & Maydeu-Olivares, 2011) and estimated with unweighted least squares on tetrachoric correlations, with robust standard errors, the solution of ULSMV; the first seed was %d.": [
-                "Para cada tamaño de muestra (%s) se simularon %d muestras con el modelo IRT thurstoniano (Brown y Maydeu-Olivares, 2011) y se estimaron por mínimos cuadrados no ponderados sobre correlaciones tetracóricas, con errores estándar robustos, la solución de ULSMV; la primera semilla fue %d."
+            "For each sample size ({sizes}) {samples} samples were simulated from the Thurstonian IRT model (Brown & Maydeu-Olivares, 2011) and estimated with unweighted least squares on tetrachoric correlations, with robust standard errors, the solution of ULSMV; the first seed was {seed}.": [
+                "Para cada tamaño de muestra ({sizes}) se simularon {samples} muestras con el modelo IRT thurstoniano (Brown y Maydeu-Olivares, 2011) y se estimaron por mínimos cuadrados no ponderados sobre correlaciones tetracóricas, con errores estándar robustos, la solución de ULSMV; la primera semilla fue {seed}."
             ],
             "For each sample size, many samples are simulated and estimated with the same model and the same checks as in the main analysis. The question is what would happen if the study were repeated.": [
                 "Para cada tamaño de muestra se simulan muchas muestras, que se estiman con el mismo modelo y las mismas comprobaciones que en el análisis principal. La pregunta es qué pasaría si el estudio se repitiera."
@@ -986,11 +980,11 @@
             "Free parameters": [
                 "Parámetros libres"
             ],
-            "From %d to %d persons, the typical error of the loadings goes from %.3f to %.3f and that of the correlations between traits from %.3f to %.3f.": [
-                "De %d a %d personas, el error típico de las cargas pasa de %.3f a %.3f y el de las correlaciones entre rasgos, de %.3f a %.3f."
+            "from {from} to {to}": [
+                "de {from} a {to}"
             ],
-            "from %s to %s": [
-                "de %s a %s"
+            "From {persons} to {max} persons, the typical error of the loadings goes from {from} to {to} and that of the correlations between traits from {rfrom} to {rto}.": [
+                "De {persons} a {max} personas, el error típico de las cargas pasa de {from} a {to} y el de las correlaciones entre rasgos, de {rfrom} a {rto}."
             ],
             "Generate blocks in order": [
                 "Generar bloques en orden"
@@ -998,8 +992,8 @@
             "Group": [
                 "Grupo"
             ],
-            "Group %s. %s": [
-                "Grupo %s. %s"
+            "Group {group}. {reason}": [
+                "Grupo {group}. {reason}"
             ],
             "Groups": [
                 "Grupos"
@@ -1019,8 +1013,101 @@
             "Help (fixed text)": [
                 "Ayudas (texto fijo)"
             ],
-            "Help: %s": [
-                "Ayuda: %s"
+            "Help: Assumed and estimated loadings": [
+                "Ayuda: Cargas supuestas y estimadas"
+            ],
+            "Help: Block map": [
+                "Ayuda: Mapa de bloques"
+            ],
+            "Help: Change in each comparison": [
+                "Ayuda: Cambio en cada comparación"
+            ],
+            "Help: Choices": [
+                "Ayuda: Elecciones"
+            ],
+            "Help: Classical and Thurstonian correlations": [
+                "Ayuda: Correlaciones clásicas y thurstonianas"
+            ],
+            "Help: Classical and Thurstonian scores": [
+                "Ayuda: Puntuaciones clásicas y thurstonianas"
+            ],
+            "Help: Comparison matrix": [
+                "Ayuda: Matriz de comparaciones"
+            ],
+            "Help: Comparison of designs": [
+                "Ayuda: Comparación de diseños"
+            ],
+            "Help: Comparison of groups": [
+                "Ayuda: Comparación de grupos"
+            ],
+            "Help: Comparison of models": [
+                "Ayuda: Comparación de modelos"
+            ],
+            "Help: Design": [
+                "Ayuda: Diseño"
+            ],
+            "Help: Design and reachable reliability": [
+                "Ayuda: Diseño y fiabilidad alcanzable"
+            ],
+            "Help: Desirability within the blocks": [
+                "Ayuda: Deseabilidad dentro de los bloques"
+            ],
+            "Help: Differences between groups in the traits": [
+                "Ayuda: Diferencias entre grupos en los rasgos"
+            ],
+            "Help: Distribution of the scores": [
+                "Ayuda: Distribución de las puntuaciones"
+            ],
+            "Help: Error and reliability by sample size": [
+                "Ayuda: Error y fiabilidad por tamaño de muestra"
+            ],
+            "Help: Loadings of the statements": [
+                "Ayuda: Cargas de las afirmaciones"
+            ],
+            "Help: Mean utilities of the statements": [
+                "Ayuda: Utilidades medias de las afirmaciones"
+            ],
+            "Help: Model fit": [
+                "Ayuda: Ajuste del modelo"
+            ],
+            "Help: Observed and expected correlations of the comparisons": [
+                "Ayuda: Correlaciones observadas y esperadas de las comparaciones"
+            ],
+            "Help: Precision along the trait": [
+                "Ayuda: Precisión a lo largo del rasgo"
+            ],
+            "Help: Precision of each trait": [
+                "Ayuda: Precisión de cada rasgo"
+            ],
+            "Help: Profile of one person": [
+                "Ayuda: Perfil de una persona"
+            ],
+            "Help: Proportions of the choices": [
+                "Ayuda: Proporciones de las elecciones"
+            ],
+            "Help: Recovery of the loadings": [
+                "Ayuda: Recuperación de las cargas"
+            ],
+            "Help: Reliability and time of each design": [
+                "Ayuda: Fiabilidad y tiempo de cada diseño"
+            ],
+            "Help: Residuals of each block": [
+                "Ayuda: Residuos de cada bloque"
+            ],
+            "Help: Results by sample size": [
+                "Ayuda: Resultados por tamaño de muestra"
+            ],
+            "Help: Scores": [
+                "Ayuda: Puntuaciones"
+            ],
+            "Help: Standardized loadings": [
+                "Ayuda: Cargas estandarizadas"
+            ],
+            "Help: Thresholds of the comparisons": [
+                "Ayuda: Umbrales de las comparaciones"
+            ],
+            "Help: Trait correlations": [
+                "Ayuda: Correlaciones entre rasgos"
             ],
             "Highest number": [
                 "El número más alto"
@@ -1055,23 +1142,23 @@
             "Impossible values: check the columns and the format": [
                 "Valores imposibles: revise las columnas y el formato"
             ],
-            "In %d of the %d blocks the distance is larger than 1.": [
-                "En %d de los %d bloques la distancia es mayor que 1."
+            "In {middle} of the {n} comparisons each statement is chosen by at least 20% of the persons: they are the ones that tell the most persons apart.": [
+                "En {middle} de las {n} comparaciones cada afirmación la elige al menos el 20 % de las personas: son las que distinguen a más personas."
             ],
-            "In %d of the %d comparisons each statement is chosen by at least 20%% of the persons: they are the ones that tell the most persons apart.": [
-                "En %d de las %d comparaciones cada afirmación la elige al menos el 20 %% de las personas: son las que distinguen a más personas."
+            "In {n} of the {blocks} blocks the distance is larger than 1.": [
+                "En {n} de los {blocks} bloques la distancia es mayor que 1."
             ],
-            "In %s, the scores of %s are less spread out.": [
-                "En %s, las puntuaciones de %s están menos dispersas."
+            "In {traits}, the scores of {group} are less spread out.": [
+                "En {traits}, las puntuaciones de {group} están menos dispersas."
             ],
-            "In %s, the scores of %s are more spread out.": [
-                "En %s, las puntuaciones de %s están más dispersas."
+            "In {traits}, the scores of {group} are more spread out.": [
+                "En {traits}, las puntuaciones de {group} están más dispersas."
             ],
-            "In all the blocks, most persons chose the more desirable statement in %d of the %d comparisons of statements with different values.": [
-                "En el conjunto de los bloques, la mayoría eligió la afirmación más deseable en %d de las %d comparaciones entre afirmaciones con valores distintos."
+            "In all the blocks, most persons chose the more desirable statement in {follow} of the {n} comparisons of statements with different values.": [
+                "En el conjunto de los bloques, la mayoría eligió la afirmación más deseable en {follow} de las {n} comparaciones entre afirmaciones con valores distintos."
             ],
-            "In block %d, with the same traits, persons of %s prefer %s to %s %.0f points in 100 more often than those of %s.": [
-                "En el bloque %d, con los mismos rasgos, las personas de %s prefieren %s a %s %.0f puntos de cada 100 más a menudo que las de %s."
+            "In block {block}, with the same traits, persons of {group} prefer {preferred} to {other} {points} points in 100 more often than those of {reference}.": [
+                "En el bloque {block}, con los mismos rasgos, las personas de {group} prefieren {preferred} a {other} {points} puntos de cada 100 más a menudo que las de {reference}."
             ],
             "In detail": [
                 "En detalle"
@@ -1124,9 +1211,6 @@
             "intervals that overlap between two traits: the profile does not show clearly which is higher.": [
                 "intervalos que se solapan entre dos rasgos: el perfil no muestra con claridad cuál es más alto."
             ],
-            "Introduction": [
-                "Introducción"
-            ],
             "Invariance between groups": [
                 "Invarianza entre grupos"
             ],
@@ -1151,8 +1235,8 @@
             "Its solution cannot be used, so it is not compared. Usually the group is too small for the number of statements. %s": [
                 "Su solución no se puede usar, así que no se compara. Lo habitual es que el grupo sea demasiado pequeño para el número de afirmaciones. %s"
             ],
-            "Its typical error is %.3f, and you accept %s.": [
-                "Su error típico es %.3f, y usted acepta %s."
+            "Its typical error is {error}, and you accept {accepted}.": [
+                "Su error típico es {error}, y usted acepta {accepted}."
             ],
             "Justifying a cut-off point with the average reliability, without looking at the error at that point.": [
                 "Justificar un punto de corte con la fiabilidad media, sin mirar el error en ese punto."
@@ -1277,8 +1361,8 @@
             "Minutes": [
                 "Minutos"
             ],
-            "Minutes needed for a reliability of %.2f: %s.": [
-                "Minutos necesarios para una fiabilidad de %.2f: %s."
+            "Minutes needed for a reliability of {target}: {designs}.": [
+                "Minutos necesarios para una fiabilidad de {target}: {designs}."
             ],
             "Minutes to answer": [
                 "Minutos para responder"
@@ -1286,8 +1370,8 @@
             "minutes to answer, with the seconds per block you declared.": [
                 "minutos para responder, con los segundos por bloque que usted declaró."
             ],
-            "Minutes with %s, %s and %s seconds per block of two, three and four. They are the values declared in the panel, not a result.": [
-                "Minutos con %s, %s y %s segundos por bloque de dos, tres y cuatro. Son los valores declarados en el panel, no un resultado."
+            "Minutes with {two}, {three} and {four} seconds per block of two, three and four. They are the values declared in the panel, not a result.": [
+                "Minutos con {two}, {three} y {four} segundos por bloque de dos, tres y cuatro. Son los valores declarados en el panel, no un resultado."
             ],
             "Model": [
                 "Modelo"
@@ -1295,8 +1379,8 @@
             "Model Comparison": [
                 "Comparación de modelos"
             ],
-            "Model estimated with %d persons: CFI = %s, RMSEA = %s.": [
-                "Modelo estimado con %d personas: CFI = %s, RMSEA = %s."
+            "Model estimated with {persons} persons: CFI = {cfi}, RMSEA = {rmsea}.": [
+                "Modelo estimado con {persons} personas: CFI = {cfi}, RMSEA = {rmsea}."
             ],
             "Model estimated with %d persons. Its fit cannot be tested.": [
                 "Modelo estimado con %d personas. Su ajuste no se puede comprobar."
@@ -1328,11 +1412,11 @@
             "Next steps": [
                 "Próximos pasos"
             ],
-            "No block has a range of declared desirability larger than %s. The widest is block %d, with %.2f.": [
-                "Ningún bloque tiene una amplitud de deseabilidad declarada mayor que %s. El más amplio es el bloque %d, con %.2f."
+            "No block has a range of declared desirability larger than {gap}. The widest is block {block}, with {range}.": [
+                "Ningún bloque tiene una amplitud de deseabilidad declarada mayor que {gap}. El más amplio es el bloque {block}, con {range}."
             ],
-            "No block has a typical residual above 0.10, a rough guideline. The largest is that of block %d (%.3f).": [
-                "Ningún bloque tiene un residuo típico mayor que 0.10, un valor orientativo. El mayor es el del bloque %d (%.3f)."
+            "No block has a typical residual above 0.10, a rough guideline. The largest is that of block {block} ({residual}).": [
+                "Ningún bloque tiene un residuo típico mayor que 0.10, un valor orientativo. El mayor es el del bloque {block} ({residual})."
             ],
             "No block stands out as badly reproduced by the model.": [
                 "Ningún bloque destaca como mal reproducido por el modelo."
@@ -1340,8 +1424,8 @@
             "No block works clearly differently.": [
                 "Ningún bloque funciona claramente distinto."
             ],
-            "No clear difference in %s: the intervals still allow differences of up to %.2f.": [
-                "Sin diferencia clara en %s: los intervalos aún admiten diferencias de hasta %.2f."
+            "No clear difference in {traits}: the intervals still allow differences of up to {limit}.": [
+                "Sin diferencia clara en {traits}: los intervalos aún admiten diferencias de hasta {limit}."
             ],
             "No comparison is of opposite direction, so the reliability is lower and each added block helps less.": [
                 "Ninguna comparación es de dirección opuesta, así que la fiabilidad es menor y cada bloque añadido ayuda menos."
@@ -1397,17 +1481,17 @@
             "None of its traits is clearly above or below the mean.": [
                 "Ninguno de sus rasgos está claramente por encima o por debajo de la media."
             ],
+            "None of the {n} comparisons is extreme: the proportions go from {min} to {max}.": [
+                "Ninguna de las {n} comparaciones es extrema: las proporciones van de {min} a {max}."
+            ],
             "None of the %d comparisons between traits is of opposite direction. They inform about the differences between traits and hardly about their level, so the scores can stay partially ipsative.": [
                 "Ninguna de las %d comparaciones entre rasgos es de dirección opuesta. Informan sobre las diferencias entre rasgos y apenas sobre su nivel, así que las puntuaciones pueden quedar parcialmente ipsativas."
-            ],
-            "None of the %d comparisons is extreme: the proportions go from %.2f to %.2f.": [
-                "Ninguna de las %d comparaciones es extrema: las proporciones van de %.2f a %.2f."
             ],
             "None of the sample sizes tried is enough.": [
                 "Ninguno de los tamaños de muestra probados es suficiente."
             ],
-            "None of the sizes tried is clearly enough. The largest, %d persons, gave %d usable solutions of %d samples.": [
-                "Ninguno de los tamaños probados es claramente suficiente. El mayor, %d personas, dio %d soluciones utilizables en %d muestras."
+            "None of the sizes tried is clearly enough. The largest, {persons} persons, gave {usable} usable solutions of {samples} samples.": [
+                "Ninguno de los tamaños probados es claramente suficiente. El mayor, {persons} personas, dio {usable} soluciones utilizables en {samples} muestras."
             ],
             "none; the position has no meaning.": [
                 "ninguno; la posición no tiene significado."
@@ -1487,8 +1571,8 @@
             "One statement per trait in turn": [
                 "Una afirmación de cada rasgo por turno"
             ],
-            "Only %d of the %d comparisons between traits (%.0f%%) are of opposite direction, so the level of the traits rests on few comparisons.": [
-                "Solo %d de las %d comparaciones entre rasgos (%.0f %%) son de dirección opuesta, así que el nivel de los rasgos se apoya en pocas comparaciones."
+            "Only {opposite} of the {n} comparisons between traits ({share}%) are of opposite direction, so the level of the traits rests on few comparisons.": [
+                "Solo {opposite} de las {n} comparaciones entre rasgos ({share} %) son de dirección opuesta, así que el nivel de los rasgos se apoya en pocas comparaciones."
             ],
             "Only one trait has statements. Comparisons between traits need at least two.": [
                 "Solo un rasgo tiene afirmaciones. Las comparaciones entre rasgos necesitan al menos dos."
@@ -1538,8 +1622,8 @@
             "Persons without a group, left out of the comparison: %d.": [
                 "Personas sin grupo, fuera de la comparación: %d."
             ],
-            "Persons without a valid answer in every block, left out of the estimation and of the scores: %d of %d.": [
-                "Personas sin una respuesta válida en todos los bloques, fuera de la estimación y de las puntuaciones: %d de %d."
+            "Persons without a valid answer in every block, left out of the estimation and of the scores: {out} of {total}.": [
+                "Personas sin una respuesta válida en todos los bloques, fuera de la estimación y de las puntuaciones: {out} de {total}."
             ],
             "Persons: those whose answer tells this comparison. They are not a random part of the sample, so the proportion does not describe all of it.": [
                 "Personas: aquellas cuya respuesta dice esta comparación. No son una parte al azar de la muestra, así que la proporción no la describe entera."
@@ -1739,11 +1823,11 @@
             "reliability of the scores, from 0 to 1.": [
                 "fiabilidad de las puntuaciones, de 0 a 1."
             ],
+            "Reliability of the scores: {reliabilities}. The least precise trait is {trait}, with a typical standard error of {se}.": [
+                "Fiabilidad de las puntuaciones: {reliabilities}. El rasgo menos preciso es {trait}, con un error estándar típico de {se}."
+            ],
             "Reliability of the scores: %s.": [
                 "Fiabilidad de las puntuaciones: %s."
-            ],
-            "Reliability of the scores: %s. The least precise trait is %s, with a typical standard error of %.2f.": [
-                "Fiabilidad de las puntuaciones: %s. El rasgo menos preciso es %s, con un error estándar típico de %.2f."
             ],
             "Reliability wanted": [
                 "Fiabilidad deseada"
@@ -1751,8 +1835,8 @@
             "Removing a statement only because it has the lowest loading. Its whole block changes with it, and so do the comparisons of the other statements.": [
                 "Eliminar una afirmación solo porque tiene la carga más baja. Con ella cambia todo su bloque, y también las comparaciones de las demás."
             ],
-            "Repeat the plan with worse values, for example loadings from %.2f to %.2f: if the decision holds, it is safer.": [
-                "Repita el plan con valores peores, por ejemplo cargas de %.2f a %.2f: si la decisión se mantiene, es más segura."
+            "Repeat the plan with worse values, for example loadings from {low} to {high}: if the decision holds, it is safer.": [
+                "Repita el plan con valores peores, por ejemplo cargas de {low} a {high}: si la decisión se mantiene, es más segura."
             ],
             "Report Content": [
                 "Contenido del reporte"
@@ -1847,14 +1931,14 @@
             "Root mean square residual": [
                 "Raíz de la media cuadrática de los residuos"
             ],
+            "Row {row}: {traits}.": [
+                "Fila {row}: {traits}."
+            ],
             "Row %d": [
                 "Fila %d"
             ],
             "Row %d has no scores, so its profile cannot be drawn.": [
                 "La fila %d no tiene puntuaciones, así que no se puede dibujar su perfil."
-            ],
-            "Row %d: %s.": [
-                "Fila %d: %s."
             ],
             "Rows of data": [
                 "Filas de datos"
@@ -2048,14 +2132,14 @@
             "Standardized loadings": [
                 "Cargas estandarizadas"
             ],
-            "Standardized loadings from %.2f to %.2f in absolute value, correlations of %s between traits, unique variances of 1 and mean utilities from %s to %s were assumed.": [
-                "Se supusieron cargas estandarizadas de %.2f a %.2f en valor absoluto, correlaciones de %s entre rasgos, varianzas únicas de 1 y utilidades medias de %s a %s."
+            "Standardized loadings from {low} to {high} in absolute value, correlations of {r} between traits, unique variances of 1 and mean utilities from {minutility} to {maxutility} were assumed.": [
+                "Se supusieron cargas estandarizadas de {low} a {high} en valor absoluto, correlaciones de {r} entre rasgos, varianzas únicas de 1 y utilidades medias de {minutility} a {maxutility}."
             ],
             "Standardized loadings plot": [
                 "Gráfico de cargas estandarizadas"
             ],
-            "Standardized loadings ranged from %.2f to %.2f in absolute value.": [
-                "Las cargas estandarizadas fueron de %.2f a %.2f en valor absoluto."
+            "Standardized loadings ranged from {min} to {max} in absolute value.": [
+                "Las cargas estandarizadas fueron de {min} a {max} en valor absoluto."
             ],
             "Start with the statements marked in the table of loadings, and take the scores with caution.": [
                 "Empiece por las afirmaciones marcadas en la tabla de cargas, y tome las puntuaciones con cautela."
@@ -2138,11 +2222,11 @@
             "Target": [
                 "Objetivo"
             ],
+            "The {opposite} comparisons of opposite direction push the classical correlations up and the {same} of the same direction push them down.": [
+                "Las {opposite} comparaciones de dirección opuesta suben las correlaciones clásicas y las {same} de la misma dirección las bajan."
+            ],
             "The %d comparisons are of the same direction: the points that one trait wins are lost by another, which pushes the classical correlations down.": [
                 "Las %d comparaciones son de la misma dirección: los puntos que gana un rasgo los pierde otro, lo que baja las correlaciones clásicas."
-            ],
-            "The %d comparisons of opposite direction push the classical correlations up and the %d of the same direction push them down.": [
-                "Las %d comparaciones de dirección opuesta suben las correlaciones clásicas y las %d de la misma dirección las bajan."
             ],
             "The %d traits reach .70, a rough guideline. Decisions on single persons still need norms and evidence of validity.": [
                 "Los %d rasgos alcanzan 0.70, un valor orientativo. Decidir sobre personas concretas exige además baremos y pruebas de validez."
@@ -2156,17 +2240,17 @@
             "The answers of this format leave comparisons unknown, and the module completes them by multiple imputation. Mplus would treat them in another way, so the results can differ.": [
                 "Las respuestas de este formato dejan comparaciones sin conocer, y el módulo las completa por imputación múltiple. Mplus las trataría de otra manera, así que los resultados pueden diferir."
             ],
-            "The answers were recoded as %d paired comparisons and a Thurstonian IRT model (Brown & Maydeu-Olivares, 2011) was estimated with %s and theta parameterization in lavaan %s (Rosseel, 2012), with syntax generated by ThurMod %s (Jansen, 2026). The starting values of the loadings followed the declared direction of the statements.": [
-                "Las respuestas se recodificaron como %d comparaciones pareadas y se estimó un modelo IRT thurstoniano (Brown y Maydeu-Olivares, 2011) con %s y parametrización theta en lavaan %s (Rosseel, 2012), con la sintaxis generada por ThurMod %s (Jansen, 2026). Los valores iniciales de las cargas siguieron la dirección declarada de las afirmaciones."
+            "The answers were recoded as {comparisons} paired comparisons and a Thurstonian IRT model (Brown & Maydeu-Olivares, 2011) was estimated with {estimator} and theta parameterization in lavaan {lavaan} (Rosseel, 2012), with syntax generated by ThurMod {thurmod} (Jansen, 2026). The starting values of the loadings followed the declared direction of the statements.": [
+                "Las respuestas se recodificaron como {comparisons} comparaciones pareadas y se estimó un modelo IRT thurstoniano (Brown y Maydeu-Olivares, 2011) con {estimator} y parametrización theta en lavaan {lavaan} (Rosseel, 2012), con la sintaxis generada por ThurMod {thurmod} (Jansen, 2026). Los valores iniciales de las cargas siguieron la dirección declarada de las afirmaciones."
             ],
             "The assumed values decide the result. Take them from a pilot or from similar questionnaires, and repeat the plan with worse ones.": [
                 "Los valores supuestos deciden el resultado. Tómelos de un piloto o de cuestionarios parecidos, y repita el plan con otros peores."
             ],
-            "The average correlation between traits is %.2f with classical scoring and %.2f in the model.": [
-                "La correlación media entre rasgos es %.2f con la puntuación clásica y %.2f en el modelo."
+            "The average correlation between traits is {classical} with classical scoring and {model} in the model.": [
+                "La correlación media entre rasgos es {classical} con la puntuación clásica y {model} en el modelo."
             ],
-            "The average is %.2f below the target of %.2f. More persons will not change it: this is what the design gives when its parameters are known without error.": [
-                "La media queda %.2f por debajo del objetivo de %.2f. Más personas no la cambiarán: es lo que da el diseño cuando sus parámetros se conocen sin error."
+            "The average is {gap} below the target of {target}. More persons will not change it: this is what the design gives when its parameters are known without error.": [
+                "La media queda {gap} por debajo del objetivo de {target}. Más personas no la cambiarán: es lo que da el diseño cuando sus parámetros se conocen sin error."
             ],
             "The average reaches the target of %.2f.": [
                 "La media alcanza el objetivo de %.2f."
@@ -2174,8 +2258,8 @@
             "The blocks are linked: every block reaches every other through shared statements.": [
                 "Los bloques están enlazados: cada bloque llega a todos los demás por afirmaciones compartidas."
             ],
-            "The blocks are partially linked: they form %d separate groups. Extra blocks needed to link them all: %d.": [
-                "Los bloques están parcialmente enlazados: forman %d grupos separados. Bloques adicionales para enlazarlos todos: %d."
+            "The blocks are partially linked: they form {groups} separate groups. Extra blocks needed to link them all: {links}.": [
+                "Los bloques están parcialmente enlazados: forman {groups} grupos separados. Bloques adicionales para enlazarlos todos: {links}."
             ],
             "The blocks are unlinked: no statement appears in more than one block. That does not prevent comparing persons.": [
                 "Los bloques no están enlazados: ninguna afirmación aparece en más de un bloque. Eso no impide comparar personas."
@@ -2222,8 +2306,8 @@
             "The design cannot be simulated. Each trait needs at least two statements in the blocks. Traits with only one: %s.": [
                 "No se puede simular el diseño. Cada rasgo necesita al menos dos afirmaciones en los bloques. Rasgos con una sola: %s."
             ],
-            "The design cannot be simulated. First correct blocks %s: every block needs %d different statements, all of them declared in a trait, and of more than one trait.": [
-                "No se puede simular el diseño. Corrija antes los bloques %s: cada bloque necesita %d afirmaciones distintas, todas declaradas en un rasgo, y de más de un rasgo."
+            "The design cannot be simulated. First correct blocks {blocks}: every block needs {size} different statements, all of them declared in a trait, and of more than one trait.": [
+                "No se puede simular el diseño. Corrija antes los bloques {blocks}: cada bloque necesita {size} afirmaciones distintas, todas declaradas en un rasgo, y de más de un rasgo."
             ],
             "The design cannot be simulated. It has more parameters than its comparisons can determine. It needs more blocks.": [
                 "No se puede simular el diseño. Tiene más parámetros de los que sus comparaciones pueden determinar. Necesita más bloques."
@@ -2240,8 +2324,8 @@
             "The design decides what the scores can say. The model only sees the comparisons between the statements of each block, never a rating of each statement.": [
                 "El diseño decide qué pueden decir las puntuaciones. El modelo solo ve las comparaciones entre las afirmaciones de cada bloque, nunca una valoración de cada afirmación."
             ],
-            "The design has %d comparisons. The simulation admits up to %d, because larger ones take too long.": [
-                "El diseño tiene %d comparaciones. La simulación admite hasta %d, porque los mayores tardan demasiado."
+            "The design has {n} comparisons. The simulation admits up to {max}, because larger ones take too long.": [
+                "El diseño tiene {n} comparaciones. La simulación admite hasta {max}, porque los mayores tardan demasiado."
             ],
             "The design is declared, but not its data. Put the columns of the answers in their box, block after block: this design and format need %d.": [
                 "El diseño está declarado, pero no sus datos. Ponga las columnas de las respuestas en su caja, bloque tras bloque: este diseño y este formato necesitan %d."
@@ -2279,11 +2363,11 @@
             "The first line of the syntax, a comment for Mplus, has the R code that writes that file.": [
                 "La primera línea de la sintaxis, un comentario para Mplus, tiene el código R que escribe ese archivo."
             ],
-            "The fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f.": [
-                "El ajuste fue χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, IC 90 %% [%.3f, %.3f], SRMR = %.3f."
+            "The fit was χ²({df}) = {chisq}, p {p}, CFI = {cfi}, RMSEA = {rmsea}, 90% CI [{lower}, {upper}], SRMR = {srmr}.": [
+                "El ajuste fue χ²({df}) = {chisq}, p {p}, CFI = {cfi}, RMSEA = {rmsea}, IC 90 % [{lower}, {upper}], SRMR = {srmr}."
             ],
-            "The groups %s were compared with %s as the reference. The model was estimated in each group separately (free baseline; Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests adjusted with Holm's method, with the remaining blocks as anchors.": [
-                "Se compararon los grupos %s, con %s como referencia. El modelo se estimó en cada grupo por separado (línea base libre; Lee et al., 2021) y los parámetros se compararon dejando que difirieran las medias y las desviaciones estándar de los rasgos. La igualdad de cargas y la de umbrales se contrastaron con estadísticos escalados y desplazados (Asparouhov y Muthén, 2010), y cada bloque con contrastes de Wald ajustados con el método de Holm, con los demás bloques como anclas."
+            "The groups {groups} were compared with {reference} as the reference. The model was estimated in each group separately (free baseline; Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests adjusted with Holm's method, with the remaining blocks as anchors.": [
+                "Se compararon los grupos {groups}, con {reference} como referencia. El modelo se estimó en cada grupo por separado (línea base libre; Lee et al., 2021) y los parámetros se compararon dejando que difirieran las medias y las desviaciones estándar de los rasgos. La igualdad de cargas y la de umbrales se contrastaron con estadísticos escalados y desplazados (Asparouhov y Muthén, 2010), y cada bloque con contrastes de Wald ajustados con el método de Holm, con los demás bloques como anclas."
             ],
             "The groups were not compared. The comparison needs the complete order of each block, and these answers leave comparisons unknown.": [
                 "No se compararon los grupos. La comparación necesita el orden completo de cada bloque, y estas respuestas dejan comparaciones sin conocer."
@@ -2300,23 +2384,23 @@
             "The interval of RMSEA reaches %.3f, above .06, so a worse fit than the one estimated is not ruled out.": [
                 "El intervalo del RMSEA llega a %.3f, por encima de 0.06, así que no se descarta un ajuste peor que el estimado."
             ],
-            "The intervals still allow correlations from %.2f to %.2f, so this does not prove that the traits are independent.": [
-                "Los intervalos aún admiten correlaciones de %.2f a %.2f, así que esto no prueba que los rasgos sean independientes."
+            "The intervals still allow correlations from {lower} to {upper}, so this does not prove that the traits are independent.": [
+                "Los intervalos aún admiten correlaciones de {lower} a {upper}, así que esto no prueba que los rasgos sean independientes."
             ],
-            "The largest change is in %s with %s: %.2f with classical scoring and %.2f in the model.": [
-                "El mayor cambio está en %s con %s: %.2f con la puntuación clásica y %.2f en el modelo."
+            "The largest change is in {first} with {second}: {classical} with classical scoring and {model} in the model.": [
+                "El mayor cambio está en {first} con {second}: {classical} con la puntuación clásica y {model} en el modelo."
             ],
-            "The largest distance within a block is in block %d: %s attracts more choices than %s (%.2f).": [
-                "La mayor distancia dentro de un bloque está en el bloque %d: %s atrae más elecciones que %s (%.2f)."
+            "The largest distance within a block is in block {block}: {high} attracts more choices than {low} ({distance}).": [
+                "La mayor distancia dentro de un bloque está en el bloque {block}: {high} atrae más elecciones que {low} ({distance})."
             ],
-            "The least stable statement is %s: assumed %.2f, and in 95%% of the samples it was estimated between %.2f and %.2f.": [
-                "La afirmación menos estable es %s: se supuso %.2f, y en el 95 %% de las muestras se estimó entre %.2f y %.2f."
+            "The least stable statement is {statement}: assumed {true}, and in 95% of the samples it was estimated between {lower} and {upper}.": [
+                "La afirmación menos estable es {statement}: se supuso {true}, y en el 95 % de las muestras se estimó entre {lower} y {upper}."
             ],
             "The loadings of %s come out systematically wrong by more than 10%%: more persons or another design are needed.": [
                 "Las cargas de %s salen sistemáticamente mal en más de un 10 %%: hacen falta más personas u otro diseño."
             ],
-            "The lowest loading (%s) must be smaller than the highest (%s).": [
-                "La carga más baja (%s) debe ser menor que la más alta (%s)."
+            "The lowest loading ({low}) must be smaller than the highest ({high}).": [
+                "La carga más baja ({low}) debe ser menor que la más alta ({high})."
             ],
             "The lowest number marked the most preferred statement.": [
                 "El número más bajo indicaba la afirmación preferida."
@@ -2354,8 +2438,8 @@
             "The model was not estimated. It needs statements of at least two traits.": [
                 "No se estimó el modelo. Necesita afirmaciones de al menos dos rasgos."
             ],
-            "The model was not estimated. Only %d of %d persons have a valid answer in every block. The declared blocks are probably not the ones that were administered: look at the ties in the table of blocks.": [
-                "No se estimó el modelo. Solo %d de %d personas tienen una respuesta válida en todos los bloques. Probablemente los bloques declarados no son los que se aplicaron: mire los empates en la tabla de bloques."
+            "The model was not estimated. Only {used} of {total} persons have a valid answer in every block. The declared blocks are probably not the ones that were administered: look at the ties in the table of blocks.": [
+                "No se estimó el modelo. Solo {used} de {total} personas tienen una respuesta válida en todos los bloques. Probablemente los bloques declarados no son los que se aplicaron: mire los empates en la tabla de bloques."
             ],
             "The model was not estimated. Only %d persons have a valid answer in every block.": [
                 "No se estimó el modelo. Solo %d personas tienen una respuesta válida en todos los bloques."
@@ -2384,8 +2468,8 @@
             "The most and the least preferred": [
                 "La más y la menos preferida"
             ],
-            "The most even choice is %s – %s (%.0f%% prefer the first) and the most one-sided, %s – %s (%.0f%%).": [
-                "La elección más repartida es %s – %s (el %.0f %% prefiere la primera) y la más desigual, %s – %s (el %.0f %%)."
+            "The most even choice is {first} – {second} ({share}% prefer the first) and the most one-sided, {topfirst} – {topsecond} ({topshare}%).": [
+                "La elección más repartida es {first} – {second} (el {share} % prefiere la primera) y la más desigual, {topfirst} – {topsecond} (el {topshare} %)."
             ],
             "The only sample size tried, %d persons, is enough.": [
                 "El único tamaño de muestra probado, %d personas, es suficiente."
@@ -2393,8 +2477,8 @@
             "The only size tried, %d persons, met it.": [
                 "El único tamaño probado, %d personas, lo cumplió."
             ],
-            "The order depends on the %s, %s and %s seconds declared for a block of two, three and four. Replace them with the times of your pilot.": [
-                "El orden depende de los %s, %s y %s segundos declarados para un bloque de dos, tres y cuatro. Cámbielos por los tiempos de su piloto."
+            "The order depends on the {two}, {three} and {four} seconds declared for a block of two, three and four. Replace them with the times of your pilot.": [
+                "El orden depende de los {two}, {three} y {four} segundos declarados para un bloque de dos, tres y cuatro. Cámbielos por los tiempos de su piloto."
             ],
             "The precision along each trait was computed from the information of the complete answer to each block (Frick, 2023) and of the prior.": [
                 "La precisión a lo largo de cada rasgo se calculó con la información de la respuesta completa a cada bloque (Frick, 2023) y la de la distribución previa."
@@ -2414,8 +2498,8 @@
             "The reliability would be about %.2f in every trait.": [
                 "La fiabilidad sería de cerca de %.2f en todos los rasgos."
             ],
-            "The reliability would go from %.2f (%s) to %.2f (%s), with an average of %.2f.": [
-                "La fiabilidad iría de %.2f (%s) a %.2f (%s), con una media de %.2f."
+            "The reliability would go from {min} ({mintrait}) to {max} ({maxtrait}), with an average of {average}.": [
+                "La fiabilidad iría de {min} ({mintrait}) a {max} ({maxtrait}), con una media de {average}."
             ],
             "The same model for Mplus, a commercial program that the module does not run. Save it as model.inp, next to a file answers.dat with one row per person and the %d comparisons in the order of NAMES, without names of columns: 1 if the first statement was preferred, 0 if not. The equivalent R code leaves them in y.": [
                 "El mismo modelo para Mplus, un programa comercial que el módulo no ejecuta. Guárdelo como model.inp, junto a un archivo answers.dat con una fila por persona y las %d comparaciones en el orden de NAMES, sin nombres de columnas: 1 si se prefirió la primera afirmación, 0 si no. El código R equivalente las deja en y."
@@ -2438,20 +2522,20 @@
             "The sample size has not been simulated yet: tick Simulate samples.": [
                 "El tamaño de la muestra aún no se ha simulado: marque Simular muestras."
             ],
-            "The sample size was planned with a Monte Carlo simulation of a questionnaire of %d statements of %d traits in %d blocks of %d, %d of them reverse-keyed.": [
-                "El tamaño de la muestra se planificó con una simulación de Monte Carlo de un cuestionario de %d afirmaciones de %d rasgos en %d bloques de %d, %d de ellas inversas."
+            "The sample size was planned with a Monte Carlo simulation of a questionnaire of {statements} statements of {traits} traits in {blocks} blocks of {size}, {reversed} of them reverse-keyed.": [
+                "El tamaño de la muestra se planificó con una simulación de Monte Carlo de un cuestionario de {statements} afirmaciones de {traits} rasgos en {blocks} bloques de {size}, {reversed} de ellas inversas."
             ],
-            "The scores also gain: their reliability goes from %.2f to %.2f.": [
-                "Las puntuaciones también ganan: su fiabilidad pasa de %.2f a %.2f."
+            "The scores also gain: their reliability goes from {from} to {to}.": [
+                "Las puntuaciones también ganan: su fiabilidad pasa de {from} a {to}."
             ],
-            "The scores are less convincing than the fit: their reliability goes from %.2f to %.2f.": [
-                "Las puntuaciones convencen menos que el ajuste: su fiabilidad va de %.2f a %.2f."
+            "The scores are less convincing than the fit: their reliability goes from {min} to {max}.": [
+                "Las puntuaciones convencen menos que el ajuste: su fiabilidad va de {min} a {max}."
             ],
             "The scores are relative to this sample. The module gives no norms or cut-off points.": [
                 "Las puntuaciones son relativas a esta muestra. El módulo no da baremos ni puntos de corte."
             ],
-            "The scores hardly gain: their reliability goes from %.2f to %.2f. To measure each person better, change the design, not the sample.": [
-                "Las puntuaciones apenas ganan: su fiabilidad pasa de %.2f a %.2f. Para medir mejor a cada persona, cambie el diseño, no la muestra."
+            "The scores hardly gain: their reliability goes from {from} to {to}. To measure each person better, change the design, not the sample.": [
+                "Las puntuaciones apenas ganan: su fiabilidad pasa de {from} a {to}. Para medir mejor a cada persona, cambie el diseño, no la muestra."
             ],
             "The scores include blocks that work differently between groups: %s. The table of differences in the traits leaves them out, but the scores do not: do not compare persons of different groups with them.": [
                 "Las puntuaciones incluyen bloques que funcionan distinto entre grupos: %s. La tabla de diferencias en los rasgos los deja fuera, pero las puntuaciones no: no compare con ellas a personas de grupos distintos."
@@ -2495,8 +2579,8 @@
             "the stronger the color, the further from 0; the two colors are the two signs. Grey: a trait with itself.": [
                 "cuanto más intenso el color, más lejos de 0; los dos colores son los dos signos. Gris: un rasgo consigo mismo."
             ],
-            "The strongest, %s with %s, means that these traits share about %.0f%% of their variance.": [
-                "La más fuerte, %s con %s, indica que estos rasgos comparten cerca del %.0f %% de su varianza."
+            "The strongest, {first} with {second}, means that these traits share about {share}% of their variance.": [
+                "La más fuerte, {first} con {second}, indica que estos rasgos comparten cerca del {share} % de su varianza."
             ],
             "The systematic error of the loadings is small in every trait (up to 10% is acceptable; Muthén & Muthén, 2002; see References).": [
                 "El error sistemático de las cargas es pequeño en todos los rasgos (se acepta hasta un 10 %; Muthén y Muthén, 2002; véase Referencias)."
@@ -2504,8 +2588,8 @@
             "The threshold says what a person with average traits tends to prefer: the first statement if it is below 0, the second if it is above 0, and neither if it is near 0.": [
                 "El umbral dice qué tiende a preferir una persona con rasgos medios: la primera afirmación si es menor que 0, la segunda si es mayor que 0 y ninguna de las dos si está cerca de 0."
             ],
-            "The trait accounts for about %.0f%% of the differences between persons in the appeal of %s, and %.0f%% in that of %s.": [
-                "El rasgo da cuenta de cerca del %.0f %% de las diferencias entre personas en el atractivo de %s, y del %.0f %% en el de %s."
+            "The trait accounts for about {share}% of the differences between persons in the appeal of {statement}, and {lowshare}% in that of {lowstatement}.": [
+                "El rasgo da cuenta de cerca del {share} % de las diferencias entre personas en el atractivo de {statement}, y del {lowshare} % en el de {lowstatement}."
             ],
             "The typical error includes the bias and the change from one sample to another.": [
                 "El error típico incluye el sesgo y el cambio de una muestra a otra."
@@ -2519,17 +2603,17 @@
             "Their standard errors were multiplied by a factor obtained by simulation, because repeated statements bring the same error to several blocks.": [
                 "Sus errores estándar se multiplicaron por un factor obtenido por simulación, porque las afirmaciones repetidas llevan el mismo error a varios bloques."
             ],
+            "There are {found} columns of answers, but this design and format need {expected}. Check the format, the block size and the columns; nothing is read until they agree.": [
+                "Hay {found} columnas de respuestas, pero este diseño y este formato necesitan {expected}. Revise el formato, el tamaño de bloque y las columnas; no se lee nada hasta que coincidan."
+            ],
+            "There are {pairs} pairs of traits, compared from {min} to {max} times.": [
+                "Hay {pairs} parejas de rasgos, comparadas de {min} a {max} veces."
+            ],
             "There are %.1f persons per free parameter.": [
                 "Hay %.1f personas por parámetro libre."
             ],
             "There are %.1f persons per free parameter. With fewer than 5, a rough guideline, the estimates are unstable.": [
                 "Hay %.1f personas por parámetro libre. Con menos de 5, un valor orientativo, las estimaciones son inestables."
-            ],
-            "There are %d columns of answers, but this design and format need %d. Check the format, the block size and the columns; nothing is read until they agree.": [
-                "Hay %d columnas de respuestas, pero este diseño y este formato necesitan %d. Revise el formato, el tamaño de bloque y las columnas; no se lee nada hasta que coincidan."
-            ],
-            "There are %d pairs of traits, compared from %d to %d times.": [
-                "Hay %d parejas de rasgos, comparadas de %d a %d veces."
             ],
             "There are only %.1f persons per free parameter: take these results as provisional.": [
                 "Solo hay %.1f personas por parámetro libre: tome estos resultados como provisionales."
@@ -2543,8 +2627,8 @@
             "These comparisons hardly tell persons apart, so they add little to the scores.": [
                 "Estas comparaciones apenas distinguen a las personas, así que aportan poco a las puntuaciones."
             ],
-            "These differences leave out the blocks that work differently. With them, the difference in %s would be %.2f instead of %.2f.": [
-                "Estas diferencias dejan fuera los bloques que funcionan distinto. Con ellos, la diferencia en %s sería %.2f en lugar de %.2f."
+            "These differences leave out the blocks that work differently. With them, the difference in {trait} would be {all} instead of {without}.": [
+                "Estas diferencias dejan fuera los bloques que funcionan distinto. Con ellos, la diferencia en {trait} sería {all} en lugar de {without}."
             ],
             "These models put more or fewer conditions on the same choices. Comparing them shows which conditions the data accept.": [
                 "Estos modelos ponen más o menos condiciones a las mismas elecciones. Compararlos muestra qué condiciones aceptan los datos."
@@ -2588,8 +2672,8 @@
             "Thresholds": [
                 "Umbrales"
             ],
-            "Thresholds clearly different from zero: %d of %d. The furthest is that of %s – %s (%.2f): a person with average traits tends to prefer %s.": [
-                "Umbrales claramente distintos de cero: %d de %d. El más alejado es el de %s – %s (%.2f): una persona con rasgos medios tiende a preferir %s."
+            "Thresholds clearly different from zero: {clear} of {n}. The furthest is that of {first} – {second} ({threshold}): a person with average traits tends to prefer {winner}.": [
+                "Umbrales claramente distintos de cero: {clear} de {n}. El más alejado es el de {first} – {second} ({threshold}): una persona con rasgos medios tiende a preferir {winner}."
             ],
             "Thresholds of the comparisons": [
                 "Umbrales de las comparaciones"
@@ -2696,8 +2780,8 @@
             "two traits with no colored cell between them: they are never compared.": [
                 "dos rasgos sin ninguna celda de color entre ellos: nunca se comparan."
             ],
-            "Type of design": [
-                "Tipo de diseño"
+            "Type of design: %s.": [
+                "Tipo de diseño: %s."
             ],
             "typical difference between the observed and expected correlations of the block.": [
                 "diferencia típica entre las correlaciones observadas y esperadas del bloque."
@@ -2819,38 +2903,38 @@
             "With": [
                 "Con"
             ],
+            "With {persons} persons only {usable} of {samples} samples gave a usable solution, so its error is not computed.": [
+                "Con {persons} personas solo {usable} de {samples} muestras dieron una solución utilizable, así que no se calcula su error."
+            ],
+            "With {persons} persons the analysis would report a reliability of {reported}, but the real one would be {real}.": [
+                "Con {persons} personas el análisis informaría de una fiabilidad de {reported}, pero la real sería {real}."
+            ],
+            "With {persons} persons, an estimated loading is within ±{margin} of the true one in about 95% of the cases.": [
+                "Con {persons} personas, una carga estimada está a menos de {margin} de la verdadera en cerca del 95 % de los casos."
+            ],
+            "With {persons} persons, the largest average bias of a trait is {bias}% ({trait}).": [
+                "Con {persons} personas, el mayor sesgo medio de un rasgo es {bias} % ({trait})."
+            ],
+            "With {samples} samples of each size, the percentage of usable solutions can be off by up to {points} points.": [
+                "Con {samples} muestras de cada tamaño, el porcentaje de soluciones utilizables puede desviarse hasta {points} puntos."
+            ],
+            "With {samples} samples, a percentage of usable solutions carries an error of up to {points} points. Use at least 100 for a decision.": [
+                "Con {samples} muestras, un porcentaje de soluciones utilizables lleva un error de hasta {points} puntos. Use al menos 100 para decidir."
+            ],
+            "With {traits} traits, no questionnaire can have a correlation of {r} between all of them. The lowest possible is above {min}.": [
+                "Con {traits} rasgos, ningún cuestionario puede tener una correlación de {r} entre todos ellos. La menor posible está por encima de {min}."
+            ],
             "With %d persons in the smallest group, small changes can go unnoticed.": [
                 "Con %d personas en el grupo más pequeño, los cambios pequeños pueden pasar inadvertidos."
             ],
-            "With %d persons only %d of %d samples gave a usable solution, so its error is not computed.": [
-                "Con %d personas solo %d de %d muestras dieron una solución utilizable, así que no se calcula su error."
-            ],
-            "With %d persons the analysis would report a reliability of %.2f, but the real one would be %.2f.": [
-                "Con %d personas el análisis informaría de una fiabilidad de %.2f, pero la real sería %.2f."
-            ],
-            "With %d persons, an estimated loading is within ±%.2f of the true one in about 95%% of the cases.": [
-                "Con %d personas, una carga estimada está a menos de %.2f de la verdadera en cerca del 95 %% de los casos."
-            ],
-            "With %d persons, the largest average bias of a trait is %.1f%% (%s).": [
-                "Con %d personas, el mayor sesgo medio de un rasgo es %.1f %% (%s)."
-            ],
-            "With %d samples of each size, the percentage of usable solutions can be off by up to %.0f points.": [
-                "Con %d muestras de cada tamaño, el porcentaje de soluciones utilizables puede desviarse hasta %.0f puntos."
-            ],
-            "With %d samples, a percentage of usable solutions carries an error of up to %.0f points. Use at least 100 for a decision.": [
-                "Con %d muestras, un porcentaje de soluciones utilizables lleva un error de hasta %.0f puntos. Use al menos 100 para decidir."
-            ],
-            "With %d traits, no questionnaire can have a correlation of %s between all of them. The lowest possible is above %.2f.": [
-                "Con %d rasgos, ningún cuestionario puede tener una correlación de %s entre todos ellos. La menor posible está por encima de %.2f."
-            ],
-            "With about %d statements, the design that needs the fewest minutes for a reliability of %.2f is %s: %.1f minutes.": [
-                "Con unas %d afirmaciones, el diseño que necesita menos minutos para una fiabilidad de %.2f es este: %s (%.1f minutos)."
+            "With about {statements} statements, the design that needs the fewest minutes for a reliability of {target} is {design}: {minutes} minutes.": [
+                "Con unas {statements} afirmaciones, el diseño que necesita menos minutos para una fiabilidad de {target} es este: {design} ({minutes} minutos)."
             ],
             "With boxes (one column of ranks per statement)": [
                 "Con cajas (una columna de rangos por afirmación)"
             ],
-            "With degrees of freedom corrected for redundant comparisons (Jansen & Schulze, 2024), the fit was χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f.": [
-                "Con los grados de libertad corregidos por las comparaciones redundantes (Jansen & Schulze, 2024), el ajuste fue χ²(%d) = %.2f, p %s, CFI = %.3f, RMSEA = %.3f, IC 90 %% [%.3f, %.3f], SRMR = %.3f."
+            "With degrees of freedom corrected for redundant comparisons (Jansen & Schulze, 2024), the fit was χ²({df}) = {chisq}, p {p}, CFI = {cfi}, RMSEA = {rmsea}, 90% CI [{lower}, {upper}], SRMR = {srmr}.": [
+                "Con los grados de libertad corregidos por las comparaciones redundantes (Jansen & Schulze, 2024), el ajuste fue χ²({df}) = {chisq}, p {p}, CFI = {cfi}, RMSEA = {rmsea}, IC 90 % [{lower}, {upper}], SRMR = {srmr}."
             ],
             "With every block": [
                 "Con todos los bloques"
@@ -2861,11 +2945,11 @@
             "With large samples p also marks mismatches of no importance; with small ones it can miss real ones. CFI of .95 or more and RMSEA of .06 or less are rough guidelines (Hu & Bentler, 1999).": [
                 "Con muestras grandes, p señala también desajustes sin importancia; con muestras pequeñas puede pasar por alto los reales. Un CFI de 0.95 o más y un RMSEA de 0.06 o menos son valores orientativos (Hu y Bentler, 1999)."
             ],
-            "With large samples, the scores would reach an average reliability of %.2f (target, %.2f).": [
-                "Con muestras grandes, las puntuaciones alcanzarían una fiabilidad media de %.2f (objetivo, %.2f)."
+            "With large samples, the scores would reach an average reliability of {reliability} (target, {target}).": [
+                "Con muestras grandes, las puntuaciones alcanzarían una fiabilidad media de {reliability} (objetivo, {target})."
             ],
-            "With that error, a score of 0 in %s is compatible with values from %.1f to %.1f. To say with 95%% confidence that two persons differ, their scores must be about this far apart: %s.": [
-                "Con ese error, una puntuación de 0 en %s es compatible con valores de %.1f a %.1f. Para afirmar con un 95 %% de confianza que dos personas difieren, sus puntuaciones deben separarse aproximadamente: %s."
+            "With that error, a score of 0 in {trait} is compatible with values from {lower} to {upper}. To say with 95% confidence that two persons differ, their scores must be about this far apart: {distances}.": [
+                "Con ese error, una puntuación de 0 en {trait} es compatible con valores de {lower} a {upper}. Para afirmar con un 95 % de confianza que dos personas difieren, sus puntuaciones deben separarse aproximadamente: {distances}."
             ],
             "With ties": [
                 "Con empates"
@@ -2894,11 +2978,11 @@
             "Your design": [
                 "Su diseño"
             ],
-            "Your design (%d blocks of %d)": [
-                "Su diseño (%d bloques de %d)"
+            "Your design ({blocks} blocks of {size})": [
+                "Su diseño ({blocks} bloques de {size})"
             ],
-            "χ²(%d) = %.1f, p %s, CFI = %.3f, RMSEA = %.3f, 90%% CI [%.3f, %.3f], SRMR = %.3f, with %d persons": [
-                "χ²(%d) = %.1f, p %s, CFI = %.3f, RMSEA = %.3f, IC 90 %% [%.3f, %.3f], SRMR = %.3f, con %d personas"
+            "χ²({df}) = {chisq}, p {p}, CFI = {cfi}, RMSEA = {rmsea}, 90% CI [{lower}, {upper}], SRMR = {srmr}, with {persons} persons": [
+                "χ²({df}) = {chisq}, p {p}, CFI = {cfi}, RMSEA = {rmsea}, IC 90 % [{lower}, {upper}], SRMR = {srmr}, con {persons} personas"
             ]
         }
     }

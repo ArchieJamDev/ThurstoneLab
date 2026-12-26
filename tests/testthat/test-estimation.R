@@ -78,7 +78,7 @@ test_that("the estimation recovers the loadings, the correlation and the scores"
     expect_lt(max(abs(l$std - s$loading)), 0.2)
     expect_gt(stats::cor(l$std, s$loading), 0.98)
     expect_equal(res$correlations$asDF$r, 0.4, tolerance = 0.3)
-    expect_match(res$interpretation$content, "The strongest one is between Alpha and Beta")
+    expect_match(res$correlationsInterp$content, "Alpha.*Beta")
     f <- res$fit$asDF
     # 18 comparisons, 6 blocks: lavaan's degrees of freedom less one per block.
     # ES: 18 comparaciones, 6 bloques: los grados de libertad de lavaan menos uno
@@ -97,7 +97,7 @@ test_that("the estimation recovers the loadings, the correlation and the scores"
     expect_equal(as.numeric(res$scores$asDF$reliability),
                  diag(stats::cor(scores$score, s$theta))^2, tolerance = 0.1)
     expect_match(res$methods$content, "800 persons answered 18 statements of 2 traits")
-    expect_match(res$interpretation$content, "relative to this sample")
+    expect_match(res$scoresGuide$content, "relative to this sample")
 })
 
 test_that("persons without a valid answer are left out and counted", {
@@ -171,7 +171,7 @@ test_that("the estimation is not run unless it is asked for", {
     res <- runTfc(data = simulated()$data, traits = simulated()$traits,
                   reversed = simulated()$reversed, blocks = simulated()$blocks)
     expect_false(res$fit$visible)
-    expect_match(res$interpretation$content, "tick Estimate the model")
+    expect_match(res$decision$content, "Estimate the model")
 })
 
 test_that("unusable solutions are recognized", {

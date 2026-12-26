@@ -147,3 +147,14 @@
     self$results$insert(index, notice)
     invisible(notice)
 }
+
+# Names of up to `width` characters stay in one line of a table ("Trait 1"): their
+# spaces do not break. Longer names can break, so that the table fits the page.
+# ES: Los nombres de hasta `width` caracteres quedan en una línea de la tabla
+# ("Rasgo 1"): sus espacios no se cortan. Los más largos sí pueden cortarse, para que
+# la tabla quepa en la página.
+.tl_keep <- function(x, width = 20) {
+    short <- !is.na(x) & nchar(x) <= width
+    x[short] <- gsub(" ", "\u00a0", x[short], fixed = TRUE)
+    x
+}

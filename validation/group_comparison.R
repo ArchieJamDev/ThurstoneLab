@@ -87,9 +87,12 @@ for (k in 1:3)
                   sprintf("Trait%d ~~ c(1, NA) * Trait%d\nTrait%d ~ c(0, NA) * 1", k, k, k),
                   syntax, fixed = TRUE)
 colnames(y) <- colnames(inputs[[1]]$y)
+# The intercepts stay at 0 in both groups. With equal thresholds alone lavaan
+# frees them in the second group, and then the means of the traits have no single
+# solution: each run can stop at different ones with the same fit.
 both <- suppressWarnings(lavaan(
     syntax, data.frame(y, group = data$group), group = "group", ordered = colnames(y),
-    group.equal = "thresholds", auto.fix.first = FALSE, auto.th = TRUE,
+    group.equal = c("thresholds", "intercepts"), auto.fix.first = FALSE, auto.th = TRUE,
     parameterization = "theta", estimator = "ULSMV"))
 stopifnot(lavInspect(both, "converged"))
 e <- parameterEstimates(both)

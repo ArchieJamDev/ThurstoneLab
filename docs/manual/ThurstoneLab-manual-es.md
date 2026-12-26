@@ -331,7 +331,7 @@ lo incluye.
 | Ayudas (texto fijo) | Sí | Texto que explica cada sección y cada gráfico y no cambia con los datos |
 | Resumen de hallazgos clave, balance de las afirmaciones, mapa de bloques, matriz de comparaciones, proporciones de las elecciones | Sí | Secciones del informe sobre el diseño |
 | Párrafo de métodos, código R equivalente | Sí | Texto para redactar y repetir el análisis |
-| Sintaxis de Mplus (solo texto) | No | El mismo modelo como archivo de entrada de Mplus, una vez estimado aquí |
+| Sintaxis de Mplus (solo texto) | No | El mismo modelo como archivo de entrada de Mplus, una vez estimado aquí. Su primera línea, un comentario, tiene el código R que escribe los datos |
 
 El modelo sin rasgos con covarianzas libres (caso II) solo se estima con bloques
 enlazados y hasta 15 afirmaciones. Los de los casos II y III no están identificados con

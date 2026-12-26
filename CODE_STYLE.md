@@ -501,7 +501,7 @@ needed. Write these fields in English only. A string in any other
 language there is not translated on the fly; it becomes the untranslatable
 source text jamovi's catalog serves to every language, including English.
 Regenerate the catalog (`jmvtools::i18nUpdate("es")`) whenever such text
-changes. `en.po` ships without translations on purpose: jamovi 2.7 picks the
+changes, the names of the datasets included. `en.po` ships without translations on purpose: jamovi 2.7 picks the
 first language a module lists when the user's one is missing, so without it the
 module would open in Spanish for English users.
 
@@ -517,6 +517,9 @@ the analysis class take `self` as their first argument. Variable parts are
 filled with `sprintf()` after translation. There is no module-level
 language option: the report follows jamovi's language (ARCHITECTURE.md
 §12).
+
+In `.r.yaml`, `visible:` holds the options that show the result, `clearWith:` every option
+that its content depends on, and code goes in a `Preformatted` result.
 
 -------------------------------------------------------------------------------
 
@@ -549,6 +552,10 @@ funciones auxiliares fuera de la clase del análisis reciben `self` como
 primer argumento. Las partes variables se llenan con `sprintf()` después
 de traducir. No hay una opción de idioma propia del módulo: el informe
 sigue el idioma de jamovi (ARCHITECTURE.md §12).
+
+En `.r.yaml`, `visible:` lleva las opciones que muestran el resultado, `clearWith:` todas
+las opciones de las que depende su contenido, y el código va en un resultado
+`Preformatted`.
 
 -------------------------------------------------------------------------------
 

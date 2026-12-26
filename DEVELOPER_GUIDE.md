@@ -149,7 +149,15 @@ ThurstoneLab/
 
 ├── ARCHITECTURE.md
 
+├── CONTRIBUTING.md
+
 ├── NEWS.md
+
+├── CITATION.cff
+
+├── .zenodo.json
+
+├── NAMESPACE
 
 └── DESCRIPTION
 ```
@@ -192,7 +200,7 @@ Tests with small designs solved by hand.
 
 **validation/**
 
-Comparison with ThurMod.
+Comparison with ThurMod and lavaan, and with simulated parameters.
 
 -------------------------------------------------------------------------------
 
@@ -857,6 +865,13 @@ Before publishing a new version verify
 □ `.jmo` built and installed with `jmvtools::install()` on Windows, macOS and
   Linux.
 
+□ Every option that feeds the state of a table or plot is in its `clearWith`.
+
+□ Every result declares in its `.r.yaml` the options that show it, and what cannot be
+  computed has a notice that says why.
+
+□ The methods paragraph and the R code say only what was run.
+
 □ No SVG carries metadata of a third party
   (`git grep -liE "c2pa|<metadata" -- "*.svg"` prints nothing).
 
@@ -871,8 +886,7 @@ sido completados.
 
 # 18. Future Development
 
-Future work follows the phase order in ARCHITECTURE.md §14: simulation of
-designs.
+The six planned phases are complete (ARCHITECTURE.md §14).
 
 Every new analysis should integrate seamlessly with the existing project.
 

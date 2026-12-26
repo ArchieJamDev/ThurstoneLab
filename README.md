@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
-  <img src="https://img.shields.io/badge/version-1.1.0%20unreleased-E6AC40" alt="Version 1.1.0, unreleased">
+  <img src="https://img.shields.io/badge/version-1.1.0%20stable-4C9A5F" alt="Version 1.1.0, stable">
   <img src="https://img.shields.io/badge/built%20for-jamovi%2028.21-4A86E0" alt="Built for jamovi 28.21">
   <a href="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml"><img src="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml/badge.svg" alt="CI"></a>
   <img src="https://komarev.com/ghpvc/?username=ArchieJamDev-ThurstoneLab&label=views&color=lightgrey&style=flat" alt="Views">
@@ -18,8 +18,8 @@
 > with their error and compare groups.**
 
 > [!IMPORTANT]
-> Version 1.1.0 is not released and is not in the jamovi Library. It gives no
-> norms or cut-off scores.
+> Version 1.1.0 is stable. It is installed [from this repository](#installation),
+> because it is not in the jamovi Library. It gives no norms or cut-off scores.
 
 The **[manual](docs/manual/ThurstoneLab-manual.md)**
 ([en español](docs/manual/ThurstoneLab-manual-es.md)) explains the data formats,
@@ -50,7 +50,7 @@ and the next step to take.
 - [Example Datasets](#example-datasets)
 - [Testing](#testing)
 - [For Developers](#for-developers)
-- [Roadmap](#roadmap)
+- [What Each Version Added](#what-each-version-added)
 - [Contributing](#contributing)
 - [Citation](#citation)
 - [License & Author](#license--author)
@@ -301,7 +301,7 @@ in any block are left out of the estimation and counted.
 
 ## Limits
 
-What this version does not do:
+What it does not do:
 
 - **One block size per analysis.** Blocks of different sizes cannot be mixed.
 - **Comparing groups has limits.** It needs the complete order of each block,
@@ -311,8 +311,8 @@ What this version does not do:
   and does not simulate designs of more than 120 comparisons.
 - **It does not measure desirability.** It uses the values that you enter.
 - **It gives no norms or cut-off scores.** The scores are relative to your sample.
-- **It has not been tried in jamovi 2.7**, and nobody outside the project has yet
-  declared a design with the manual alone.
+- **It needs jamovi 28.14 or later.** It has been tested in 28.21.
+- **The manual has not been tried with persons outside the project.**
 
 What no Thurstonian model can promise:
 
@@ -326,9 +326,10 @@ What no Thurstonian model can promise:
 
 ## Installation
 
-ThurstoneLab has no release yet and is not in the jamovi Library.
+ThurstoneLab is installed from this repository; it is not in the jamovi Library. It needs
+jamovi 28.14 or later.
 
-### Test build (Windows)
+### Windows
 
 1. Sign in to GitHub and open the latest successful run of
    [Build the jamovi module](https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/build-jmo.yml).
@@ -402,16 +403,16 @@ source("validation/design_equivalence.R")  # compare with ThurMod
 
 ---
 
-## Roadmap
+## What Each Version Added
 
-| Phase | Content | Status |
+| Phase | Content | Version |
 |---|---|---|
-| 1 | Declaration and preview of the block design | ✅ Prototype, 0.1.0 |
-| 2 | Estimation of the Thurstonian model and its fit | ✅ Prototype, 0.2.0 |
-| 3 | Scores with their standard errors | ✅ Prototype, 0.2.0 |
-| 4 | Other data formats and block sizes, comparison of models, manual | ✅ 1.0.0, unreleased |
-| 5 | Precision along the trait and comparison between groups (invariance and DIF) | ✅ 1.0.0, unreleased |
-| 6 | Simulation, sample size and syntax for Mplus | ✅ 1.1.0, unreleased |
+| 1 | Declaration and preview of the block design | 0.1.0 |
+| 2 | Estimation of the Thurstonian model and its fit | 0.2.0 |
+| 3 | Scores with their standard errors | 0.2.0 |
+| 4 | Other data formats and block sizes, comparison of models, manual | 1.0.0 |
+| 5 | Precision along the trait and comparison between groups (invariance and DIF) | 1.0.0 |
+| 6 | Simulation, sample size and syntax for Mplus | 1.1.0 (current) |
 
 See [NEWS.md](NEWS.md) for what changed in each version.
 
@@ -485,8 +486,8 @@ Copyright © 2026 Arquímedes De León Chacón Chacón
 
 **ThurstoneLab** es un módulo de jamovi para cuestionarios de elección forzada,
 en los que la persona ordena o elige las afirmaciones de un bloque en lugar de
-valorar cada una. La versión 1.1.0 todavía no está publicada ni en la biblioteca
-de jamovi. El [manual](docs/manual/ThurstoneLab-manual-es.md) explica los datos,
+valorar cada una. La versión 1.1.0 es estable y se instala desde este repositorio,
+porque no está en la biblioteca de jamovi. El [manual](docs/manual/ThurstoneLab-manual-es.md) explica los datos,
 un ejemplo, los resultados, las opciones y los avisos.
 
 **Para qué sirve.** Contar cuántas veces se elige cada rasgo da puntuaciones
@@ -525,7 +526,7 @@ rango que recibió dentro de su bloque; los demás formatos se declaran con el
 diseño como texto. Indique en **Afirmación preferida** qué número es la primera
 elección: una codificación equivocada ajusta igual e invierte las puntuaciones.
 
-**Instalación.** Aún no hay una versión publicada. Con la sesión de GitHub
+**Instalación.** Necesita jamovi 28.14 o posterior. Con la sesión de GitHub
 iniciada, abra la última ejecución correcta de
 [Build the jamovi module](https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/build-jmo.yml),
 descargue `ThurstoneLab-jmo-windows`, descomprímalo y, en jamovi, use **⋮** →
@@ -545,7 +546,7 @@ idénticos.
 **Límites.** Un solo tamaño de bloque por análisis y sin baremos ni puntos de
 corte. La comparación entre grupos necesita el orden completo de cada bloque y al
 menos 200 personas por grupo. La simulación supone rangos completos y no dice
-nada sobre la validez. No se ha probado en jamovi 2.7. Con pocos rasgos y solo
+nada sobre la validez. Con pocos rasgos y solo
 afirmaciones positivas las puntuaciones pueden quedar en parte ipsativas aunque
 el modelo ajuste bien.
 

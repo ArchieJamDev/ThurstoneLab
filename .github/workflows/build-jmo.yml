@@ -235,4 +235,10 @@ jobs:
             awk -v v="$version" '/^# ThurstoneLab /{on = ($3 == v); next} on' NEWS.md
           } > notes.md
           [ "$(wc -l < notes.md)" -gt 3 ] || { echo "NEWS.md has no section for $version"; exit 1; }
-          gh release create "v$version" ThurstoneLab_"$version"-*.jmo --target main --title "ThurstoneLab $version" --notes-file notes.md
+          # A release made by hand keeps its title and notes, and receives the modules.
+          # ES: Una release hecha a mano conserva su título y sus notas, y recibe los módulos.
+          if gh release view "v$version" > /dev/null 2>&1; then
+            gh release upload "v$version" ThurstoneLab_"$version"-*.jmo
+          else
+            gh release create "v$version" ThurstoneLab_"$version"-*.jmo --target main --title "ThurstoneLab $version" --notes-file notes.md
+          fi

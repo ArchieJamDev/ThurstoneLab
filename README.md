@@ -7,6 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3%2B-blue.svg" alt="License: GPL v3 or later"></a>
+  <a href="https://doi.org/10.5281/zenodo.25695449"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25695449.svg" alt="DOI: 10.5281/zenodo.25695449"></a>
   <img src="https://img.shields.io/badge/version-1.2.0%20stable-4C9A5F" alt="Version 1.2.0, stable">
   <img src="https://img.shields.io/badge/built%20for-jamovi%2028.21-4A86E0" alt="Built for jamovi 28.21">
   <a href="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml"><img src="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml/badge.svg" alt="CI"></a>
@@ -333,7 +334,9 @@ What no Thurstonian model can promise:
 ## Installation
 
 ThurstoneLab is installed from this repository; it is not in the jamovi Library. It needs
-jamovi 28.21 or later.
+jamovi 28.21 or later. Version 1.2.0 has a
+[release](https://github.com/ArchieJamDev/ThurstoneLab/releases/tag/v1.2.0) with its notes, and it is
+archived in Zenodo ([10.5281/zenodo.25695449](https://doi.org/10.5281/zenodo.25695449)).
 
 ### With the compiled module
 
@@ -445,7 +448,7 @@ repository** button uses it).
 
 > Chacón Chacón, A. D. L. (2026). *ThurstoneLab: A jamovi module for
 > Thurstonian forced-choice measurement* (Version 1.2.0) [Computer software].
-> https://github.com/ArchieJamDev/ThurstoneLab
+> Zenodo. https://doi.org/10.5281/zenodo.25695449
 
 If you report the estimation, cite ThurMod and lavaan too:
 
@@ -501,7 +504,8 @@ Copyright © 2026 Arquímedes De León Chacón Chacón
 **ThurstoneLab** es un módulo de jamovi para cuestionarios de elección forzada,
 en los que la persona ordena o elige las afirmaciones de un bloque en lugar de
 valorar cada una. La versión 1.2.0 es estable y se instala desde este repositorio,
-porque no está en la biblioteca de jamovi. El [manual](docs/manual/ThurstoneLab-manual-es.md) explica los datos,
+porque no está en la biblioteca de jamovi. Está
+archivada en Zenodo ([10.5281/zenodo.25695449](https://doi.org/10.5281/zenodo.25695449)). El [manual](docs/manual/ThurstoneLab-manual-es.md) explica los datos,
 un ejemplo, los resultados, las opciones y los avisos.
 
 **Para qué sirve.** Contar cuántas veces se elige cada rasgo da puntuaciones

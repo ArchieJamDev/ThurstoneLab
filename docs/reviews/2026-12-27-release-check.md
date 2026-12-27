@@ -13,10 +13,9 @@
 
 ## Missing to publish
 
-1. **A release.** There is no tag or release yet. `Build the jamovi module` can publish one, run
-   by hand on `main` with *Publish the release* ticked. That step has never been run.
-2. **Zenodo.** No DOI yet. It needs the release, and then the DOI in `CITATION.cff`, the README
-   and the profile.
+1. **The compiled modules in the release.** [v1.2.0](https://github.com/ArchieJamDev/ThurstoneLab/releases/tag/v1.2.0)
+   was published on 27 December, after the list above, without `.jmo` files.
+2. **Done: Zenodo.** DOI [10.5281/zenodo.25695449](https://doi.org/10.5281/zenodo.25695449).
 3. **jamovi Library.** The module has not been submitted.
 4. **Windows.** Somebody has to see 1.2.0 in the window of jamovi.
 5. **macOS.** Only the calculations are tested: nobody has seen the module in its window.
@@ -38,11 +37,9 @@
 
 ### Falta para publicar
 
-1. **Una versión publicada (release).** No hay etiqueta ni release. `Build the jamovi module`
-   puede publicarla, ejecutado a mano en `main` con *Publish the release* marcado. Ese paso nunca
-   se ha ejecutado.
-2. **Zenodo.** No hay DOI. Necesita el release, y después el DOI en `CITATION.cff`, el README y
-   el perfil.
+1. **Los módulos compilados en la release.** La [v1.2.0](https://github.com/ArchieJamDev/ThurstoneLab/releases/tag/v1.2.0)
+   se publicó el 27 de diciembre, después de la lista anterior, sin archivos `.jmo`.
+2. **Hecho: Zenodo.** DOI [10.5281/zenodo.25695449](https://doi.org/10.5281/zenodo.25695449).
 3. **Biblioteca de jamovi.** El módulo no se ha enviado.
 4. **Windows.** Alguien tiene que ver la 1.2.0 en la ventana de jamovi.
 5. **macOS.** Solo se prueban los cálculos: nadie ha visto el módulo en su ventana.

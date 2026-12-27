@@ -501,7 +501,7 @@ needed. Write these fields in English only. A string in any other
 language there is not translated on the fly; it becomes the untranslatable
 source text jamovi's catalog serves to every language, including English.
 Regenerate the catalog (`jmvtools::i18nUpdate("es")`) whenever such text
-changes. `en.po` ships without translations on purpose: jamovi 2.7 picks the
+changes, the names of the datasets included. `en.po` ships without translations on purpose: jamovi 2.7 picks the
 first language a module lists when the user's one is missing, so without it the
 module would open in Spanish for English users.
 
@@ -514,9 +514,16 @@ Every paragraph or point starts with a short title in bold: use `.tl_labeled()`,
 `.tl_titled()` or `.tl_titled_paragraphs()`, whose names are keys of the section `label`.
 `.()` needs the analysis (`self`) in its calling frame, so helpers outside
 the analysis class take `self` as their first argument. Variable parts are
-filled with `sprintf()` after translation. There is no module-level
+filled after translation: with `.tl_fill()` and named placeholders (`{persons}`)
+when there is more than one value, so that a translator can tell them apart and
+change their order, and with `sprintf()` for a single one. There is no module-level
 language option: the report follows jamovi's language (ARCHITECTURE.md
 §12).
+
+In `.r.yaml`, `visible:` holds the options that show the result, `clearWith:` every option
+that its content depends on, code goes in a `Preformatted` result and prose in a `Text` result, as Markdown without
+HTML or styles: jamovi gives them. The title of a text is the one of its result. In a
+table, a number goes in a number column, apart from any text about it.
 
 -------------------------------------------------------------------------------
 
@@ -546,9 +553,15 @@ punto empieza con un título corto en negrita: use `.tl_labeled()`, `.tl_titled(
 `.tl_titled_paragraphs()`, cuyos nombres son claves de la sección `label`. `.()`
 necesita el análisis (`self`) en el marco que lo llama, así que las
 funciones auxiliares fuera de la clase del análisis reciben `self` como
-primer argumento. Las partes variables se llenan con `sprintf()` después
-de traducir. No hay una opción de idioma propia del módulo: el informe
+primer argumento. Las partes variables se llenan después de traducir: con
+`.tl_fill()` y marcadores con nombre (`{persons}`) si hay más de un valor, para que
+quien traduce los distinga y pueda cambiar su orden, y con `sprintf()` si hay uno
+solo. No hay una opción de idioma propia del módulo: el informe
 sigue el idioma de jamovi (ARCHITECTURE.md §12).
+
+En `.r.yaml`, `visible:` lleva las opciones que muestran el resultado, `clearWith:` todas
+las opciones de las que depende su contenido, y el código va en un resultado
+`Preformatted`.
 
 -------------------------------------------------------------------------------
 
@@ -579,9 +592,9 @@ report prose mentions a source by name (e.g. "Levene, 1960"), append
 `refs:` only ever renders visibly for `Table`-type results — confirmed
 by reading jamovi's Electron client source directly: the reference-list
 rendering logic lives exclusively inside the Table renderer, and an
-`Html`-type result's renderer never touches it, even though the `refs:`
+`Html`- or `Text`-type result's renderer never touches it, even though the `refs:`
 data does reach the client correctly through `jmvcore`. Never add
-`refs:` to an `Html`/`Image` result expecting it to display — it will
+`refs:` to an `Html`/`Text`/`Image` result expecting it to display — it will
 compile and install without error, but nothing will ever show. Assumption
 Library's category sections learned this the hard way: they are all
 `Html`, so they carry no `refs:` at all and instead point to
@@ -618,9 +631,9 @@ agregar "see references" / "ver referencias", nunca un número.
 confirmado leyendo directamente el código fuente del cliente Electron
 de jamovi: la lógica de renderizado de la lista de referencias vive
 exclusivamente dentro del renderer de Table, y el renderer de un
-resultado tipo `Html`/`Image` nunca la usa, aunque los datos de `refs:`
+resultado tipo `Html`/`Text`/`Image` nunca la usa, aunque los datos de `refs:`
 sí llegan correctamente al cliente a través de `jmvcore`. Nunca agregar
-`refs:` a un resultado `Html`/`Image` esperando que se muestre —
+`refs:` a un resultado `Html`/`Text`/`Image` esperando que se muestre —
 compila e instala sin error, pero nunca aparece nada. Las secciones de
 categoría de AssumptionsLab's Assumption Library lo aprendieron de la forma difícil: son
 todas `Html`, así que no llevan ningún `refs:` y en cambio apuntan a

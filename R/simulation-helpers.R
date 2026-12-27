@@ -605,33 +605,21 @@
 }
 
 # -----------------------------------------------------------------------------
-# .tl_compare_designs()
+# .tl_design_options()
 #
-# The same number of statements in blocks of two, three and four, unlinked and with
-# the extra blocks that link them all: reliability with the assumed parameters, and
-# minutes to answer with the seconds that each block takes.
-# ES: El mismo número de afirmaciones en bloques de dos, tres y cuatro, sin enlazar y
-# con los bloques adicionales que los enlazan todos: fiabilidad con los parámetros
-# supuestos, y minutos de respuesta con los segundos que ocupa cada bloque.
+# The designs to compare: the same number of statements in blocks of two, three and
+# four, unlinked and with the extra blocks that link them all. Nothing is estimated
+# here, so the rows of the table can be created before the calculation.
+# ES: Los diseños que se comparan: el mismo número de afirmaciones en bloques de dos,
+# tres y cuatro, sin enlazar y con los bloques adicionales que los enlazan todos.
+# Aquí no se estima nada, así que las filas de la tabla se pueden crear antes del
+# cálculo.
 #
 # own - the design of the panel when it is declared as text, list(design, plan).
-# seconds - seconds of a block of two, three and four.
-# Output: data.frame(size, own, linked, blocks, comparisons, opposite, minutes,
-#   reliability: average of the traits, lowest).
+# Output: list of list(design, plan, own: whether it is the one of the panel).
 # -----------------------------------------------------------------------------
-.tl_compare_designs <- function(n_traits, n_statements, reverse, assumed, seconds, own = NULL,
-                                checkpoint = function() NULL) {
-    row <- function(one, is_own) {
-        checkpoint()
-        reached <- .tl_plan_design(one$plan, assumed$seed)
-        d <- one$design
-        data.frame(size = d$size, own = is_own, linked = any(d$statements$times > 1),
-                   blocks = nrow(d$blocks), comparisons = nrow(d$pairs),
-                   opposite = .tl_directions(d)[["opposite"]],
-                   minutes = nrow(d$blocks) * seconds[d$size - 1] / 60,
-                   reliability = mean(reached), lowest = min(reached))
-    }
-    rows <- if (!is.null(own)) list(row(own, TRUE)) else list()
+.tl_design_options <- function(n_traits, n_statements, reverse, assumed, own = NULL) {
+    options <- if (!is.null(own)) list(c(own[c("design", "plan")], own = TRUE)) else list()
     for (size in 2:4) {
         # Blocks of two do not identify the model with two traits.
         # ES: Los bloques de dos no identifican el modelo con dos rasgos.
@@ -641,12 +629,36 @@
         for (links in c(0, ceiling((n_blocks - 1) / (size - 1)))) {
             text <- .tl_regular_design(n_traits, n_blocks, size, reverse, links)$text
             one <- .tl_plan_text(text, size, assumed)
-            if (!all(one$design$status == "ok") || anyDuplicated(one$plan$input$pairs[-1]) > 0)
-                next
-            rows[[length(rows) + 1]] <- row(one, FALSE)
+            if (all(one$design$status == "ok") && anyDuplicated(one$plan$input$pairs[-1]) == 0)
+                options[[length(options) + 1]] <- c(one[c("design", "plan")], own = FALSE)
         }
     }
-    do.call(rbind, rows)
+    options
+}
+
+# -----------------------------------------------------------------------------
+# .tl_compare_designs()
+#
+# Reliability of each design of .tl_design_options() with the assumed parameters, and
+# minutes to answer it with the seconds that each block takes.
+# ES: Fiabilidad de cada diseño de .tl_design_options() con los parámetros supuestos,
+# y minutos de respuesta con los segundos que ocupa cada bloque.
+#
+# seconds - seconds of a block of two, three and four.
+# Output: data.frame(size, own, linked, blocks, comparisons, opposite, minutes,
+#   reliability: average of the traits, lowest), in the order of `options`.
+# -----------------------------------------------------------------------------
+.tl_compare_designs <- function(options, assumed, seconds, checkpoint = function() NULL) {
+    do.call(rbind, lapply(options, function(one) {
+        checkpoint()
+        reached <- .tl_plan_design(one$plan, assumed$seed)
+        d <- one$design
+        data.frame(size = d$size, own = one$own, linked = any(d$statements$times > 1),
+                   blocks = nrow(d$blocks), comparisons = nrow(d$pairs),
+                   opposite = .tl_directions(d)[["opposite"]],
+                   minutes = nrow(d$blocks) * seconds[d$size - 1] / 60,
+                   reliability = mean(reached), lowest = min(reached))
+    }))
 }
 
 # -----------------------------------------------------------------------------

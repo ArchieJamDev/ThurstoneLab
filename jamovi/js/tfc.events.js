@@ -99,45 +99,97 @@ const declaredStatements = function(ui) {
 // jamovi gives each column the width of its longest text, which cut the last one. A
 // column beyond the size stays while a block keeps a statement there. A name that
 // does not fit is shown in full when the pointer rests on it.
+//
+// The styles are set only on the elements of this list, so nothing outside it changes.
+// jamovi sets the width of the columns again when a row is added or removed, so they
+// are set again after each of its changes.
 // ES: La lista de bloques muestra solo las columnas del tamaño de bloque, todas dentro
 // del panel: jamovi da a cada columna el ancho de su texto más largo, y cortaba la
 // última. Una columna que sobra se conserva mientras un bloque tenga ahí una
 // afirmación. Un nombre que no cabe se ve entero al dejar el puntero encima.
-const BLOCK_STYLE = [2, 3, 4].map((size) => `
-    .tl-blocks-${ size } { grid-template-columns:
-        repeat(${ size }, minmax(0, 1fr)) repeat(${ 4 - size }, 0px) !important; }`
-    .replace(' repeat(0, 0px)', '')).join('') + `
-    .tl-blocks-2 > [style*="/ 3 / span"], .tl-blocks-2 > [style*="/ 4 / span"],
-    .tl-blocks-3 > [style*="/ 4 / span"] { display: none !important; }
-    .tl-blocks .multi-cell-wrapper {
-        grid-template-columns: minmax(0, 1fr) !important; min-width: 0; }
-    .tl-blocks .silky-layout-cell { min-width: 0; }
-    .tl-blocks select { width: 100%; min-width: 0; text-overflow: ellipsis; }
-    .tl-blocks-2 > [style*="/ 2 / span"] select, .tl-blocks-3 > [style*="/ 3 / span"] select,
-    .tl-blocks-4 > [style*="/ 4 / span"] select { width: calc(100% - 9px); }
-    .tl-blocks-4 .multi-cell-wrapper, .tl-blocks-4 .multi-cell-wrapper > * {
-        margin-left: 0; margin-right: 0; padding-left: 1px; padding-right: 1px; }
-    .tl-blocks-4 select { font-size: 11px; padding-left: 0; padding-right: 0; }`;
+//
+// Los estilos se ponen solo en los elementos de esta lista, así que nada fuera de ella
+// cambia. jamovi vuelve a fijar el ancho de las columnas al agregar o quitar una fila,
+// así que se ponen otra vez después de cada uno de sus cambios.
+//
+// jamovi puts the button that deletes a block in the cell of the last column. When the
+// block size leaves that column over, it stays with the button alone.
+// ES: jamovi pone el botón que borra un bloque en la celda de la última columna. Si esa
+// columna sobra para el tamaño de bloque, se queda solo con el botón.
+const DELETE_WIDTH = '22px';
+
+const fitCell = function(cell, column, used) {
+    const remove = cell.querySelector('.list-item-delete-button');
+    const spare = column > used;
+    cell.style.display = spare && remove === null ? 'none' : '';
+    cell.style.minWidth = '0';
+    if (remove !== null)
+        Array.from(remove.parentElement.children).forEach((part) => {
+            if (part !== remove)
+                part.style.display = spare ? 'none' : '';
+        });
+    if (spare)
+        return;
+    const select = cell.querySelector('select');
+    if (select === null)
+        return;
+    // Four columns need all the room there is.
+    // ES: Cuatro columnas necesitan todo el espacio que hay.
+    const tight = used === 4;
+    for (let part = select.parentElement; part !== cell; part = part.parentElement) {
+        part.style.minWidth = '0';
+        if (part.style.gridTemplateColumns)
+            part.style.gridTemplateColumns = 'minmax(0px, 1fr)';
+        part.style.marginInline = part.style.paddingInline = tight ? '1px' : '';
+    }
+    Object.assign(select.style, {
+        width: column === used ? `calc(100% - ${ tight ? 14 : 9 }px)` : '100%', minWidth: '0',
+        textOverflow: 'ellipsis', fontSize: tight ? '11px' : '', paddingInline: tight ? '0' : '' });
+};
+
+// The button of jamovi 28.21 stops with an error in this kind of list
+// (getSelectedRowIndices does not exist there), so the block is removed here. The first
+// row of the grid is the header.
+// ES: El botón de jamovi 28.21 se detiene con un error en este tipo de lista
+// (getSelectedRowIndices no existe ahí), así que el bloque se quita aquí. La primera fila
+// de la cuadrícula es el encabezado.
+const removeBlock = function(ui, event) {
+    const button = event.target.closest('.list-item-delete-button');
+    if (button === null)
+        return;
+    event.stopPropagation();
+    const row = parseInt(button.closest('.list-item-cell').style.gridRowStart) - 2;
+    ui.blocks.setValue((ui.blocks.value() || []).filter((block, i) => i !== row));
+};
 
 const fitBlocks = function(ui, size) {
     const list = ui.blocks.el;
-    if ( ! document.getElementById('tl-blocks-style')) {
-        const style = document.createElement('style');
-        style.id = 'tl-blocks-style';
-        style.textContent = BLOCK_STYLE;
-        document.head.appendChild(style);
-    }
-    const used = (ui.blocks.value() || []).reduce((most, block) =>
+    list.tlUsed = (ui.blocks.value() || []).reduce((most, block) =>
         Math.max(most, ...SLOTS.map((slot, i) => (block && block[slot] ? i + 1 : 0))), size);
-    list.classList.add('tl-blocks');
-    [2, 3, 4].forEach((n) => list.classList.toggle(`tl-blocks-${ n }`, n === used));
-    list.onmouseover = (event) => {
-        const select = event.target;
-        if (select.tagName === 'SELECT' && select.selectedIndex >= 0)
-            select.title = select.options[select.selectedIndex].text;
-    };
+    if ( ! list.tlObserver) {
+        list.tlObserver = new MutationObserver(() => list.tlFit());
+        list.tlFit = () => {
+            const used = list.tlUsed;
+            list.tlObserver.disconnect();
+            list.style.gridTemplateColumns = SLOTS.map((slot, i) =>
+                (i < used ? 'minmax(0px, 1fr)' : (i === SLOTS.length - 1 ? DELETE_WIDTH : '0px'))).join(' ');
+            Array.from(list.children).forEach((cell) => {
+                const column = parseInt(cell.style.gridColumnStart);
+                if (column)
+                    fitCell(cell, column, used);
+            });
+            list.tlObserver.observe(list, {
+                childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+        };
+        list.addEventListener('click', (event) => removeBlock(ui, event), true);
+        list.addEventListener('mouseover', (event) => {
+            const select = event.target;
+            if (select.tagName === 'SELECT' && select.selectedIndex >= 0)
+                select.title = select.options[select.selectedIndex].text;
+        });
+    }
+    list.tlFit();
 };
-
 
 // Offer only declared statements in every drop-down. A statement that is in a
 // block but no longer in any trait stays listed and marked, so removing it
@@ -298,6 +350,10 @@ const events = {
             if ( ! value || value.trim() === '')
                 item.controls[0].setValue(_('Trait {0}').replace('{0}', index + 1));
         });
+        // The next step opens once there are statements to put in blocks.
+        // ES: El paso siguiente se abre cuando ya hay afirmaciones que poner en bloques.
+        if (declaredStatements(ui).length > 0 && (ui.blocks.value() || []).length === 0)
+            ui.blocksBox.expand();
         refreshChoices(ui);
     },
 

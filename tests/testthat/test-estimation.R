@@ -126,7 +126,7 @@ test_that("ranks with the highest number for the first choice give the same scor
     direct <- runModel()
     turned <- runModel(data = 4 - s$data, rankOrder = "highest")
     expect_equal(turned$fit$state$scores, direct$fit$state$scores)
-    expect_match(turned$report$content, "x &lt;- -x", fixed = TRUE)
+    expect_match(turned$reportCode$content, "x <- -x", fixed = TRUE)
     # The data do not reveal a wrong coding: same fit, opposite scores. So it is
     # declared and named under the scores.
     # ES: Los datos no revelan una codificación equivocada: mismo ajuste,
@@ -225,7 +225,7 @@ test_that("a variance slightly below zero is kept above it and named", {
     expect_equal(model$pars$unique[model$held], 0.05, tolerance = 1e-4)
     expect_null(noticesOf(res))
     expect_match(res$keySummary$content, "kept at 0.05")
-    expect_match(res$report$content, "Unique variances kept above zero")
+    expect_match(res$reportCode$content, "Unique variances kept above zero")
 })
 
 test_that("the probabilities of the six orders of a block add up to one", {

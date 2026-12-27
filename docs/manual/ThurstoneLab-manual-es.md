@@ -96,7 +96,7 @@ rasgos y diez bloques de tres, con una afirmación inversa en cada bloque.
    nombres que terminan en `_r` van en **Afirmaciones inversas** y los demás en
    **Afirmaciones positivas**.
 4. Pulse **Generar bloques en orden**. La tabla de bloques debe mostrar 10 bloques,
-   cada uno con 1000 filas válidas y *Correcto*.
+   cada uno con 1000 filas válidas y *Correcto*. La × de una fila borra ese bloque.
 5. Marque **Estimar el modelo y las puntuaciones**. En estos datos el 1 es la primera
    elección, así que deje **Afirmación preferida** como está.
 
@@ -331,7 +331,7 @@ lo incluye.
 | Ayudas (texto fijo) | Sí | Texto que explica cada sección y cada gráfico y no cambia con los datos |
 | Resumen de hallazgos clave, balance de las afirmaciones, mapa de bloques, matriz de comparaciones, proporciones de las elecciones | Sí | Secciones del informe sobre el diseño |
 | Párrafo de métodos, código R equivalente | Sí | Texto para redactar y repetir el análisis |
-| Sintaxis de Mplus (solo texto) | No | El mismo modelo como archivo de entrada de Mplus, una vez estimado aquí |
+| Sintaxis de Mplus (solo texto) | No | El mismo modelo como archivo de entrada de Mplus, una vez estimado aquí. Su primera línea, un comentario, tiene el código R que escribe los datos |
 
 El modelo sin rasgos con covarianzas libres (caso II) solo se estima con bloques
 enlazados y hasta 15 afirmaciones. Los de los casos II y III no están identificados con

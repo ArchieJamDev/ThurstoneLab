@@ -900,57 +900,9 @@
 .tl_estimation_code <- function(estimator, highest_preferred = FALSE, format = "ranks",
                                 columns = NULL, models = list(), held = integer(0),
                                 group = NULL) {
-    given <- "given <- matrix(match(block_names, statements), nrow(blocks))"
-    read <- switch(format,
-        ranks = c(if (highest_preferred) "x <- -x  # the highest number is the most preferred",
-                  "ranks <- lapply(split_blocks, function(k) x[, k])"),
-        places = c("ranks <- lapply(split_blocks, function(k)",
-                   "    t(apply(x[, k], 1, function(v) match(seq_along(v), v))))"),
-        best_worst = c("ranks <- lapply(split_blocks, function(k) t(apply(x[, k], 1, function(v) {",
-                       "    rank <- c(2, 2, 2)",
-                       "    rank[match(v[1], 1:3)] <- 1  # most preferred",
-                       "    rank[match(v[2], 1:3)] <- 3  # least preferred",
-                       "    rank",
-                       "})))"),
-        best = c("ranks <- lapply(split_blocks, function(k)",
-                 "    cbind(match(x[, k], 1:2), match(x[, k], 2:1)))"),
-        pairs = NULL)
-    c_ <- function(...) paste(c(...), collapse = "\n")
-    answers <- if (is.null(columns)) c_(
-        "# data: one column per statement with its rank within the block",
-        "x <- as.matrix(data[as.vector(t(block_names))])")
-    else c_(
-        "# data: the columns of the answers, block after block",
-        paste(strwrap(paste0("columns <- c(", paste(vapply(columns, encodeString, character(1),
-                                                           quote = "\""), collapse = ", "), ")"),
-                      width = 62, exdent = 4), collapse = "\n"),
-        "x <- as.matrix(data[columns])")
-    compare <- if (format == "pairs") c_(
-        "y <- 1 * (x == 1)  # 1 = the first statement was preferred",
-        "y[!x %in% 0:2] <- NA",
-        "strict <- apply(y, 1, function(row) all(vapply(split(row, rep(seq_len(nrow(blocks)),",
-        "    each = ncol(combos))), function(v) !anyNA(v) && !anyDuplicated(vapply(",
-        "    seq_len(ncol(blocks)), function(k) sum(v[combos[1, ] == k]) +",
-        "        sum(1 - v[combos[2, ] == k]), 0)), NA)))",
-        "y <- y[strict, ]",
-        "first <- as.vector(t(given[, combos[1, ]]))",
-        "second <- as.vector(t(given[, combos[2, ]]))")
-    else c_(
-        "split_blocks <- split(seq_len(ncol(x)), rep(seq_len(nrow(blocks)),",
-        "                                             each = ncol(x) / nrow(blocks)))",
-        read,
-        "strict <- Reduce(`&`, lapply(ranks, function(r) apply(r, 1, function(v)",
-        "    !anyNA(v) && !anyDuplicated(v))))",
-        "y <- do.call(cbind, lapply(ranks, function(r)",
-        "    1 * (r[strict, combos[1, ]] < r[strict, combos[2, ]])))",
-        "first <- as.vector(t(given[, combos[1, ]]))",
-        "second <- as.vector(t(given[, combos[2, ]]))")
-    c_("library(lavaan)",
+    paste(c("library(lavaan)",
        "",
-       answers,
-       given,
-       "combos <- combn(ncol(blocks), 2)",
-       compare,
+       .tl_code_answers(format, highest_preferred, columns),
        "turned <- first > second  # ThurMod wants the lower number first",
        "y[, turned] <- 1 - y[, turned]",
        "y <- as.data.frame(y)",
@@ -990,36 +942,92 @@
        "m <- fitMeasures(fit)",
        "fit.correct(nrow(y), blocks, m[\"chisq.scaled\"], m[\"df.scaled\"],",
        "            m[\"baseline.chisq.scaled\"], m[\"baseline.df.scaled\"])",
-       if (length(models) > 0) c("",
-           "# Other models",
-           unlist(lapply(names(models), function(name) {
-               fixed <- models[[name]]$fixed
-               if (length(fixed) == 0)
-                   return(sprintf(
-                       "fit_%s <- fit.lavaan(blocks, itf, \"%s\", data = y, estimator = \"%s\")",
-                       name, name, estimator))
-               c("# ThurMod fixes one variance, but each linked group of blocks needs one",
-                 sprintf("fixed <- c(%s)", paste(fixed, collapse = ", ")),
-                 sprintf("syntax_%s <- paste(c(syntax.lavaan(blocks, itf, \"%s\"),", name, name),
-                 "    sprintf(\"t%d ~~ 1*t%d\", fixed, fixed)), collapse = \"\\n\")",
-                 sprintf("fit_%s <- lavaan(syntax_%s, data = y, ordered = TRUE,", name, name),
-                 "    auto.fix.first = FALSE, auto.var = TRUE, int.lv.free = TRUE,",
-                 sprintf("    parameterization = \"theta\", estimator = \"%s\")", estimator))
-           }))),
-       if (!is.null(group)) c("",
-           "# All the groups at once, with every statement equal and other means and",
-           "# standard deviations of the traits. ThurstoneLab compares the groups with",
-           "# its own code, from the model of each one",
-           sprintf("group <- as.factor(data[[%s]])", encodeString(group$name, quote = "\"")),
-           "syntax_groups <- syntax",
-           "for (k in unique(itf))",
-           "    syntax_groups <- sub(sprintf(\"Trait%d ~~ 1 * Trait%d\", k, k), sprintf(",
-           sprintf("        \"Trait%%d ~~ c(1%1$s) * Trait%%d\\nTrait%%d ~ c(0%1$s) * 1\", k, k, k),",
-                   strrep(", NA", group$n - 1)),
-           "        syntax_groups, fixed = TRUE)",
-           "fit_groups <- lavaan(syntax_groups, data = data.frame(y, group = group[strict]),",
-           "    group = \"group\", group.label = levels(group),",
-           "    group.equal = c(\"thresholds\", \"intercepts\"),",
-           "    ordered = names(y), auto.fix.first = FALSE, auto.th = TRUE,",
-           sprintf("    parameterization = \"theta\", estimator = \"%s\")", estimator)))
+       if (length(models) > 0) .tl_code_models(models, estimator),
+       if (!is.null(group)) .tl_code_groups(group, estimator)), collapse = "\n")
 }
+
+# The answers as paired comparisons (y), and the statements of each one.
+# ES: Las respuestas como comparaciones por pares (y), y las afirmaciones de cada una.
+.tl_code_answers <- function(format, highest_preferred, columns) {
+    read <- switch(format,
+        ranks = c(if (highest_preferred) "x <- -x  # the highest number is the most preferred",
+                  "ranks <- lapply(split_blocks, function(k) x[, k])"),
+        places = c("ranks <- lapply(split_blocks, function(k)",
+                   "    t(apply(x[, k], 1, function(v) match(seq_along(v), v))))"),
+        best_worst = c("ranks <- lapply(split_blocks, function(k) t(apply(x[, k], 1, function(v) {",
+                       "    rank <- c(2, 2, 2)",
+                       "    rank[match(v[1], 1:3)] <- 1  # most preferred",
+                       "    rank[match(v[2], 1:3)] <- 3  # least preferred",
+                       "    rank",
+                       "})))"),
+        best = c("ranks <- lapply(split_blocks, function(k)",
+                 "    cbind(match(x[, k], 1:2), match(x[, k], 2:1)))"),
+        pairs = NULL)
+    data <- if (is.null(columns)) c(
+        "# data: one column per statement with its rank within the block",
+        "x <- as.matrix(data[as.vector(t(block_names))])")
+    else c(
+        "# data: the columns of the answers, block after block",
+        paste(strwrap(paste0("columns <- c(", paste(vapply(columns, encodeString, character(1),
+                                                           quote = "\""), collapse = ", "), ")"),
+                      width = 62, exdent = 4), collapse = "\n"),
+        "x <- as.matrix(data[columns])")
+    compare <- if (format == "pairs") c(
+        "y <- 1 * (x == 1)  # 1 = the first statement was preferred",
+        "y[!x %in% 0:2] <- NA",
+        "strict <- apply(y, 1, function(row) all(vapply(split(row, rep(seq_len(nrow(blocks)),",
+        "    each = ncol(combos))), function(v) !anyNA(v) && !anyDuplicated(vapply(",
+        "    seq_len(ncol(blocks)), function(k) sum(v[combos[1, ] == k]) +",
+        "        sum(1 - v[combos[2, ] == k]), 0)), NA)))",
+        "y <- y[strict, ]",
+        "first <- as.vector(t(given[, combos[1, ]]))",
+        "second <- as.vector(t(given[, combos[2, ]]))")
+    else c(
+        "split_blocks <- split(seq_len(ncol(x)), rep(seq_len(nrow(blocks)),",
+        "                                             each = ncol(x) / nrow(blocks)))",
+        read,
+        "strict <- Reduce(`&`, lapply(ranks, function(r) apply(r, 1, function(v)",
+        "    !anyNA(v) && !anyDuplicated(v))))",
+        "y <- do.call(cbind, lapply(ranks, function(r)",
+        "    1 * (r[strict, combos[1, ]] < r[strict, combos[2, ]])))",
+        "first <- as.vector(t(given[, combos[1, ]]))",
+        "second <- as.vector(t(given[, combos[2, ]]))")
+    c(data, "given <- matrix(match(block_names, statements), nrow(blocks))",
+      "combos <- combn(ncol(blocks), 2)", compare)
+}
+
+.tl_code_models <- function(models, estimator) c("",
+    "# Other models",
+    unlist(lapply(names(models), function(name) {
+        fixed <- models[[name]]$fixed
+        if (length(fixed) == 0)
+            return(sprintf(
+                "fit_%s <- fit.lavaan(blocks, itf, \"%s\", data = y, estimator = \"%s\")",
+                name, name, estimator))
+        c("# ThurMod fixes one variance, but each linked group of blocks needs one",
+          sprintf("fixed <- c(%s)", paste(fixed, collapse = ", ")),
+          sprintf("syntax_%s <- paste(c(syntax.lavaan(blocks, itf, \"%s\"),", name, name),
+          "    sprintf(\"t%d ~~ 1*t%d\", fixed, fixed)), collapse = \"\\n\")",
+          sprintf("fit_%s <- lavaan(syntax_%s, data = y, ordered = TRUE,", name, name),
+          "    auto.fix.first = FALSE, auto.var = TRUE, int.lv.free = TRUE,",
+          sprintf("    parameterization = \"theta\", estimator = \"%s\")", estimator))
+    })))
+
+# All the groups at once.
+# ES: Todos los grupos a la vez.
+.tl_code_groups <- function(group, estimator) c("",
+    "# All the groups at once, with every statement equal and other means and",
+    "# standard deviations of the traits. ThurstoneLab compares the groups with",
+    "# its own code, from the model of each one",
+    sprintf("group <- as.factor(data[[%s]])", encodeString(group$name, quote = "\"")),
+    "syntax_groups <- syntax",
+    "for (k in unique(itf))",
+    "    syntax_groups <- sub(sprintf(\"Trait%d ~~ 1 * Trait%d\", k, k), sprintf(",
+    sprintf("        \"Trait%%d ~~ c(1%1$s) * Trait%%d\\nTrait%%d ~ c(0%1$s) * 1\", k, k, k),",
+            strrep(", NA", group$n - 1)),
+    "        syntax_groups, fixed = TRUE)",
+    "fit_groups <- lavaan(syntax_groups, data = data.frame(y, group = group[strict]),",
+    "    group = \"group\", group.label = levels(group),",
+    "    group.equal = c(\"thresholds\", \"intercepts\"),",
+    "    ordered = names(y), auto.fix.first = FALSE, auto.th = TRUE,",
+    sprintf("    parameterization = \"theta\", estimator = \"%s\")", estimator))

@@ -93,7 +93,7 @@ traits and ten blocks of three, with one reverse-keyed statement in each block.
    names ending in `_r` go in **Reverse-keyed statements** and the others in
    **Positive statements**.
 4. Press **Generate blocks in order**. The table of blocks must show 10 blocks,
-   each with 1000 valid rows and *Correct*.
+   each with 1000 valid rows and *Correct*. The × of a row deletes that block.
 5. Tick **Estimate the model and the scores**. In these data 1 is the first
    choice, so leave **Most preferred statement** as it is.
 
@@ -324,7 +324,7 @@ paragraph includes it.
 | Help (fixed text) | On | Text that explains each section and plot and does not change with the data |
 | Key findings summary, balance of the statements, block map, comparison matrix, proportions of the choices | On | Sections of the report about the design |
 | Methods paragraph, equivalent R code | On | Text to report and repeat the analysis |
-| Syntax for Mplus (text only) | Off | The same model as an Mplus input file, once it has been estimated here |
+| Syntax for Mplus (text only) | Off | The same model as an Mplus input file, once it has been estimated here. Its first line, a comment, has the R code that writes the data |
 
 The model without traits with free covariances (case II) is estimated only with
 linked blocks and up to 15 statements. Those of cases II and III are not identified

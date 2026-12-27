@@ -1,4 +1,4 @@
-# ThurstoneLab 1.1.0 (unreleased)
+# ThurstoneLab 1.1.0
 
 Planning a questionnaire before collecting data.
 
@@ -20,9 +20,40 @@ Planning a questionnaire before collecting data.
 * Four **real example datasets** in the Data Library: the HEXACO-60 in blocks of three
   (Li et al., 2025), 536 to 549 persons each.
 
+**Corrections**, after checking the module against what the jamovi team has asked of the
+other modules of the suite:
+
+* **Comparing three or more groups** no longer stops when one of them cannot be compared,
+  for example because it has fewer than 200 persons.
+* A single block can be deleted from the list of blocks: its button was hidden with blocks
+  of two or three, and stopped with an error of jamovi.
+* The methods paragraph names only the groups that were compared, not all of them.
+* If the comparison of a group fails, the notice gives the message of R.
+* The table and the key findings of the simulation give the same margin for the percentage
+  of usable solutions.
+* The R code, the syntax for Mplus and the lines of the design are preformatted results
+  (*R code*, *Mplus syntax*, *Lines of the design*), apart from the text that explains
+  them. The line of R that writes the data for Mplus is now a comment of the syntax, so the
+  whole block can be saved as `model.inp`.
+* **The explanations are text results**, without HTML or styles of their own, so jamovi
+  gives them its font, width and theme. The names of the statements are shown as they are,
+  whatever characters they have.
+* In the *Design* table every value is a number: what was in brackets, such as the
+  reverse-keyed statements, has its own row, and the type of design is a note. A mean
+  utility fixed to set the scale has a footnote instead of a word in the column of its error.
+* The panel starts with the variables, like the other analyses of jamovi. **Blocks** is
+  closed at first and opens as soon as a trait has statements.
+* The list of blocks no longer adds a style sheet to the panel. Its columns are shown
+  complete, as before.
+* The texts with several values have named placeholders, which are easier to translate.
+* The rows of *Comparison of designs* appear before the calculation starts.
+* Each result declares in its `.r.yaml` file the options that show it.
+* The names of the real example datasets are in Spanish too.
+* **Minimum jamovi version 28.14.0** (it declared 1.0.8). It has been tested in 28.21.
+
 Analyses saved with 1.0.0 keep their options: none changed its name.
 
-# ThurstoneLab 1.0.0 (unreleased)
+# ThurstoneLab 1.0.0
 
 All block sizes and answer formats, comparison of models and a manual.
 
@@ -72,7 +103,7 @@ All block sizes and answer formats, comparison of models and a manual.
 
 Analyses saved with 0.2.0 keep their options: none changed its name.
 
-# ThurstoneLab 0.2.0 (unreleased)
+# ThurstoneLab 0.2.0
 
 Estimation of the Thurstonian IRT model and scores of the persons.
 
@@ -98,10 +129,10 @@ Estimation of the Thurstonian IRT model and scores of the persons.
 
 Limits: unlinked blocks of three with complete ranks.
 
-# ThurstoneLab 0.1.0 (unreleased)
+# ThurstoneLab 0.1.0
 
-First prototype: declaration and preview of a forced-choice design. It does not
-estimate models or scores.
+First version: declaration and preview of a forced-choice design. Models and scores came
+in 0.2.0.
 
 * **Thurstonian Forced-Choice**, one analysis in the **Thurstone Lab** menu.
 * **Traits and direction.** One box per trait with two lists, positive and

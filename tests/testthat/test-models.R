@@ -67,7 +67,7 @@ test_that("blocks of four are estimated", {
 test_that("linked blocks read one column per statement and block", {
     sim <- threeByThree(6, 700, links = 3)
     res <- runText(sim, "ranks", estimate = TRUE)
-    expect_equal(designValue(res, "Comparisons"), "27 (27 between traits)")
+    expect_equal(designValue(res, "Comparisons between traits"), 27)
     expect_recovers(res, sim)
     expect_match(res$methods$content, "appeared in several blocks")
     expect_match(res$methods$content, "factor obtained by simulation")

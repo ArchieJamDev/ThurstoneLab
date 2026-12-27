@@ -66,7 +66,7 @@ runTfc <- function(data = rankedData(), traits = threeTraits(), reversed = "a1",
 
 designValue <- function(res, element) {
     d <- res$design$asDF
-    as.character(d$value[d$element == element])
+    as.numeric(d$value[d$element == element])
 }
 
 # Persons with known traits who answer blocks of any size, in any format. Each

@@ -3,7 +3,7 @@
 **Complete APA 7th edition reference list of every source cited by
 ThurstoneLab.**
 
-Inside jamovi, the design table cites its sources in jamovi's native numbered
+Inside jamovi, the tables cite their sources in jamovi's native numbered
 format (`jamovi/00refs.yaml` + `refs:`). jamovi's reference renderer fixes that
 format and only shows it under `Table` results. Where the report text names a
 source, it says "see References" instead of a bracket number, because jamovi
@@ -19,7 +19,7 @@ here, and every source cited in the report text appears in
 **Lista completa, en formato APA 7.ª edición, de todas las fuentes que cita
 ThurstoneLab.**
 
-Dentro de jamovi, la tabla del diseño cita sus fuentes en el formato numerado
+Dentro de jamovi, las tablas citan sus fuentes en el formato numerado
 nativo de jamovi (`jamovi/00refs.yaml` + `refs:`). El visor de referencias de
 jamovi fija ese formato y solo lo muestra bajo resultados de tipo `Table`.
 Cuando el texto del informe nombra una fuente, dice "vea Referencias" en lugar
@@ -58,6 +58,8 @@ Chen, F. F. (2007). Sensitivity of goodness of fit indexes to lack of measuremen
 
 Hu, L., & Bentler, P. M. (1999). Cutoff criteria for fit indexes in covariance structure analysis: Conventional criteria versus new alternatives. *Structural Equation Modeling, 6*(1), 1–55. https://doi.org/10.1080/10705519909540118
 
+Muthén, L. K., & Muthén, B. O. (2002). How to use a Monte Carlo study to decide on sample size and determine power. *Structural Equation Modeling, 9*(4), 599–620. https://doi.org/10.1207/S15328007SEM0904_8
+
 Rubin, D. B. (1987). *Multiple imputation for nonresponse in surveys*. Wiley. https://doi.org/10.1002/9780470316696
 
 Savalei, V., & Kolenikov, S. (2008). Constrained versus unconstrained estimation in structural equation modeling. *Psychological Methods, 13*(2), 150–170. https://doi.org/10.1037/1082-989X.13.2.150
@@ -69,8 +71,10 @@ too.
 
 Jansen, M. T. *ThurMod: Thurstonian CFA and Thurstonian IRT modeling* (Version 1.1.20) [R package]. https://CRAN.R-project.org/package=ThurMod
 
-Muthén, L. K., & Muthén, B. O. (2002). How to use a Monte Carlo study to decide on sample size and determine power. *Structural Equation Modeling, 9*(4), 599–620. https://doi.org/10.1207/S15328007SEM0904_8
-
 Rosseel, Y. (2012). lavaan: An R package for structural equation modeling. *Journal of Statistical Software, 48*(2), 1–36. https://doi.org/10.18637/jss.v048.i02
 
+## Example data
+
 Ashton, M. C., & Lee, K. (2009). The HEXACO-60: A short measure of the major dimensions of personality. *Journal of Personality Assessment, 91*(4), 340–345. https://doi.org/10.1080/00223890902935878
+
+Li, M., Zhang, B., Li, L., Sun, T., & Brown, A. (2025). Mixed-keying or desirability-matching in the construction of forced-choice measures? *Organizational Research Methods, 28*(2), 296–329. https://doi.org/10.1177/10944281241229784

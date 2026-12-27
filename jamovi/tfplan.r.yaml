@@ -28,18 +28,17 @@ jrs: '1.1'
 items:
   - name: keySummary
     title: Key findings
-    type: Html
-    visible: false
+    type: Text
+    visible: (showKeySummary)
 
   - name: reachGuide
-    title: Design and reachable reliability
-    type: Html
-    visible: false
+    title: 'Help: Design and reachable reliability'
+    type: Text
+    visible: (showGuides)
 
   - name: design
     title: Design and reachable reliability
     type: Table
-    visible: false
     rows: 0
     refs:
       - brown_2011
@@ -84,18 +83,18 @@ items:
 
   - name: reachInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: sizesGuide
-    title: Results by sample size
-    type: Html
-    visible: false
+    title: 'Help: Results by sample size'
+    type: Text
+    visible: (showGuides && simulate)
 
   - name: sizesTable
     title: Results by sample size
     type: Table
-    visible: false
+    visible: (simulate)
     rows: 0
     refs:
       - muthen_2002
@@ -153,13 +152,13 @@ items:
 
   - name: sizesInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: sizePlot
     title: Error and reliability by sample size
     type: Image
-    visible: false
+    visible: (simulate && showSizePlot)
     width: 680
     height: 380
     renderFun: .plotSizes
@@ -184,19 +183,19 @@ items:
       - reliabilityTarget
 
   - name: sizePlotGuide
-    title: Error and reliability by sample size
-    type: Html
-    visible: false
+    title: 'Help: Error and reliability by sample size'
+    type: Text
+    visible: (showGuides && simulate && showSizePlot)
 
   - name: recoveryGuide
-    title: Recovery of the loadings
-    type: Html
-    visible: false
+    title: 'Help: Recovery of the loadings'
+    type: Text
+    visible: (showGuides && simulate)
 
   - name: recovery
     title: Recovery of the loadings
     type: Table
-    visible: false
+    visible: (simulate)
     rows: 0
     refs:
       - muthen_2002
@@ -243,13 +242,13 @@ items:
 
   - name: recoveryInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: recoveryPlot
     title: Assumed and estimated loadings
     type: Image
-    visible: false
+    visible: (simulate && showRecoveryPlot)
     width: 600
     height: 520
     renderFun: .plotRecovery
@@ -273,19 +272,19 @@ items:
       - errorTarget
 
   - name: recoveryPlotGuide
-    title: Assumed and estimated loadings
-    type: Html
-    visible: false
+    title: 'Help: Assumed and estimated loadings'
+    type: Text
+    visible: (showGuides && simulate && showRecoveryPlot)
 
   - name: designsGuide
-    title: Comparison of designs
-    type: Html
-    visible: false
+    title: 'Help: Comparison of designs'
+    type: Text
+    visible: (showGuides && compare)
 
   - name: designs
     title: Comparison of designs
     type: Table
-    visible: false
+    visible: (compare)
     rows: 0
     clearWith:
       - declare
@@ -333,13 +332,13 @@ items:
 
   - name: designsInterp
     title: Applied interpretation
-    type: Html
+    type: Text
     visible: false
 
   - name: designPlot
     title: Reliability and time of each design
     type: Image
-    visible: false
+    visible: (compare && showDesignPlot)
     width: 640
     height: 420
     renderFun: .plotDesigns
@@ -363,26 +362,35 @@ items:
       - reliabilityTarget
 
   - name: designPlotGuide
-    title: Reliability and time of each design
-    type: Html
-    visible: false
+    title: 'Help: Reliability and time of each design'
+    type: Text
+    visible: (showGuides && compare && showDesignPlot)
 
   - name: decision
     title: Suggested decision
-    type: Html
-    visible: false
+    type: Text
 
   - name: text
     title: Design as text
-    type: Html
-    visible: false
+    type: Text
+    visible: (showText && declare:regular)
+
+  - name: textCode
+    title: Lines of the design
+    type: Preformatted
+    visible: (showText && declare:regular)
 
   - name: methods
     title: Methods paragraph
-    type: Html
-    visible: false
+    type: Text
+    visible: (simulate && showMethods)
 
   - name: report
     title: Equivalent R code
-    type: Html
-    visible: false
+    type: Text
+    visible: (showReport)
+
+  - name: reportCode
+    title: R code
+    type: Preformatted
+    visible: (showReport)

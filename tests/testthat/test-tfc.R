@@ -38,7 +38,7 @@ test_that("without statements only the introduction is shown", {
     expect_match(res$intro$content, "block", ignore.case = TRUE)
     expect_true(res$intro$visible)
     for (item in c("keySummary", "design", "blockTable", "balance", "blockMap", "pairMatrix",
-                   "designInterp", "decision", "report"))
+                   "designInterp", "decision", "report", "reportCode"))
         expect_false(res[[item]]$visible, info = item)
 })
 
@@ -52,16 +52,17 @@ test_that("statements without blocks show the design and nothing to draw", {
 
 test_that("a complete design fills every result", {
     res <- runTfc()
-    expect_identical(designValue(res, "Statements"), "9 (1 reverse-keyed)")
-    expect_identical(designValue(res, "Comparisons"), "9 (9 between traits)")
-    expect_identical(designValue(res, "Complete blocks"), "3 of 3")
+    for (one in list(c("Statements", 9), c("Reverse-keyed statements", 1), c("Declared blocks", 3),
+                     c("Complete blocks", 3), c("Comparisons", 9), c("Comparisons between traits", 9)))
+        expect_equal(designValue(res, one[1]), as.numeric(one[2]), info = one[1])
+    expect_match(res$design$notes$type$note, "Unlinked blocks")
     b <- res$blockTable$asDF
     expect_equal(as.numeric(b$ordered), rep(20, 3))
     expect_equal(as.numeric(b$opposite), c(2, 0, 0))
     expect_equal(nrow(res$balance$asDF), 9)
-    expect_match(res$designInterp$content, "Applied interpretation")
+    expect_match(res$designInterp$content, "**Result:**", fixed = TRUE)
     expect_match(res$decision$content, "Estimate the model")
-    expect_match(res$report$content, "library(ThurMod)", fixed = TRUE)
+    expect_match(res$reportCode$content, "library(ThurMod)", fixed = TRUE)
 })
 
 test_that("wrong blocks keep their row, say what to do and have no counts", {
@@ -96,9 +97,9 @@ test_that("a statement in a block but in no trait is named", {
 
 test_that("a design with problems is neither correct nor ready", {
     # A statement left out of the traits shifts the generated blocks, as in the
-    # first trial of the prototype.
+    # first trial of the module.
     # ES: Una afirmación fuera de los rasgos desplaza los bloques generados,
-    # como en la primera prueba del prototipo.
+    # como en la primera prueba del módulo.
     res <- runTfc(blocks = list(block("b1", "c1", "a2"), block("b2", "c2", "a3"), block("b3", "c3")))
     status <- as.character(res$blockTable$asDF$status)
     expect_match(status[1], "Ties")
@@ -125,8 +126,11 @@ test_that("names with spaces, accents, quotes and HTML are kept and escaped", {
     res <- runTfc(data = data, reversed = "ñandú", blocks = list(block(names[1], names[2], names[3])),
                   traits = list(trait("Á & B", names[1]), trait("<i>", names[2]), trait("C", names[3])))
     expect_identical(gsub("\u00a0", " ", as.character(res$balance$asDF$statement)), names)
-    expect_false(grepl("<b>\"", res$report$content, fixed = TRUE))
-    expect_match(res$report$content, "&lt;b&gt;", fixed = TRUE)
+    # The code is a preformatted result, which jamovi shows as it is.
+    # ES: El código es un resultado preformateado, que jamovi muestra tal cual.
+    expect_match(res$reportCode$content, "me gusta <b>", fixed = TRUE)
+    for (item in Filter(function(item) inherits(item, "Text"), res$items))
+        expect_no_match(item$content, "me gusta <b>", fixed = TRUE)
 })
 
 test_that("both plots are drawn", {
@@ -156,8 +160,8 @@ test_that("a larger linked design is drawn too", {
 test_that("the report follows the language: Spanish", {
     withr::local_envvar(LANGUAGE = "es")
     res <- runTfc()
-    expect_match(res$keySummary$content, "Hallazgos clave")
-    expect_match(res$decision$content, "Decisión sugerida")
+    expect_match(res$keySummary$content, "**Hallazgos**", fixed = TRUE)
+    expect_match(res$decision$content, "**Qué hacer:**", fixed = TRUE)
     expect_true("Afirmaciones" %in% as.character(res$design$asDF$element))
 })
 

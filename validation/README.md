@@ -10,7 +10,8 @@ implementation.
 | `estimation_equivalence.R` | The tables of the model against the R code that the report shows, run with ThurMod and lavaan; the RMSEA interval against lavaan's; recovery of the simulated loadings; and `FC` of ThurMod in five unlinked blocks, which must give no scores |
 | `formats_equivalence.R` | Blocks of two, three and four, linked or not, in every complete format: the tables against the R code of the report; the other models against `fit.lavaan()`; and the probabilities of the orders against mvtnorm |
 | `partial_formats.R` | Bias and coverage in simulated data where the module uses its own methods: unknown comparisons and repeated statements |
-| `group_comparison.R` | The differences between groups against a joint model in lavaan; false alarms, detections and coverage in simulated groups; and the precision along the trait against the real error of simulated persons |
+| `group_designs.R` | False alarms, changed blocks found and coverage at 95% of the comparison between groups, in five designs, two sizes and none, one or three changed blocks; and what starting from the solution of all the persons changes |
+| `group_comparison.R` | The differences between groups against a joint model in lavaan, and the precision along the trait against the real error of simulated persons |
 | `simulation_equivalence.R` | The fast estimation of the simulation against lavaan, with 100, 300 and 1000 persons; the R code of the plan; and the number of blocks that it advises, with other persons |
 | `scores_equivalence.R` | The scores against a corrected copy of `get.scores()`, and against the traits that generated the example |
 
@@ -25,6 +26,7 @@ Rscript validation/scores_equivalence.R
 Rscript validation/formats_equivalence.R
 Rscript validation/partial_formats.R
 Rscript validation/group_comparison.R
+Rscript validation/group_designs.R
 Rscript validation/simulation_equivalence.R
 ```
 
@@ -58,13 +60,7 @@ request to `main`, and stop it on any failure.
 | Module, the same 100 persons | .05 / .00 / .08 | 94.3% |
 | Module, 1000 persons | −.01 / .02 / .03 | 95.1% |
 
-Ten simulated samples of 1000 persons for each partial format, three traits:
-
-| Format | Bias of the loadings | Typical error | Coverage of the loadings | Coverage of the scores |
-| --- | --- | --- | --- | --- |
-| Most/least, 6 blocks of four | 0.005 | 0.042 | 95.4% | 94.0% |
-| Single choice, 10 blocks of three | 0.008 | 0.072 | 98.3% | 94.0% |
-| Single choice, 6 blocks of four | 0.010 | 0.083 | 94.1% | 93.6% |
+The results of the partial formats are below, with the date of the current method.
 
 ## Precision and comparison between groups, 2026-12-26
 
@@ -117,6 +113,74 @@ linked) and size (100, 300 and 1000 persons):
 
 The syntax for Mplus was only checked as text (order of the comparisons and signs of the
 starting values): Mplus was not available to run it.
+
+## Unknown comparisons, 2026-12-27 (R 4.6.2, ThurMod 1.1.20, lavaan 0.7-4)
+
+`partial_formats.R 40`: 40 simulated samples of 1000 persons per format, three traits. The
+chain has from 300 to 600 completions; *worth* is the average of the fewest and of the most
+independent completions among the loadings and correlations.
+
+| Format | Usable | Bias of the loadings | Typical error | Coverage of the loadings | Coverage of the correlations | Bias of the correlations | Coverage of the scores | Completions: worth | At a limit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Most/least, 6 blocks of four | 40 of 40 | .003 | .043 | 95.4% | 97.5% | .003 | 94.1% | 300: 85 to 241 | 3% |
+| Single choice, 10 blocks of three | 39 of 40 | .012 | .068 | 97.4% | 88.0% | .025 | 93.8% | 500: 10 to 138 | 81% |
+| Single choice, 6 blocks of four | 40 of 40 | .007 | .076 | 97.3% | 94.2% | −.009 | 94.0% | 590: 7 to 114 | 79% |
+
+The intervals of the correlations between traits fall short with a single choice in blocks of
+three: 88% instead of 95%, with a simulation error of about 3 points.
+
+The same chains pooled as if their first 300 completions were independent, as before this date:
+
+| Format | Samples | Loadings, before and now | Correlations, before and now | Half width of the loadings, before and now |
+| --- | --- | --- | --- | --- |
+| Most/least, 6 blocks of four | 41 | 95.5% and 95.5% | 97.6% and 97.6% | .088 and .088 |
+| Single choice, 10 blocks of three | 32 | 96.9% and 97.2% | 87.5% and 87.5% | .160 and .170 |
+| Single choice, 6 blocks of four | 25 | 93.7% and 98.0% | 92.0% and 93.3% | .170 and .195 |
+
+## Comparison between groups in many designs, 2026-12-27
+
+`group_designs.R`: 100 pairs of groups per case. The fast estimation without lavaan gave the
+same parameters and errors as the module (largest difference 2e-07). Percentages, except the
+bias. The simulation error of a coverage is about 1 to 2 points in each case.
+
+| Design (block size x blocks) | Persons per group | Blocks changed | Usable | False alarms | Changed found | Coverage, means | Coverage, SDs | Bias of the means |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2 x 15, 3 traits | 200 | 0 | 94 | 1 |  | 96 | 95 | .015 |
+| 2 x 15, 3 traits | 200 | 1 | 93 | 2 | 10 | 94 | 95 | −.037 |
+| 2 x 15, 3 traits | 200 | 3 | 96 | 2 | 25 | 89 | 96 | .085 |
+| 2 x 15, 3 traits | 500 | 0 | 100 | 2 |  | 95 | 97 | .006 |
+| 2 x 15, 3 traits | 500 | 1 | 100 | 2 | 86 | 96 | 93 | .001 |
+| 2 x 15, 3 traits | 500 | 3 | 100 | 2 | 53 | 78 | 94 | .081 |
+| 3 x 10, 2 traits | 200 | 0 | 84 | 10 |  | 96 | 95 | .012 |
+| 3 x 10, 2 traits | 200 | 1 | 85 | 5 | 76 | 95 | 96 | .014 |
+| 3 x 10, 2 traits | 200 | 3 | 85 | 2 | 47 | 95 | 94 | .033 |
+| 3 x 10, 2 traits | 500 | 0 | 98 | 1 |  | 96 | 96 | −.002 |
+| 3 x 10, 2 traits | 500 | 1 | 99 | 3 | 100 | 97 | 91 | .006 |
+| 3 x 10, 2 traits | 500 | 3 | 98 | 2 | 93 | 95 | 94 | .005 |
+| 3 x 10, 3 traits | 200 | 0 | 86 | 3 |  | 97 | 96 | −.010 |
+| 3 x 10, 3 traits | 200 | 1 | 80 | 1 | 38 | 94 | 96 | −.008 |
+| 3 x 10, 3 traits | 200 | 3 | 77 | 4 | 51 | 91 | 94 | −.005 |
+| 3 x 10, 3 traits | 500 | 0 | 99 | 5 |  | 96 | 93 | .006 |
+| 3 x 10, 3 traits | 500 | 1 | 99 | 4 | 98 | 95 | 94 | −.002 |
+| 3 x 10, 3 traits | 500 | 3 | 100 | 1 | 97 | 95 | 94 | −.008 |
+| 4 x 8, 2 traits | 200 | 0 | 99 | 7 |  | 91 | 95 | −.001 |
+| 4 x 8, 2 traits | 200 | 1 | 99 | 7 | 54 | 94 | 95 | −.003 |
+| 4 x 8, 2 traits | 200 | 3 | 100 | 4 | 67 | 92 | 92 | −.005 |
+| 4 x 8, 2 traits | 500 | 0 | 100 | 3 |  | 96 | 96 | .011 |
+| 4 x 8, 2 traits | 500 | 1 | 100 | 2 | 100 | 95 | 96 | .005 |
+| 4 x 8, 2 traits | 500 | 3 | 100 | 2 | 99 | 96 | 96 | −.007 |
+| 4 x 8, 3 traits | 200 | 0 | 99 | 2 |  | 96 | 93 | .011 |
+| 4 x 8, 3 traits | 200 | 1 | 99 | 3 | 52 | 95 | 96 | −.004 |
+| 4 x 8, 3 traits | 200 | 3 | 100 | 2 | 60 | 92 | 93 | −.005 |
+| 4 x 8, 3 traits | 500 | 0 | 100 | 4 |  | 94 | 96 | .000 |
+| 4 x 8, 3 traits | 500 | 1 | 100 | 5 | 99 | 94 | 95 | .004 |
+| 4 x 8, 3 traits | 500 | 3 | 100 | 2 | 96 | 95 | 96 | −.001 |
+
+- With 500 persons and at most one changed block, the coverage is 95.6% for the means and 94.8%
+  for the standard deviations, and 3.1% of the pairs had a false alarm.
+- With three changed blocks it falls to 91.7%, and to 78% with blocks of two.
+- Starting from the solution of all the persons changed nothing measurable in 750 pairs, and
+  neither did the old rule that kept any impossible variance of a group.
 
 ## What this shows
 

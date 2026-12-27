@@ -39,6 +39,23 @@
 # los sortea del modelo, dado lo que cada persona sí respondió, estima cada
 # conjunto completado y combina los resultados (reglas de Rubin).
 #
+# The completions come from one chain, each one starting from the one before, so
+# they are not independent: with a single choice, 300 of them can be worth fewer
+# than ten. Rubin's rules assume independent imputations. Drawing only distant
+# completions would make them independent and throw the rest away; instead, the
+# distance at which they become independent is measured from the autocorrelation of
+# each parameter (.tl_chain_distance()), and the rules use the number of independent
+# completions that the chain is worth, not its length. The chain goes on, up to a
+# limit, while that number is small.
+# ES: Las compleciones salen de una sola cadena, cada una a partir de la anterior,
+# así que no son independientes: con elección única, 300 pueden valer menos que
+# diez. Las reglas de Rubin suponen imputaciones independientes. Quedarse solo con
+# compleciones distantes las haría independientes y desperdiciaría las demás; en su
+# lugar, la distancia a la que dejan de depender se mide con la autocorrelación de
+# cada parámetro (.tl_chain_distance()), y las reglas usan el número de compleciones
+# independientes a las que equivale la cadena, no su longitud. La cadena sigue, hasta
+# un límite, mientras ese número sea pequeño.
+#
 # validation/partial_formats.R checks bias and coverage with simulated data.
 # ES: validation/partial_formats.R comprueba el sesgo y la cobertura con datos
 # simulados.
@@ -172,7 +189,7 @@
 # Multiple imputation. A first run of quick estimations moves away from the
 # start; then each imputation uses parameters drawn with their uncertainty and is
 # estimated again, and all are pooled. lavaan gives the sampling error and the fit
-# in some of them. Fit measures are averages, and
+# in some of them, one per round. Fit measures are averages, and
 # they are optimistic because the completed part comes from the model itself.
 # ES: Imputación múltiple. Una primera serie de estimaciones rápidas se aleja del
 # inicio; después, cada imputación usa parámetros sorteados con su
@@ -181,7 +198,8 @@
 # propio modelo.
 # -----------------------------------------------------------------------------
 .tl_fit_partial <- function(input, y, estimator, level, checkpoint,
-                            rounds = 5, steps = 60, burn_in = 50, seed = 2026) {
+                            rounds = 5, steps = 60, burn_in = 50, seed = 2026,
+                            max_rounds = 10, enough = 10) {
     # The linked group of blocks of each statement and of each comparison.
     # ES: El grupo de bloques enlazados de cada afirmación y de cada comparación.
     block_group <- .tl_block_groups(input$blocks)
@@ -190,7 +208,7 @@
             which(rowSums(input$blocks == i) > 0)[1], integer(1))],
         pair = block_group[input$pairs$block])
     chain <- .tl_with_seed(seed, .tl_partial_chain(
-        input, y, estimator, checkpoint, groups, rounds, steps, burn_in))
+        input, y, estimator, checkpoint, groups, rounds, steps, burn_in, max_rounds, enough))
     if (length(chain$fits) < rounds)
         return(list(problems = list(list(code = "not_converged"))))
     pooled <- .tl_partial_pool(input, chain, groups)
@@ -200,6 +218,12 @@
                                       dimnames = list(NULL, c("observed", "expected"))))
     out <- .tl_model_tables(input, y, pooled$estimates, as.list(average("measures")), residuals, level)
     out$imputations <- length(chain$draws)
+    # What the chain is worth, for the loadings and correlations, and how often a
+    # value had to be brought back to its limits.
+    # ES: A cuánto equivale la cadena, en cargas y correlaciones, y cada cuánto hubo
+    # que devolver un valor a sus límites.
+    out$independent <- range(pooled$independent[pooled$estimates$kind %in% c("std", "r")])
+    out$limited <- mean(chain$limited)
     # Share of the loadings' uncertainty that comes from the unknown comparisons.
     # ES: Parte de la incertidumbre de las cargas que viene de las comparaciones
     # sin conocer.
@@ -226,13 +250,31 @@
     pars
 }
 
-# The chain of completions. Output: list(fits: one of lavaan per round, draws: the
-# parameters of every step after the first ones), or NULL when the data do not
-# hold the model.
-# ES: La cadena de compleciones. Salida: list(fits: uno de lavaan por ronda, draws:
-# los parámetros de cada paso después de los primeros), o NULL si los datos no
-# sostienen el modelo.
-.tl_partial_chain <- function(input, y, estimator, checkpoint, groups, rounds, steps, burn_in) {
+# The chain of completions: `rounds` rounds of `steps` completions, and more, up to
+# `max_rounds`, while it is worth fewer than `enough` independent completions for
+# some standardized loading or correlation. Output: list(fits: one of lavaan per
+# round, draws: the parameters of every step after the first ones, limited: whether
+# each of those steps had a value brought back to its limits), or NULL when the data
+# do not hold the model.
+# ES: La cadena de compleciones: `rounds` rondas de `steps` compleciones, y más, hasta
+# `max_rounds`, mientras equivalga a menos de `enough` compleciones independientes en
+# alguna carga estandarizada o correlación. Salida: list(fits: uno de lavaan por
+# ronda, draws: los parámetros de cada paso después de los primeros, limited: si en
+# cada uno de esos pasos hubo que devolver un valor a sus límites), o NULL si los
+# datos no sostienen el modelo.
+#
+# The limits: unique variances from 0.1 to 5, with 1 in the first statement of each
+# linked group; loadings up to 3 times the root of their unique variance, that is
+# 3 / sqrt(10) = .949 standardized; and correlations between traits halved when their
+# matrix is almost singular. They work as a prior that gives no weight to
+# anything beyond them.
+# ES: Los límites: varianzas únicas de 0,1 a 5, con 1 en la primera afirmación de cada
+# grupo enlazado; cargas de hasta 3 veces la raíz de su varianza única, es decir
+# 3 / sqrt(10) = 0,949 estandarizada; y correlaciones entre rasgos a la mitad cuando
+# su matriz es casi singular. Funcionan como una distribución previa que no da peso a
+# nada fuera de ellos.
+.tl_partial_chain <- function(input, y, estimator, checkpoint, groups, rounds, steps, burn_in,
+                              max_rounds = rounds, enough = 0) {
     n <- length(input$statements)
     rescale <- function(pars) .tl_partial_rescale(pars, groups)
     now <- list(loading = 0.7 * input$direction, unique = rep(0.5, n),
@@ -244,6 +286,7 @@
     # al rango posible, para que una compleción desafortunada no detenga la
     # cadena; si ocurre a menudo, los datos no sostienen el modelo.
     usable <- 0
+    at_limit <- FALSE
     utilities <- NULL
     next_completion <- function(now) {
         made <- .tl_complete(y, input, now, now$correlation, utilities,
@@ -262,9 +305,11 @@
         unique <- pmin(pmax(found$unique, 0.1), 5)
         limit <- 3 * sqrt(unique)
         loading <- found$loading * sqrt(unique / pmax(found$unique, 0.1))
+        singular <- min(eigen(found$correlation, TRUE, TRUE)$values) < 0.02
+        at_limit <<- singular || any(unique != found$unique | abs(loading) > limit)
         found$loading <- pmin(pmax(loading, -limit), limit)
         found$unique <- unique
-        if (min(eigen(found$correlation, TRUE, TRUE)$values) < 0.02)
+        if (singular)
             found$correlation <- stats::cov2cor(found$correlation + diag(nrow(found$correlation)))
         solution <<- found
         found$threshold <- .tl_start_thresholds(complete, input, found)
@@ -283,7 +328,8 @@
     # apenas cambia de una compleción a otra.
     fits <- list()
     draws <- list()
-    for (attempt in seq_len(3 * rounds)) {
+    limited <- logical(0)
+    for (attempt in seq_len(3 * max_rounds)) {
         checkpoint()
         complete <- next_completion(now)
         fit <- .tl_estimate(input, complete, estimator, cold = FALSE)
@@ -300,19 +346,58 @@
         for (step in seq_len(steps)) {
             now <- quick(rescale(.tl_draw(root, now, input)))
             draws[[length(draws) + 1]] <- now
+            limited[length(draws)] <- at_limit
         }
-        if (length(fits) == rounds)
+        if (length(fits) == max_rounds ||
+            (length(fits) >= rounds && min(.tl_chain_worth(draws)) >= enough))
             break
     }
-    list(fits = fits, draws = draws)
+    list(fits = fits, draws = draws, limited = limited)
+}
+
+# Independent completions that a chain is worth, for each standardized loading and
+# correlation. ES: Compleciones independientes a las que equivale una cadena, para
+# cada carga estandarizada y cada correlación.
+.tl_chain_worth <- function(draws) {
+    values <- vapply(draws, function(d) c(d$loading / sqrt(d$loading^2 + d$unique),
+                                          d$correlation[upper.tri(d$correlation)]),
+                     numeric(length(draws[[1]]$loading) + choose(ncol(draws[[1]]$correlation), 2)))
+    length(draws) / apply(values, 1, .tl_chain_distance)
+}
+
+# Steps between two completions that count as independent: the integrated
+# autocorrelation time, 1 + 2 * the sum of the autocorrelations. The sum stops where
+# the sum of two consecutive ones is no longer positive, because beyond that there is
+# only noise (initial positive sequence; Geyer, 1992). Never less than 1.
+# ES: Pasos entre dos compleciones que cuentan como independientes: el tiempo de
+# autocorrelación integrado, 1 + 2 * la suma de las autocorrelaciones. La suma se
+# detiene donde la de dos consecutivas deja de ser positiva, porque más allá solo hay
+# ruido (secuencia positiva inicial; Geyer, 1992). Nunca menos de 1.
+.tl_chain_distance <- function(x) {
+    if (length(x) < 8 || stats::var(x) < 1e-20)
+        return(1)
+    r <- stats::acf(x, lag.max = length(x) %/% 2, plot = FALSE)$acf[, 1, 1]
+    pair <- r[seq(1, length(r) - 1, 2)] + r[seq(2, length(r), 2)]
+    end <- which(pair <= 0)[1]
+    if (!is.na(end))
+        pair <- pair[seq_len(end - 1)]
+    max(1, 2 * sum(pair) - 1)
 }
 
 # One estimate per parameter: the average of the chain, with the error within a
-# completion and among them. Output: list(estimates, missing: share of the error of
-# each parameter that comes from the unknown comparisons).
+# completion and among them. Rubin's rules, with the number of independent
+# completions that the chain is worth for that parameter in place of the number of
+# completions. The variance among dependent completions falls short, because they
+# stay close to each other, and is corrected with the same number.
+# Output: list(estimates, missing: share of the error of each parameter that comes
+# from the unknown comparisons, independent: that number for each parameter).
 # ES: Una estimación por parámetro: la media de la cadena, con el error dentro de una
-# compleción y entre ellas. Salida: list(estimates, missing: parte del error de cada
-# parámetro que viene de las comparaciones sin conocer).
+# compleción y entre ellas. Son las reglas de Rubin, con el número de compleciones
+# independientes a las que equivale la cadena en ese parámetro en lugar del número de
+# compleciones. La varianza entre compleciones dependientes se queda corta, porque
+# están cerca unas de otras, y se corrige con el mismo número.
+# Salida: list(estimates, missing: parte del error de cada parámetro que viene de las
+# comparaciones sin conocer, independent: ese número para cada parámetro).
 .tl_partial_pool <- function(input, chain, groups) {
     fits <- chain$fits
     draws <- chain$draws
@@ -335,10 +420,12 @@
     est <- vapply(draws, function(d) scaled(d$unique)(as_estimates(d)), numeric(length(kind)))
     within <- rowMeans(vapply(fits, function(f)
         scaled(f$estimates$est[kind == "unique"])(f$estimates$se)^2, numeric(length(kind))))
-    among <- apply(est, 1, stats::var) * (1 + 1 / length(draws))
+    # At least two: a variance needs them. ES: Al menos dos: una varianza las necesita.
+    worth <- pmax(length(draws) / apply(est, 1, .tl_chain_distance), 2)
+    among <- rowMeans((est - rowMeans(est))^2) / (1 - 1 / worth) * (1 + 1 / worth)
     estimates <- data.frame(kind = fits[[1]]$estimates$kind, est = rowMeans(est),
                             se = sqrt(within + among),
-                            df = (length(draws) - 1) * (1 + within / pmax(among, 1e-12))^2)
+                            df = (worth - 1) * (1 + within / pmax(among, 1e-12))^2)
     # Back to the usual scale: the first unique variance of each group is 1.
     # ES: De vuelta a la escala habitual: la primera varianza única de cada grupo
     # es 1.
@@ -346,7 +433,8 @@
     back <- scaled(first)
     estimates$est <- back(estimates$est)
     estimates$se <- back(estimates$se)
-    list(estimates = estimates, missing = among / (within + among))
+    list(estimates = estimates, missing = among / (within + among),
+         independent = worth)
 }
 
 # Square root of a covariance matrix that may lack some dimension.

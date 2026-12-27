@@ -992,6 +992,9 @@
             "Group": [
                 ""
             ],
+            "Group {group}. The unique variance of these statements was estimated below zero, or so close to it that their loading was almost 1: {statements}. Their intervals include positive values, so it was kept at 0.05 and the group was estimated again. A difference in that variance cannot be seen.": [
+                ""
+            ],
             "Group {group}. {reason}": [
                 ""
             ],
@@ -1113,6 +1116,9 @@
                 ""
             ],
             "Highest standardized loading": [
+                ""
+            ],
+            "Holm's adjustment also covered the {n} pairs of groups; the tests of equal loadings and thresholds and those of the means were not adjusted for that number.": [
                 ""
             ],
             "How good each statement sounds (optional, one per line, as statement: value)": [
@@ -1592,7 +1598,7 @@
             "Order": [
                 ""
             ],
-            "p adjusted with Holm's method over all the tests of each pair of groups. Change: for persons with the same traits, how much the probability of preferring one statement to the other changes between the groups, on average and without its sign (0.10 is 10 points in 100). The difference belongs to the block: the data cannot tell which of its statements causes it.": [
+            "p adjusted with Holm's method over the two tests of all the blocks, in all the pairs of groups compared. Change: for persons with the same traits, how much the probability of preferring one statement to the other changes between the groups, on average and without its sign (0.10 is 10 points in 100). The difference belongs to the block: the data cannot tell which of its statements causes it.": [
                 ""
             ],
             "Paired comparisons (1 = first preferred, 0 or 2 = second)": [
@@ -2096,6 +2102,9 @@
             "Single block": [
                 ""
             ],
+            "So that an extreme completion could not stop the chain, the parameters were truncated in each step: unique variances from 0.1 to 5, with 1 in the statement that sets the scale; standardized loadings up to .949 in absolute value; and correlations between traits halved when their matrix was almost singular. These limits work as prior information. Some value reached them in {percent}% of the completions.": [
+                ""
+            ],
             "Some statements appeared in several blocks.": [
                 ""
             ],
@@ -2222,6 +2231,30 @@
             "Target": [
                 ""
             ],
+            "The answers leave some comparisons unknown. They were completed {n} times by multiple imputation from the model, in a single chain in which each completion starts from the one before, and the results were pooled. The completions are not independent: for the loadings and correlations they are worth between {min} and {max} independent ones. The standard errors take this into account, but the part that comes from the unknown comparisons is approximate. The fit is an average and is optimistic, because the completed part comes from the model itself.": [
+                ""
+            ],
+            "The comparisons that the answers left unknown were completed by multiple imputation from the model: {n} completions of a single sequential chain (Gibbs sampling), with parameters drawn from their sampling distribution, pooled with Rubin's rules. Successive completions are autocorrelated, so the rules used, for each parameter, the number of independent completions that the chain is worth (from {min} to {max} for the loadings and correlations), estimated from the autocorrelation; the variance between completions is therefore approximate. The fit measures are averages.": [
+                ""
+            ],
+            "The groups {groups} were compared with {reference} as the reference. The model was estimated in each group separately, without equal parameters between groups (following Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests, with the remaining blocks as anchors and Holm's adjustment over the two tests of all the blocks.": [
+                ""
+            ],
+            "The model of all the persons kept the unique variance of these statements at 0.05, and so did every group: %s. A difference between groups in that variance cannot be seen.": [
+                ""
+            ],
+            "The search in each group started from the solution of all the persons together.": [
+                ""
+            ],
+            "The standard errors take the parameters of the model as known, so they do not include the uncertainty of completing the unknown comparisons.": [
+                ""
+            ],
+            "The unique variance of these statements was estimated below zero, which is impossible, or so close to it that their loading was almost 1: %s. Their intervals include positive values, so sampling error alone can explain it. It was kept at 0.05 and the model was estimated again. Interpret them with care: a loading so close to 1 is rarely real.": [
+                ""
+            ],
+            "The unique variances that this solution kept at 0.05 were also kept in every group, which favors invariance in these statements: %s.": [
+                ""
+            ],
             "The {opposite} comparisons of opposite direction push the classical correlations up and the {same} of the same direction push them down.": [
                 ""
             ],
@@ -2232,9 +2265,6 @@
                 ""
             ],
             "The 95%% intervals contain the assumed value %.0f%% of the time, on average.": [
-                ""
-            ],
-            "The answers leave some comparisons unknown. They were completed %d times by multiple imputation from the model, and the results were pooled. The fit is an average and is optimistic, because the completed part comes from the model itself.": [
                 ""
             ],
             "The answers of this format leave comparisons unknown, and the module completes them by multiple imputation. Mplus would treat them in another way, so the results can differ.": [
@@ -2277,9 +2307,6 @@
                 ""
             ],
             "the color and the shape tell linked and unlinked designs apart; the name gives the size and the number of blocks; dashed line, your target.": [
-                ""
-            ],
-            "The comparisons that the answers left unknown were completed %d times by multiple imputation from the model, with parameters drawn from their sampling distribution, and the results were pooled with Rubin's rules; the fit measures are averages.": [
                 ""
             ],
             "The correlations between traits are too close to 1 or -1 to separate the traits: %s. This is frequent with few traits and only positive statements, even when the fit is good.": [
@@ -2351,9 +2378,6 @@
             "The error is largest at these scores: %s.": [
                 ""
             ],
-            "The estimated unique variance of these statements was slightly negative, which is impossible but can come from sampling error alone: %s. It was kept at 0.05 and the model was estimated again. Interpret them with care: a loading so close to 1 is rarely real.": [
-                ""
-            ],
             "the estimation did not converge.": [
                 ""
             ],
@@ -2364,9 +2388,6 @@
                 ""
             ],
             "The fit was χ²({df}) = {chisq}, p {p}, CFI = {cfi}, RMSEA = {rmsea}, 90% CI [{lower}, {upper}], SRMR = {srmr}.": [
-                ""
-            ],
-            "The groups {groups} were compared with {reference} as the reference. The model was estimated in each group separately (free baseline; Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests adjusted with Holm's method, with the remaining blocks as anchors.": [
                 ""
             ],
             "The groups were not compared. The comparison needs the complete order of each block, and these answers leave comparisons unknown.": [
@@ -2600,6 +2621,9 @@
             "The values are the ones you entered; the module does not compute them. A block is unbalanced when its range is larger than %s.": [
                 ""
             ],
+            "Their standard errors take the parameters as known and do not include the uncertainty of the imputation.": [
+                ""
+            ],
             "Their standard errors were multiplied by a factor obtained by simulation, because repeated statements bring the same error to several blocks.": [
                 ""
             ],
@@ -2631,6 +2655,9 @@
                 ""
             ],
             "These models put more or fewer conditions on the same choices. Comparing them shows which conditions the data accept.": [
+                ""
+            ],
+            "These p values are not adjusted for the number of pairs of groups (%d).": [
                 ""
             ],
             "These sample sizes cannot be used: %s. Write whole numbers from 50 to 5000, separated by commas.": [

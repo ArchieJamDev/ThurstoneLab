@@ -28,6 +28,17 @@ other modules of the suite:
 * A single block can be deleted from the list of blocks: its button was hidden with blocks
   of two or three, and stopped with an error of jamovi.
 * The methods paragraph names only the groups that were compared, not all of them.
+* **Unknown comparisons: honest errors.** The completions of most/least and single choice
+  form one chain and are not independent, but their errors were computed as if they were.
+  Now the module measures the autocorrelation, uses the number of independent completions
+  that the chain is worth, and goes on up to 600 completions if it is small. The report says
+  that number, the limits within which the parameters are kept and how often they were reached,
+  and that the errors of the scores do not include the imputation. The errors of a single
+  choice change a little, and it can take up to twice as long.
+* **Comparison between groups.** With three or more groups, Holm's adjustment covers all the
+  pairs, so p values are higher than before. A unique variance is kept above zero in a group
+  only under the conditions of the main analysis, and always with a warning. The methods
+  paragraph says what each group takes from the solution of all the persons.
 * If the comparison of a group fails, the notice gives the message of R.
 * The table and the key findings of the simulation give the same margin for the percentage
   of usable solutions.

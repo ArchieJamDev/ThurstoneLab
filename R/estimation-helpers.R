@@ -537,7 +537,7 @@
         model <- .tl_model_tables(input, y, found$estimates, found$measures, found$residuals,
                                   level, found$messages, held)
         model$covariance <- found$covariance
-        more <- .tl_near_zero(model, group = !is.null(input$start))
+        more <- .tl_near_zero(model)
         if (length(more) == 0)
             break
         checkpoint()
@@ -560,25 +560,23 @@
 # muestreo. Si no, la solución sigue sin poder usarse. Los resultados nombran las
 # afirmaciones fijadas.
 #
-# group - whether the persons are a group of a sample whose model can be used. That
-#   model shows that the statements have a unique variance, so an impossible one
-#   in the group is a matter of its size, and it is kept above zero without the
-#   two conditions. Otherwise a trait can collapse into that single statement.
-# ES: group - si las personas son un grupo de una muestra cuyo modelo se puede
-#   usar. Ese modelo muestra que las afirmaciones tienen varianza única, así que
-#   una imposible en el grupo se debe a su tamaño, y se mantiene por encima de cero
-#   sin las dos condiciones. Si no, un rasgo puede reducirse a esa sola afirmación.
+# The rule is the same for all the persons and for each group. A group used to be
+# rescued whatever its problems, which could hide a block that works differently or
+# a group too small; now its solution is not usable, and the results say why.
+# ES: La regla es la misma para todas las personas y para cada grupo. Antes un grupo
+# se rescataba fueran cuales fueran sus problemas, lo que podía ocultar un bloque que
+# funciona distinto o un grupo demasiado pequeño; ahora su solución no se puede usar,
+# y los resultados dicen por qué.
 # -----------------------------------------------------------------------------
-.tl_near_zero <- function(model, group = FALSE) {
+.tl_near_zero <- function(model) {
     codes <- vapply(model$problems, function(p) p$code, character(1))
     possible <- codes %in% c("negative_variance", "extreme_loading")
-    if (!any(possible) || !(group || all(possible)))
+    if (length(codes) == 0 || !all(possible))
         return(integer(0))
     l <- model$loadings
-    low <- which(l$unique <= 0 | (abs(l$std) > 0.99 & l$unique < 0.05))
-    if (group)
-        return(setdiff(low, model$held))
-    if (length(low) > 0 && all(is.finite(l$unique_se[low])) && all(l$unique[low] + 1.96 * l$unique_se[low] > 0)) low
+    low <- setdiff(which(l$unique <= 0 | (abs(l$std) > 0.99 & l$unique < 0.05)), model$held)
+    if (length(low) > 0 && all(is.finite(l$unique_se[low])) &&
+        all(l$unique[low] + 1.96 * l$unique_se[low] > 0)) low
     else integer(0)
 }
 

@@ -1411,6 +1411,10 @@ msgstr "Generar bloques en orden"
 msgid "Group"
 msgstr "Grupo"
 
+#: R/texts.R
+msgid "Group {group}. The unique variance of these statements was estimated below zero, or so close to it that their loading was almost 1: {statements}. Their intervals include positive values, so it was kept at 0.05 and the group was estimated again. A difference in that variance cannot be seen."
+msgstr "Grupo {group}. La varianza única de estas afirmaciones se estimó por debajo de cero, o tan cerca de él que su carga era casi 1: {statements}. Sus intervalos incluyen valores positivos, así que se mantuvo en 0.05 y se volvió a estimar el grupo. Una diferencia en esa varianza no se puede ver."
+
 #: R/tfc.b.R
 msgid "Group {group}. {reason}"
 msgstr "Grupo {group}. {reason}"
@@ -1583,6 +1587,10 @@ msgstr "El número más alto"
 #: tfplan/options/loadingHigh.title
 msgid "Highest standardized loading"
 msgstr "Carga estandarizada más alta"
+
+#: R/texts.R
+msgid "Holm's adjustment also covered the {n} pairs of groups; the tests of equal loadings and thresholds and those of the means were not adjusted for that number."
+msgstr "El ajuste de Holm abarcó también las {n} parejas de grupos; los contrastes de igualdad de cargas y umbrales y los de las medias no se ajustaron por ese número."
 
 #: tfc/ui[9][0][0].label
 msgid "How good each statement sounds (optional, one per line, as statement: value)"
@@ -2250,8 +2258,8 @@ msgid "Order"
 msgstr "Orden"
 
 #: R/texts.R
-msgid "p adjusted with Holm's method over all the tests of each pair of groups. Change: for persons with the same traits, how much the probability of preferring one statement to the other changes between the groups, on average and without its sign (0.10 is 10 points in 100). The difference belongs to the block: the data cannot tell which of its statements causes it."
-msgstr "p ajustada con el método de Holm sobre todos los contrastes de cada pareja de grupos. Cambio: en personas con los mismos rasgos, cuánto cambia entre los grupos la probabilidad de preferir una afirmación a la otra, en promedio y sin su signo (0.10 son 10 puntos de cada 100). La diferencia es del bloque: los datos no pueden decir cuál de sus afirmaciones la causa."
+msgid "p adjusted with Holm's method over the two tests of all the blocks, in all the pairs of groups compared. Change: for persons with the same traits, how much the probability of preferring one statement to the other changes between the groups, on average and without its sign (0.10 is 10 points in 100). The difference belongs to the block: the data cannot tell which of its statements causes it."
+msgstr "p ajustada con el método de Holm sobre los dos contrastes de todos los bloques, en todas las parejas de grupos comparadas. Cambio: en personas con los mismos rasgos, cuánto cambia entre los grupos la probabilidad de preferir una afirmación a la otra, en promedio y sin su signo (0.10 son 10 puntos de cada 100). La diferencia es del bloque: los datos no pueden decir cuál de sus afirmaciones la causa."
 
 #: tfc/options/format/pairs.title
 msgid "Paired comparisons (1 = first preferred, 0 or 2 = second)"
@@ -2983,6 +2991,10 @@ msgid "Single block"
 msgstr "Un solo bloque"
 
 #: R/texts.R
+msgid "So that an extreme completion could not stop the chain, the parameters were truncated in each step: unique variances from 0.1 to 5, with 1 in the statement that sets the scale; standardized loadings up to .949 in absolute value; and correlations between traits halved when their matrix was almost singular. These limits work as prior information. Some value reached them in {percent}% of the completions."
+msgstr "Para que una compleción extrema no detuviera la cadena, los parámetros se truncaron en cada paso: varianzas únicas de 0.1 a 5, con 1 en la afirmación que fija la escala; cargas estandarizadas de hasta .949 en valor absoluto; y correlaciones entre rasgos reducidas a la mitad cuando su matriz era casi singular. Estos límites funcionan como información previa. Algún valor los alcanzó en el {percent}% de las compleciones."
+
+#: R/texts.R
 msgid "Some statements appeared in several blocks."
 msgstr "Algunas afirmaciones aparecían en varios bloques."
 
@@ -3162,6 +3174,38 @@ msgid "Target"
 msgstr "Objetivo"
 
 #: R/texts.R
+msgid "The answers leave some comparisons unknown. They were completed {n} times by multiple imputation from the model, in a single chain in which each completion starts from the one before, and the results were pooled. The completions are not independent: for the loadings and correlations they are worth between {min} and {max} independent ones. The standard errors take this into account, but the part that comes from the unknown comparisons is approximate. The fit is an average and is optimistic, because the completed part comes from the model itself."
+msgstr "Las respuestas dejan algunas comparaciones sin conocer. Se completaron {n} veces por imputación múltiple a partir del modelo, en una sola cadena en la que cada compleción parte de la anterior, y se combinaron los resultados. Las compleciones no son independientes: en las cargas y correlaciones equivalen a entre {min} y {max} independientes. Los errores estándar lo tienen en cuenta, pero la parte que viene de las comparaciones sin conocer es aproximada. El ajuste es un promedio y es optimista, porque la parte completada viene del propio modelo."
+
+#: R/texts.R
+msgid "The comparisons that the answers left unknown were completed by multiple imputation from the model: {n} completions of a single sequential chain (Gibbs sampling), with parameters drawn from their sampling distribution, pooled with Rubin's rules. Successive completions are autocorrelated, so the rules used, for each parameter, the number of independent completions that the chain is worth (from {min} to {max} for the loadings and correlations), estimated from the autocorrelation; the variance between completions is therefore approximate. The fit measures are averages."
+msgstr "Las comparaciones que las respuestas dejaron sin conocer se completaron por imputación múltiple a partir del modelo: {n} compleciones de una sola cadena secuencial (muestreo de Gibbs), con parámetros extraídos de su distribución muestral, combinadas con las reglas de Rubin. Las compleciones sucesivas están autocorrelacionadas, así que las reglas usaron, en cada parámetro, el número de compleciones independientes a las que equivale la cadena (de {min} a {max} en las cargas y correlaciones), estimado con la autocorrelación; por eso la varianza entre compleciones es aproximada. Las medidas de ajuste son promedios."
+
+#: R/texts.R
+msgid "The groups {groups} were compared with {reference} as the reference. The model was estimated in each group separately, without equal parameters between groups (following Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests, with the remaining blocks as anchors and Holm's adjustment over the two tests of all the blocks."
+msgstr "Se compararon los grupos {groups}, con {reference} como referencia. El modelo se estimó en cada grupo por separado, sin igualar parámetros entre grupos (como proponen Lee et al., 2021), y los parámetros se compararon dejando que difirieran las medias y las desviaciones estándar de los rasgos. La igualdad de cargas y la de umbrales se contrastaron con estadísticos escalados y desplazados (Asparouhov y Muthén, 2010), y cada bloque con contrastes de Wald, con los demás bloques como anclas y el ajuste de Holm sobre los dos contrastes de todos los bloques."
+
+#: R/texts.R
+msgid "The model of all the persons kept the unique variance of these statements at 0.05, and so did every group: %s. A difference between groups in that variance cannot be seen."
+msgstr "El modelo de todas las personas mantuvo en 0.05 la varianza única de estas afirmaciones, y también cada grupo: %s. Una diferencia entre grupos en esa varianza no se puede ver."
+
+#: R/texts.R
+msgid "The search in each group started from the solution of all the persons together."
+msgstr "La búsqueda en cada grupo partió de la solución de todas las personas juntas."
+
+#: R/texts.R
+msgid "The standard errors take the parameters of the model as known, so they do not include the uncertainty of completing the unknown comparisons."
+msgstr "Los errores estándar toman los parámetros del modelo como conocidos, así que no incluyen la incertidumbre de completar las comparaciones sin conocer."
+
+#: R/texts.R
+msgid "The unique variance of these statements was estimated below zero, which is impossible, or so close to it that their loading was almost 1: %s. Their intervals include positive values, so sampling error alone can explain it. It was kept at 0.05 and the model was estimated again. Interpret them with care: a loading so close to 1 is rarely real."
+msgstr "La varianza única de estas afirmaciones se estimó por debajo de cero, lo que es imposible, o tan cerca de él que su carga era casi 1: %s. Sus intervalos incluyen valores positivos, así que puede deberse solo al error de muestreo. Se mantuvo en 0.05 y se volvió a estimar el modelo. Interprételas con cautela: una carga tan cercana a 1 rara vez es real."
+
+#: R/texts.R
+msgid "The unique variances that this solution kept at 0.05 were also kept in every group, which favors invariance in these statements: %s."
+msgstr "Las varianzas únicas que esa solución mantuvo en 0.05 se mantuvieron también en cada grupo, lo que favorece la invarianza en estas afirmaciones: %s."
+
+#: R/texts.R
 msgid "The {opposite} comparisons of opposite direction push the classical correlations up and the {same} of the same direction push them down."
 msgstr "Las {opposite} comparaciones de dirección opuesta suben las correlaciones clásicas y las {same} de la misma dirección las bajan."
 
@@ -3176,10 +3220,6 @@ msgstr "Los %d rasgos alcanzan 0.70, un valor orientativo. Decidir sobre persona
 #: R/texts.R
 msgid "The 95%% intervals contain the assumed value %.0f%% of the time, on average."
 msgstr "Los intervalos al 95 %% contienen el valor supuesto el %.0f %% de las veces, en promedio."
-
-#: R/texts.R
-msgid "The answers leave some comparisons unknown. They were completed %d times by multiple imputation from the model, and the results were pooled. The fit is an average and is optimistic, because the completed part comes from the model itself."
-msgstr "Las respuestas dejan algunas comparaciones sin conocer. Se completaron %d veces por imputación múltiple a partir del modelo y se combinaron los resultados. El ajuste es un promedio y es optimista, porque la parte completada viene del propio modelo."
 
 #: R/texts.R
 msgid "The answers of this format leave comparisons unknown, and the module completes them by multiple imputation. Mplus would treat them in another way, so the results can differ."
@@ -3236,10 +3276,6 @@ msgstr "el color y la forma son el rasgo; la barra contiene el 95 % de las estim
 #: R/help-texts.R
 msgid "the color and the shape tell linked and unlinked designs apart; the name gives the size and the number of blocks; dashed line, your target."
 msgstr "el color y la forma distinguen los diseños enlazados de los demás; el nombre da el número de bloques y su tamaño; línea discontinua, su objetivo."
-
-#: R/texts.R
-msgid "The comparisons that the answers left unknown were completed %d times by multiple imputation from the model, with parameters drawn from their sampling distribution, and the results were pooled with Rubin's rules; the fit measures are averages."
-msgstr "Las comparaciones que las respuestas dejaron sin conocer se completaron %d veces por imputación múltiple a partir del modelo, con parámetros extraídos de su distribución muestral, y los resultados se combinaron con las reglas de Rubin; las medidas de ajuste son promedios."
 
 #: R/texts.R
 msgid "The correlations between traits are too close to 1 or -1 to separate the traits: %s. This is frequent with few traits and only positive statements, even when the fit is good."
@@ -3334,10 +3370,6 @@ msgid "The error is largest at these scores: %s."
 msgstr "El error es mayor en estas puntuaciones: %s."
 
 #: R/texts.R
-msgid "The estimated unique variance of these statements was slightly negative, which is impossible but can come from sampling error alone: %s. It was kept at 0.05 and the model was estimated again. Interpret them with care: a loading so close to 1 is rarely real."
-msgstr "La varianza única estimada de estas afirmaciones salió ligeramente negativa, lo que es imposible pero puede deberse solo al error de muestreo: %s. Se mantuvo en 0.05 y se volvió a estimar el modelo. Interprételas con cautela: una carga tan cercana a 1 rara vez es real."
-
-#: R/texts.R
 msgid "the estimation did not converge."
 msgstr "la estimación no convergió."
 
@@ -3352,10 +3384,6 @@ msgstr "La primera línea de la sintaxis, un comentario para Mplus, tiene el có
 #: R/texts.R
 msgid "The fit was χ²({df}) = {chisq}, p {p}, CFI = {cfi}, RMSEA = {rmsea}, 90% CI [{lower}, {upper}], SRMR = {srmr}."
 msgstr "El ajuste fue χ²({df}) = {chisq}, p {p}, CFI = {cfi}, RMSEA = {rmsea}, IC 90 % [{lower}, {upper}], SRMR = {srmr}."
-
-#: R/texts.R
-msgid "The groups {groups} were compared with {reference} as the reference. The model was estimated in each group separately (free baseline; Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests adjusted with Holm's method, with the remaining blocks as anchors."
-msgstr "Se compararon los grupos {groups}, con {reference} como referencia. El modelo se estimó en cada grupo por separado (línea base libre; Lee et al., 2021) y los parámetros se compararon dejando que difirieran las medias y las desviaciones estándar de los rasgos. La igualdad de cargas y la de umbrales se contrastaron con estadísticos escalados y desplazados (Asparouhov y Muthén, 2010), y cada bloque con contrastes de Wald ajustados con el método de Holm, con los demás bloques como anclas."
 
 #: R/texts.R
 msgid "The groups were not compared. The comparison needs the complete order of each block, and these answers leave comparisons unknown."
@@ -3666,6 +3694,10 @@ msgid "The values are the ones you entered; the module does not compute them. A 
 msgstr "Los valores son los que usted escribió; el módulo no los calcula. Un bloque está desequilibrado si su amplitud es mayor que %s."
 
 #: R/texts.R
+msgid "Their standard errors take the parameters as known and do not include the uncertainty of the imputation."
+msgstr "Sus errores estándar toman los parámetros como conocidos y no incluyen la incertidumbre de la imputación."
+
+#: R/texts.R
 msgid "Their standard errors were multiplied by a factor obtained by simulation, because repeated statements bring the same error to several blocks."
 msgstr "Sus errores estándar se multiplicaron por un factor obtenido por simulación, porque las afirmaciones repetidas llevan el mismo error a varios bloques."
 
@@ -3708,6 +3740,10 @@ msgstr "Estas diferencias dejan fuera los bloques que funcionan distinto. Con el
 #: R/help-texts.R
 msgid "These models put more or fewer conditions on the same choices. Comparing them shows which conditions the data accept."
 msgstr "Estos modelos ponen más o menos condiciones a las mismas elecciones. Compararlos muestra qué condiciones aceptan los datos."
+
+#: R/texts.R
+msgid "These p values are not adjusted for the number of pairs of groups (%d)."
+msgstr "Estos valores p no están ajustados por el número de parejas de grupos (%d)."
 
 #: R/texts.R
 msgid "These sample sizes cannot be used: %s. Write whole numbers from 50 to 5000, separated by commas."

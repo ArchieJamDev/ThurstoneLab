@@ -888,7 +888,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 r$fit$setNote("corrected", .("df, p, CFI and RMSEA are corrected for the redundant comparisons."))
             if (isTRUE(model$partial)) {
                 r$fit$setRefs(c(r$fit$getRefs(), "rubin_1987"))
-                r$fit$setNote("partial", sprintf(.tl_text(self, "model", "imputed"), model$imputations))
+                r$fit$setNote("partial", private$.imputed(model, "model"))
             }
 
             l <- model$loadings
@@ -963,6 +963,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (!is.null(model$factor))
                 r$scores$setNote("linked", sprintf(.tl_text(self, "model", "linked_se"),
                                                    max(model$factor)))
+            if (isTRUE(model$partial))
+                r$scores$setNote("imputed", .tl_text(self, "model", "imputed_se"))
             left_out <- model$n_total - length(model$used)
             if (left_out > 0)
                 r$scores$setNote("rows", .tl_fill(.tl_text(self, "model", "rows"),
@@ -1143,14 +1145,25 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 problem <- private$.modelProblem(fit, "unusable_group")
                 if (is.null(problem))
                     values[[g]] <- .tl_group_values(fit, own)
-                out$fits[[g]] <- list(n = length(own$used), fit = fit$fit, held = length(fit$held),
-                                      problem = problem)
+                # Unique variances kept above zero, by their origin: this group, or the
+                # solution of all the persons.
+                # ES: Varianzas únicas mantenidas por encima de cero, por su origen: este
+                # grupo o la solución de todas las personas.
+                out$fits[[g]] <- list(
+                    n = length(own$used), fit = fit$fit, problem = problem,
+                    held = input$statements[setdiff(fit$held, input$held)])
             }
-            if (!is.null(values[[groups[1]]])) for (g in intersect(groups[-1], names(values))) {
+            out$from_all <- !is.null(input$start)
+            out$held <- input$statements[input$held]
+            others <- if (!is.null(values[[groups[1]]]))
+                values[intersect(groups[-1], names(values))]
+            dif <- if (length(others) > 0)
+                .tl_find_dif(values[[groups[1]]], others, input, checkpoint)
+            for (g in names(others)) {
                 checkpoint()
                 out$comparisons[[g]] <- tryCatch(
-                    .tl_compare_groups(values[[groups[1]]], values[[g]], input,
-                                       self$options$ciWidth / 100),
+                    .tl_compare_groups(values[[groups[1]]], others[[g]], input,
+                                       self$options$ciWidth / 100, dif[[g]]),
                     error = function(e) {
                         out$fits[[g]]$problem <<- sprintf(
                             .tl_text(self, "groups", "failed"), conditionMessage(e))
@@ -1193,6 +1206,11 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (found$without > 0)
                 r$groupFit$setNote("without", sprintf(.tl_text(self, "groups", "without"),
                                                       found$without))
+            for (g in groups) if (length(found$fits[[g]]$held) > 0)
+                r$groupFit$setNote(paste("held", g), private$.groupHeld(found, g))
+            if (length(found$held) > 0)
+                r$groupFit$setNote("held", sprintf(.tl_text(self, "groups", "held_all"),
+                                                   private$.list(found$held)))
             if (length(found$comparisons) == 0) {
                 private$.hide(setdiff(private$.groupResults, "groupFit"))
                 return(found)
@@ -1201,12 +1219,19 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 private$.fillComparison(g, found$comparisons[[g]], design)
             r$invariance$setNote("levels", .tl_text(self, "groups", "levels"))
             r$impact$setNote("scale", sprintf(.tl_text(self, "groups", "scale"), groups[1]))
+            n_pairs <- length(found$comparisons)
+            if (n_pairs > 1) for (name in c("invariance", "impact"))
+                r[[name]]$setNote("pairs", sprintf(.tl_text(self, "groups", "pairs"), n_pairs))
             r$dif$setNote("size", .tl_text(self, "groups", "size"))
             private$.showIfAny("dif", "review")
             private$.groupPlots(found, groups, model)
             found$reference <- groups[1]
             found
         },
+
+        .groupHeld = function(found, g)
+            .tl_fill(.tl_text(self, "groups", "held"), group = g,
+                     statements = private$.list(found$fits[[g]]$held)),
 
         .fillComparison = function(g, one, design) {
             r <- self$results
@@ -1277,6 +1302,11 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                         if (!is.null(problem)) .tl_fill(.("Group {group}. {reason}"), group = g,
                                                         reason = problem)
                     })),
+                    unlist(lapply(names(found$fits), function(g)
+                        if (is.null(found$fits[[g]]$problem) && length(found$fits[[g]]$held) > 0)
+                            private$.groupHeld(found, g))),
+                    if (length(found$comparisons) > 0 && length(found$held) > 0)
+                        sprintf(txt("held_all"), private$.list(found$held)),
                     if (length(found$comparisons) > 0 && length(small) > 0)
                         sprintf(txt("small"), private$.list(small)),
                     lines(function(g, one) if (one$too_many) sprintf(txt("too_many"), g))))
@@ -1363,7 +1393,9 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     .tl_fill(txt("model"), comparisons = nrow(model$thresholds),
                              estimator = self$options$estimator,
                              lavaan = version("lavaan"), thurmod = version("ThurMod")),
-                    if (isTRUE(model$partial)) sprintf(txt("imputed"), model$imputations)),
+                    if (isTRUE(model$partial)) private$.imputed(model, "methods"),
+                    if (isTRUE(model$partial)) .tl_fill(
+                        txt("limits"), percent = .tl_num(100 * model$limited, 0))),
                 fit = c(
                     if (is.finite(f$rmsea))
                         .tl_fill(txt(if (design$size > 2) "fit" else "fit_pairs"),
@@ -1377,12 +1409,26 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 scores = c(
                     sprintf(txt("scores"), private$.reliabilities(model)),
                     if (!is.null(model$factor)) txt("linked_se"),
+                    if (isTRUE(model$partial)) txt("imputed_se"),
                     if (self$options$showPrecisionCurve && !is.null(model$curve)) txt("curve")),
-                groups = if (length(model$groups$comparisons) > 0) .tl_fill(
-                    txt("groups"), groups = private$.list(c(model$groups$reference,
-                                                   names(model$groups$comparisons))),
-                    reference = model$groups$reference))))
+                groups = if (length(model$groups$comparisons) > 0) c(
+                    .tl_fill(txt("groups"),
+                             groups = private$.list(c(model$groups$reference,
+                                                      names(model$groups$comparisons))),
+                             reference = model$groups$reference),
+                    if (isTRUE(model$groups$from_all)) txt("groups_joint"),
+                    if (length(model$groups$held) > 0)
+                        sprintf(txt("groups_held"), private$.list(model$groups$held)),
+                    if (length(model$groups$comparisons) > 1)
+                        .tl_fill(txt("groups_pairs"), n = length(model$groups$comparisons))))))
         },
+
+        # How many completions, and how many independent ones they are worth.
+        # ES: Cuántas compleciones, y a cuántas independientes equivalen.
+        .imputed = function(model, section)
+            .tl_fill(.tl_text(self, section, "imputed"), n = model$imputations,
+                     min = .tl_num(model$independent[1], 0),
+                     max = .tl_num(model$independent[2], 0)),
 
         .reliabilities = function(model)
             private$.list(sprintf("%.2f (%s)", .tl_reliability(model$scores), model$traits)),
@@ -1402,7 +1448,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                  cfi = sprintf("%.3f", model$fit$cfi),
                                  rmsea = sprintf("%.3f", model$fit$rmsea))
                     else sprintf(txt("found_nofit"), as.integer(model$n)),
-                    unknown = if (isTRUE(model$partial)) sprintf(txt("imputed"), model$imputations),
+                    unknown = if (isTRUE(model$partial)) private$.imputed(model, "model"),
                     scores = if (!is.null(model$scores))
                         sprintf(txt("found_scores"), private$.reliabilities(model)),
                     .tl_about("groups", groups$findings)),

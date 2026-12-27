@@ -189,9 +189,23 @@ puntuaciones.
 **Más/menos con cuatro afirmaciones, y elección única con tres o cuatro.** Estas
 respuestas dejan comparaciones sin conocer: quien marca solo la mejor no dice cómo se
 comparan las demás. Dejarlas fuera sesgaría los resultados, porque lo que falta
-depende de la respuesta (Brown y Maydeu-Olivares, 2012). El módulo las completa 300
-veces a partir del propio modelo y combina los resultados. El ajuste es entonces
-optimista, y los errores estándar son mayores que con rangos completos.
+depende de la respuesta (Brown y Maydeu-Olivares, 2012). El módulo las completa a
+partir del propio modelo, de 300 a 600 veces, y combina los resultados. El ajuste es
+entonces optimista, y los errores estándar son mayores que con rangos completos. Conviene
+saber cuatro cosas:
+
+- **Las compleciones no son independientes.** Cada una parte de la anterior. El módulo mide
+  cuánto se parecen y dice a cuántas independientes equivalen. Con más/menos equivalen a
+  cerca de cien o más; con elección única, a veces a menos de diez en alguna carga. Los
+  errores estándar lo tienen en cuenta, pero son aproximados.
+- **Las correlaciones entre rasgos son menos seguras.** En simulaciones de elección única en
+  bloques de tres, sus intervalos del 95 % contuvieron el valor verdadero 88 veces de cada 100.
+- **Hay límites.** Para que una compleción extrema no detenga el cálculo, las varianzas
+  únicas se mantienen entre 0.1 y 5, las cargas estandarizadas por debajo de .949 y las
+  correlaciones entre rasgos lejos de ±1. Actúan como información previa. Con elección única se alcanzan a
+  menudo: no se fíe de cargas cercanas a .949.
+- **El error de las puntuaciones no incluye la imputación.** Toma las cargas y los demás
+  parámetros como conocidos, igual que con cualquier otro formato.
 
 ## 5. Leer los resultados
 
@@ -293,15 +307,20 @@ La media del rasgo A es 0.58 más alta en el grupo B; con el bloque 5 incluido s
 - Hacen falta al menos 200 personas por grupo, y conviene tener 500 o más. Con 250
   personas por grupo y 30 afirmaciones, 1 de cada 4 comparaciones no fue posible; con 270
   y 60 afirmaciones, no lo fue la mitad.
-- En simulaciones sin ninguna diferencia, unas 2 comparaciones de cada 100 señalaron un
-  bloque. Con 500 personas por grupo, un cambio de 0.5 en un umbral se encontró 95 veces
-  de cada 100. Los cambios en una carga se ven peor: una que bajó un 60 % se encontró 87
+- En simulaciones de cinco diseños, con bloques de dos, tres y cuatro, 3 comparaciones de
+  cada 100 señalaron por error algún bloque que funcionaba igual (4 con 200 personas por
+  grupo). Con 500 personas por grupo, un bloque con una afirmación desplazada 0.5 se
+  encontró 97 veces de cada 100; con 200, solo 46. Los cambios en una carga se ven peor: una que bajó un 60 % se encontró 87
   veces de cada 100 con 1000 personas por grupo. Los cambios menores, o los grupos más pequeños, se escapan más: no
   encontrar nada no prueba que los grupos sean iguales.
 - Los rasgos de dos grupos solo son comparables si la mayoría de los bloques funciona
   igual. Si varios cambian en la misma dirección, las diferencias en los rasgos salen
-  sesgadas. Si se señala la mitad o más, el módulo advierte que no se comparen las
+  sesgadas. Con tres bloques cambiados, los intervalos del 95 % de las medias contuvieron el
+  valor verdadero 92 veces de cada 100, y solo 78 con bloques de dos, donde la mitad de esos
+  bloques no se encontró. Si se señala la mitad o más, el módulo advierte que no se comparen las
   medias.
+- Con tres grupos o más, los valores p de los bloques se ajustan por todas las parejas. Los
+  de los contrastes de igualdad y los de las medias no, y una nota lo dice.
 - Necesita el orden completo de cada bloque. Con más/menos en bloques de cuatro, o una
   elección única en bloques de tres o cuatro, los grupos no se comparan.
 - Las puntuaciones guardadas tratan todos los bloques como iguales. Si un bloque
@@ -377,7 +396,7 @@ puntos. Los resultados cambian al hacer clic fuera del editor.
 | Los datos no determinan estos rasgos | Añada personas, bloques o afirmaciones inversas. No se dan puntuaciones |
 | Correlaciones demasiado cercanas a 1 o −1 | El diseño no puede distinguir los rasgos. No se dan puntuaciones |
 | Afirmaciones claramente contra su dirección | Compruebe si están en la lista correcta y cómo se codificaron los rangos |
-| Varianza única mantenida en 0.05 | La estimación cayó justo por debajo de cero, lo que puede deberse al error de muestreo. Mire esa afirmación con cautela |
+| Varianza única mantenida en 0.05 | La estimación cayó por debajo de cero, o tan cerca que la carga era casi 1, y puede deberse al error de muestreo. Mire esa afirmación con cautela. La advertencia dice si fue en todas las personas o en un grupo; ahí, una diferencia en esa varianza no se puede ver |
 | Menos de cinco personas por parámetro | Lea los resultados como provisionales |
 | Un grupo con menos de 200 personas, o cuya solución no se puede usar | Ese grupo no se compara. Junte categorías, si tiene sentido, o añada personas |
 | Grupos con menos de 500 personas | Solo se encuentran diferencias grandes. No lea su ausencia como una prueba |
@@ -403,7 +422,7 @@ puede tardar unas cuatro veces más.
 | Lo mismo, con dos modelos para comparar | 1000 | 20 s |
 | 20 bloques de tres, seis rasgos, rangos completos (datos reales) | 540 | 18 a 27 s |
 | 6 bloques de cuatro, más/menos | 1000 | 35 a 55 s |
-| 10 bloques de tres o 6 de cuatro, elección única | 1000 | 35 a 70 s |
+| 10 bloques de tres o 6 de cuatro, elección única | 1000 | 35 a 80 s |
 | 10 bloques de tres, dos grupos de 600 | 1200 | 11 s |
 | 20 bloques de tres, seis rasgos, dos grupos de 270 (datos reales) | 540 | 1 a 3.5 min |
 

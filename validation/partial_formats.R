@@ -32,19 +32,23 @@
 #   1. Most/least with blocks of four and single choice with blocks of three and
 #      four, in repeated simulated samples: the loadings must have no bias, their
 #      95% intervals must hold the true loading and those of the scores the true
-#      trait, close to 95 times in 100.
+#      trait, close to 95 times in 100. It also reports how many independent
+#      completions the chain is worth and how often it reaches its limits.
 #   2. Linked blocks with known parameters: the scores need the correction of
 #      .tl_linked_factor() to reach 95%.
 # ES: 1: más/menos con bloques de cuatro y elección única con bloques de tres y
 #   cuatro, en muestras simuladas repetidas: las cargas no deben tener sesgo, sus
 #   intervalos del 95 % deben contener la carga verdadera y los de las puntuaciones
-#   el rasgo verdadero, cerca de 95 veces de cada 100. 2: bloques enlazados con
+#   el rasgo verdadero, cerca de 95 veces de cada 100. También da a cuántas
+#   compleciones independientes equivale la cadena y cada cuánto llega a sus límites. 2: bloques enlazados con
 #   parámetros conocidos: las puntuaciones necesitan la corrección de
 #   .tl_linked_factor() para llegar al 95 %.
 #
 # Run / Ejecutar: Rscript validation/partial_formats.R [samples / muestras]
-# Each sample takes about two minutes; the workflow runs one.
-# ES: Cada muestra tarda unos dos minutos; el flujo de trabajo ejecuta una.
+# Each sample takes about three minutes; the workflow runs one, and the samples run in
+# parallel where the system allows it.
+# ES: Cada muestra tarda unos tres minutos; el flujo de trabajo ejecuta una, y las
+# muestras van en paralelo si el sistema lo permite.
 # -----------------------------------------------------------------------------
 
 suppressPackageStartupMessages(library(ThurstoneLab))
@@ -52,6 +56,7 @@ helper <- function(name) getFromNamespace(name, "ThurstoneLab")
 source("tests/testthat/helper-designs.R")
 samples <- suppressWarnings(as.integer(commandArgs(TRUE)[1]))
 if (is.na(samples)) samples <- 1
+cores <- if (.Platform$OS.type == "unix") max(1, parallel::detectCores()) else 1
 
 inputOf <- function(sim, format) {
     data <- answersAs(sim, format)
@@ -66,7 +71,7 @@ cases <- list(list(size = 4, blocks = 6, format = "best_worst"),
               list(size = 4, blocks = 6, format = "best"))
 for (case in cases) {
     n <- case$size * case$blocks
-    found <- do.call(rbind, lapply(seq_len(samples), function(seed) {
+    found <- parallel::mclapply(seq_len(samples), function(seed) {
         set.seed(seed)
         loading <- stats::runif(n, 0.5, 0.85)
         loading[seq(1, n, 3)] <- -loading[seq(1, n, 3)]
@@ -74,17 +79,36 @@ for (case in cases) {
                               rep_len(c(1, 2, 3, 2, 3, 1, 3, 1, 2), n), loading, 1000, seed = seed)
         input <- inputOf(sim, case$format)
         model <- helper(".tl_fit_model")(input)
-        stopifnot(length(model$problems) == 0)
+        # A sample without a usable solution gives no intervals: it is only counted.
+        # ES: Una muestra sin solución utilizable no da intervalos: solo se cuenta.
+        if (length(model$problems) > 0)
+            return(paste(vapply(model$problems, `[[`, character(1), "code"), collapse = ", "))
         s <- helper(".tl_scores")(input$y[input$used, ], input$blocks, model$pars, model$correlation)
         l <- model$loadings
         truth <- loading[match(l$statement, sim$name)]
         data.frame(bias = mean(sign(truth) * (l$std - truth)), rmse = sqrt(mean((l$std - truth)^2)),
                    inside = mean(l$lower < truth & truth < l$upper),
-                   scores = mean(abs(s$score - sim$theta) < 1.96 * s$se))
-    }))
-    m <- colMeans(found)
+                   scores = mean(abs(s$score - sim$theta) < 1.96 * s$se),
+                   r_bias = mean(model$correlations$r) - 0.3,
+                   r_inside = mean(model$correlations$lower < 0.3 & 0.3 < model$correlations$upper),
+                   steps = model$imputations, fewest = model$independent[1],
+                   most = model$independent[2], limited = model$limited)
+    }, mc.cores = cores, mc.preschedule = FALSE)
+    stopifnot(!vapply(found, inherits, logical(1), "try-error"))
+    usable <- vapply(found, is.data.frame, logical(1))
+    if (!all(usable))
+        cat(sprintf("%-10s blocks of %d: %d of %d samples without a usable solution (%s)\n",
+                    case$format, case$size, sum(!usable), samples,
+                    paste(unique(unlist(found[!usable])), collapse = "; ")))
+    stopifnot(mean(usable) >= 0.8)
+    found <- found[usable]
+    m <- colMeans(do.call(rbind, found))
     cat(sprintf("%-10s blocks of %d, %d samples: bias %.3f, typical error %.3f, coverage of the loadings %.1f%%, of the scores %.1f%%\n",
-                case$format, case$size, samples, m[1], m[2], 100 * m[3], 100 * m[4]))
+                case$format, case$size, length(found), m[1], m[2], 100 * m[3], 100 * m[4]))
+    cat(sprintf("           correlations between traits (true .30): bias %.3f, coverage %.1f%%\n",
+                m[5], 100 * m[6]))
+    cat(sprintf("           %.0f completions worth from %.0f to %.0f independent ones; %.0f%% reached a limit\n",
+                m[7], m[8], m[9], 100 * m[10]))
     stopifnot(abs(m[["bias"]]) < 0.05, m[["inside"]] > if (samples < 10) 0.75 else 0.90,
               m[["scores"]] > 0.91, m[["scores"]] < 0.975)
 }

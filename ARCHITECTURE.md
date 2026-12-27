@@ -951,6 +951,11 @@ If their number does not fit, nothing is read.
 tell the order of the others, and what is unknown depends on the answer. Leaving it
 out would bias the estimation, so `.tl_fit_partial()` completes it from the model.
 
+The completions form one chain and resemble each other, so Rubin's rules use the number
+of independent completions that the chain is worth, measured from its autocorrelation
+(`.tl_chain_distance()`), and never its length. The parameters are kept within limits
+in each step, and the report says how often they were reached.
+
 **An unfinished design is normal.** The user declares it step by step, so
 there is no Category A error here (CODE_STYLE.md §19.1): a wrong block keeps its
 row, says what to correct and is left out of the preview. The model waits until
@@ -976,7 +981,11 @@ reversed. So the coding is an option, and a note under the scores names it.
 statements are observed, and each group has its own scale. So every group is estimated
 separately, its parameters are put on units that do not depend on the statement that
 fixes the scale, and whole blocks are tested. The remaining blocks are the anchors, and
-if half or more are flagged there is no safe anchor and the module says so.
+if half or more are flagged there is no safe anchor and the module says so. The search in
+each group starts from the solution of all the persons and keeps the unique variances that
+it kept at 0.05; the methods paragraph says so. Holm's adjustment covers all the blocks in
+all the pairs of groups. A group gets no rescue that the main analysis would not get, and
+every variance kept above zero is named.
 
 **The estimation is stored, not the lavaan object.** The state of the fit table
 keeps plain tables and scores, so changing what is shown does not estimate again.
@@ -1004,7 +1013,10 @@ Si su número no encaja, no se lee nada.
 **Una respuesta parcial no es una respuesta ausente.** Quien marca solo la mejor
 afirmación no dice el orden de las demás, y lo que falta depende de la respuesta.
 Dejarlo fuera sesgaría la estimación, así que `.tl_fit_partial()` lo completa con el
-modelo.
+modelo. Las compleciones forman una cadena y se parecen entre sí, así que las reglas de
+Rubin usan el número de compleciones independientes a las que equivale la cadena, medido
+con su autocorrelación (`.tl_chain_distance()`), y nunca su longitud. Los parámetros se
+mantienen dentro de unos límites en cada paso, y el informe dice cada cuánto se alcanzaron.
 
 **Un diseño sin terminar es normal.** El usuario lo declara paso a paso, así que
 aquí no hay errores de Categoría A (CODE_STYLE.md §19.1): un bloque equivocado
@@ -1033,7 +1045,11 @@ bajo las puntuaciones la nombra.
 afirmaciones, y cada grupo tiene su propia escala. Por eso cada grupo se estima por
 separado, sus parámetros se llevan a unidades que no dependen de la afirmación que fija la
 escala, y se prueban bloques enteros. Los demás bloques son las anclas; si se señala la
-mitad o más, no hay un ancla segura y el módulo lo dice.
+mitad o más, no hay un ancla segura y el módulo lo dice. La búsqueda en cada grupo parte
+de la solución de todas las personas y mantiene las varianzas únicas que ella mantuvo en
+0,05; el párrafo de métodos lo dice. El ajuste de Holm abarca todos los bloques en todas
+las parejas de grupos. Un grupo no recibe ningún rescate que el análisis principal no
+recibiría, y toda varianza mantenida por encima de cero se nombra.
 
 **Se guarda la estimación, no el objeto de lavaan.** El estado de la tabla de
 ajuste conserva tablas simples y puntuaciones, para que cambiar lo que se muestra

@@ -193,6 +193,14 @@
 #   .tl_start().
 # -----------------------------------------------------------------------------
 .tl_quick_errors <- function(y, r, slopes) {
+    influence <- .tl_quick_influence(y, r, slopes)
+    if (!is.null(influence))
+        crossprod(influence) / (nrow(y) * (nrow(y) - 1))
+}
+
+# The contribution of each person to each estimate: persons x parameters.
+# ES: La aportación de cada persona a cada estimación: personas x parámetros.
+.tl_quick_influence <- function(y, r, slopes) {
     n <- nrow(y)
     p <- colMeans(y)
     cut <- stats::qnorm(p)
@@ -216,14 +224,13 @@
     by_j <- stats::pnorm((cut[i] - rho * cut[j]) / spread)
     centered <- sweep(y, 2, p)
     m <- ncol(y)
-    influence <- vapply(seq_len(ncol(weight)), function(q) {
+    vapply(seq_len(ncol(weight)), function(q) {
         w <- matrix(0, m, m)
         w[index] <- weight[, q]
         linear <- numeric(m) +
             rowsum(c(weight[, q] * by_i, weight[, q] * by_j), c(i, j))[, 1]
         rowSums((y %*% w) * y) - sum(joint * weight[, q]) - as.vector(centered %*% linear)
     }, numeric(n))
-    crossprod(influence) / (n * (n - 1))
 }
 
 # -----------------------------------------------------------------------------

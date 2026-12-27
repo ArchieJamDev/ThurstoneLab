@@ -36,6 +36,16 @@ test_that("unknown comparisons are completed, never left out or taken as answers
     expect_match(res$methods$content, "Rubin")
     expect_true("rubin_1987" %in% res$fit$getRefs())
     expect_match(res$keySummary$content, "multiple imputation")
+    # The chain is not presented as independent imputations, and its limits are told.
+    # ES: La cadena no se presenta como imputaciones independientes, y se dicen sus
+    # límites.
+    expect_match(res$methods$content, "Successive completions are autocorrelated")
+    expect_match(res$methods$content, "standardized loadings up to .949", fixed = TRUE)
+    expect_match(res$methods$content, "do not include the uncertainty of the imputation")
+    expect_match(res$keySummary$content, "The completions are not independent")
+    model <- res$fit$state
+    expect_lt(model$independent[2], model$imputations)
+    expect_true(model$limited >= 0 && model$limited <= 1)
     expect_match(res$report$content, "The estimation is not included")
     # The same data give the same numbers, and the session keeps its random state.
     # ES: Los mismos datos dan los mismos números, y la sesión conserva su
@@ -45,6 +55,46 @@ test_that("unknown comparisons are completed, never left out or taken as answers
     again <- runText(sim, "best", estimate = TRUE)
     expect_identical(.Random.seed, before)
     expect_equal(again$fit$state$scores, res$fit$state$scores)
+})
+
+test_that("the distance between independent completions is that of the chain", {
+    distance <- ThurstoneLab:::.tl_chain_distance
+    withr::with_seed(3, {
+        white <- stats::rnorm(5000)
+        # For an autoregressive chain it is (1 + r) / (1 - r).
+        # ES: En una cadena autorregresiva es (1 + r) / (1 - r).
+        slow <- as.vector(stats::filter(stats::rnorm(50000), 0.8, "recursive"))
+    })
+    expect_equal(distance(white), 1, tolerance = 0.15)
+    expect_equal(distance(slow), 9, tolerance = 0.15)
+    expect_identical(distance(rep(1, 100)), 1)
+})
+
+test_that("a dependent chain gives larger errors than independent imputations", {
+    sim <- threeByThree(6, 500, seed = 5)
+    parsed <- ThurstoneLab:::.tl_read_text(sim$text)
+    design <- ThurstoneLab:::.tl_design(parsed$traits, parsed$blocks, size = 3)
+    data <- answersAs(sim, "ranks")
+    input <- ThurstoneLab:::.tl_model_input(design, ThurstoneLab:::.tl_answers(
+        design, data, names(data), "ranks", FALSE))
+    fit <- ThurstoneLab:::.tl_estimate(input, input$y, "ULSMV")
+    n <- length(input$statements)
+    groups <- list(item = rep(1:6, each = 3), pair = rep(1:6, each = 3))
+    e <- fit$estimates
+    draw <- function(shift) list(
+        loading = e$est[e$kind == "loading"] + shift, unique = e$est[e$kind == "unique"],
+        threshold = e$est[e$kind == "threshold"], correlation = diag(3))
+    withr::with_seed(4, shift <- stats::rnorm(60, sd = 0.1))
+    pool <- function(shift) ThurstoneLab:::.tl_partial_pool(
+        input, list(fits = list(fit), draws = lapply(shift, draw)), groups)
+    once <- pool(shift)
+    # The same completions, each one five times in a row, tell nothing new.
+    # ES: Las mismas compleciones, cada una cinco veces seguidas, no dicen nada nuevo.
+    repeated <- pool(rep(shift, each = 5))
+    at <- once$estimates$kind == "loading"
+    expect_equal(repeated$estimates$se[at], once$estimates$se[at], tolerance = 0.03)
+    expect_true(all(repeated$independent[at] < 100))
+    expect_true(all(repeated$estimates$df[at] < 3 * once$estimates$df[at]))
 })
 
 test_that("the other models are compared with the IRT model", {

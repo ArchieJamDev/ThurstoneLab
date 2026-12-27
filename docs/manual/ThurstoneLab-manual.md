@@ -184,9 +184,24 @@ corrects the standard errors of the scores for it by simulation.
 **Most/least with four statements, and single choice with three or four.** These
 answers leave comparisons unknown: who marks only the best does not say how the
 others compare. Leaving them out would bias the results, because what is missing
-depends on the answer (Brown & Maydeu-Olivares, 2012). The module completes them 300
-times from the model itself and pools the results. The fit is then optimistic, and
-the standard errors are larger than with complete ranks.
+depends on the answer (Brown & Maydeu-Olivares, 2012). The module completes them
+from the model itself, 300 to 600 times, and pools the results. The fit is then
+optimistic, and the standard errors are larger than with complete ranks. Four things to
+know:
+
+- **The completions are not independent.** Each one starts from the one before. The module
+  measures how much they resemble each other and says how many independent ones they are
+  worth. With most/least they are worth about a hundred or more; with a single choice,
+  sometimes fewer than ten for some loading. The standard errors take it into account, but
+  they are approximate.
+- **The correlations between traits are less certain.** In simulations of a single choice in
+  blocks of three, their 95% intervals held the true value 88 times in 100.
+- **There are limits.** So that an extreme completion cannot stop the calculation, the unique
+  variances stay between 0.1 and 5, the standardized loadings below .949 and the
+  correlations between traits away from ±1. They act as prior information. With a single choice they are
+  reached often: do not trust loadings close to .949.
+- **The error of the scores does not include the imputation.** It takes the loadings and the
+  other parameters as known, as with any other format.
 
 ## 5. Reading the results
 
@@ -285,15 +300,21 @@ group B; with block 5 included it would be 0.72.
 - At least 200 persons per group are required, and 500 or more are advisable. With 250
   persons per group and 30 statements, 1 comparison in 4 was not possible; with 270 and
   60 statements, half of them were not.
-- In simulations without any difference, about 2 comparisons in 100 flagged a block.
-  With 500 persons per group, a change of 0.5 in one threshold was found 95 times in 100.
+- In simulations of five designs, with blocks of two, three and four, 3 comparisons in 100
+  flagged by mistake some block that worked the same (4 with 200 persons per group). With
+  500 persons per group, one block whose statement had moved 0.5 was found 97 times in 100;
+  with 200, only 46.
   Changes in a loading are harder to see: one that fell by 60% was found 87 times in 100
   with 1000 persons per group.
   Smaller changes, or smaller groups, are missed more often: finding nothing does not
   prove that the groups are equal.
 - The traits of two groups are only comparable if most blocks work the same. If several
-  change in the same direction, the differences in the traits are biased. If half or
+  change in the same direction, the differences in the traits are biased. With three
+  changed blocks the 95% intervals of the means held the true value 92 times in 100, and only
+  78 with blocks of two, where half of those blocks were not found. If half or
   more are flagged, the module warns against comparing the means.
+- With three or more groups, the p values of the blocks are adjusted for all the pairs. Those
+  of the tests of equality and of the means are not, and a note says so.
 - It needs the complete order of each block. With most/least in blocks of four, or a
   single choice in blocks of three or four, the groups are not compared.
 - The saved scores take every block as equal. If a block works differently, do not
@@ -369,7 +390,7 @@ type each number after its colon. The results change when you click outside the 
 | The data do not determine these traits | Add persons, blocks or reverse-keyed statements. No scores are given |
 | Correlations too close to 1 or −1 | The design cannot tell the traits apart. No scores are given |
 | Statements clearly against their direction | Check whether they are in the right list, and the coding of the ranks |
-| Unique variance kept at 0.05 | The estimate fell just below zero, which can come from sampling error. Look at that statement with care |
+| Unique variance kept at 0.05 | The estimate fell below zero, or so close to it that the loading was almost 1, and sampling error can explain it. Look at that statement with care. The warning says whether it was in all the persons or in one group; there, a difference in that variance cannot be seen |
 | Fewer than five persons per parameter | Read the results as provisional |
 | A group with fewer than 200 persons, or whose solution cannot be used | That group is not compared. Join categories, if it makes sense, or add persons |
 | Groups with fewer than 500 persons | Only large differences are found. Do not read their absence as proof |
@@ -395,7 +416,7 @@ take about four times as long.
 | The same, plus two models to compare | 1000 | 20 s |
 | 20 blocks of three, six traits, complete ranks (real data) | 540 | 18 to 27 s |
 | 6 blocks of four, most/least | 1000 | 35 to 55 s |
-| 10 blocks of three or 6 of four, single choice | 1000 | 35 to 70 s |
+| 10 blocks of three or 6 of four, single choice | 1000 | 35 to 80 s |
 | 10 blocks of three, two groups of 600 | 1200 | 11 s |
 | 20 blocks of three, six traits, two groups of 270 (real data) | 540 | 1 to 3.5 min |
 

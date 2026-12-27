@@ -461,7 +461,7 @@
             "Blocks with ties in the data: %s. Ranks given within a block never tie, so check that these are the blocks that were administered. If you generated them in order, look for a statement missing from the trait boxes: it shifts all the blocks after it.": [
                 ""
             ],
-            "Blocks with values that the declared format does not have: %s. Those answers are left out; check the columns, their order and the format.": [
+            "Blocks with values that the declared format does not have: {blocks} ({count} values in all). Those answers are left out; check the columns, their order and the format.": [
                 ""
             ],
             "Blocks without any complete row of data: %s.": [
@@ -588,6 +588,9 @@
                 ""
             ],
             "Columns of the answers": [
+                ""
+            ],
+            "Columns with ranks that are in no trait: {0}. In turns they cannot be given a place, so if one is a forgotten statement the blocks are wrong: put it in its trait and generate again.": [
                 ""
             ],
             "Common error": [
@@ -741,6 +744,9 @@
                 ""
             ],
             "Declared direction": [
+                ""
+            ],
+            "Declared more than once: {0}. Each statement goes in one list only: remove it from the others. Until then only the first one counts.": [
                 ""
             ],
             "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of two, three or four), previews its design and estimates the Thurstonian IRT model, the scores of the persons and their precision, and compares groups (invariance and DIF).": [
@@ -1139,6 +1145,9 @@
             "Impossible": [
                 ""
             ],
+            "Impossible values: {count}. This format has only whole numbers from {from} to {to}. By column: {columns}. A row with one of them gives no comparison in its block.": [
+                ""
+            ],
             "Impossible values: check the columns and the format": [
                 ""
             ],
@@ -1242,6 +1251,9 @@
                 ""
             ],
             "Keep in mind": [
+                ""
+            ],
+            "Keep the blocks": [
                 ""
             ],
             "Key findings": [
@@ -1673,6 +1685,9 @@
             "points that leave the line, or bars that cross zero.": [
                 ""
             ],
+            "positive": [
+                ""
+            ],
             "Positive": [
                 ""
             ],
@@ -1838,6 +1853,9 @@
             "Repeat the plan with worse values, for example loadings from {low} to {high}: if the decision holds, it is safer.": [
                 ""
             ],
+            "Replace the blocks": [
+                ""
+            ],
             "Report Content": [
                 ""
             ],
@@ -1866,6 +1884,9 @@
                 ""
             ],
             "Reverse": [
+                ""
+            ],
+            "reverse-keyed": [
                 ""
             ],
             "Reverse-keyed": [
@@ -2438,7 +2459,7 @@
             "The model was not estimated. It needs statements of at least two traits.": [
                 ""
             ],
-            "The model was not estimated. Only {used} of {total} persons have a valid answer in every block. The declared blocks are probably not the ones that were administered: look at the ties in the table of blocks.": [
+            "The model was not estimated. Only {used} of {total} persons have a valid answer in every block. The declared blocks are probably not the ones that were administered: look at the ties and the impossible values in the table of blocks.": [
                 ""
             ],
             "The model was not estimated. Only %d persons have a valid answer in every block.": [
@@ -2664,6 +2685,9 @@
                 ""
             ],
             "This design is not ready for estimation. First correct these blocks: %s. The table of blocks says what is wrong with each one. The R code below declares only the complete blocks, including those with ties.": [
+                ""
+            ],
+            "This replaces the blocks in the list, with any change made by hand.": [
                 ""
             ],
             "Threshold": [

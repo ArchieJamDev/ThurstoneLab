@@ -75,6 +75,12 @@ places are 3, 1, 2. The data do not reveal a mistake here.
 - In blocks of two, use *Only the most preferred* or *Paired comparisons*.
 - A person with a missing or impossible answer in any block is left out of the
   estimation and counted.
+- A rank is a whole number from 1 to the size of the block. Any other value (0, 99, 1.5, a
+  text) is impossible: it is counted by column under the table of blocks and that row gives
+  no comparison in the block. If ratings from 1 to 7 are used by mistake, most rows are
+  marked; a row with 1, 2 and 3 in some order cannot be told from real ranks. If all the
+  statements of the questionnaire were ordered at once (1 to 30, for example), compute first
+  the rank of each one within its block.
 
 **How many persons and blocks.** There is no fixed number. As a guide, the module
 warns below five persons per free parameter, and needs at least two statements per
@@ -93,7 +99,8 @@ traits and ten blocks of three, with one reverse-keyed statement in each block.
    names ending in `_r` go in **Reverse-keyed statements** and the others in
    **Positive statements**.
 4. Press **Generate blocks in order**. The table of blocks must show 10 blocks,
-   each with 1000 valid rows and *Correct*. The × of a row deletes that block.
+   each with 1000 valid rows and *Correct*. The × of a row deletes that block. If you
+   have changed the list by hand, the button asks before replacing it.
 5. Tick **Estimate the model and the scores**. In these data 1 is the first
    choice, so leave **Most preferred statement** as it is.
 
@@ -130,10 +137,23 @@ apart, and shows what the report says then. The fit is modest (CFI from .80 to .
 often happens with real answers. Columns, expected values and licence:
 [`data/README.md`](../../data/README.md).
 
+### If a statement is forgotten or repeated
+
+- **In two lists.** The panel names the statement and its lists below the boxes. Remove it
+  from one: until then only the first one counts.
+- **In no list, with the blocks in column order.** A column with ranks between the declared
+  ones keeps its place in its block, marked *(no trait)*, so the blocks after it do not
+  shift. At the ends it is added only if it completes the last block.
+- **In no list, with one statement per trait in turn.** Its place would depend on its trait,
+  which is unknown, so it is not added and the blocks after it can be wrong. The panel names
+  the columns that look like a forgotten statement: put it in its trait and generate again.
+
 ## 4. Design as text: other formats and linked blocks
 
 The boxes read one column of ranks per statement. For everything else, choose **As
-text (any format of answers)** in **Declare the design**:
+text (any format of answers)** in **Declare the design**. The panel then shows the editor
+and the columns of the answers instead of the boxes and the list of blocks, which are kept
+and come back if you return to the boxes:
 
 ```
 Openness: o1, o2, -o3

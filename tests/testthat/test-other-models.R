@@ -34,6 +34,7 @@ test_that("unknown comparisons are completed, never left out or taken as answers
     res <- runText(sim, "best", estimate = TRUE)
     expect_recovers(res, sim, 0.45)
     expect_match(res$methods$content, "Rubin")
+    expect_true("rubin_1987" %in% res$fit$getRefs())
     expect_match(res$keySummary$content, "multiple imputation")
     expect_match(res$report$content, "The estimation is not included")
     # The same data give the same numbers, and the session keeps its random state.

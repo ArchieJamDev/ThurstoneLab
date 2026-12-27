@@ -78,6 +78,12 @@ puestos son 3, 1, 2. Los datos no revelan un error aquí.
 - En bloques de dos, use *Solo la más preferida* o *Comparaciones pareadas*.
 - Una persona con una respuesta ausente o imposible en algún bloque queda fuera de la
   estimación y se cuenta.
+- Un rango es un número entero de 1 al tamaño del bloque. Cualquier otro valor (0, 99, 1,5,
+  un texto) es imposible: se cuenta por columna bajo la tabla de bloques y esa fila no da
+  ninguna comparación en el bloque. Si por error se usan puntuaciones de 1 a 7, casi todas
+  las filas quedan marcadas; una fila con 1, 2 y 3 en algún orden no se puede distinguir de
+  rangos verdaderos. Si se ordenaron a la vez todas las afirmaciones del cuestionario (de 1
+  a 30, por ejemplo), calcule antes el rango de cada una dentro de su bloque.
 
 **Cuántas personas y bloques.** No hay un número fijo. Como guía, el módulo avisa por
 debajo de cinco personas por parámetro libre y necesita al menos dos afirmaciones por
@@ -133,10 +139,25 @@ distinguen, y sirve para ver qué dice entonces el informe. El ajuste es modesto
 0.80 a 0.89), como suele pasar con respuestas reales. Columnas, valores esperados y
 licencia: [`data/README.md`](../../data/README.md).
 
+### Si una afirmación se olvida o se repite
+
+- **En dos listas.** El panel nombra la afirmación y sus listas debajo de las cajas. Quítela
+  de una: mientras tanto solo cuenta la primera.
+- **En ninguna lista, con los bloques en el orden de las columnas.** Una columna con rangos
+  entre las declaradas conserva su lugar en el bloque, marcada *(sin rasgo)*, así que los
+  bloques siguientes no se desplazan. En los extremos solo se agrega si completa el último
+  bloque.
+- **En ninguna lista, con una afirmación de cada rasgo por turno.** Su lugar dependería de su
+  rasgo, que no se conoce, así que no se agrega y los bloques siguientes pueden estar mal. El
+  panel nombra las columnas que parecen una afirmación olvidada: póngala en su rasgo y genere
+  de nuevo.
+
 ## 4. Diseño como texto: otros formatos y bloques enlazados
 
 Las cajas leen una columna de rangos por afirmación. Para todo lo demás, elija **Como
-texto (cualquier formato de respuesta)** en **Declarar el diseño**:
+texto (cualquier formato de respuesta)** en **Declarar el diseño**. El panel muestra
+entonces el editor y las columnas de las respuestas en lugar de las cajas y la lista de
+bloques, que se conservan y vuelven si regresa a las cajas:
 
 ```
 Apertura: o1, o2, -o3

@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3%2B-blue.svg" alt="License: GPL v3 or later"></a>
   <img src="https://img.shields.io/badge/version-1.1.0%20stable-4C9A5F" alt="Version 1.1.0, stable">
   <img src="https://img.shields.io/badge/built%20for-jamovi%2028.21-4A86E0" alt="Built for jamovi 28.21">
   <a href="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml"><img src="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml/badge.svg" alt="CI"></a>
@@ -75,10 +75,12 @@ data, and a wrong block still produces numbers.
 ThurstoneLab starts there:
 
 - **The design is declared by clicking or as text.** Blocks of two, three or
-  four, linked or not. In the boxes, each statement is placed once, in the
-  positive or the reverse-keyed list of its trait.
+  four, linked or not. The panel shows only the way that you choose. In the boxes, each
+  statement is placed once, in the positive or the reverse-keyed list of its trait, and
+  the panel names at once a statement that is in two lists.
 - **Mistakes show early.** Each block is checked against the declaration and
-  against the answers in the data. When the blocks are generated in order, a
+  against the answers in the data; a value that a rank cannot have is counted and never
+  read as an order. When the blocks are generated in the order of the columns, a
   column that looks like a forgotten statement keeps its place, marked
   *(no trait)*, so it does not shift the blocks after it. A design with ties is
   not called ready for estimation.
@@ -311,7 +313,7 @@ What it does not do:
   and does not simulate designs of more than 120 comparisons.
 - **It does not measure desirability.** It uses the values that you enter.
 - **It gives no norms or cut-off scores.** The scores are relative to your sample.
-- **It needs jamovi 28.14 or later.** It has been tested in 28.21.
+- **It needs jamovi 28.21 or later**, the version in which it has been tested.
 - **The manual has not been tried with persons outside the project.**
 
 What no Thurstonian model can promise:
@@ -327,7 +329,7 @@ What no Thurstonian model can promise:
 ## Installation
 
 ThurstoneLab is installed from this repository; it is not in the jamovi Library. It needs
-jamovi 28.14 or later.
+jamovi 28.21 or later.
 
 ### Windows
 
@@ -471,7 +473,8 @@ The full list is in
 
 ## License & Author
 
-ThurstoneLab is released under the [GNU General Public License v3.0](LICENSE).
+ThurstoneLab is released under the [GNU General Public License](LICENSE), version 3
+or later (GPL-3.0-or-later).
 
 **Arquímedes De León Chacón Chacón**: Psychologist · Data Scientist ·
 Research Methodologist. Project Founder and Lead Developer.
@@ -526,7 +529,8 @@ rango que recibió dentro de su bloque; los demás formatos se declaran con el
 diseño como texto. Indique en **Afirmación preferida** qué número es la primera
 elección: una codificación equivocada ajusta igual e invierte las puntuaciones.
 
-**Instalación.** Necesita jamovi 28.14 o posterior. Con la sesión de GitHub
+**Instalación.** Necesita jamovi 28.21 o posterior, la versión en la que se ha
+probado. Con la sesión de GitHub
 iniciada, abra la última ejecución correcta de
 [Build the jamovi module](https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/build-jmo.yml),
 descargue `ThurstoneLab-jmo-windows`, descomprímalo y, en jamovi, use **⋮** →

@@ -35,6 +35,10 @@ children:
     persistentItems: true
     stretchFactor: 1
     children:
+      # Only the boxes of the way chosen in `declare` are shown
+      # (jamovi/js/tfc.events.js), so nobody edits a list that does not count.
+      # ES: Solo se muestran las cajas de la vía elegida en `declare`, para que
+      # nadie edite una lista que no cuenta.
       - type: TargetLayoutBox
         label: Statements of Each Trait
         children:
@@ -78,6 +82,10 @@ children:
                   isTarget: true
                   height: auto
                   ghostText: drag reverse-keyed statements here
+          - type: CustomControl
+            name: traitsNotice
+            events:
+              creating: './tfc.events::creatingTraitsNotice'
       - type: TargetLayoutBox
         label: Columns of the answers
         children:
@@ -123,6 +131,11 @@ children:
                 stretchFactor: 1
                 events:
                   creating: './tfc.events::creatingDesign'
+          - type: CustomControl
+            name: textNotice
+            stretchFactor: 1
+            events:
+              creating: './tfc.events::creatingTextNotice'
           - type: ComboBox
             name: format
             enable: (declare:text)
@@ -138,11 +151,18 @@ children:
           - type: ComboBox
             name: blockOrder
             enable: (declare:boxes)
+            events:
+              change: './tfc.events::onOrderChanged'
           - type: ActionButton
             name: generateBlocks
             enable: (declare:boxes)
             events:
               change: './tfc.events::onGenerateBlocks'
+          - type: CustomControl
+            name: generateNotice
+            stretchFactor: 1
+            events:
+              creating: './tfc.events::creatingGenerateNotice'
           - type: ListBox
             name: blocks
             showColumnHeaders: true

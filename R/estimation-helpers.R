@@ -949,6 +949,17 @@
 # The answers as paired comparisons (y), and the statements of each one.
 # ES: Las respuestas como comparaciones por pares (y), y las afirmaciones de cada una.
 .tl_code_answers <- function(format, highest_preferred, columns) {
+    # The limits of the format, with the block size as the code writes it.
+    # ES: Los límites del formato, con el tamaño de bloque como lo escribe el código.
+    range <- .tl_format_range(format, "ncol(blocks)")
+    # Texts become NA here, as impossible values do: both leave the person out.
+    # ES: Los textos pasan a NA aquí, igual que los valores imposibles: ambos
+    # dejan fuera a la persona.
+    numbers <- function(which) c(
+        sprintf("x <- do.call(cbind, lapply(data[%s], function(v)", which),
+        "    suppressWarnings(as.numeric(as.character(v)))))",
+        sprintf("x[!x %%in%% %s:%s] <- NA  # values that the format does not have",
+                range[1], range[2]))
     read <- switch(format,
         ranks = c(if (highest_preferred) "x <- -x  # the highest number is the most preferred",
                   "ranks <- lapply(split_blocks, function(k) x[, k])"),
@@ -965,16 +976,15 @@
         pairs = NULL)
     data <- if (is.null(columns)) c(
         "# data: one column per statement with its rank within the block",
-        "x <- as.matrix(data[as.vector(t(block_names))])")
+        numbers("as.vector(t(block_names))"))
     else c(
         "# data: the columns of the answers, block after block",
         paste(strwrap(paste0("columns <- c(", paste(vapply(columns, encodeString, character(1),
                                                            quote = "\""), collapse = ", "), ")"),
                       width = 62, exdent = 4), collapse = "\n"),
-        "x <- as.matrix(data[columns])")
+        numbers("columns"))
     compare <- if (format == "pairs") c(
         "y <- 1 * (x == 1)  # 1 = the first statement was preferred",
-        "y[!x %in% 0:2] <- NA",
         "strict <- apply(y, 1, function(row) all(vapply(split(row, rep(seq_len(nrow(blocks)),",
         "    each = ncol(combos))), function(v) !anyNA(v) && !anyDuplicated(vapply(",
         "    seq_len(ncol(blocks)), function(k) sum(v[combos[1, ] == k]) +",

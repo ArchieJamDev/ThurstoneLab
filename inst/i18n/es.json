@@ -461,8 +461,8 @@
             "Blocks with ties in the data: %s. Ranks given within a block never tie, so check that these are the blocks that were administered. If you generated them in order, look for a statement missing from the trait boxes: it shifts all the blocks after it.": [
                 "Bloques con empates en los datos: %s. Los rangos dados dentro de un bloque nunca empatan, así que compruebe que estos son los bloques que se aplicaron. Si los generó en orden, busque una afirmación que falte en las cajas de los rasgos: desplaza todos los bloques siguientes."
             ],
-            "Blocks with values that the declared format does not have: %s. Those answers are left out; check the columns, their order and the format.": [
-                "Bloques con valores que el formato declarado no tiene: %s. Esas respuestas quedan fuera; revise las columnas, su orden y el formato."
+            "Blocks with values that the declared format does not have: {blocks} ({count} values in all). Those answers are left out; check the columns, their order and the format.": [
+                "Bloques con valores que el formato declarado no tiene: {blocks} ({count} valores en total). Esas respuestas quedan fuera; revise las columnas, su orden y el formato."
             ],
             "Blocks without any complete row of data: %s.": [
                 "Bloques sin ninguna fila de datos completa: %s."
@@ -589,6 +589,9 @@
             ],
             "Columns of the answers": [
                 "Columnas de las respuestas"
+            ],
+            "Columns with ranks that are in no trait: {0}. In turns they cannot be given a place, so if one is a forgotten statement the blocks are wrong: put it in its trait and generate again.": [
+                "Columnas con rangos que no están en ningún rasgo: {0}. Por turnos no se les puede dar un lugar, así que, si alguna es una afirmación olvidada, los bloques están mal: póngala en su rasgo y genere de nuevo."
             ],
             "Common error": [
                 "Error común"
@@ -742,6 +745,9 @@
             ],
             "Declared direction": [
                 "Dirección declarada"
+            ],
+            "Declared more than once: {0}. Each statement goes in one list only: remove it from the others. Until then only the first one counts.": [
+                "Declaradas más de una vez: {0}. Cada afirmación va en una sola lista: quítela de las demás. Mientras tanto solo cuenta la primera."
             ],
             "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of two, three or four), previews its design and estimates the Thurstonian IRT model, the scores of the persons and their precision, and compares groups (invariance and DIF).": [
                 "Declara un cuestionario de elección forzada (rasgos, dirección de las afirmaciones y bloques de dos, tres o cuatro), muestra su diseño y estima el modelo IRT thurstoniano, las puntuaciones de las personas y su precisión, y compara grupos (invarianza y DIF)."
@@ -1139,6 +1145,9 @@
             "Impossible": [
                 "Imposibles"
             ],
+            "Impossible values: {count}. This format has only whole numbers from {from} to {to}. By column: {columns}. A row with one of them gives no comparison in its block.": [
+                "Valores imposibles: {count}. Este formato solo tiene números enteros de {from} a {to}. Por columna: {columns}. Una fila con alguno de ellos no da ninguna comparación en su bloque."
+            ],
             "Impossible values: check the columns and the format": [
                 "Valores imposibles: revise las columnas y el formato"
             ],
@@ -1243,6 +1252,9 @@
             ],
             "Keep in mind": [
                 "Qué tener en cuenta"
+            ],
+            "Keep the blocks": [
+                "Conservar los bloques"
             ],
             "Key findings": [
                 "Hallazgos clave"
@@ -1673,6 +1685,9 @@
             "points that leave the line, or bars that cross zero.": [
                 "puntos que se separan de la línea, o barras que cruzan el cero."
             ],
+            "positive": [
+                "positiva"
+            ],
             "Positive": [
                 "Positiva"
             ],
@@ -1838,6 +1853,9 @@
             "Repeat the plan with worse values, for example loadings from {low} to {high}: if the decision holds, it is safer.": [
                 "Repita el plan con valores peores, por ejemplo cargas de {low} a {high}: si la decisión se mantiene, es más segura."
             ],
+            "Replace the blocks": [
+                "Reemplazar los bloques"
+            ],
             "Report Content": [
                 "Contenido del reporte"
             ],
@@ -1867,6 +1885,9 @@
             ],
             "Reverse": [
                 "Inversa"
+            ],
+            "reverse-keyed": [
+                "inversa"
             ],
             "Reverse-keyed": [
                 "Inversas"
@@ -2438,8 +2459,8 @@
             "The model was not estimated. It needs statements of at least two traits.": [
                 "No se estimó el modelo. Necesita afirmaciones de al menos dos rasgos."
             ],
-            "The model was not estimated. Only {used} of {total} persons have a valid answer in every block. The declared blocks are probably not the ones that were administered: look at the ties in the table of blocks.": [
-                "No se estimó el modelo. Solo {used} de {total} personas tienen una respuesta válida en todos los bloques. Probablemente los bloques declarados no son los que se aplicaron: mire los empates en la tabla de bloques."
+            "The model was not estimated. Only {used} of {total} persons have a valid answer in every block. The declared blocks are probably not the ones that were administered: look at the ties and the impossible values in the table of blocks.": [
+                "No se estimó el modelo. Solo {used} de {total} personas tienen una respuesta válida en todos los bloques. Probablemente los bloques declarados no son los que se aplicaron: mire los empates y los valores imposibles en la tabla de bloques."
             ],
             "The model was not estimated. Only %d persons have a valid answer in every block.": [
                 "No se estimó el modelo. Solo %d personas tienen una respuesta válida en todos los bloques."
@@ -2665,6 +2686,9 @@
             ],
             "This design is not ready for estimation. First correct these blocks: %s. The table of blocks says what is wrong with each one. The R code below declares only the complete blocks, including those with ties.": [
                 "Este diseño no está listo para la estimación. Corrija antes estos bloques: %s. La tabla de bloques dice qué le pasa a cada uno. El código R de abajo declara solo los bloques completos, incluidos los que tienen empates."
+            ],
+            "This replaces the blocks in the list, with any change made by hand.": [
+                "Esto reemplaza los bloques de la lista, con cualquier cambio hecho a mano."
             ],
             "Threshold": [
                 "Umbral"

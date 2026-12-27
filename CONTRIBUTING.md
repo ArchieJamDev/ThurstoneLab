@@ -150,7 +150,7 @@ Personal attacks, discrimination, harassment, or abusive behavior will not be to
 
 # Licensing
 
-By contributing to ThurstoneLab, you agree that your contributions will be distributed under the GNU General Public License v3.0 (GPL-3.0).
+By contributing to ThurstoneLab, you agree that your contributions will be distributed under the GNU General Public License, version 3 or later (GPL-3.0-or-later).
 
 ---
 

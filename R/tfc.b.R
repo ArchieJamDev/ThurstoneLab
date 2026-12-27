@@ -379,6 +379,13 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 self$results$blockTable$getColumn(name)$setVisible(FALSE)
             if (all(none))
                 self$results$blockTable$setNote("rows", .("No row has ties, missing answers or impossible values."))
+            wrong <- answers$impossible[answers$impossible > 0]
+            if (length(wrong) > 0)
+                self$results$blockTable$setNote("impossible", .tl_fill(
+                    .tl_text(self, "rows", "impossible"), count = as.integer(sum(wrong)),
+                    from = as.integer(.tl_format_range(answers$format, design$size)[1]),
+                    to = as.integer(.tl_format_range(answers$format, design$size)[2]),
+                    columns = paste0(names(wrong), " (", wrong, ")", collapse = ", ")))
             counts
         },
 
@@ -507,7 +514,10 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 warn("statements", "unused", s$statement[s$times == 0])
                 warn("traits", "never", design$never)
                 warn("answers", "ties", checks$block[which(checks$tied > 0)])
-                warn("answers", "impossible", checks$block[which(checks$impossible > 0)])
+                if (any(checks$impossible > 0))
+                    warnings <- c(warnings, answers = .tl_fill(
+                        txt("impossible"), count = as.integer(sum(answers$impossible)),
+                        blocks = list_of(checks$block[checks$impossible > 0])))
                 warn("answers", "circular", checks$block[which(checks$circular > 0)])
                 warn("answers", "no_ranks", checks$block[which(checks$ordered + checks$tied +
                                                         checks$impossible + checks$circular == 0)])
@@ -876,8 +886,10 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             r$fit$setRow(rowNo = 1, values = shown(c(as.list(f), n = model$n, free = model$n_free)))
             if (design$size > 2)
                 r$fit$setNote("corrected", .("df, p, CFI and RMSEA are corrected for the redundant comparisons."))
-            if (isTRUE(model$partial))
+            if (isTRUE(model$partial)) {
+                r$fit$setRefs(c(r$fit$getRefs(), "rubin_1987"))
                 r$fit$setNote("partial", sprintf(.tl_text(self, "model", "imputed"), model$imputations))
+            }
 
             l <- model$loadings
             review <- c(contrary = .("Against its direction"), imprecise = .("Interval includes zero"),

@@ -109,6 +109,13 @@
         `issue`="4", 
         `pages`="599-620", 
         `url`="https://doi.org/10.1207/S15328007SEM0904_8"), 
+    `rubin_1987`=list(
+        `type`="book", 
+        `author`="Rubin, D. B.", 
+        `year`=1987, 
+        `title`="Multiple imputation for nonresponse in surveys", 
+        `publisher`="Wiley", 
+        `url`="https://doi.org/10.1002/9780470316696"), 
     `thurmod`=list(
         `type`="software", 
         `author`="Jansen, M. T.", 

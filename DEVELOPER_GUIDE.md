@@ -1,9 +1,10 @@
 # ThurstoneLab Developer Guide
 
-**Version:** 1.0 (2026-12-25: adopted from EGAnetLab's DEVELOPER_GUIDE.md;
-sections 3, 6, 8, 10, 12, 17 and 18 adapted to forced-choice designs)  
+**Version:** 1.1 (2026-12-27: brought up to ThurstoneLab 1.1.0. Adopted from EGAnetLab's
+DEVELOPER_GUIDE.md on 2026-12-25; sections 3, 6, 8, 10, 12, 17 and 18 adapted to
+forced-choice designs)  
 **Project:** ThurstoneLab  
-**License:** GNU General Public License v3.0  
+**License:** GPL-3.0-or-later  
 **Author:** Arquímedes De León Chacón Chacón
 
 ---
@@ -196,11 +197,13 @@ Project documentation.
 
 **tests/**
 
-Tests with small designs solved by hand.
+Tests with small designs solved by hand, answers in every format and the texts of the
+report.
 
 **validation/**
 
-Comparison with ThurMod and lavaan, and with simulated parameters.
+Seven scripts that compare the design, the estimation, the formats, the scores, the groups
+and the simulation with ThurMod and lavaan, and with simulated parameters.
 
 -------------------------------------------------------------------------------
 
@@ -462,7 +465,17 @@ Lay out the tables (.init: everything that does not need the data)
 
 ↓
 
-Check of the ranks (.tl_check_ranks: strict order, ties, incomplete rows)
+Answers as comparisons, in any format (.tl_answers: valid, tied, incomplete, impossible
+or circular rows)
+
+↓
+
+Estimation, if asked (.tl_estimation_problem first; then lavaan, or .tl_fit_partial with
+unknown comparisons; .tl_solution_problems decides if it can be used)
+
+↓
+
+Scores, precision along the trait and comparison between groups
 
 ↓
 
@@ -474,8 +487,11 @@ Interpretation (interpretation-helpers.R, texts.R) and help (help-texts.R)
 
 ↓
 
-Report (equivalent ThurMod code)
+Report (methods paragraph and equivalent R code for ThurMod and lavaan)
 ```
+
+`tfplan` has no data: it simulates the answers and follows the same sequence from the
+estimation on (ARCHITECTURE.md §6).
 
 -------------------------------------------------------------------------------
 
@@ -533,13 +549,8 @@ Graphics are methodological tools.
 
 They are not decorative elements.
 
-Recommended order.
-
-Block map
-
-↓
-
-Comparison matrix
+Order: design, answers, model, scores and groups (ARCHITECTURE.md §10). Each plot has its
+help below, and a test requires it.
 
 All graphics should maintain a consistent visual identity.
 
@@ -840,7 +851,12 @@ Before publishing a new version verify
 
 □ Bilingual comments.
 
-□ NEWS updated.
+□ NEWS updated, with the date of the version.
+
+□ Minimum versions of ThurMod and lavaan in `DESCRIPTION`, and `minApp` in
+  `jamovi/0000.yaml`, equal to those tested, and the same in the README.
+
+□ One licence everywhere: GPL-3.0-or-later.
 
 □ README updated.
 

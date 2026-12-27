@@ -11,7 +11,7 @@ authors:
     affiliation: "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"
     orcid: "https://orcid.org/0000-0002-7014-7513"
 repository-code: "https://github.com/ArchieJamDev/ThurstoneLab"
-license: "GPL-3.0-only"
+license: "GPL-3.0-or-later"
 version: "1.1.0"
 abstract: >
   ThurstoneLab is an open-source jamovi module for forced-choice

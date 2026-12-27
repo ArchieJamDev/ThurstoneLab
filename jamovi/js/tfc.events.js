@@ -37,6 +37,130 @@ const refreshText = function(context, ui, id) {
     }
 };
 
+// Only one way of declaring the design is on view: the boxes with the list of
+// blocks, or the text with the columns of the answers. What was written in the other
+// one is kept, and comes back with it.
+// ES: Solo una forma de declarar el diseño está a la vista: las cajas con la lista de
+// bloques, o el texto con las columnas de las respuestas. Lo escrito en la otra se
+// conserva y vuelve con ella.
+const setShown = function(element, shown) {
+    if (element.tlDisplay === undefined)
+        element.tlDisplay = element.style.display;
+    element.style.display = shown ? element.tlDisplay : 'none';
+};
+
+// A box for variables is three cells of the grid of the supplier: its title in one row,
+// and the arrow and the list in the next one. The first column is the supplier.
+// ES: Una caja de variables son tres celdas de la cuadrícula del selector: su título en una
+// fila, y la flecha y la lista en la siguiente. La primera columna es el selector.
+const showVariables = function(list, shown) {
+    let cell = list.el;
+    while (cell && ! cell.matches('jmv-suppliergrid > *'))
+        cell = cell.parentElement;
+    if ( ! cell)
+        return;
+    const row = parseInt(cell.style.gridRowStart);
+    Array.from(cell.parentElement.children)
+        .filter((one) => parseInt(one.style.gridColumnStart) > 1 &&
+            [row - 1, row].includes(parseInt(one.style.gridRowStart)))
+        .forEach((one) => setShown(one, shown));
+};
+
+const showWay = function(ui) {
+    const text = ui.declare.value() === 'text';
+    showVariables(ui.traits, ! text);
+    showVariables(ui.answers, text);
+    setShown(ui.blocksBox.el, ! text);
+    setShown(ui.designTextBox.el, text);
+};
+
+// A message in the panel, with buttons if it asks something. Without text it takes
+// no room.
+// ES: Un mensaje en el panel, con botones si pregunta algo. Sin texto no ocupa sitio.
+const buildNotice = function(control) {
+    const root = control.el;
+    root.setAttribute('role', 'status');
+    Object.assign(root.style, {
+        display: 'none', boxSizing: 'border-box', width: '100%', padding: '6px 8px',
+        margin: '4px 0', color: '#5C3B00', backgroundColor: '#FFF4DC',
+        borderLeft: '3px solid #C77700', whiteSpace: 'normal', overflowWrap: 'anywhere' });
+};
+
+const showNotice = function(control, text, buttons) {
+    const root = control.el;
+    root.replaceChildren();
+    root.style.display = text ? 'block' : 'none';
+    if ( ! text)
+        return;
+    const message = document.createElement('div');
+    message.textContent = text;
+    root.appendChild(message);
+    (buttons || []).forEach(([label, action]) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        Object.assign(button.style, { margin: '6px 8px 0 0', padding: '3px 10px', cursor: 'pointer' });
+        button.addEventListener('click', action);
+        root.appendChild(button);
+    });
+};
+
+// Every place in which a statement is declared: { name, place }, from the boxes or from
+// the lines of the traits in the text.
+// ES: Cada lugar en que se declara una afirmación, de las cajas o de las líneas de los
+// rasgos en el texto.
+const traitName = (trait, index) =>
+    (trait.label || '').trim() || _('Trait {0}').replace('{0}', index + 1);
+
+const placesInBoxes = function(ui) {
+    const places = [];
+    (ui.traits.value() || []).forEach((trait, index) => {
+        const add = (names, kind) => (names || []).forEach((name) =>
+            places.push({ name, place: `${ traitName(trait, index) }, ${ kind }` }));
+        add(trait.vars, _('positive'));
+        add(trait.reversed, _('reverse-keyed'));
+    });
+    return places;
+};
+
+const placesInText = function(text) {
+    const places = [];
+    text.split('\n').map((line) => line.trim())
+        .filter((line) => line.includes(':') && ! line.startsWith('#'))
+        .forEach((line) => {
+            const colon = line.indexOf(':');
+            line.slice(colon + 1).split(/[,;\t]/).map((part) => part.trim())
+                .filter((part) => part).forEach((part) => {
+                    const name = part.replace(/^[-\u2212\u2013]\s*/, '');
+                    places.push({ name, place: `${ line.slice(0, colon).trim() }, ${
+                        name === part ? _('positive') : _('reverse-keyed') }` });
+                });
+        });
+    return places;
+};
+
+// jamovi only refuses a repeated statement inside one list, so a statement in two lists
+// is named here as soon as it is declared. It is not moved: only the person knows which
+// list is the right one.
+// ES: jamovi solo rechaza una afirmación repetida dentro de una lista, así que una
+// afirmación en dos listas se nombra aquí en cuanto se declara. No se mueve: solo la
+// persona sabe cuál es la lista correcta.
+const showRepeated = function(control, places) {
+    const found = new Map();
+    places.forEach((one) => found.set(one.name, (found.get(one.name) || []).concat(one.place)));
+    const repeated = Array.from(found).filter(([, where]) => where.length > 1)
+        .map(([name, where]) => `${ name } (${ where.join('; ') })`);
+    showNotice(control, repeated.length === 0 ? '' :
+        _('Declared more than once: {0}. Each statement goes in one list only: remove it from the others. Until then only the first one counts.')
+            .replace('{0}', () => repeated.join(', ')));
+};
+
+const refreshRepeated = function(context, ui) {
+    showRepeated(ui.traitsNotice, placesInBoxes(ui));
+    const design = context.tlEditors && context.tlEditors.design;
+    showRepeated(ui.textNotice, placesInText(design ? design.editor.getValue() : ui.designText.value() || ''));
+};
+
 // Names of the statements, block after block: from the boxes, or from the lines of
 // the design as text.
 // ES: Nombres de las afirmaciones, bloque tras bloque: de las cajas, o de las líneas
@@ -84,7 +208,7 @@ const declaredStatements = function(ui) {
     const seen = new Set();
     const statements = [];
     (ui.traits.value() || []).forEach((trait, index) => {
-        const label = (trait.label || '').trim() || _('Trait {0}').replace('{0}', index + 1);
+        const label = traitName(trait, index);
         (trait.vars || []).concat(trait.reversed || []).forEach((name) => {
             if ( ! seen.has(name)) {
                 seen.add(name);
@@ -261,6 +385,8 @@ const holdsRanks = function(data, size) {
 // statement would shift every block after it. They keep their place in the
 // block, are marked "(no trait)", and the block is left out until they are
 // placed in a trait.
+// Only with the blocks in column order. In turns, the place of a statement comes from
+// its trait, and a forgotten one has none, so nothing can be added: the panel says so.
 //   - Between two declared columns: every column that holds ranks.
 //   - Before the first or after the last one, only to complete a multiple of
 //     the block size, only next to the declared columns, and only if one side can do it.
@@ -268,6 +394,9 @@ const holdsRanks = function(data, size) {
 // sola afirmación ausente desplazaría todos los bloques siguientes. Conservan
 // su lugar en el bloque, se marcan "(sin rasgo)" y el bloque queda fuera hasta
 // que se pongan en un rasgo.
+// Solo con los bloques en el orden de las columnas. Por turnos, el lugar de una
+// afirmación sale de su rasgo, y una olvidada no tiene, así que no se puede agregar nada:
+// el panel lo dice.
 //   - Entre dos columnas declaradas: toda columna que contenga rangos.
 //   - Antes de la primera o después de la última, solo para completar un
 //     múltiplo del tamaño de bloque, solo junto a las declaradas y solo si un único lado
@@ -303,6 +432,67 @@ const cutIntoBlocks = function(names, size) {
     return blocks;
 };
 
+// The blocks as they are compared: only the statements of each one, without empty blocks.
+// ES: Los bloques como se comparan: solo las afirmaciones de cada uno, sin bloques vacíos.
+const blocksKey = (blocks) => JSON.stringify((blocks || [])
+    .map((block) => SLOTS.map((slot) => (block && block[slot]) || null))
+    .filter((block) => block.some((name) => name)));
+
+// The blocks in order for the statements declared now, and the columns that hold ranks and
+// are in no trait.
+// ES: Los bloques en orden para las afirmaciones declaradas ahora, y las columnas que
+// contienen rangos y no están en ningún rasgo.
+const makeBlocks = function(context, ui) {
+    const statements = declaredStatements(ui);
+    const order = ui.blockOrder.value();
+    const size = blockSize(ui);
+    return context.requestData('columns', null).then((data) => {
+        const columnNames = data.columns.map((column) => column.name);
+        const names = orderStatements(statements, order, columnNames);
+        if (names.length === 0)
+            return { blocks: [], forgotten: [] };
+        const declared = new Set(names);
+        const others = columnNames.filter((name) => name && ! declared.has(name));
+        const requests = others.map((name) =>
+            context.requestData('column', { columnName: name, properties: ['levels'] }));
+        return Promise.all(requests).then((found) => {
+            const ranked = new Set(others.filter((name, i) => holdsRanks(found[i], size)));
+            return order === 'turns' ?
+                { blocks: cutIntoBlocks(names, size), forgotten: Array.from(ranked) } :
+                { blocks: cutIntoBlocks(addForgotten(names, columnNames, ranked, size), size),
+                    forgotten: [] };
+        });
+    });
+};
+
+// Blocks that this button wrote are replaced at once. Any others, edited by hand or saved
+// in the file, only if the person says so.
+// ES: Los bloques que escribió este botón se reemplazan sin más. Los demás, editados a
+// mano o guardados en el archivo, solo si la persona lo confirma.
+const generate = function(context, ui, confirmed) {
+    const id = context.tlId;
+    context.tlGenerated = context.tlGenerated || {};
+    return makeBlocks(context, ui).then(({ blocks, forgotten }) => {
+        // Another analysis was opened meanwhile. ES: Entretanto se abrió otro análisis.
+        if (blocks.length === 0 || context.tlId !== id)
+            return;
+        const now = blocksKey(ui.blocks.value());
+        if ( ! confirmed && now !== '[]' && now !== context.tlGenerated[id] && now !== blocksKey(blocks)) {
+            showNotice(ui.generateNotice,
+                _('This replaces the blocks in the list, with any change made by hand.'), [
+                    [_('Replace the blocks'), () => generate(context, ui, true)],
+                    [_('Keep the blocks'), () => showNotice(ui.generateNotice, '')]]);
+            return;
+        }
+        ui.blocks.setValue(blocks);
+        context.tlGenerated[id] = blocksKey(blocks);
+        refreshChoices(ui);
+        showNotice(ui.generateNotice, forgotten.length === 0 ? '' :
+            _('Columns with ranks that are in no trait: {0}. In turns they cannot be given a place, so if one is a forgotten statement the blocks are wrong: put it in its trait and generate again.')
+                .replace('{0}', () => forgotten.join(', ')));
+    });
+};
+
 const events = {
 
     creatingDesign: function(ui) {
@@ -313,24 +503,47 @@ const events = {
         buildEditor(ui, EDITORS.desirability);
     },
 
+    creatingTraitsNotice: function(ui) {
+        buildNotice(ui.traitsNotice);
+    },
+
+    creatingTextNotice: function(ui) {
+        buildNotice(ui.textNotice);
+    },
+
+    creatingGenerateNotice: function(ui) {
+        buildNotice(ui.generateNotice);
+    },
+
     loaded: function(ui) {
         this.tlEditors = {};
         Object.keys(EDITORS).forEach((key) => {
             this.tlEditors[key] = startEditor(ui, EDITORS[key]);
         });
+        const design = this.tlEditors.design;
+        ['change', 'changeSession'].forEach((name) =>
+            design.editor.on(name, () => refreshRepeated(this, design.ui)));
+        showWay(ui);
         refreshText(this, ui);
         refreshChoices(ui);
+        refreshRepeated(this, ui);
     },
 
     update: function(ui, event) {
+        showNotice(ui.generateNotice, '');
+        showWay(ui);
         refreshText(this, ui, event && event.id !== undefined ? event.id : 'first');
         refreshChoices(ui);
+        refreshRepeated(this, ui);
     },
 
     onDeclareChanged: function(ui) {
+        const text = ui.declare.value() === 'text';
+        showWay(ui);
+        const box = text ? ui.designTextBox : ui.blocksBox;
+        if (text || declaredStatements(ui).length > 0)
+            box.expand();
         refreshText(this, ui);
-        if (ui.declare.value() === 'text' && ui.designTextBox && ui.designTextBox.expand)
-            ui.designTextBox.expand();
     },
 
     onListStatements: function(ui) {
@@ -354,38 +567,23 @@ const events = {
         // ES: El paso siguiente se abre cuando ya hay afirmaciones que poner en bloques.
         if (declaredStatements(ui).length > 0 && (ui.blocks.value() || []).length === 0)
             ui.blocksBox.expand();
+        showNotice(ui.generateNotice, '');
         refreshChoices(ui);
+        refreshRepeated(this, ui);
     },
 
     onBlocksChanged: function(ui) {
+        showNotice(ui.generateNotice, '');
         refreshChoices(ui);
     },
 
+    onOrderChanged: function(ui) {
+        showNotice(ui.generateNotice, '');
+    },
+
     onGenerateBlocks: function(ui) {
-        if ( ! ui.generateBlocks.value())
-            return;
-        const statements = declaredStatements(ui);
-        const order = ui.blockOrder.value();
-        const size = blockSize(ui);
-        this.requestData('columns', null).then((data) => {
-            const columnNames = data.columns.map((column) => column.name);
-            const names = orderStatements(statements, order, columnNames);
-            if (order === 'turns' || names.length === 0)
-                return names;
-            const declared = new Set(names);
-            const others = columnNames.filter((name) => name && ! declared.has(name));
-            const requests = others.map((name) =>
-                this.requestData('column', { columnName: name, properties: ['levels'] }));
-            return Promise.all(requests).then((found) => {
-                const ranked = new Set(others.filter((name, i) => holdsRanks(found[i], size)));
-                return addForgotten(names, columnNames, ranked, size);
-            });
-        }).then((names) => {
-            if (names.length > 0) {
-                ui.blocks.setValue(cutIntoBlocks(names, size));
-                refreshChoices(ui);
-            }
-        }).finally(() => ui.generateBlocks.setValue(false));
+        if (ui.generateBlocks.value())
+            generate(this, ui, false).finally(() => ui.generateBlocks.setValue(false));
     }
 };
 

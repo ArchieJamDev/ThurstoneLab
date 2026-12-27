@@ -649,7 +649,7 @@ msgid "Blocks with ties in the data: %s. Ranks given within a block never tie, s
 msgstr ""
 
 #: R/texts.R
-msgid "Blocks with values that the declared format does not have: %s. Those answers are left out; check the columns, their order and the format."
+msgid "Blocks with values that the declared format does not have: {blocks} ({count} values in all). Those answers are left out; check the columns, their order and the format."
 msgstr ""
 
 #: R/texts.R
@@ -826,6 +826,10 @@ msgstr ""
 #: tfc/options/answers.title
 #: tfc/ui[0][1].label
 msgid "Columns of the answers"
+msgstr ""
+
+#: jamovi/js/tfc.events.js:491
+msgid "Columns with ranks that are in no trait: {0}. In turns they cannot be given a place, so if one is a forgotten statement the blocks are wrong: put it in its trait and generate again."
 msgstr ""
 
 #: R/texts.R
@@ -1041,6 +1045,10 @@ msgstr ""
 #: R/tfc.b.R
 #: tfc/results/loadings.columns.title
 msgid "Declared direction"
+msgstr ""
+
+#: jamovi/js/tfc.events.js:154
+msgid "Declared more than once: {0}. Each statement goes in one list only: remove it from the others. Until then only the first one counts."
 msgstr ""
 
 #: package/analyses/tfc.description
@@ -1608,6 +1616,10 @@ msgstr ""
 msgid "Impossible"
 msgstr ""
 
+#: R/texts.R
+msgid "Impossible values: {count}. This format has only whole numbers from {from} to {to}. By column: {columns}. A row with one of them gives no comparison in its block."
+msgstr ""
+
 #: R/tfc.b.R
 msgid "Impossible values: check the columns and the format"
 msgstr ""
@@ -1747,6 +1759,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Keep in mind"
+msgstr ""
+
+#: jamovi/js/tfc.events.js:484
+msgid "Keep the blocks"
 msgstr ""
 
 #: tfc/results/keySummary.title
@@ -2055,7 +2071,7 @@ msgstr ""
 msgid "No size tried met it."
 msgstr ""
 
-#: jamovi/js/tfc.events.js:182
+#: jamovi/js/tfc.events.js:338
 msgid "no trait"
 msgstr ""
 
@@ -2348,6 +2364,11 @@ msgstr ""
 msgid "points that leave the line, or bars that cross zero."
 msgstr ""
 
+#: jamovi/js/tfc.events.js:120
+#: jamovi/js/tfc.events.js:136
+msgid "positive"
+msgstr ""
+
 #: R/tfc.b.R
 msgid "Positive"
 msgstr ""
@@ -2585,6 +2606,10 @@ msgstr ""
 msgid "Repeat the plan with worse values, for example loadings from {low} to {high}: if the decision holds, it is safer."
 msgstr ""
 
+#: jamovi/js/tfc.events.js:483
+msgid "Replace the blocks"
+msgstr ""
+
 #: tfc/ui[10].label
 #: tfplan/ui[7].label
 msgid "Report Content"
@@ -2627,6 +2652,11 @@ msgstr ""
 
 #: R/tfc.b.R
 msgid "Reverse"
+msgstr ""
+
+#: jamovi/js/tfc.events.js:121
+#: jamovi/js/tfc.events.js:136
+msgid "reverse-keyed"
 msgstr ""
 
 #: tfplan/results/design.columns.title
@@ -3420,7 +3450,7 @@ msgid "The model was not estimated. It needs statements of at least two traits."
 msgstr ""
 
 #: R/texts.R
-msgid "The model was not estimated. Only {used} of {total} persons have a valid answer in every block. The declared blocks are probably not the ones that were administered: look at the ties in the table of blocks."
+msgid "The model was not estimated. Only {used} of {total} persons have a valid answer in every block. The declared blocks are probably not the ones that were administered: look at the ties and the impossible values in the table of blocks."
 msgstr ""
 
 #: R/texts.R
@@ -3723,6 +3753,10 @@ msgstr ""
 msgid "This design is not ready for estimation. First correct these blocks: %s. The table of blocks says what is wrong with each one. The R code below declares only the complete blocks, including those with ties."
 msgstr ""
 
+#: jamovi/js/tfc.events.js:482
+msgid "This replaces the blocks in the list, with any change made by hand."
+msgstr ""
+
 #: tfc/results/thresholds.columns.title
 msgid "Threshold"
 msgstr ""
@@ -3832,8 +3866,8 @@ msgstr ""
 msgid "Trait"
 msgstr ""
 
-#: jamovi/js/tfc.events.js:319
-#: jamovi/js/tfc.events.js:87
+#: jamovi/js/tfc.events.js:113
+#: jamovi/js/tfc.events.js:564
 msgid "Trait {0}"
 msgstr ""
 

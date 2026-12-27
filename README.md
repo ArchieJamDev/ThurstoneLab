@@ -340,11 +340,10 @@ archived in Zenodo ([10.5281/zenodo.25695449](https://doi.org/10.5281/zenodo.256
 
 ### With the compiled module
 
-1. Sign in to GitHub and open the latest successful run of
-   [Build the jamovi module](https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/build-jmo.yml).
-2. Under **Artifacts**, download the one of your system and unzip it:
-   `ThurstoneLab-jmo-windows`, `ThurstoneLab-jmo-macos-arm64` (Apple chips),
-   `ThurstoneLab-jmo-macos-x64` (Intel) or `ThurstoneLab-jmo-linux-x64`.
+1. Open the [1.2.0 release](https://github.com/ArchieJamDev/ThurstoneLab/releases/tag/v1.2.0).
+2. Under **Assets**, download the `.jmo` of your system:
+   `ThurstoneLab_1.2.0-windows.jmo`, `ThurstoneLab_1.2.0-macos-arm64.jmo` (Apple chips),
+   `ThurstoneLab_1.2.0-macos-x64.jmo` (Intel) or `ThurstoneLab_1.2.0-linux-x64.jmo`.
 3. In jamovi, open **⋮** → **Modules** → **Install from file** and choose the
    `.jmo`.
 4. The **Thurstone Lab** menu appears in the Analyses ribbon.

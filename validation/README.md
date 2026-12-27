@@ -20,6 +20,7 @@ ThurMod and lavaan installed:
 
 ```sh
 R CMD INSTALL .
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1  # the scripts already use every core
 Rscript validation/design_equivalence.R
 Rscript validation/estimation_equivalence.R
 Rscript validation/scores_equivalence.R

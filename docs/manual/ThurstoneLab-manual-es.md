@@ -1,6 +1,6 @@
 # Manual de ThurstoneLab
 
-**Versión 1.1.0** · [English version](ThurstoneLab-manual.md)
+**Versión 1.2.0** · [English version](ThurstoneLab-manual.md)
 
 ThurstoneLab añade a jamovi dos análisis, en **Thurstone Lab › Elección forzada**:
 **Elección forzada thurstoniana**, que analiza sus respuestas, y **Simulación y tamaño

@@ -1,27 +1,7 @@
-# ThurstoneLab 1.1.0 (2026-12-27)
+# ThurstoneLab 1.2.0 (2026-12-27)
 
-Planning a questionnaire before collecting data.
-
-* **Simulation and Sample Size**, a second analysis that needs no data. For a design,
-  regular or written as text, and the loadings that you assume, it gives:
-  * the **reliability** that the scores can reach, and the blocks needed for a target;
-  * the **sample size**: usable solutions, error, bias and coverage in 100 simulated
-    samples of each size, with a verdict under your own targets;
-  * a **comparison of blocks** of two, three and four, linked or not, by the minutes
-    that they take.
-* Three plots, help, interpretations of your own numbers, a methods paragraph, the
-  design as text for the main analysis and R code that simulates a synthetic sample.
-* **Syntax for Mplus**, as text and off by default, in the main analysis. The module
-  never runs Mplus.
-* Scores of blocks of four are computed about three times faster, with the same result.
-* The standard errors are the same with lavaan 0.6 and 0.7, which changed how it computes
-  them. jamovi 28.21 has 0.6-21, so nothing changes there.
-
-* Four **real example datasets** in the Data Library: the HEXACO-60 in blocks of three
-  (Li et al., 2025), 536 to 549 persons each.
-
-**Corrections**, after checking the module against what the jamovi team has asked of the
-other modules of the suite, and from a review of the whole repository:
+Checked answers, more honest errors, limits of size and a report that follows what the
+jamovi team has asked of the other modules of the suite.
 
 * **Ranks are checked.** A rank must be a whole number from 1 to the size of the block. Any
   other value (0, 99, 1.5, a 7 in a block of three or a text) was read as an order; now it is
@@ -89,6 +69,30 @@ other modules of the suite, and from a review of the whole repository:
 * Minimum versions of ThurMod (1.1.20) and lavaan (0.6-21), those of the validation.
 * One licence in every file: GPL-3.0-or-later, as the headers of the code already said.
 * With answers completed by multiple imputation, the references include Rubin (1987).
+
+Analyses saved with 1.1.0 keep their options: none changed its name.
+
+# ThurstoneLab 1.1.0 (2026-12-26)
+
+Planning a questionnaire before collecting data.
+
+* **Simulation and Sample Size**, a second analysis that needs no data. For a design,
+  regular or written as text, and the loadings that you assume, it gives:
+  * the **reliability** that the scores can reach, and the blocks needed for a target;
+  * the **sample size**: usable solutions, error, bias and coverage in 100 simulated
+    samples of each size, with a verdict under your own targets;
+  * a **comparison of blocks** of two, three and four, linked or not, by the minutes
+    that they take.
+* Three plots, help, interpretations of your own numbers, a methods paragraph, the
+  design as text for the main analysis and R code that simulates a synthetic sample.
+* **Syntax for Mplus**, as text and off by default, in the main analysis. The module
+  never runs Mplus.
+* Scores of blocks of four are computed about three times faster, with the same result.
+* The standard errors are the same with lavaan 0.6 and 0.7, which changed how it computes
+  them. jamovi 28.21 has 0.6-21, so nothing changes there.
+
+* Four **real example datasets** in the Data Library: the HEXACO-60 in blocks of three
+  (Li et al., 2025), 536 to 549 persons each.
 
 Analyses saved with 1.0.0 keep their options: none changed its name.
 

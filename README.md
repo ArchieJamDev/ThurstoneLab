@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3%2B-blue.svg" alt="License: GPL v3 or later"></a>
-  <img src="https://img.shields.io/badge/version-1.1.0%20stable-4C9A5F" alt="Version 1.1.0, stable">
+  <img src="https://img.shields.io/badge/version-1.2.0%20stable-4C9A5F" alt="Version 1.2.0, stable">
   <img src="https://img.shields.io/badge/built%20for-jamovi%2028.21-4A86E0" alt="Built for jamovi 28.21">
   <a href="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml"><img src="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml/badge.svg" alt="CI"></a>
   <img src="https://komarev.com/ghpvc/?username=ArchieJamDev-ThurstoneLab&label=views&color=lightgrey&style=flat" alt="Views">
@@ -18,7 +18,7 @@
 > with their error and compare groups.**
 
 > [!IMPORTANT]
-> Version 1.1.0 is stable. It is installed [from this repository](#installation),
+> Version 1.2.0 is stable. It is installed [from this repository](#installation),
 > because it is not in the jamovi Library. It gives no norms or cut-off scores.
 
 The **[manual](docs/manual/ThurstoneLab-manual.md)**
@@ -424,7 +424,8 @@ source("validation/design_equivalence.R")  # compare with ThurMod
 | 3 | Scores with their standard errors | 0.2.0 |
 | 4 | Other data formats and block sizes, comparison of models, manual | 1.0.0 |
 | 5 | Precision along the trait and comparison between groups (invariance and DIF) | 1.0.0 |
-| 6 | Simulation, sample size and syntax for Mplus | 1.1.0 (current) |
+| 6 | Simulation, sample size and syntax for Mplus | 1.1.0 |
+| 7 | Checked ranks, more honest errors and group comparisons, limits of size | 1.2.0 (current) |
 
 See [NEWS.md](NEWS.md) for what changed in each version.
 
@@ -443,7 +444,7 @@ Citation metadata is in [CITATION.cff](CITATION.cff) (GitHub's **Cite this
 repository** button uses it).
 
 > Chacón Chacón, A. D. L. (2026). *ThurstoneLab: A jamovi module for
-> Thurstonian forced-choice measurement* (Version 1.1.0) [Computer software].
+> Thurstonian forced-choice measurement* (Version 1.2.0) [Computer software].
 > https://github.com/ArchieJamDev/ThurstoneLab
 
 If you report the estimation, cite ThurMod and lavaan too:
@@ -499,7 +500,7 @@ Copyright © 2026 Arquímedes De León Chacón Chacón
 
 **ThurstoneLab** es un módulo de jamovi para cuestionarios de elección forzada,
 en los que la persona ordena o elige las afirmaciones de un bloque en lugar de
-valorar cada una. La versión 1.1.0 es estable y se instala desde este repositorio,
+valorar cada una. La versión 1.2.0 es estable y se instala desde este repositorio,
 porque no está en la biblioteca de jamovi. El [manual](docs/manual/ThurstoneLab-manual-es.md) explica los datos,
 un ejemplo, los resultados, las opciones y los avisos.
 
@@ -510,7 +511,7 @@ necesitan saber qué afirmaciones formaron cada bloque, qué rasgo mide cada una
 en qué dirección. Un bloque mal declarado también produce números, así que
 ThurstoneLab empieza por ahí.
 
-**Qué hace la versión 1.1.0:**
+**Qué hace la versión 1.2.0:**
 
 - Declara el diseño con cajas o como texto, con bloques de dos, tres o cuatro,
   enlazados o no.

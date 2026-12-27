@@ -1,6 +1,6 @@
 # ThurstoneLab Developer Guide
 
-**Version:** 1.1 (2026-12-27: brought up to ThurstoneLab 1.1.0. Adopted from EGAnetLab's
+**Version:** 1.1 (2026-12-27: brought up to ThurstoneLab 1.2.0. Adopted from EGAnetLab's
 DEVELOPER_GUIDE.md on 2026-12-25; sections 3, 6, 8, 10, 12, 17 and 18 adapted to
 forced-choice designs)  
 **Project:** ThurstoneLab  

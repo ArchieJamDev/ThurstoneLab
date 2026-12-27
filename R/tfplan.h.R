@@ -741,7 +741,7 @@ tfplanBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "ThurstoneLab",
                 name = "tfplan",
-                version = c(1,1,0),
+                version = c(1,2,0),
                 options = options,
                 results = tfplanResults$new(options=options),
                 data = data,

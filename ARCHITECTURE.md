@@ -1,6 +1,6 @@
 # ThurstoneLab Architecture
 
-**Version:** 1.1 (2026-12-27: brought up to ThurstoneLab 1.1.0. Adopted from EGAnetLab's
+**Version:** 1.1 (2026-12-27: brought up to ThurstoneLab 1.2.0. Adopted from EGAnetLab's
 ARCHITECTURE.md on 2026-12-25; sections 4, 6, 10, 11, 14 and 16 rewritten for
 forced-choice designs)  
 **Project:** ThurstoneLab  
@@ -866,6 +866,7 @@ Phases 1 to 6 exist:
 | 4 (1.0.0) | Every answer format, linked blocks, blocks of two and four, and comparison of models | own code for the unknown comparisons, checked in `validation/` |
 | 5 (1.0.0) | Precision along the trait and comparison between groups (invariance, DIF and differences in the traits) | own code, checked against a joint model in lavaan and in simulated data |
 | 6 (1.1.0) | Simulation of designs, sample size and comparison of block sizes; Mplus syntax as text | own code, checked against lavaan; ThurMod for the Mplus syntax |
+| 7 (1.2.0) | Checked ranks, errors of the imputation that count its autocorrelation, limits of size and a calculation that can be stopped | own code, checked in `tests/` and `validation/` |
 
 -------------------------------------------------------------------------------
 

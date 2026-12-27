@@ -1,6 +1,6 @@
 # ThurstoneLab manual
 
-**Version 1.2.0** · [Versión en español](ThurstoneLab-manual-es.md)
+**Version 1.2.0** · [DOI 10.5281/zenodo.25695449](https://doi.org/10.5281/zenodo.25695449) · [Versión en español](ThurstoneLab-manual-es.md)
 
 ThurstoneLab adds two analyses to jamovi, in **Thurstone Lab › Forced Choice**:
 **Thurstonian Forced-Choice**, which analyzes your answers, and **Simulation and Sample

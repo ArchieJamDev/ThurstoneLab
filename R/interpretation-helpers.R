@@ -666,7 +666,7 @@
     txt <- function(key) .tl_text(self, "decision", key)
     join <- function(x) .tl_join(self, x)
     if (is.null(model$scores))
-        return(list(not_yet = txt("no_solution")))
+        return(list(not_yet = txt(if (is.null(model$crowd)) "no_solution" else "no_scores")))
     good <- .tl_fits(model$fit) || !is.finite(model$fit$rmsea)
     reliability <- .tl_reliability(model$scores)
     low <- reliability < 0.70

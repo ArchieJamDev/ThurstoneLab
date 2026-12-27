@@ -998,10 +998,10 @@
             "Group": [
                 ""
             ],
-            "Group {group}. The unique variance of these statements was estimated below zero, or so close to it that their loading was almost 1: {statements}. Their intervals include positive values, so it was kept at 0.05 and the group was estimated again. A difference in that variance cannot be seen.": [
+            "Group {group}. {reason}": [
                 ""
             ],
-            "Group {group}. {reason}": [
+            "Group {group}. The unique variance of these statements was estimated below zero, or so close to it that their loading was almost 1: {statements}. Their intervals include positive values, so it was kept at 0.05 and the group was estimated again. A difference in that variance cannot be seen.": [
                 ""
             ],
             "Groups": [
@@ -1368,6 +1368,9 @@
                 ""
             ],
             "Mean utility: how much a statement attracts choices, whatever the person's traits. It is relative to the first statement of its scale, fixed at 0, so compare only statements of the same scale.": [
+                ""
+            ],
+            "Measuring persons: they are too many for the module to compute their scores. The notice above the table of fit says what to do.": [
                 ""
             ],
             "Methods paragraph": [
@@ -2252,30 +2255,6 @@
             "Target": [
                 ""
             ],
-            "The answers leave some comparisons unknown. They were completed {n} times by multiple imputation from the model, in a single chain in which each completion starts from the one before, and the results were pooled. The completions are not independent: for the loadings and correlations they are worth between {min} and {max} independent ones. The standard errors take this into account, but the part that comes from the unknown comparisons is approximate. The fit is an average and is optimistic, because the completed part comes from the model itself.": [
-                ""
-            ],
-            "The comparisons that the answers left unknown were completed by multiple imputation from the model: {n} completions of a single sequential chain (Gibbs sampling), with parameters drawn from their sampling distribution, pooled with Rubin's rules. Successive completions are autocorrelated, so the rules used, for each parameter, the number of independent completions that the chain is worth (from {min} to {max} for the loadings and correlations), estimated from the autocorrelation; the variance between completions is therefore approximate. The fit measures are averages.": [
-                ""
-            ],
-            "The groups {groups} were compared with {reference} as the reference. The model was estimated in each group separately, without equal parameters between groups (following Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests, with the remaining blocks as anchors and Holm's adjustment over the two tests of all the blocks.": [
-                ""
-            ],
-            "The model of all the persons kept the unique variance of these statements at 0.05, and so did every group: %s. A difference between groups in that variance cannot be seen.": [
-                ""
-            ],
-            "The search in each group started from the solution of all the persons together.": [
-                ""
-            ],
-            "The standard errors take the parameters of the model as known, so they do not include the uncertainty of completing the unknown comparisons.": [
-                ""
-            ],
-            "The unique variance of these statements was estimated below zero, which is impossible, or so close to it that their loading was almost 1: %s. Their intervals include positive values, so sampling error alone can explain it. It was kept at 0.05 and the model was estimated again. Interpret them with care: a loading so close to 1 is rarely real.": [
-                ""
-            ],
-            "The unique variances that this solution kept at 0.05 were also kept in every group, which favors invariance in these statements: %s.": [
-                ""
-            ],
             "The {opposite} comparisons of opposite direction push the classical correlations up and the {same} of the same direction push them down.": [
                 ""
             ],
@@ -2286,6 +2265,9 @@
                 ""
             ],
             "The 95%% intervals contain the assumed value %.0f%% of the time, on average.": [
+                ""
+            ],
+            "The answers leave some comparisons unknown. They were completed {n} times by multiple imputation from the model, in a single chain in which each completion starts from the one before, and the results were pooled. The completions are not independent: for the loadings and correlations they are worth between {min} and {max} independent ones. The standard errors take this into account, but the part that comes from the unknown comparisons is approximate. The fit is an average and is optimistic, because the completed part comes from the model itself.": [
                 ""
             ],
             "The answers of this format leave comparisons unknown, and the module completes them by multiple imputation. Mplus would treat them in another way, so the results can differ.": [
@@ -2328,6 +2310,9 @@
                 ""
             ],
             "the color and the shape tell linked and unlinked designs apart; the name gives the size and the number of blocks; dashed line, your target.": [
+                ""
+            ],
+            "The comparisons that the answers left unknown were completed by multiple imputation from the model: {n} completions of a single sequential chain (Gibbs sampling), with parameters drawn from their sampling distribution, pooled with Rubin's rules. Successive completions are autocorrelated, so the rules used, for each parameter, the number of independent completions that the chain is worth (from {min} to {max} for the loadings and correlations), estimated from the autocorrelation; the variance between completions is therefore approximate. The fit measures are averages.": [
                 ""
             ],
             "The correlations between traits are too close to 1 or -1 to separate the traits: %s. This is frequent with few traits and only positive statements, even when the fit is good.": [
@@ -2411,7 +2396,13 @@
             "The fit was χ²({df}) = {chisq}, p {p}, CFI = {cfi}, RMSEA = {rmsea}, 90% CI [{lower}, {upper}], SRMR = {srmr}.": [
                 ""
             ],
+            "The groups {groups} were compared with {reference} as the reference. The model was estimated in each group separately, without equal parameters between groups (following Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests, with the remaining blocks as anchors and Holm's adjustment over the two tests of all the blocks.": [
+                ""
+            ],
             "The groups were not compared. The comparison needs the complete order of each block, and these answers leave comparisons unknown.": [
+                ""
+            ],
+            "The groups were not compared. The design has {n} comparisons and the variable {groups} groups: with this design the module compares up to {max} groups, because more would take too long. Join categories or leave some groups out with a filter.": [
                 ""
             ],
             "The groups were not compared. The variable has a single group.": [
@@ -2465,6 +2456,9 @@
             "The model needs the thresholds to compute the scores, but they do not say how well a statement measures: the loadings do.": [
                 ""
             ],
+            "The model of all the persons kept the unique variance of these statements at 0.05, and so did every group: %s. A difference between groups in that variance cannot be seen.": [
+                ""
+            ],
             "The model reproduces the choices closely: %s.": [
                 ""
             ],
@@ -2484,6 +2478,12 @@
                 ""
             ],
             "The model was not estimated. Only %d persons have a valid answer in every block.": [
+                ""
+            ],
+            "The model was not estimated. The design has {n} comparisons and the module estimates up to {max} when the answers leave comparisons unknown, because it repeats the estimation hundreds of times. The design and the answers are shown. Estimate a part of the blocks that has every trait.": [
+                ""
+            ],
+            "The model was not estimated. The design has {n} comparisons and the module estimates up to {max}: a larger design needs too much time and memory. The design, the answers and the R code are shown. Estimate here a part of the blocks that has every trait, or use the code to estimate the whole design with ThurMod in R, on a computer with enough memory.": [
                 ""
             ],
             "The model was not estimated. The design has more parameters than its comparisons can determine. It needs more blocks.": [
@@ -2588,6 +2588,12 @@
             "The scores take the lowest number of each block as the most preferred statement. Check it: with the opposite coding the fit is the same, but every score changes its sign.": [
                 ""
             ],
+            "The scores were not computed. There are {n} persons with a valid answer in every block, and the module scores up to {max}. The model was estimated with all of them. To get the scores, filter the data in parts: each part is then estimated on its own, so the scores of different parts are not on exactly the same scale.": [
+                ""
+            ],
+            "The search in each group started from the solution of all the persons together.": [
+                ""
+            ],
             "the shape of the point is the declared direction.": [
                 ""
             ],
@@ -2607,6 +2613,9 @@
                 ""
             ],
             "The standard errors of some statements could not be computed, a sign that the data do not identify the model: %s.": [
+                ""
+            ],
+            "The standard errors take the parameters of the model as known, so they do not include the uncertainty of completing the unknown comparisons.": [
                 ""
             ],
             "The standardized loading says how strongly a statement depends on its trait, from -1 to 1. Its square is the part of the differences between persons in the appeal of the statement that comes from the trait.": [
@@ -2637,6 +2646,12 @@
                 ""
             ],
             "The typical error is the distance between an estimate and the assumed value. Coverage is how often the 95% intervals contain that value; it should be near 0.95.": [
+                ""
+            ],
+            "The unique variance of these statements was estimated below zero, which is impossible, or so close to it that their loading was almost 1: %s. Their intervals include positive values, so sampling error alone can explain it. It was kept at 0.05 and the model was estimated again. Interpret them with care: a loading so close to 1 is rarely real.": [
+                ""
+            ],
+            "The unique variances that this solution kept at 0.05 were also kept in every group, which favors invariance in these statements: %s.": [
                 ""
             ],
             "The values are the ones you entered; the module does not compute them. A block is unbalanced when its range is larger than %s.": [
@@ -2802,6 +2817,9 @@
                 ""
             ],
             "Trait correlations plot": [
+                ""
+            ],
+            "Trait scores were not computed, because the module scores samples of up to {max} persons.": [
                 ""
             ],
             "Trait scores were the mode of the posterior distribution, with the likelihood of the complete answer to each block (Yousfi, 2020) and a normal prior with the estimated trait correlations. Their empirical reliability was %s.": [

@@ -7,11 +7,47 @@ on:
   # ES: Todos los pull requests, también los apilados sobre otra rama.
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: jamovi-check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# This workflow tests ThurstoneLab as a plain R package, with the latest packages from
+# CRAN: it warns of a change in lavaan or ThurMod before jamovi has it. build-jmo.yml
+# builds the .jmo on every platform and tests it with the packages of jamovi.
+# R is the version of jamovi 28.21, fixed: change it together with R_VERSION there.
+# ES: Este flujo prueba ThurstoneLab como paquete de R normal, con los últimos paquetes
+# de CRAN: avisa de un cambio en lavaan o ThurMod antes de que jamovi lo tenga.
+# build-jmo.yml compila el .jmo en cada plataforma y lo prueba con los paquetes de
+# jamovi. R es la versión de jamovi 28.21, fija: cambiarla junto con R_VERSION allí.
+env:
+  GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+  R_VERSION: 4.6.0
+  # The validation scripts already use every processor.
+  # ES: Los scripts de validación ya usan todos los procesadores.
+  OMP_NUM_THREADS: 1
+  OPENBLAS_NUM_THREADS: 1
+
 jobs:
+  # The tests and each group of validation scripts run at the same time.
+  # ES: Las pruebas y cada grupo de scripts de validación se ejecutan a la vez.
   jamovi-check:
-    runs-on: ubuntu-latest
-    env:
-      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+    name: ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: tests
+          - part: estimation
+            scripts: design_equivalence estimation_equivalence scores_equivalence formats_equivalence simulation_equivalence
+          - part: partial formats
+            scripts: partial_formats
+          - part: groups
+            scripts: group_comparison group_designs
 
     steps:
       - name: Check out the repository
@@ -20,7 +56,7 @@ jobs:
       - name: Set up R
         uses: r-lib/actions/setup-r@v2
         with:
-          r-version: 'release'
+          r-version: ${{ env.R_VERSION }}
           use-public-rspm: true
 
       # ggplot2, ThurMod and lavaan need these system
@@ -37,18 +73,7 @@ jobs:
           Rscript -e "install.packages('remotes', repos = 'https://cloud.r-project.org')"
           Rscript -e "remotes::install_deps(dependencies = TRUE, upgrade = 'never')"
 
-      # jmvtools::check() only looks for a jamovi installation, and this machine
-      # has none: build-jmo.yml compiles the module. This step installs it
-      # as a plain R package and runs the edge-case suite explicitly. A green
-      # check therefore proves every analysis degrades gracefully on the
-      # pathological input covered there (same design as AssumptionsLab).
-      # ES: jmvtools::check() solo busca una instalación de jamovi, y esta
-      # máquina no tiene: build-jmo.yml compila el módulo. Este paso instala
-      # ThurstoneLab como paquete de R normal y ejecuta explícitamente la suite
-      # de casos límite. Una marca verde prueba así que cada análisis degrada
-      # con elegancia ante las entradas patológicas cubiertas allí (mismo
-      # diseño que AssumptionsLab).
-      - name: Install ThurstoneLab and run the edge-case test suite
+      - name: Install ThurstoneLab
         # Failures are also emitted as workflow annotations (::error::), so
         # they can be read from the PR's Checks tab and the API without
         # downloading the full log.
@@ -61,20 +86,24 @@ jobs:
             echo "::error title=R CMD INSTALL failed::$(tail -n 40 install.log | sed ':a;N;$!ba;s/%/%25/g;s/\r/%0D/g;s/\n/%0A/g')"
             exit 1
           fi
-          Rscript .github/scripts/run-tests.R
+
+      # Every analysis must degrade gracefully with the pathological input of the suite.
+      # ES: Cada análisis debe degradar con elegancia ante las entradas patológicas de la
+      # suite.
+      - name: Run the edge-case test suite
+        if: matrix.part == 'tests'
+        run: Rscript .github/scripts/run-tests.R
 
       # The block design, the estimation and the scores against ThurMod and
       # lavaan. Each script stops with an error if a check fails.
       # ES: El diseño de bloques, la estimación y las puntuaciones frente a
       # ThurMod y lavaan. Cada script se detiene con un error si falla una
       # comprobación.
-      - name: Check the design, the estimation and the scores against ThurMod
+      - name: Check against ThurMod, lavaan and simulated parameters
+        if: matrix.scripts != ''
         run: |
-          Rscript validation/design_equivalence.R
-          Rscript validation/estimation_equivalence.R
-          Rscript validation/scores_equivalence.R
-          Rscript validation/formats_equivalence.R
-          Rscript validation/partial_formats.R
-          Rscript validation/group_comparison.R
-          Rscript validation/group_designs.R
-          Rscript validation/simulation_equivalence.R
+          for script in ${{ matrix.scripts }}; do
+            echo "::group::$script"
+            time Rscript "validation/$script.R"
+            echo "::endgroup::"
+          done

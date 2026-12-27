@@ -295,7 +295,12 @@
         made$y
     }
     solution <- NULL
+    # The checkpoint goes in every step, and out of the tryCatch(): jamovi stops the run
+    # with an error, which must not be taken as a failed step.
+    # ES: El punto de control va en cada paso, y fuera del tryCatch(): jamovi detiene el
+    # cálculo con un error, que no debe tomarse por un paso fallido.
     quick <- function(now) {
+        checkpoint()
         complete <- next_completion(now)
         found <- tryCatch(.tl_start(.tl_tetrachoric(complete), input, solution),
                           error = function(e) NULL)
@@ -315,10 +320,8 @@
         found$threshold <- .tl_start_thresholds(complete, input, found)
         rescale(found)
     }
-    for (step in seq_len(burn_in)) {
-        checkpoint()
+    for (step in seq_len(burn_in))
         now <- quick(now)
-    }
     if (usable < burn_in / 3)
         return(NULL)
 

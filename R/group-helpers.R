@@ -337,12 +337,23 @@
 .tl_find_dif <- function(first, others, input, checkpoint = function() NULL) {
     n_blocks <- nrow(input$blocks)
     all_blocks <- seq_len(n_blocks)
+    # A checkpoint before each block, out of the tryCatch(): jamovi stops the run with an
+    # error, which must not be taken as a pair that cannot be compared.
+    # ES: Un punto de control antes de cada bloque, fuera del tryCatch(): jamovi detiene el
+    # cálculo con un error, que no debe tomarse por una pareja que no se puede comparar.
     test <- function(second, flagged) {
-        checkpoint()
         valid <- .tl_comparable(first, second)
-        tryCatch(list(flagged = flagged, tests = do.call(rbind, lapply(all_blocks, function(b)
-            .tl_block_dif(first, second, input, valid, b, setdiff(all_blocks, c(flagged, b)))))),
-            error = function(e) e)
+        tests <- list()
+        for (b in all_blocks) {
+            checkpoint()
+            one <- tryCatch(.tl_block_dif(first, second, input, valid, b,
+                                          setdiff(all_blocks, c(flagged, b))),
+                            error = function(e) e)
+            if (inherits(one, "error"))
+                return(one)
+            tests[[b]] <- one
+        }
+        list(flagged = flagged, tests = do.call(rbind, tests))
     }
     found <- lapply(others, test, flagged = integer(0))
     repeat {

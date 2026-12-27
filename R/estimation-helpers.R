@@ -98,6 +98,30 @@
 }
 
 # -----------------------------------------------------------------------------
+# .tl_limits
+#
+# Largest sizes that the main analysis estimates. Beyond them it would take hours or
+# more memory than an ordinary computer has, so the analysis says so and
+# shows everything that does not need the estimation. The measured times are in
+# docs/reviews/2026-12-27-priorities-6-7.md.
+# ES: Tamaños máximos que estima el análisis principal. Más allá tardaría horas o
+# necesitaría más memoria que la de un equipo corriente, así que el análisis lo dice y
+# muestra todo lo que no necesita la estimación. Los tiempos medidos están en
+# docs/reviews/2026-12-27-priorities-6-7.md.
+#
+# comparisons - of the design, with complete answers.
+# partial - the same when the format leaves comparisons unknown: the estimation is
+#   repeated hundreds of times.
+# grouped - comparisons of the design multiplied by the number of groups.
+# persons - with scores, which are searched for one by one.
+# ES: comparisons - del diseño, con respuestas completas. partial - lo mismo si el
+#   formato deja comparaciones sin conocer: la estimación se repite cientos de veces.
+#   grouped - comparaciones del diseño por número de grupos. persons - con puntuación,
+#   que se busca una por una.
+# -----------------------------------------------------------------------------
+.tl_limits <- list(comparisons = 90, partial = 60, grouped = 300, persons = 20000)
+
+# -----------------------------------------------------------------------------
 # .tl_estimation_problem()
 #
 # Why the model cannot be estimated, as a code with its details, or NULL. These
@@ -111,14 +135,19 @@
 #   two blocks has no data of its own in each one.
 # ES: one_column - cada afirmación tiene una sola columna de rangos, así que una
 #   afirmación en dos bloques no tiene datos propios en cada uno.
+# largest - comparisons that can be estimated. The simulation has its own limit.
+# ES: largest - comparaciones que se pueden estimar. La simulación tiene su propio
+#   tope.
 # -----------------------------------------------------------------------------
-.tl_estimation_problem <- function(design, input, one_column = TRUE) {
+.tl_estimation_problem <- function(design, input, one_column = TRUE, largest = Inf) {
     unusable <- setdiff(seq_along(design$status), which(design$status == "ok"))
     if (length(unusable) > 0)
         return(list(code = "blocks", items = unusable))
     if (one_column && any(design$statements$times > 1))
         return(list(code = "linked",
                     items = design$statements$statement[design$statements$times > 1]))
+    if (ncol(input$y) > largest)
+        return(list(code = "too_large", n = ncol(input$y), max = largest))
     pair_name <- colnames(input$y)
     describe <- function(k) paste(input$statements[input$pairs$first[k]],
                                   input$statements[input$pairs$second[k]], sep = " – ")

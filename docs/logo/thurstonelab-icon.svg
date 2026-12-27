@@ -2,8 +2,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="ThurstoneLab">
   <title>ThurstoneLab</title>
   <rect x="6" y="6" width="244" height="244" rx="52" fill="#F4F7FB" stroke="#D5DEEA" stroke-width="2"/>
-  <polyline points="128.0,76.0 66.0,180.0 190.0,180.0 128.0,76.0" fill="none" stroke="#9F9F9F" stroke-width="11.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="46" y="160" width="40" height="40" fill="#FFFFFF" stroke="#6B9DE8" stroke-width="13"/>
-  <rect x="170" y="160" width="40" height="40" fill="#FFFFFF" stroke="#6B9DE8" stroke-width="13"/>
-  <rect x="108" y="56" width="40" height="40" fill="#FFFFFF" stroke="#E6AC40" stroke-width="13"/>
+  <path d="M99.67 74.83H209.50" fill="none" stroke="#9F9F9F" stroke-width="11.00" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="41.00" y="55.50" width="38.67" height="38.67" rx="6.96" fill="#E6AC40"/>
+  <path d="M50.67 74.83H70.00M60.33 65.17V84.50" fill="none" stroke="#FFFFFF" stroke-width="7.15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M99.67 128.00H209.50" fill="none" stroke="#9F9F9F" stroke-width="11.00" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="44.85" y="112.52" width="30.97" height="30.97" rx="4.64" fill="#FFFFFF" stroke="#9F9F9F" stroke-width="7.70"/>
+  <path d="M99.67 181.17H209.50" fill="none" stroke="#9F9F9F" stroke-width="11.00" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="41.00" y="161.83" width="38.67" height="38.67" rx="6.96" fill="#6B9DE8"/>
+  <path d="M50.67 181.17H70.00" fill="none" stroke="#FFFFFF" stroke-width="7.15" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

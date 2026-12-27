@@ -167,7 +167,7 @@ others compare. Leaving them out would bias the results, because what is missing
 depends on the answer (Brown & Maydeu-Olivares, 2012). The module completes them
 from the model itself, 300 to 600 times, and pools the results. The fit is then
 optimistic, and the standard errors are larger than with complete ranks. Four things to
-know, which the methods paragraph also says:
+know:
 
 - **The completions are not independent.** Each one starts from the one before. The module
   measures how much they resemble each other and says how many independent ones they are

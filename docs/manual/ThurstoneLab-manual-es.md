@@ -171,7 +171,7 @@ comparan las demás. Dejarlas fuera sesgaría los resultados, porque lo que falt
 depende de la respuesta (Brown y Maydeu-Olivares, 2012). El módulo las completa a
 partir del propio modelo, de 300 a 600 veces, y combina los resultados. El ajuste es
 entonces optimista, y los errores estándar son mayores que con rangos completos. Conviene
-saber cuatro cosas, que también dice el párrafo de métodos:
+saber cuatro cosas:
 
 - **Las compleciones no son independientes.** Cada una parte de la anterior. El módulo mide
   cuánto se parecen y dice a cuántas independientes equivalen. Con más/menos equivalen a

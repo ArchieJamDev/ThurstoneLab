@@ -1,6 +1,7 @@
 # Third-party components
 
-ThurstoneLab is distributed under the GNU General Public License v3.0 or later. The
+ThurstoneLab is distributed under the GNU General Public License, version 3 or
+later (GPL-3.0-or-later). The
 compiled module (`.jmo`) includes the components below. The R packages that it uses are
 dependencies, listed in `DESCRIPTION`.
 

@@ -61,3 +61,49 @@ test_that("every translation has the placeholders of its original", {
     # ES: Más de un valor: con nombre, para que su orden pueda cambiar.
     expect_identical(lines[at][lengths(find("%([.][0-9])?[sdf]", lines[at])) > 1], character(0))
 })
+
+# Only the source tree has these files. ES: Solo el código fuente tiene estos archivos.
+source_lines <- function(...) {
+    file <- testthat::test_path("..", "..", ...)
+    skip_if_not(file.exists(file))
+    readLines(file, encoding = "UTF-8")
+}
+
+test_that("every source of jamovi is in the bibliography, and the others are marked", {
+    refs <- source_lines("jamovi", "00refs.yaml")
+    value <- function(field) gsub("^ +[a-z]+: *'?|'$", "", grep(paste0("^        ", field, ":"), refs, value = TRUE))
+    known <- paste(sub(",.*$", "", value("author")), value("year"))
+    page <- grep("^(\u2020 )?[^ ]+, .*\\([0-9]{4}\\)", source_lines("docs", "Bibliography.md"), value = TRUE)
+    listed <- paste(sub("^(\u2020 )?([^,]+),.*$", "\\2", page), sub("^.*?\\(([0-9]{4})\\).*$", "\\1", page, perl = TRUE))
+    marked <- startsWith(page, "\u2020")
+    expect_gt(length(known), 10)
+    expect_setequal(listed[!marked], known)
+    expect_length(intersect(listed[marked], known), 0)
+})
+
+test_that("every source that the report names is in the references of jamovi", {
+    refs <- source_lines("jamovi", "00refs.yaml")
+    field <- function(name) gsub("^ +[a-z]+: *'?|'$", "", grep(paste0("^        ", name, ":"), refs, value = TRUE))
+    known <- paste(sub(",.*$", "", field("author")), field("year"))
+    text <- paste(c(source_lines("R", "texts.R"), source_lines("R", "help-texts.R")), collapse = "\n")
+    found <- regmatches(text, gregexpr("[A-Z][^ ,()]+( & [^ ,()]+| et al\\.)?, [0-9]{4}", text))[[1]]
+    named <- unique(paste(sub("( &| et al|,).*$", "", found), sub("^.*, ", "", found)))
+    expect_gt(length(named), 5)
+    expect_length(setdiff(named, known), 0)
+})
+
+test_that("the licence, the version and the minimum versions agree in every file", {
+    description <- source_lines("DESCRIPTION")
+    version <- sub("^Version: ", "", grep("^Version: ", description, value = TRUE))
+    expect_true("License: GPL (>= 3)" %in% description)
+    expect_true("license: \"GPL-3.0-or-later\"" %in% source_lines("CITATION.cff"))
+    expect_true(any(grepl("\"license\": \"gpl-3.0-or-later\"", source_lines(".zenodo.json"), fixed = TRUE)))
+    for (package in c("ThurMod", "lavaan"))
+        expect_true(any(grepl(sprintf("^    %s \\(>= ", package), description)), info = package)
+    module <- source_lines("jamovi", "0000.yaml")
+    expect_true(paste("version:", version) %in% module)
+    least <- sub("^minApp: ([0-9]+\\.[0-9]+)\\..*$", "\\1", grep("^minApp:", module, value = TRUE))
+    expect_true(any(grepl(paste("needs jamovi", least, "or later"), source_lines("README.md"), fixed = TRUE)))
+    expect_true(any(grepl(sprintf("^# ThurstoneLab %s \\([0-9]{4}-[0-9]{2}-[0-9]{2}\\)$", version),
+                          source_lines("NEWS.md"))))
+})

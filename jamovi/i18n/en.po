@@ -649,7 +649,7 @@ msgid "Blocks with ties in the data: %s. Ranks given within a block never tie, s
 msgstr ""
 
 #: R/texts.R
-msgid "Blocks with values that the declared format does not have: %s. Those answers are left out; check the columns, their order and the format."
+msgid "Blocks with values that the declared format does not have: {blocks} ({count} values in all). Those answers are left out; check the columns, their order and the format."
 msgstr ""
 
 #: R/texts.R
@@ -826,6 +826,10 @@ msgstr ""
 #: tfc/options/answers.title
 #: tfc/ui[0][1].label
 msgid "Columns of the answers"
+msgstr ""
+
+#: jamovi/js/tfc.events.js:491
+msgid "Columns with ranks that are in no trait: {0}. In turns they cannot be given a place, so if one is a forgotten statement the blocks are wrong: put it in its trait and generate again."
 msgstr ""
 
 #: R/texts.R
@@ -1041,6 +1045,10 @@ msgstr ""
 #: R/tfc.b.R
 #: tfc/results/loadings.columns.title
 msgid "Declared direction"
+msgstr ""
+
+#: jamovi/js/tfc.events.js:154
+msgid "Declared more than once: {0}. Each statement goes in one list only: remove it from the others. Until then only the first one counts."
 msgstr ""
 
 #: package/analyses/tfc.description
@@ -1408,6 +1416,10 @@ msgid "Group {group}. {reason}"
 msgstr ""
 
 #: R/texts.R
+msgid "Group {group}. The unique variance of these statements was estimated below zero, or so close to it that their loading was almost 1: {statements}. Their intervals include positive values, so it was kept at 0.05 and the group was estimated again. A difference in that variance cannot be seen."
+msgstr ""
+
+#: R/texts.R
 #: tfc/results/invariance.columns.title
 #: tfc/results/dif.columns.title
 #: tfc/results/impact.columns.title
@@ -1576,6 +1588,10 @@ msgstr ""
 msgid "Highest standardized loading"
 msgstr ""
 
+#: R/texts.R
+msgid "Holm's adjustment also covered the {n} pairs of groups; the tests of equal loadings and thresholds and those of the means were not adjusted for that number."
+msgstr ""
+
 #: tfc/ui[9][0][0].label
 msgid "How good each statement sounds (optional, one per line, as statement: value)"
 msgstr ""
@@ -1606,6 +1622,10 @@ msgstr ""
 
 #: tfc/results/blockTable.columns.title
 msgid "Impossible"
+msgstr ""
+
+#: R/texts.R
+msgid "Impossible values: {count}. This format has only whole numbers from {from} to {to}. By column: {columns}. A row with one of them gives no comparison in its block."
 msgstr ""
 
 #: R/tfc.b.R
@@ -1747,6 +1767,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "Keep in mind"
+msgstr ""
+
+#: jamovi/js/tfc.events.js:484
+msgid "Keep the blocks"
 msgstr ""
 
 #: tfc/results/keySummary.title
@@ -1906,6 +1930,10 @@ msgstr ""
 msgid "Mean utility: how much a statement attracts choices, whatever the person's traits. It is relative to the first statement of its scale, fixed at 0, so compare only statements of the same scale."
 msgstr ""
 
+#: R/texts.R
+msgid "Measuring persons: they are too many for the module to compute their scores. The notice above the table of fit says what to do."
+msgstr ""
+
 #: tfc/options/showMethods.title
 #: tfc/results/methods.title
 #: tfplan/options/showMethods.title
@@ -2055,7 +2083,7 @@ msgstr ""
 msgid "No size tried met it."
 msgstr ""
 
-#: jamovi/js/tfc.events.js:182
+#: jamovi/js/tfc.events.js:338
 msgid "no trait"
 msgstr ""
 
@@ -2234,7 +2262,7 @@ msgid "Order"
 msgstr ""
 
 #: R/texts.R
-msgid "p adjusted with Holm's method over all the tests of each pair of groups. Change: for persons with the same traits, how much the probability of preferring one statement to the other changes between the groups, on average and without its sign (0.10 is 10 points in 100). The difference belongs to the block: the data cannot tell which of its statements causes it."
+msgid "p adjusted with Holm's method over the two tests of all the blocks, in all the pairs of groups compared. Change: for persons with the same traits, how much the probability of preferring one statement to the other changes between the groups, on average and without its sign (0.10 is 10 points in 100). The difference belongs to the block: the data cannot tell which of its statements causes it."
 msgstr ""
 
 #: tfc/options/format/pairs.title
@@ -2346,6 +2374,11 @@ msgstr ""
 
 #: R/help-texts.R
 msgid "points that leave the line, or bars that cross zero."
+msgstr ""
+
+#: jamovi/js/tfc.events.js:120
+#: jamovi/js/tfc.events.js:136
+msgid "positive"
 msgstr ""
 
 #: R/tfc.b.R
@@ -2585,6 +2618,10 @@ msgstr ""
 msgid "Repeat the plan with worse values, for example loadings from {low} to {high}: if the decision holds, it is safer."
 msgstr ""
 
+#: jamovi/js/tfc.events.js:483
+msgid "Replace the blocks"
+msgstr ""
+
 #: tfc/ui[10].label
 #: tfplan/ui[7].label
 msgid "Report Content"
@@ -2627,6 +2664,11 @@ msgstr ""
 
 #: R/tfc.b.R
 msgid "Reverse"
+msgstr ""
+
+#: jamovi/js/tfc.events.js:121
+#: jamovi/js/tfc.events.js:136
+msgid "reverse-keyed"
 msgstr ""
 
 #: tfplan/results/design.columns.title
@@ -2953,6 +2995,10 @@ msgid "Single block"
 msgstr ""
 
 #: R/texts.R
+msgid "So that an extreme completion could not stop the chain, the parameters were truncated in each step: unique variances from 0.1 to 5, with 1 in the statement that sets the scale; standardized loadings up to .949 in absolute value; and correlations between traits halved when their matrix was almost singular. These limits work as prior information. Some value reached them in {percent}% of the completions."
+msgstr ""
+
+#: R/texts.R
 msgid "Some statements appeared in several blocks."
 msgstr ""
 
@@ -3148,7 +3194,7 @@ msgid "The 95%% intervals contain the assumed value %.0f%% of the time, on avera
 msgstr ""
 
 #: R/texts.R
-msgid "The answers leave some comparisons unknown. They were completed %d times by multiple imputation from the model, and the results were pooled. The fit is an average and is optimistic, because the completed part comes from the model itself."
+msgid "The answers leave some comparisons unknown. They were completed {n} times by multiple imputation from the model, in a single chain in which each completion starts from the one before, and the results were pooled. The completions are not independent: for the loadings and correlations they are worth between {min} and {max} independent ones. The standard errors take this into account, but the part that comes from the unknown comparisons is approximate. The fit is an average and is optimistic, because the completed part comes from the model itself."
 msgstr ""
 
 #: R/texts.R
@@ -3208,7 +3254,7 @@ msgid "the color and the shape tell linked and unlinked designs apart; the name 
 msgstr ""
 
 #: R/texts.R
-msgid "The comparisons that the answers left unknown were completed %d times by multiple imputation from the model, with parameters drawn from their sampling distribution, and the results were pooled with Rubin's rules; the fit measures are averages."
+msgid "The comparisons that the answers left unknown were completed by multiple imputation from the model: {n} completions of a single sequential chain (Gibbs sampling), with parameters drawn from their sampling distribution, pooled with Rubin's rules. Successive completions are autocorrelated, so the rules used, for each parameter, the number of independent completions that the chain is worth (from {min} to {max} for the loadings and correlations), estimated from the autocorrelation; the variance between completions is therefore approximate. The fit measures are averages."
 msgstr ""
 
 #: R/texts.R
@@ -3304,10 +3350,6 @@ msgid "The error is largest at these scores: %s."
 msgstr ""
 
 #: R/texts.R
-msgid "The estimated unique variance of these statements was slightly negative, which is impossible but can come from sampling error alone: %s. It was kept at 0.05 and the model was estimated again. Interpret them with care: a loading so close to 1 is rarely real."
-msgstr ""
-
-#: R/texts.R
 msgid "the estimation did not converge."
 msgstr ""
 
@@ -3324,11 +3366,15 @@ msgid "The fit was χ²({df}) = {chisq}, p {p}, CFI = {cfi}, RMSEA = {rmsea}, 90
 msgstr ""
 
 #: R/texts.R
-msgid "The groups {groups} were compared with {reference} as the reference. The model was estimated in each group separately (free baseline; Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests adjusted with Holm's method, with the remaining blocks as anchors."
+msgid "The groups {groups} were compared with {reference} as the reference. The model was estimated in each group separately, without equal parameters between groups (following Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests, with the remaining blocks as anchors and Holm's adjustment over the two tests of all the blocks."
 msgstr ""
 
 #: R/texts.R
 msgid "The groups were not compared. The comparison needs the complete order of each block, and these answers leave comparisons unknown."
+msgstr ""
+
+#: R/texts.R
+msgid "The groups were not compared. The design has {n} comparisons and the variable {groups} groups: with this design the module compares up to {max} groups, because more would take too long. Join categories or leave some groups out with a filter."
 msgstr ""
 
 #: R/texts.R
@@ -3400,6 +3446,10 @@ msgid "The model needs the thresholds to compute the scores, but they do not say
 msgstr ""
 
 #: R/texts.R
+msgid "The model of all the persons kept the unique variance of these statements at 0.05, and so did every group: %s. A difference between groups in that variance cannot be seen."
+msgstr ""
+
+#: R/texts.R
 msgid "The model reproduces the choices closely: %s."
 msgstr ""
 
@@ -3420,11 +3470,19 @@ msgid "The model was not estimated. It needs statements of at least two traits."
 msgstr ""
 
 #: R/texts.R
-msgid "The model was not estimated. Only {used} of {total} persons have a valid answer in every block. The declared blocks are probably not the ones that were administered: look at the ties in the table of blocks."
+msgid "The model was not estimated. Only {used} of {total} persons have a valid answer in every block. The declared blocks are probably not the ones that were administered: look at the ties and the impossible values in the table of blocks."
 msgstr ""
 
 #: R/texts.R
 msgid "The model was not estimated. Only %d persons have a valid answer in every block."
+msgstr ""
+
+#: R/texts.R
+msgid "The model was not estimated. The design has {n} comparisons and the module estimates up to {max} when the answers leave comparisons unknown, because it repeats the estimation hundreds of times. The design and the answers are shown. Estimate a part of the blocks that has every trait."
+msgstr ""
+
+#: R/texts.R
+msgid "The model was not estimated. The design has {n} comparisons and the module estimates up to {max}: a larger design needs too much time and memory. The design, the answers and the R code are shown. Estimate here a part of the blocks that has every trait, or use the code to estimate the whole design with ThurMod in R, on a computer with enough memory."
 msgstr ""
 
 #: R/texts.R
@@ -3563,6 +3621,14 @@ msgstr ""
 msgid "The scores take the lowest number of each block as the most preferred statement. Check it: with the opposite coding the fit is the same, but every score changes its sign."
 msgstr ""
 
+#: R/texts.R
+msgid "The scores were not computed. There are {n} persons with a valid answer in every block, and the module scores up to {max}. The model was estimated with all of them. To get the scores, filter the data in parts: each part is then estimated on its own, so the scores of different parts are not on exactly the same scale."
+msgstr ""
+
+#: R/texts.R
+msgid "The search in each group started from the solution of all the persons together."
+msgstr ""
+
 #: R/help-texts.R
 msgid "the shape of the point is the declared direction."
 msgstr ""
@@ -3589,6 +3655,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "The standard errors of some statements could not be computed, a sign that the data do not identify the model: %s."
+msgstr ""
+
+#: R/texts.R
+msgid "The standard errors take the parameters of the model as known, so they do not include the uncertainty of completing the unknown comparisons."
 msgstr ""
 
 #: R/help-texts.R
@@ -3631,8 +3701,20 @@ msgstr ""
 msgid "The typical error is the distance between an estimate and the assumed value. Coverage is how often the 95% intervals contain that value; it should be near 0.95."
 msgstr ""
 
+#: R/texts.R
+msgid "The unique variance of these statements was estimated below zero, which is impossible, or so close to it that their loading was almost 1: %s. Their intervals include positive values, so sampling error alone can explain it. It was kept at 0.05 and the model was estimated again. Interpret them with care: a loading so close to 1 is rarely real."
+msgstr ""
+
+#: R/texts.R
+msgid "The unique variances that this solution kept at 0.05 were also kept in every group, which favors invariance in these statements: %s."
+msgstr ""
+
 #: R/tfc.b.R
 msgid "The values are the ones you entered; the module does not compute them. A block is unbalanced when its range is larger than %s."
+msgstr ""
+
+#: R/texts.R
+msgid "Their standard errors take the parameters as known and do not include the uncertainty of the imputation."
 msgstr ""
 
 #: R/texts.R
@@ -3680,6 +3762,10 @@ msgid "These models put more or fewer conditions on the same choices. Comparing 
 msgstr ""
 
 #: R/texts.R
+msgid "These p values are not adjusted for the number of pairs of groups (%d)."
+msgstr ""
+
+#: R/texts.R
 msgid "These sample sizes cannot be used: %s. Write whole numbers from 50 to 5000, separated by commas."
 msgstr ""
 
@@ -3721,6 +3807,10 @@ msgstr ""
 
 #: R/texts.R
 msgid "This design is not ready for estimation. First correct these blocks: %s. The table of blocks says what is wrong with each one. The R code below declares only the complete blocks, including those with ties."
+msgstr ""
+
+#: jamovi/js/tfc.events.js:482
+msgid "This replaces the blocks in the list, with any change made by hand."
 msgstr ""
 
 #: tfc/results/thresholds.columns.title
@@ -3832,8 +3922,8 @@ msgstr ""
 msgid "Trait"
 msgstr ""
 
-#: jamovi/js/tfc.events.js:319
-#: jamovi/js/tfc.events.js:87
+#: jamovi/js/tfc.events.js:113
+#: jamovi/js/tfc.events.js:564
 msgid "Trait {0}"
 msgstr ""
 
@@ -3861,6 +3951,10 @@ msgstr ""
 
 #: tfc/options/showCorrelationPlot.title
 msgid "Trait correlations plot"
+msgstr ""
+
+#: R/texts.R
+msgid "Trait scores were not computed, because the module scores samples of up to {max} persons."
 msgstr ""
 
 #: R/texts.R

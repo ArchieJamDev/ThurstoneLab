@@ -11,16 +11,16 @@ Description: A jamovi module for forced-choice questionnaires. It declares and
     precision along each trait, compares groups (invariance, differential
     item functioning and differences in the traits), and plans designs and
     sample sizes by simulation, with plain-language interpretation and equivalent R code.
-License: GPL-3
+License: GPL (>= 3)
 Depends:
     R (>= 4.3.0)
 Imports:
     jmvcore,
     R6,
     ggplot2,
-    lavaan,
+    lavaan (>= 0.6-21),
     pbivnorm,
-    ThurMod,
+    ThurMod (>= 1.1.20),
     stats,
     utils
 Suggests:

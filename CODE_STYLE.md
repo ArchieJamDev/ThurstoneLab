@@ -9,7 +9,7 @@ convención común de la suite. El prefijo de las funciones auxiliares es
 `.tl_` en lugar de `.el_`. Los ejemplos que mencionan análisis de
 AssumptionsLab se conservan como el precedente que motivó cada regla.)
 Project: ThurstoneLab
-License: GNU GPL v3
+License: GPL-3.0-or-later
 Author: Arquímedes De León Chacón Chacón
 
 ---

@@ -1,9 +1,10 @@
 # ThurstoneLab Architecture
 
-**Version:** 1.0 (2026-12-25: adopted from EGAnetLab's ARCHITECTURE.md;
-sections 4, 6, 10, 11, 14 and 16 rewritten for forced-choice designs)  
+**Version:** 1.1 (2026-12-27: brought up to ThurstoneLab 1.1.0. Adopted from EGAnetLab's
+ARCHITECTURE.md on 2026-12-25; sections 4, 6, 10, 11, 14 and 16 rewritten for
+forced-choice designs)  
 **Project:** ThurstoneLab  
-**License:** GNU General Public License v3.0  
+**License:** GPL-3.0-or-later  
 **Author:** Arquímedes De León Chacón Chacón
 
 ---
@@ -259,8 +260,9 @@ ThurMod.
 ### jamovi/
 
 Defines analysis options and user interfaces. `js/tfc.events.js` fills the
-drop-downs of each block with the declared statements and writes the blocks
-when **Generate blocks in order** is pressed. `js/text-editor.js` is the editor with
+drop-downs of each block with the declared statements, shows only the way of declaring the
+design that is chosen, names a statement declared twice, and writes the blocks when
+**Generate blocks in order** is pressed, after asking if they were edited by hand. `js/text-editor.js` is the editor with
 line numbers that both analyses share. Also holds
 `jamovi/icons/thurstonelab.svg`, the ribbon icon, which `jamovi/0000.yaml`
 declares under `menuIcons:` for the `Thurstone Lab` menu group (the key must
@@ -280,7 +282,8 @@ simulate the first two and prepare the others.
 
 ### docs/
 
-Contains project documentation.
+Contains project documentation. `docs/reviews/` keeps what was done about each review of the
+module, what was not done and its limits.
 
 ### tests/
 
@@ -398,7 +401,7 @@ Linked groups and type of design
 ↓
 
 Answers in their format as comparisons (valid, tied, incomplete, impossible or
-circular)
+circular). Every format checks its values against .tl_format_range() first
 
 ↓
 
@@ -623,11 +626,29 @@ Toda interpretación debe responder
 Graphs are organized according to methodological purpose.
 
 ```
-Block map (which statements are ranked together, and which blocks they link)
+Design: block map (which statements are ranked together, and which blocks they link)
+and comparison matrix (which statements, and which traits, are compared)
 
 ↓
 
-Comparison matrix (which statements, and which traits, are compared)
+Answers: proportions of the choices and declared desirability
+
+↓
+
+Model: loadings, trait correlations, mean utilities and residuals
+
+↓
+
+Scores: distribution, precision along the trait, reliability, profile of a person and
+classical scores
+
+↓
+
+Groups: differences in the traits and blocks that work differently
+
+↓
+
+Planning (tfplan): reachable reliability, sample size and comparison of designs
 ```
 
 Graphs should reinforce interpretation rather than duplicate numerical
@@ -910,7 +931,7 @@ Estos principios deberán preservarse durante toda la evolución del proyecto.
 
 # 16. Forced-Choice Architecture
 
-Nine conditions of forced-choice data shape the module.
+Ten conditions of forced-choice data shape the module.
 
 **The design is not in the data.** Which statements were ranked together, what
 trait each one measures and its direction cannot be read from the columns. A
@@ -930,6 +951,22 @@ If their number does not fit, nothing is read.
 tell the order of the others, and what is unknown depends on the answer. Leaving it
 out would bias the estimation, so `.tl_fit_partial()` completes it from the model.
 
+The completions form one chain and resemble each other, so Rubin's rules use the number
+of independent completions that the chain is worth, measured from its autocorrelation
+(`.tl_chain_distance()`), and never its length. The parameters are kept within limits
+in each step, and the report says how often they were reached.
+
+**A size has a limit.** In large designs the time of the estimation grows with
+about the fourth to sixth power of the comparisons, and its memory with the fourth. `.tl_limits` holds the largest
+sizes. Above one, the analysis gives a notice and everything that does not need the step
+that was left out; it never starts a wait without end.
+
+**A run can be stopped.** jamovi stops an analysis with an error raised by
+`private$.checkpoint()`. So a checkpoint goes in every step of a loop that can be long and
+always **outside** a `tryCatch()`, which would take the stop for a failed step. Inside loops it
+is called with `FALSE`, which does not send the results. The estimation of lavaan is one call
+and cannot be stopped halfway: the limits keep it bounded.
+
 **An unfinished design is normal.** The user declares it step by step, so
 there is no Category A error here (CODE_STYLE.md §19.1): a wrong block keeps its
 row, says what to correct and is left out of the preview. The model waits until
@@ -941,6 +978,12 @@ correlations. `.tl_solution_problems()` looks for those signs, and any of them
 withholds the scores. A solution whose errors are so large that no loading of a trait
 differs from zero is one of them.
 
+**A rank has a range.** Ratings or a wrong column also have an order, and the model would
+fit it. So a rank must be a whole number from 1 to the size of the block; the rest is
+impossible, is counted by column and gives no comparison. The module and the R code of the
+report take the range from the same function, `.tl_format_range()`. It is not a detector of
+ratings: a row with 1, 2 and 3 in some order cannot be told from a valid order.
+
 **The coding of the ranks cannot be checked.** If the highest number is the first
 choice and the module reads the lowest, the fit is the same and every score is
 reversed. So the coding is an option, and a note under the scores names it.
@@ -949,7 +992,11 @@ reversed. So the coding is an option, and a note under the scores names it.
 statements are observed, and each group has its own scale. So every group is estimated
 separately, its parameters are put on units that do not depend on the statement that
 fixes the scale, and whole blocks are tested. The remaining blocks are the anchors, and
-if half or more are flagged there is no safe anchor and the module says so.
+if half or more are flagged there is no safe anchor and the module says so. The search in
+each group starts from the solution of all the persons and keeps the unique variances that
+it kept at 0.05; the methods paragraph says so. Holm's adjustment covers all the blocks in
+all the pairs of groups. A group gets no rescue that the main analysis would not get, and
+every variance kept above zero is named.
 
 **The estimation is stored, not the lavaan object.** The state of the fit table
 keeps plain tables and scores, so changing what is shown does not estimate again.
@@ -958,7 +1005,7 @@ keeps plain tables and scores, so changing what is shown does not estimate again
 
 # Arquitectura para elección forzada
 
-Nueve condiciones de los datos de elección forzada dan forma al módulo.
+Diez condiciones de los datos de elección forzada dan forma al módulo.
 
 **El diseño no está en los datos.** Qué afirmaciones se ordenaron juntas, qué
 rasgo mide cada una y su dirección no se pueden leer de las columnas. Un bloque
@@ -977,7 +1024,10 @@ Si su número no encaja, no se lee nada.
 **Una respuesta parcial no es una respuesta ausente.** Quien marca solo la mejor
 afirmación no dice el orden de las demás, y lo que falta depende de la respuesta.
 Dejarlo fuera sesgaría la estimación, así que `.tl_fit_partial()` lo completa con el
-modelo.
+modelo. Las compleciones forman una cadena y se parecen entre sí, así que las reglas de
+Rubin usan el número de compleciones independientes a las que equivale la cadena, medido
+con su autocorrelación (`.tl_chain_distance()`), y nunca su longitud. Los parámetros se
+mantienen dentro de unos límites en cada paso, y el informe dice cada cuánto se alcanzaron.
 
 **Un diseño sin terminar es normal.** El usuario lo declara paso a paso, así que
 aquí no hay errores de Categoría A (CODE_STYLE.md §19.1): un bloque equivocado
@@ -990,6 +1040,13 @@ correlaciones imposibles entre rasgos. `.tl_solution_problems()` busca esas
 señales, y cualquiera de ellas retiene las puntuaciones. Una de ellas es que ninguna
 carga de un rasgo se distinga de cero.
 
+**Un rango tiene límites.** Las puntuaciones de una escala o una columna equivocada también
+tienen un orden, y el modelo lo ajustaría. Por eso un rango debe ser un número entero de 1 al
+tamaño del bloque; lo demás es imposible, se cuenta por columna y no da comparaciones. El
+módulo y el código R del informe toman los límites de la misma función,
+`.tl_format_range()`. No detecta puntuaciones de escala: una fila con 1, 2 y 3 en algún orden
+no se distingue de un orden válido.
+
 **La codificación de los rangos no se puede comprobar.** Si el número más alto es
 la primera elección y el módulo lee el más bajo, el ajuste es el mismo y todas las
 puntuaciones salen invertidas. Por eso la codificación es una opción, y una nota
@@ -999,7 +1056,11 @@ bajo las puntuaciones la nombra.
 afirmaciones, y cada grupo tiene su propia escala. Por eso cada grupo se estima por
 separado, sus parámetros se llevan a unidades que no dependen de la afirmación que fija la
 escala, y se prueban bloques enteros. Los demás bloques son las anclas; si se señala la
-mitad o más, no hay un ancla segura y el módulo lo dice.
+mitad o más, no hay un ancla segura y el módulo lo dice. La búsqueda en cada grupo parte
+de la solución de todas las personas y mantiene las varianzas únicas que ella mantuvo en
+0,05; el párrafo de métodos lo dice. El ajuste de Holm abarca todos los bloques en todas
+las parejas de grupos. Un grupo no recibe ningún rescate que el análisis principal no
+recibiría, y toda varianza mantenida por encima de cero se nombra.
 
 **Se guarda la estimación, no el objeto de lavaan.** El estado de la tabla de
 ajuste conserva tablas simples y puntuaciones, para que cambiar lo que se muestra

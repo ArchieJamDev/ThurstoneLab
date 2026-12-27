@@ -30,19 +30,17 @@
 # that was made different, with every loading, unique variance and threshold
 # equal, and compares the means and
 # standard deviations of the traits with those of the module, which only
-# estimates each group on its own. Part 2 simulates pairs of groups without any
-# difference in the statements and with one, and counts false alarms, detections
-# and intervals that hold the true difference. Part 3 compares the error at each
-# score with the real error of simulated persons.
+# estimates each group on its own. Part 2 compares the error at each score with the
+# real error of simulated persons. False alarms, detection and coverage are in
+# group_designs.R.
 # ES: La parte 1 estima a la vez los dos grupos del ejemplo en lavaan, sin el
 # bloque que se hizo distinto y con todas las cargas, varianzas únicas y umbrales iguales, y compara las medias y desviaciones
 # de los rasgos con las del módulo, que solo estima cada grupo por separado. La
-# parte 2 simula parejas de grupos sin diferencias en las afirmaciones y con una,
-# y cuenta falsas alarmas, detecciones e intervalos que contienen la diferencia
-# verdadera. La parte 3 compara el error en cada puntuación con el error real de
-# personas simuladas.
+# parte 2 compara el error en cada puntuación con el error real de personas
+# simuladas. Las falsas alarmas, la detección y la cobertura están en
+# group_designs.R.
 #
-# Run / Ejecutar: Rscript validation/group_comparison.R [pairs of groups, 6]
+# Run / Ejecutar: Rscript validation/group_comparison.R
 # -----------------------------------------------------------------------------
 
 suppressPackageStartupMessages({
@@ -50,7 +48,6 @@ suppressPackageStartupMessages({
     library(lavaan)
 })
 helper <- function(name) getFromNamespace(name, "ThurstoneLab")
-repetitions <- as.integer(c(commandArgs(TRUE), 6)[1])
 
 as_input <- function(y, direction) {
     n <- length(direction)
@@ -108,7 +105,7 @@ stopifnot(length(module$flagged) == 0,
           abs(found$lavaan_mean - found$module_mean) < 0.05,
           abs(found$lavaan_sd - found$module_sd) < 0.05)
 
-# --- 2. False alarms, detection and intervals ---------------------------------
+# --- 2. Error at each score ---------------------------------------------------
 set.seed(1)
 loading <- stats::runif(30, 0.55, 0.85) * as.vector(vapply(1:10, function(b)
     ifelse(1:3 == (b - 1) %% 3 + 1, -1, 1), numeric(3)))
@@ -124,31 +121,6 @@ answers <- function(theta, average) {
     (u[, pairs$first] > u[, pairs$second]) * 1
 }
 persons <- function(n) matrix(stats::rnorm(3 * n), n) %*% chol(correlation)
-true_mean <- c(0.4, -0.3, 0)
-true_sd <- c(1.2, 1, 0.9)
-one_pair <- function(seed, change) {
-    set.seed(seed)
-    moved <- replace(average, 4, average[4] + change)
-    second <- sweep(sweep(persons(500), 2, true_sd, `*`), 2, true_mean, `+`)
-    found <- compare(as_input(answers(persons(500), average), sign(loading)),
-                     as_input(answers(second, moved), sign(loading)))
-    if (is.null(found))
-        return(NULL)
-    i <- found$impact
-    c(false_alarms = sum(found$flagged != 2), detected = 2 %in% found$flagged,
-      inside = mean(abs(i$difference - true_mean) < 1.96 * i$se),
-      error = mean(abs(i$difference - true_mean)))
-}
-for (change in c(0, 0.5)) {
-    result <- do.call(rbind, lapply(100 + seq_len(repetitions), one_pair, change = change))
-    cat(sprintf("\n2. Change of %.1f in one statement: %d pairs of groups of 500\n", change,
-                nrow(result)))
-    print(round(colMeans(result), 3))
-    stopifnot(mean(result[, "false_alarms"]) <= 0.4, mean(result[, "inside"]) > 0.8,
-              mean(result[, "detected"]) >= (if (change > 0) 0.7 else 0))
-}
-
-# --- 3. Error at each score ---------------------------------------------------
 set.seed(2)
 theta <- persons(6000)
 input <- as_input(answers(theta, average), sign(loading))
@@ -163,7 +135,7 @@ result <- do.call(rbind, lapply(c(-1.5, -1, -0.5, 0, 0.5, 1, 1.5), function(leve
                module_se = sqrt(mean(scores$se[near]^2)),
                real_error = sqrt(mean((scores$score - theta)[near]^2)))
 }))
-cat("\n3. Error at each score, over the three traits\n")
+cat("\n2. Error at each score, over the three traits\n")
 print(result, digits = 3, row.names = FALSE)
 stopifnot(abs(result$curve - result$module_se) < 0.03,
           abs(result$curve - result$real_error) < 0.06)

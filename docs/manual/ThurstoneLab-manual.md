@@ -75,6 +75,12 @@ places are 3, 1, 2. The data do not reveal a mistake here.
 - In blocks of two, use *Only the most preferred* or *Paired comparisons*.
 - A person with a missing or impossible answer in any block is left out of the
   estimation and counted.
+- A rank is a whole number from 1 to the size of the block. Any other value (0, 99, 1.5, a
+  text) is impossible: it is counted by column under the table of blocks and that row gives
+  no comparison in the block. If ratings from 1 to 7 are used by mistake, most rows are
+  marked; a row with 1, 2 and 3 in some order cannot be told from real ranks. If all the
+  statements of the questionnaire were ordered at once (1 to 30, for example), compute first
+  the rank of each one within its block.
 
 **How many persons and blocks.** There is no fixed number. As a guide, the module
 warns below five persons per free parameter, and needs at least two statements per
@@ -93,7 +99,8 @@ traits and ten blocks of three, with one reverse-keyed statement in each block.
    names ending in `_r` go in **Reverse-keyed statements** and the others in
    **Positive statements**.
 4. Press **Generate blocks in order**. The table of blocks must show 10 blocks,
-   each with 1000 valid rows and *Correct*. The × of a row deletes that block.
+   each with 1000 valid rows and *Correct*. The × of a row deletes that block. If you
+   have changed the list by hand, the button asks before replacing it.
 5. Tick **Estimate the model and the scores**. In these data 1 is the first
    choice, so leave **Most preferred statement** as it is.
 
@@ -130,10 +137,23 @@ apart, and shows what the report says then. The fit is modest (CFI from .80 to .
 often happens with real answers. Columns, expected values and licence:
 [`data/README.md`](../../data/README.md).
 
+### If a statement is forgotten or repeated
+
+- **In two lists.** The panel names the statement and its lists below the boxes. Remove it
+  from one: until then only the first one counts.
+- **In no list, with the blocks in column order.** A column with ranks between the declared
+  ones keeps its place in its block, marked *(no trait)*, so the blocks after it do not
+  shift. At the ends it is added only if it completes the last block.
+- **In no list, with one statement per trait in turn.** Its place would depend on its trait,
+  which is unknown, so it is not added and the blocks after it can be wrong. The panel names
+  the columns that look like a forgotten statement: put it in its trait and generate again.
+
 ## 4. Design as text: other formats and linked blocks
 
 The boxes read one column of ranks per statement. For everything else, choose **As
-text (any format of answers)** in **Declare the design**:
+text (any format of answers)** in **Declare the design**. The panel then shows the editor
+and the columns of the answers instead of the boxes and the list of blocks, which are kept
+and come back if you return to the boxes:
 
 ```
 Openness: o1, o2, -o3
@@ -164,9 +184,24 @@ corrects the standard errors of the scores for it by simulation.
 **Most/least with four statements, and single choice with three or four.** These
 answers leave comparisons unknown: who marks only the best does not say how the
 others compare. Leaving them out would bias the results, because what is missing
-depends on the answer (Brown & Maydeu-Olivares, 2012). The module completes them 300
-times from the model itself and pools the results. The fit is then optimistic, and
-the standard errors are larger than with complete ranks.
+depends on the answer (Brown & Maydeu-Olivares, 2012). The module completes them
+from the model itself, 300 to 600 times, and pools the results. The fit is then
+optimistic, and the standard errors are larger than with complete ranks. Four things to
+know:
+
+- **The completions are not independent.** Each one starts from the one before. The module
+  measures how much they resemble each other and says how many independent ones they are
+  worth. With most/least they are worth about a hundred or more; with a single choice,
+  sometimes fewer than ten for some loading. The standard errors take it into account, but
+  they are approximate.
+- **The correlations between traits are less certain.** In simulations of a single choice in
+  blocks of three, their 95% intervals held the true value 88 times in 100.
+- **There are limits.** So that an extreme completion cannot stop the calculation, the unique
+  variances stay between 0.1 and 5, the standardized loadings below .949 and the
+  correlations between traits away from ±1. They act as prior information. With a single choice they are
+  reached often: do not trust loadings close to .949.
+- **The error of the scores does not include the imputation.** It takes the loadings and the
+  other parameters as known, as with any other format.
 
 ## 5. Reading the results
 
@@ -265,15 +300,21 @@ group B; with block 5 included it would be 0.72.
 - At least 200 persons per group are required, and 500 or more are advisable. With 250
   persons per group and 30 statements, 1 comparison in 4 was not possible; with 270 and
   60 statements, half of them were not.
-- In simulations without any difference, about 2 comparisons in 100 flagged a block.
-  With 500 persons per group, a change of 0.5 in one threshold was found 95 times in 100.
+- In simulations of five designs, with blocks of two, three and four, 3 comparisons in 100
+  flagged by mistake some block that worked the same (4 with 200 persons per group). With
+  500 persons per group, one block whose statement had moved 0.5 was found 97 times in 100;
+  with 200, only 46.
   Changes in a loading are harder to see: one that fell by 60% was found 87 times in 100
   with 1000 persons per group.
   Smaller changes, or smaller groups, are missed more often: finding nothing does not
   prove that the groups are equal.
 - The traits of two groups are only comparable if most blocks work the same. If several
-  change in the same direction, the differences in the traits are biased. If half or
+  change in the same direction, the differences in the traits are biased. With three
+  changed blocks the 95% intervals of the means held the true value 92 times in 100, and only
+  78 with blocks of two, where half of those blocks were not found. If half or
   more are flagged, the module warns against comparing the means.
+- With three or more groups, the p values of the blocks are adjusted for all the pairs. Those
+  of the tests of equality and of the means are not, and a note says so.
 - It needs the complete order of each block. With most/least in blocks of four, or a
   single choice in blocks of three or four, the groups are not compared.
 - The saved scores take every block as equal. If a block works differently, do not
@@ -349,9 +390,12 @@ type each number after its colon. The results change when you click outside the 
 | The data do not determine these traits | Add persons, blocks or reverse-keyed statements. No scores are given |
 | Correlations too close to 1 or −1 | The design cannot tell the traits apart. No scores are given |
 | Statements clearly against their direction | Check whether they are in the right list, and the coding of the ranks |
-| Unique variance kept at 0.05 | The estimate fell just below zero, which can come from sampling error. Look at that statement with care |
+| Unique variance kept at 0.05 | The estimate fell below zero, or so close to it that the loading was almost 1, and sampling error can explain it. Look at that statement with care. The warning says whether it was in all the persons or in one group; there, a difference in that variance cannot be seen |
 | Fewer than five persons per parameter | Read the results as provisional |
 | A group with fewer than 200 persons, or whose solution cannot be used | That group is not compared. Join categories, if it makes sense, or add persons |
+| The design has more comparisons than the module estimates | Up to 90, or 60 when the answers leave comparisons unknown. Estimate a part of the blocks that has every trait, or the whole design in R |
+| Too many groups for the design | The comparisons of the design multiplied by the groups cannot pass 300: with 30 comparisons, 10 groups; with 60, 5; with 90, 3. Join categories or filter |
+| More than 20,000 persons | The model is estimated without scores. Filter the data in parts to get them; each part has its own scale |
 | Groups with fewer than 500 persons | Only large differences are found. Do not read their absence as proof |
 | The scores include blocks that work differently between groups | Do not compare persons of different groups with them. For the means use the table of differences, which leaves those blocks out |
 | Traits that reach a reliability of .70 at no score | Do not decide on single persons in them. Add blocks that inform about those traits |
@@ -375,9 +419,23 @@ take about four times as long.
 | The same, plus two models to compare | 1000 | 20 s |
 | 20 blocks of three, six traits, complete ranks (real data) | 540 | 18 to 27 s |
 | 6 blocks of four, most/least | 1000 | 35 to 55 s |
-| 10 blocks of three or 6 of four, single choice | 1000 | 35 to 70 s |
+| 10 blocks of three or 6 of four, single choice | 1000 | 35 to 80 s |
 | 10 blocks of three, two groups of 600 | 1200 | 11 s |
 | 20 blocks of three, six traits, two groups of 270 (real data) | 540 | 1 to 3.5 min |
+
+The time grows fast with the size of the questionnaire. Measured on 27 December 2026 with
+simulated answers of 1000 persons, on a similar server; the longer times are those of an R
+without a fast matrix library:
+
+| Comparisons | Complete ranks | Single choice |
+| --- | --- | --- |
+| 30 | 4 s | 1.5 min |
+| 60 | 17 to 27 s | 7.5 min |
+| 90 | 1 to 5 min | Not estimated |
+
+To stop an analysis that is running, change an option or delete it. With unknown comparisons
+and between groups it stops in a few seconds, or, if a model is being estimated at that
+moment, when it ends.
 
 After that, showing or hiding a result does not estimate again, except in a saved file
 that was opened again. The Windows module

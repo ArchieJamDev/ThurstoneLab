@@ -36,7 +36,8 @@ explains. To try it, declare it in the same way and put `group` in **Groups to
 compare**.
 
 The simulated data show how the module works. They are not evidence of its validity.
-They are original to ThurstoneLab and distributed under its licence (GPL-3).
+They are original to ThurstoneLab and distributed under its licence
+(GPL-3.0-or-later).
 
 ## Real: HEXACO-60 in blocks of three
 

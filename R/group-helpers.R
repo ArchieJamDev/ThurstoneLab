@@ -28,16 +28,26 @@
 # ES: Comparación entre grupos: invarianza de las afirmaciones, bloques que
 # funcionan distinto (DIF) y diferencias en los rasgos.
 #
-# Each group is estimated on its own (free baseline, the strategy that worked best
-# in Lee, Joo & Stark, 2021). In each group the traits have mean 0 and standard
+# Each group is estimated on its own, without making any parameter equal to those of
+# the other groups (the strategy that worked best in Lee, Joo & Stark, 2021). Two things
+# do come from the solution of all the persons, if it can be used: the search
+# starts from it, and a unique variance that it kept at 0.05 is kept in every group. In
+# simulations the starting point did not change the result
+# (validation/group_designs.R). A variance that is kept cannot show a difference.
+# In each group the traits have mean 0 and standard
 # deviation 1, so if the statements work the same, the two sets of parameters
 # differ only in what the traits explain: a loading is multiplied by the ratio
 # of standard deviations of its trait, and a threshold moves with the
 # differences of trait means. The module looks for the means and standard
 # deviations that bring both sets closest and tests what is left over with the
 # sampling covariance that lavaan gives.
-# ES: Cada grupo se estima por separado (línea base libre, la estrategia que mejor
-# funcionó en Lee, Joo y Stark, 2021). En cada grupo los rasgos tienen media 0 y
+# ES: Cada grupo se estima por separado, sin igualar ningún parámetro a los de los
+# demás grupos (la estrategia que mejor funcionó en Lee, Joo y Stark, 2021). Dos cosas
+# sí vienen de la solución de todas las personas, si se puede usar: la búsqueda
+# empieza en ella, y una varianza única que ella mantuvo en 0,05 se mantiene en todos
+# los grupos. En simulaciones, el punto de partida no cambió el resultado
+# (validation/group_designs.R). Una varianza mantenida no puede mostrar una diferencia.
+# En cada grupo los rasgos tienen media 0 y
 # desviación 1, así que, si las afirmaciones funcionan igual, los dos juegos de
 # parámetros solo difieren en lo que explican los rasgos: una carga se multiplica
 # por la razón de desviaciones de su rasgo, y un umbral se desplaza con las
@@ -53,10 +63,12 @@
 # cambiaría; por eso una diferencia es del bloque y sus comparaciones, y no se
 # puede atribuir a una afirmación.
 #
-# validation/group_comparison.R checks false alarms, detection and the errors of
-# the differences with simulated groups.
-# ES: validation/group_comparison.R comprueba falsas alarmas, detección y los
-# errores de las diferencias con grupos simulados.
+# validation/group_comparison.R compares the differences with a joint model in lavaan,
+# and validation/group_designs.R checks false alarms, detection and coverage in many
+# designs.
+# ES: validation/group_comparison.R compara las diferencias con un modelo conjunto en
+# lavaan, y validation/group_designs.R comprueba falsas alarmas, detección y cobertura
+# en muchos diseños.
 # -----------------------------------------------------------------------------
 
 # -----------------------------------------------------------------------------
@@ -302,47 +314,100 @@
 }
 
 # -----------------------------------------------------------------------------
+# .tl_find_dif()
+#
+# Blocks that differ in each pair of groups. They would bend the scale of the
+# traits, so they are taken out of the anchors one at a time, from the clearest,
+# until none is left with an adjusted p below .05 or half of the blocks are out. The
+# adjustment (Holm) covers both tests of all the blocks in all the pairs of groups, so
+# comparing more groups does not give more false alarms.
+# ES: Bloques que difieren en cada pareja de grupos. Torcerían la escala de los
+# rasgos, así que salen de las anclas de uno en uno, desde el más claro, hasta que
+# ninguno queda con una p ajustada menor que 0,05 o ha salido la mitad. El ajuste
+# (Holm) abarca los dos contrastes de todos los bloques en todas las parejas de grupos,
+# así que comparar más grupos no da más falsas alarmas.
+#
+# Input: first, others - .tl_group_values() of the reference and a named list with those
+#   of the other groups.
+# Output: one element per group: list(tests, flagged), or the error that stopped it,
+#   which leaves that pair out of the adjustment.
+# ES: Salida: un elemento por grupo: list(tests, flagged), o el error que lo detuvo, que
+#   deja a esa pareja fuera del ajuste.
+# -----------------------------------------------------------------------------
+.tl_find_dif <- function(first, others, input, checkpoint = function() NULL) {
+    n_blocks <- nrow(input$blocks)
+    all_blocks <- seq_len(n_blocks)
+    # A checkpoint before each block, out of the tryCatch(): jamovi stops the run with an
+    # error, which must not be taken as a pair that cannot be compared.
+    # ES: Un punto de control antes de cada bloque, fuera del tryCatch(): jamovi detiene el
+    # cálculo con un error, que no debe tomarse por una pareja que no se puede comparar.
+    test <- function(second, flagged) {
+        valid <- .tl_comparable(first, second)
+        tests <- list()
+        for (b in all_blocks) {
+            checkpoint()
+            one <- tryCatch(.tl_block_dif(first, second, input, valid, b,
+                                          setdiff(all_blocks, c(flagged, b))),
+                            error = function(e) e)
+            if (inherits(one, "error"))
+                return(one)
+            tests[[b]] <- one
+        }
+        list(flagged = flagged, tests = do.call(rbind, tests))
+    }
+    found <- lapply(others, test, flagged = integer(0))
+    repeat {
+        good <- names(found)[!vapply(found, inherits, logical(1), "error")]
+        p <- unlist(lapply(found[good], function(f) c(f$tests$p_loading, f$tests$p_threshold)))
+        adjusted <- array(stats::p.adjust(p, "holm"), c(n_blocks, 2, length(good)))
+        again <- character(0)
+        for (g in good) {
+            one <- found[[g]]
+            one$tests$adj_loading <- adjusted[, 1, match(g, good)]
+            one$tests$adj_threshold <- adjusted[, 2, match(g, good)]
+            found[[g]] <- one
+            smallest <- pmin(one$tests$adj_loading, one$tests$adj_threshold)
+            smallest[one$flagged] <- 1
+            if (min(smallest) < 0.05 && length(one$flagged) < floor(n_blocks / 2))
+                again <- c(again, g)
+        }
+        if (length(again) == 0)
+            return(found)
+        for (g in again) {
+            one <- found[[g]]
+            clear <- pmax(-log(one$tests$p_loading), -log(one$tests$p_threshold))
+            clear[one$flagged] <- -Inf
+            found[[g]] <- test(others[[g]], c(one$flagged, which.max(clear)))
+        }
+    }
+}
+
+# Parameters that can be compared. A unique variance kept at 0.05 has no error, so it
+# cannot. ES: Parámetros que se pueden comparar. Una varianza única mantenida en 0,05
+# no tiene error, así que no se puede.
+.tl_comparable <- function(first, second)
+    which(diag(first$covariance) > 1e-10 & diag(second$covariance) > 1e-10)
+
+# -----------------------------------------------------------------------------
 # .tl_compare_groups()
 #
-# Whole comparison of two groups. The blocks that differ would bend the scale of
-# the traits, so they are taken out of the anchors one at a time, from the clearest,
-# until none is left with an adjusted p (Holm, both tests of all the blocks)
-# below .05 or half of the blocks are out.
-# ES: Comparación completa de dos grupos. Los bloques que difieren torcerían la
-# escala de los rasgos, así que salen de las anclas de uno en uno, desde el más
-# claro, hasta que ninguno queda con una p ajustada (Holm, los dos contrastes de
-# todos los bloques) menor que 0,05 o ha salido la mitad.
+# Whole comparison of two groups. `dif` is the element of .tl_find_dif() for this
+# pair; without it, the pair is taken as the only one.
+# ES: Comparación completa de dos grupos. `dif` es el elemento de .tl_find_dif() de
+# esta pareja; sin él, la pareja se toma como la única.
 #
 # Output: list(levels, blocks (one row per block with its adjusted p), impact
 #   (anchors only), impact_all (every block as equal), flagged, too_many).
 # -----------------------------------------------------------------------------
-.tl_compare_groups <- function(first, second, input, level = 0.95) {
-    # A unique variance kept at 0.05 has no error, so it cannot be compared.
-    # ES: Una varianza única mantenida en 0,05 no tiene error y no se puede
-    # comparar.
-    valid <- which(diag(first$covariance) > 1e-10 & diag(second$covariance) > 1e-10)
+.tl_compare_groups <- function(first, second, input, level = 0.95,
+                               dif = .tl_find_dif(first, list(second = second), input)[[1]]) {
+    if (inherits(dif, "error"))
+        stop(dif)
+    valid <- .tl_comparable(first, second)
     n_blocks <- nrow(input$blocks)
     all_blocks <- seq_len(n_blocks)
-    test <- function(flagged) {
-        tests <- do.call(rbind, lapply(all_blocks, function(b)
-            .tl_block_dif(first, second, input, valid, b, setdiff(all_blocks, c(flagged, b)))))
-        adjusted <- matrix(stats::p.adjust(c(tests$p_loading, tests$p_threshold), "holm"),
-                           ncol = 2)
-        tests$adj_loading <- adjusted[, 1]
-        tests$adj_threshold <- adjusted[, 2]
-        tests
-    }
-    flagged <- integer(0)
-    repeat {
-        tests <- test(flagged)
-        smallest <- pmin(tests$adj_loading, tests$adj_threshold)
-        smallest[flagged] <- 1
-        if (min(smallest) >= 0.05 || length(flagged) >= floor(n_blocks / 2))
-            break
-        clear <- pmax(-log(tests$p_loading), -log(tests$p_threshold))
-        clear[flagged] <- -Inf
-        flagged <- c(flagged, which.max(clear))
-    }
+    tests <- dif$tests
+    flagged <- dif$flagged
     significant <- which(pmin(tests$adj_loading, tests$adj_threshold) < 0.05)
     anchors <- setdiff(all_blocks, union(flagged, significant))
     too_many <- length(anchors) <= n_blocks / 2

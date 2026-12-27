@@ -129,6 +129,10 @@ stopifnot(stats::cor(ours$loadings$std, truth) > 0.98, max(abs(error)) < 0.2,
 # cada afirmación. order() convierte una cosa en la otra.
 utils::data("FC_raw", package = "ThurMod", envir = environment())
 ranks <- as.data.frame(t(apply(FC_raw, 1, order)))
+# They ordered the 15 statements at once: a block needs the ranks from 1 to 3.
+# ES: Ordenaron las 15 afirmaciones a la vez: un bloque necesita los rangos de 1 a 3.
+for (b in 1:5)
+    ranks[3 * b - 2:0] <- t(apply(ranks[3 * b - 2:0], 1, rank))
 declared <- declare(names(ranks), rep(1:3, 5), rep(1, 15))
 design <- helper(".tl_design")(declared$traits, declared$blocks)
 fit <- helper(".tl_fit_model")(helper(".tl_model_input")(design, answers(design, ranks)))

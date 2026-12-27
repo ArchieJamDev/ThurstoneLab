@@ -202,7 +202,10 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             private$.decide(design, answers, checks, model)
             code <- .tl_design_code(design)
             partial <- isTRUE(model$partial)
-            estimated <- !is.null(model$loadings) && !partial
+            # A design above the limit has the code to estimate it in R.
+            # ES: Un diseño por encima del tope tiene el código para estimarlo en R.
+            estimated <- !partial && (!is.null(model$loadings) ||
+                                          identical(model[["problem"]]$code, "too_large"))
             if (estimated)
                 code <- paste(code, .tl_estimation_code(
                     self$options$estimator, private$.highest(), private$.format(),
@@ -379,6 +382,13 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 self$results$blockTable$getColumn(name)$setVisible(FALSE)
             if (all(none))
                 self$results$blockTable$setNote("rows", .("No row has ties, missing answers or impossible values."))
+            wrong <- answers$impossible[answers$impossible > 0]
+            if (length(wrong) > 0)
+                self$results$blockTable$setNote("impossible", .tl_fill(
+                    .tl_text(self, "rows", "impossible"), count = as.integer(sum(wrong)),
+                    from = as.integer(.tl_format_range(answers$format, design$size)[1]),
+                    to = as.integer(.tl_format_range(answers$format, design$size)[2]),
+                    columns = paste0(names(wrong), " (", wrong, ")", collapse = ", ")))
             counts
         },
 
@@ -507,7 +517,10 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 warn("statements", "unused", s$statement[s$times == 0])
                 warn("traits", "never", design$never)
                 warn("answers", "ties", checks$block[which(checks$tied > 0)])
-                warn("answers", "impossible", checks$block[which(checks$impossible > 0)])
+                if (any(checks$impossible > 0))
+                    warnings <- c(warnings, answers = .tl_fill(
+                        txt("impossible"), count = as.integer(sum(answers$impossible)),
+                        blocks = list_of(checks$block[checks$impossible > 0])))
                 warn("answers", "circular", checks$block[which(checks$circular > 0)])
                 warn("answers", "no_ranks", checks$block[which(checks$ordered + checks$tied +
                                                         checks$impossible + checks$circular == 0)])
@@ -694,17 +707,26 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             state <- self$results$fit$state
             model <- state
             if (is.null(model)) {
-                checkpoint <- function() private$.checkpoint()
+                # Without sending the results, which do not change while it is estimated: it
+                # is called hundreds of times.
+                # ES: Sin enviar los resultados, que no cambian mientras se estima: se llama
+                # cientos de veces.
+                checkpoint <- function() private$.checkpoint(FALSE)
                 input <- if (length(design$usable) > 0) .tl_model_input(design, answers)
-                problem <- .tl_estimation_problem(design, input, !private$.asText())
+                problem <- .tl_estimation_problem(
+                    design, input, !private$.asText(),
+                    .tl_limits[[if (isTRUE(input$partial)) "partial" else "comparisons"]])
                 if (!is.null(problem))
                     model <- list(problem = problem)
                 else {
-                    checkpoint()
+                    private$.checkpoint()
                     model <- .tl_fit_model(input, self$options$estimator,
                                            self$options$ciWidth / 100, checkpoint)
                     checkpoint()
-                    if (!is.null(model$loadings) && length(model$problems) == 0) {
+                    good <- !is.null(model$loadings) && length(model$problems) == 0
+                    if (good && length(input$used) > .tl_limits$persons)
+                        model$crowd <- length(input$used)
+                    else if (good) {
                         model$scores <- .tl_scores(
                             input$y[input$used, , drop = FALSE], input$blocks, model$pars,
                             model$correlation, checkpoint)
@@ -729,6 +751,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             problem <- private$.modelProblem(model)
             if (!is.null(problem))
                 .tl_notice(self, "fit", problem, before = TRUE)
+            if (!is.null(model$crowd))
+                .tl_notice(self, "fit", private$.crowd(model), error = FALSE, before = TRUE)
             if (is.null(model$loadings)) {
                 private$.hide(private$.modelResults)
                 return(model)
@@ -745,6 +769,12 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             private$.fillMethods(design, model)
             model
         },
+
+        # Too many persons for the scores.
+        # ES: Demasiadas personas para las puntuaciones.
+        .crowd = function(model) .tl_fill(.tl_text(self, "model", "crowd"),
+                                          n = as.integer(model$crowd),
+                                          max = as.integer(.tl_limits$persons)),
 
         # Everything that needs an estimated model. Without one only the table of fit
         # stays, next to the notice that says why.
@@ -851,6 +881,9 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 return(switch(p$code,
                     one_trait = , pairs_two_traits = , too_small = , no_answers = txt(p$code),
                     small_group = sprintf(.tl_text(self, "groups", "small_group"), p$used),
+                    too_large = .tl_fill(
+                        txt(if (p$max == .tl_limits$partial) "too_large_partial" else "too_large"),
+                        n = as.integer(p$n), max = as.integer(p$max)),
                     few_rows = .tl_fill(txt("few_rows"), used = p$used, total = p$total),
                     few_persons = sprintf(txt("few_persons"), p$used),
                     sprintf(txt(p$code), list_of(p$items))))
@@ -876,8 +909,10 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             r$fit$setRow(rowNo = 1, values = shown(c(as.list(f), n = model$n, free = model$n_free)))
             if (design$size > 2)
                 r$fit$setNote("corrected", .("df, p, CFI and RMSEA are corrected for the redundant comparisons."))
-            if (isTRUE(model$partial))
-                r$fit$setNote("partial", sprintf(.tl_text(self, "model", "imputed"), model$imputations))
+            if (isTRUE(model$partial)) {
+                r$fit$setRefs(c(r$fit$getRefs(), "rubin_1987"))
+                r$fit$setNote("partial", private$.imputed(model, "model"))
+            }
 
             l <- model$loadings
             review <- c(contrary = .("Against its direction"), imprecise = .("Interval includes zero"),
@@ -951,6 +986,8 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (!is.null(model$factor))
                 r$scores$setNote("linked", sprintf(.tl_text(self, "model", "linked_se"),
                                                    max(model$factor)))
+            if (isTRUE(model$partial))
+                r$scores$setNote("imputed", .tl_text(self, "model", "imputed_se"))
             left_out <- model$n_total - length(model$used)
             if (left_out > 0)
                 r$scores$setNote("rows", .tl_fill(.tl_text(self, "model", "rows"),
@@ -1109,7 +1146,7 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                  list(correlation = model$correlation))
             }
             of <- as.character(self$data[[self$options$group]])
-            checkpoint <- function() private$.checkpoint()
+            checkpoint <- function() private$.checkpoint(FALSE)
             out <- list(fits = list(), comparisons = list(),
                         without = sum(is.na(of[input$used])))
             values <- list()
@@ -1131,14 +1168,25 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 problem <- private$.modelProblem(fit, "unusable_group")
                 if (is.null(problem))
                     values[[g]] <- .tl_group_values(fit, own)
-                out$fits[[g]] <- list(n = length(own$used), fit = fit$fit, held = length(fit$held),
-                                      problem = problem)
+                # Unique variances kept above zero, by their origin: this group, or the
+                # solution of all the persons.
+                # ES: Varianzas únicas mantenidas por encima de cero, por su origen: este
+                # grupo o la solución de todas las personas.
+                out$fits[[g]] <- list(
+                    n = length(own$used), fit = fit$fit, problem = problem,
+                    held = input$statements[setdiff(fit$held, input$held)])
             }
-            if (!is.null(values[[groups[1]]])) for (g in intersect(groups[-1], names(values))) {
+            out$from_all <- !is.null(input$start)
+            out$held <- input$statements[input$held]
+            others <- if (!is.null(values[[groups[1]]]))
+                values[intersect(groups[-1], names(values))]
+            dif <- if (length(others) > 0)
+                .tl_find_dif(values[[groups[1]]], others, input, checkpoint)
+            for (g in names(others)) {
                 checkpoint()
                 out$comparisons[[g]] <- tryCatch(
-                    .tl_compare_groups(values[[groups[1]]], values[[g]], input,
-                                       self$options$ciWidth / 100),
+                    .tl_compare_groups(values[[groups[1]]], others[[g]], input,
+                                       self$options$ciWidth / 100, dif[[g]]),
                     error = function(e) {
                         out$fits[[g]]$problem <<- sprintf(
                             .tl_text(self, "groups", "failed"), conditionMessage(e))
@@ -1156,9 +1204,13 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             reason <- if (isTRUE(model$partial)) "partial"
                 else if (length(groups) < 2) "one_group"
                 else if (length(groups) > 10) "many_groups"
+                else if (length(groups) * nrow(design$pairs) > .tl_limits$grouped) "large_groups"
             if (!is.null(reason)) {
                 private$.hide(private$.groupResults)
-                .tl_notice(self, "groupFit", .tl_text(self, "groups", reason), before = TRUE)
+                .tl_notice(self, "groupFit", .tl_fill(
+                    .tl_text(self, "groups", reason), n = nrow(design$pairs),
+                    max = as.integer(.tl_limits$grouped %/% nrow(design$pairs)),
+                    groups = length(groups)), before = TRUE)
                 return(NULL)
             }
             found <- r$groupFit$state
@@ -1181,6 +1233,11 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (found$without > 0)
                 r$groupFit$setNote("without", sprintf(.tl_text(self, "groups", "without"),
                                                       found$without))
+            for (g in groups) if (length(found$fits[[g]]$held) > 0)
+                r$groupFit$setNote(paste("held", g), private$.groupHeld(found, g))
+            if (length(found$held) > 0)
+                r$groupFit$setNote("held", sprintf(.tl_text(self, "groups", "held_all"),
+                                                   private$.list(found$held)))
             if (length(found$comparisons) == 0) {
                 private$.hide(setdiff(private$.groupResults, "groupFit"))
                 return(found)
@@ -1189,12 +1246,19 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 private$.fillComparison(g, found$comparisons[[g]], design)
             r$invariance$setNote("levels", .tl_text(self, "groups", "levels"))
             r$impact$setNote("scale", sprintf(.tl_text(self, "groups", "scale"), groups[1]))
+            n_pairs <- length(found$comparisons)
+            if (n_pairs > 1) for (name in c("invariance", "impact"))
+                r[[name]]$setNote("pairs", sprintf(.tl_text(self, "groups", "pairs"), n_pairs))
             r$dif$setNote("size", .tl_text(self, "groups", "size"))
             private$.showIfAny("dif", "review")
             private$.groupPlots(found, groups, model)
             found$reference <- groups[1]
             found
         },
+
+        .groupHeld = function(found, g)
+            .tl_fill(.tl_text(self, "groups", "held"), group = g,
+                     statements = private$.list(found$fits[[g]]$held)),
 
         .fillComparison = function(g, one, design) {
             r <- self$results
@@ -1265,6 +1329,11 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                         if (!is.null(problem)) .tl_fill(.("Group {group}. {reason}"), group = g,
                                                         reason = problem)
                     })),
+                    unlist(lapply(names(found$fits), function(g)
+                        if (is.null(found$fits[[g]]$problem) && length(found$fits[[g]]$held) > 0)
+                            private$.groupHeld(found, g))),
+                    if (length(found$comparisons) > 0 && length(found$held) > 0)
+                        sprintf(txt("held_all"), private$.list(found$held)),
                     if (length(found$comparisons) > 0 && length(small) > 0)
                         sprintf(txt("small"), private$.list(small)),
                     lines(function(g, one) if (one$too_many) sprintf(txt("too_many"), g))))
@@ -1351,7 +1420,9 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     .tl_fill(txt("model"), comparisons = nrow(model$thresholds),
                              estimator = self$options$estimator,
                              lavaan = version("lavaan"), thurmod = version("ThurMod")),
-                    if (isTRUE(model$partial)) sprintf(txt("imputed"), model$imputations)),
+                    if (isTRUE(model$partial)) private$.imputed(model, "methods"),
+                    if (isTRUE(model$partial)) .tl_fill(
+                        txt("limits"), percent = .tl_num(100 * model$limited, 0))),
                 fit = c(
                     if (is.finite(f$rmsea))
                         .tl_fill(txt(if (design$size > 2) "fit" else "fit_pairs"),
@@ -1363,14 +1434,30 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     .tl_fill(txt("loadings"), min = .tl_num(min(abs(model$loadings$std)), 2),
                              max = .tl_num(max(abs(model$loadings$std)), 2))),
                 scores = c(
-                    sprintf(txt("scores"), private$.reliabilities(model)),
+                    if (is.null(model$scores)) .tl_fill(
+                        txt("no_scores"), max = as.integer(.tl_limits$persons))
+                    else sprintf(txt("scores"), private$.reliabilities(model)),
                     if (!is.null(model$factor)) txt("linked_se"),
+                    if (isTRUE(model$partial)) txt("imputed_se"),
                     if (self$options$showPrecisionCurve && !is.null(model$curve)) txt("curve")),
-                groups = if (length(model$groups$comparisons) > 0) .tl_fill(
-                    txt("groups"), groups = private$.list(c(model$groups$reference,
-                                                   names(model$groups$comparisons))),
-                    reference = model$groups$reference))))
+                groups = if (length(model$groups$comparisons) > 0) c(
+                    .tl_fill(txt("groups"),
+                             groups = private$.list(c(model$groups$reference,
+                                                      names(model$groups$comparisons))),
+                             reference = model$groups$reference),
+                    if (isTRUE(model$groups$from_all)) txt("groups_joint"),
+                    if (length(model$groups$held) > 0)
+                        sprintf(txt("groups_held"), private$.list(model$groups$held)),
+                    if (length(model$groups$comparisons) > 1)
+                        .tl_fill(txt("groups_pairs"), n = length(model$groups$comparisons))))))
         },
+
+        # How many completions, and how many independent ones they are worth.
+        # ES: Cuántas compleciones, y a cuántas independientes equivalen.
+        .imputed = function(model, section)
+            .tl_fill(.tl_text(self, section, "imputed"), n = model$imputations,
+                     min = .tl_num(model$independent[1], 0),
+                     max = .tl_num(model$independent[2], 0)),
 
         .reliabilities = function(model)
             private$.list(sprintf("%.2f (%s)", .tl_reliability(model$scores), model$traits)),
@@ -1390,12 +1477,13 @@ tfcClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                  cfi = sprintf("%.3f", model$fit$cfi),
                                  rmsea = sprintf("%.3f", model$fit$rmsea))
                     else sprintf(txt("found_nofit"), as.integer(model$n)),
-                    unknown = if (isTRUE(model$partial)) sprintf(txt("imputed"), model$imputations),
+                    unknown = if (isTRUE(model$partial)) private$.imputed(model, "model"),
                     scores = if (!is.null(model$scores))
                         sprintf(txt("found_scores"), private$.reliabilities(model)),
                     .tl_about("groups", groups$findings)),
                 warnings = c(
                     .tl_about("estimation", problem),
+                    scores = if (!is.null(model$crowd)) private$.crowd(model),
                     estimation = if (length(model$held) > 0)
                         sprintf(txt("held"), private$.list(model$loadings$statement[model$held])),
                     persons = if (left_out > 0) .tl_fill(txt("rows"), out = as.integer(left_out),

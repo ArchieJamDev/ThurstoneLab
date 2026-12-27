@@ -98,6 +98,30 @@
 }
 
 # -----------------------------------------------------------------------------
+# .tl_limits
+#
+# Largest sizes that the main analysis estimates. Beyond them it would take hours or
+# more memory than an ordinary computer has, so the analysis says so and
+# shows everything that does not need the estimation. The measured times are in
+# docs/reviews/2026-12-27-priorities-6-7.md.
+# ES: Tamaños máximos que estima el análisis principal. Más allá tardaría horas o
+# necesitaría más memoria que la de un equipo corriente, así que el análisis lo dice y
+# muestra todo lo que no necesita la estimación. Los tiempos medidos están en
+# docs/reviews/2026-12-27-priorities-6-7.md.
+#
+# comparisons - of the design, with complete answers.
+# partial - the same when the format leaves comparisons unknown: the estimation is
+#   repeated hundreds of times.
+# grouped - comparisons of the design multiplied by the number of groups.
+# persons - with scores, which are searched for one by one.
+# ES: comparisons - del diseño, con respuestas completas. partial - lo mismo si el
+#   formato deja comparaciones sin conocer: la estimación se repite cientos de veces.
+#   grouped - comparaciones del diseño por número de grupos. persons - con puntuación,
+#   que se busca una por una.
+# -----------------------------------------------------------------------------
+.tl_limits <- list(comparisons = 90, partial = 60, grouped = 300, persons = 20000)
+
+# -----------------------------------------------------------------------------
 # .tl_estimation_problem()
 #
 # Why the model cannot be estimated, as a code with its details, or NULL. These
@@ -111,14 +135,19 @@
 #   two blocks has no data of its own in each one.
 # ES: one_column - cada afirmación tiene una sola columna de rangos, así que una
 #   afirmación en dos bloques no tiene datos propios en cada uno.
+# largest - comparisons that can be estimated. The simulation has its own limit.
+# ES: largest - comparaciones que se pueden estimar. La simulación tiene su propio
+#   tope.
 # -----------------------------------------------------------------------------
-.tl_estimation_problem <- function(design, input, one_column = TRUE) {
+.tl_estimation_problem <- function(design, input, one_column = TRUE, largest = Inf) {
     unusable <- setdiff(seq_along(design$status), which(design$status == "ok"))
     if (length(unusable) > 0)
         return(list(code = "blocks", items = unusable))
     if (one_column && any(design$statements$times > 1))
         return(list(code = "linked",
                     items = design$statements$statement[design$statements$times > 1]))
+    if (ncol(input$y) > largest)
+        return(list(code = "too_large", n = ncol(input$y), max = largest))
     pair_name <- colnames(input$y)
     describe <- function(k) paste(input$statements[input$pairs$first[k]],
                                   input$statements[input$pairs$second[k]], sep = " – ")
@@ -537,7 +566,7 @@
         model <- .tl_model_tables(input, y, found$estimates, found$measures, found$residuals,
                                   level, found$messages, held)
         model$covariance <- found$covariance
-        more <- .tl_near_zero(model, group = !is.null(input$start))
+        more <- .tl_near_zero(model)
         if (length(more) == 0)
             break
         checkpoint()
@@ -560,25 +589,23 @@
 # muestreo. Si no, la solución sigue sin poder usarse. Los resultados nombran las
 # afirmaciones fijadas.
 #
-# group - whether the persons are a group of a sample whose model can be used. That
-#   model shows that the statements have a unique variance, so an impossible one
-#   in the group is a matter of its size, and it is kept above zero without the
-#   two conditions. Otherwise a trait can collapse into that single statement.
-# ES: group - si las personas son un grupo de una muestra cuyo modelo se puede
-#   usar. Ese modelo muestra que las afirmaciones tienen varianza única, así que
-#   una imposible en el grupo se debe a su tamaño, y se mantiene por encima de cero
-#   sin las dos condiciones. Si no, un rasgo puede reducirse a esa sola afirmación.
+# The rule is the same for all the persons and for each group. A group used to be
+# rescued whatever its problems, which could hide a block that works differently or
+# a group too small; now its solution is not usable, and the results say why.
+# ES: La regla es la misma para todas las personas y para cada grupo. Antes un grupo
+# se rescataba fueran cuales fueran sus problemas, lo que podía ocultar un bloque que
+# funciona distinto o un grupo demasiado pequeño; ahora su solución no se puede usar,
+# y los resultados dicen por qué.
 # -----------------------------------------------------------------------------
-.tl_near_zero <- function(model, group = FALSE) {
+.tl_near_zero <- function(model) {
     codes <- vapply(model$problems, function(p) p$code, character(1))
     possible <- codes %in% c("negative_variance", "extreme_loading")
-    if (!any(possible) || !(group || all(possible)))
+    if (length(codes) == 0 || !all(possible))
         return(integer(0))
     l <- model$loadings
-    low <- which(l$unique <= 0 | (abs(l$std) > 0.99 & l$unique < 0.05))
-    if (group)
-        return(setdiff(low, model$held))
-    if (length(low) > 0 && all(is.finite(l$unique_se[low])) && all(l$unique[low] + 1.96 * l$unique_se[low] > 0)) low
+    low <- setdiff(which(l$unique <= 0 | (abs(l$std) > 0.99 & l$unique < 0.05)), model$held)
+    if (length(low) > 0 && all(is.finite(l$unique_se[low])) &&
+        all(l$unique[low] + 1.96 * l$unique_se[low] > 0)) low
     else integer(0)
 }
 
@@ -949,6 +976,17 @@
 # The answers as paired comparisons (y), and the statements of each one.
 # ES: Las respuestas como comparaciones por pares (y), y las afirmaciones de cada una.
 .tl_code_answers <- function(format, highest_preferred, columns) {
+    # The limits of the format, with the block size as the code writes it.
+    # ES: Los límites del formato, con el tamaño de bloque como lo escribe el código.
+    range <- .tl_format_range(format, "ncol(blocks)")
+    # Texts become NA here, as impossible values do: both leave the person out.
+    # ES: Los textos pasan a NA aquí, igual que los valores imposibles: ambos
+    # dejan fuera a la persona.
+    numbers <- function(which) c(
+        sprintf("x <- do.call(cbind, lapply(data[%s], function(v)", which),
+        "    suppressWarnings(as.numeric(as.character(v)))))",
+        sprintf("x[!x %%in%% %s:%s] <- NA  # values that the format does not have",
+                range[1], range[2]))
     read <- switch(format,
         ranks = c(if (highest_preferred) "x <- -x  # the highest number is the most preferred",
                   "ranks <- lapply(split_blocks, function(k) x[, k])"),
@@ -965,16 +1003,15 @@
         pairs = NULL)
     data <- if (is.null(columns)) c(
         "# data: one column per statement with its rank within the block",
-        "x <- as.matrix(data[as.vector(t(block_names))])")
+        numbers("as.vector(t(block_names))"))
     else c(
         "# data: the columns of the answers, block after block",
         paste(strwrap(paste0("columns <- c(", paste(vapply(columns, encodeString, character(1),
                                                            quote = "\""), collapse = ", "), ")"),
                       width = 62, exdent = 4), collapse = "\n"),
-        "x <- as.matrix(data[columns])")
+        numbers("columns"))
     compare <- if (format == "pairs") c(
         "y <- 1 * (x == 1)  # 1 = the first statement was preferred",
-        "y[!x %in% 0:2] <- NA",
         "strict <- apply(y, 1, function(row) all(vapply(split(row, rep(seq_len(nrow(blocks)),",
         "    each = ncol(combos))), function(v) !anyNA(v) && !anyDuplicated(vapply(",
         "    seq_len(ncol(blocks)), function(k) sum(v[combos[1, ] == k]) +",

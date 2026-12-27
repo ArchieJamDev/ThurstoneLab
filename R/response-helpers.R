@@ -54,11 +54,22 @@
     switch(format, best_worst = (size - 2) * (size - 3) / 2,
            best = (size - 1) * (size - 2) / 2, 0)
 
+# Whole numbers that a format can have, from the first to the last. The reading
+# and the R code of the report (.tl_code_answers()) take them from here.
+# ES: Números enteros que puede tener un formato, del primero al último. La
+# lectura y el código R del informe los toman de aquí.
+.tl_format_range <- function(format, size)
+    if (format == "pairs") c(0, 2) else c(1, size)
+
 # -----------------------------------------------------------------------------
 # .tl_read_numbers()
 #
-# Columns of the data as a numeric matrix, persons x columns.
-# ES: Columnas de los datos en una matriz numérica, personas x columnas.
+# Columns of the data as a numeric matrix, persons x columns. NA is a missing
+# answer; a text that is not a number is Inf, which no format has, so it is
+# counted as impossible and never as missing.
+# ES: Columnas de los datos en una matriz numérica, personas x columnas. NA es
+# una respuesta ausente; un texto que no es un número es Inf, que ningún formato
+# tiene, así que se cuenta como imposible y nunca como ausente.
 # -----------------------------------------------------------------------------
 .tl_read_numbers <- function(data, columns) {
     # A factor without jamovi's values (a text column) is read by its labels:
@@ -67,9 +78,12 @@
     # sus etiquetas: sus códigos internos solo siguen el orden alfabético.
     read <- function(column) {
         column <- jmvcore::toNumeric(column)
-        if (!is.numeric(column))
-            column <- suppressWarnings(as.numeric(as.character(column)))
-        as.numeric(column)
+        if (is.numeric(column))
+            return(as.numeric(column))
+        text <- trimws(as.character(column))
+        number <- suppressWarnings(as.numeric(text))
+        number[is.na(number) & !is.na(text) & !text %in% c("", "NA")] <- Inf
+        number
     }
     x <- vapply(columns, function(v) read(data[[v]]), numeric(nrow(data)))
     matrix(x, ncol = length(columns))
@@ -85,12 +99,16 @@
 #   "incomplete" some value is missing
 #   "tied"       two statements share a rank or a place
 #   "invalid"    a value that the format does not have
-#   "circular"   A over B, B over C and C over A).
-# Only "ordered" and "partial" rows have comparisons in y.
+#   "circular"   A over B, B over C and C over A),
+#   impossible = number of values of each column that the format does not have).
+# Only "ordered" and "partial" rows have comparisons in y. An impossible value
+# comes before the rest: it says that the column or the format is wrong.
 # ES: Respuestas a un bloque. Solo las filas "ordered" (orden completo) y
 #   "partial" (respuesta válida que deja comparaciones sin conocer) tienen
 #   comparaciones en y; las demás están incompletas, empatadas, con un valor que
-#   el formato no tiene o son circulares (A sobre B, B sobre C y C sobre A).
+#   el formato no tiene o son circulares (A sobre B, B sobre C y C sobre A). Un
+#   valor imposible va antes que lo demás: dice que la columna o el formato están
+#   mal. `impossible` los cuenta en cada columna.
 # -----------------------------------------------------------------------------
 .tl_read_block <- function(x, format, size, highest_preferred = FALSE) {
 
@@ -98,9 +116,11 @@
     pairs <- utils::combn(size, 2)
     status <- rep("ordered", n)
     incomplete <- rowSums(is.na(x)) > 0
-    whole <- function(v, from, to) !is.na(v) & v == round(v) & v >= from & v <= to
     repeated <- function(m) apply(m, 1, anyDuplicated) > 0
     mark <- function(rows, code) status[rows & status == "ordered"] <<- code
+    range <- .tl_format_range(format, size)
+    impossible <- !is.na(x) & !(x == round(x) & x >= range[1] & x <= range[2])
+    mark(rowSums(impossible) > 0, "invalid")
     mark(incomplete, "incomplete")
     y <- matrix(NA_real_, n, ncol(pairs))
 
@@ -110,7 +130,6 @@
         if (highest_preferred)
             y <- 1 - y
     } else if (format == "places") {
-        mark(rowSums(!whole(x, 1, size)) > 0, "invalid")
         mark(repeated(x), "tied")
         good <- which(status == "ordered")
         place <- matrix(NA_real_, n, size)
@@ -118,7 +137,6 @@
             place[cbind(good, x[good, k])] <- k
         y <- (place[, pairs[1, ], drop = FALSE] < place[, pairs[2, ], drop = FALSE]) * 1
     } else if (format == "pairs") {
-        mark(rowSums(!whole(x, 0, 2)) > 0, "invalid")
         # 0/1 and 1/2 codings agree in what 1 means, unless one block mixes both.
         # ES: Las codificaciones 0/1 y 1/2 coinciden en lo que significa 1.
         y <- (x == 1) * 1
@@ -130,7 +148,6 @@
         # estricto.
         mark(repeated(matrix(wins, n)), "circular")
     } else {
-        mark(rowSums(!whole(x, 1, size)) > 0, "invalid")
         if (format == "best_worst")
             mark(repeated(x), "tied")
         for (k in seq_len(ncol(pairs))) {
@@ -147,7 +164,7 @@
             mark(rep(TRUE, n), "partial")
     }
     y[!status %in% c("ordered", "partial"), ] <- NA
-    list(y = y, status = status)
+    list(y = y, status = status, impossible = colSums(impossible))
 }
 
 # -----------------------------------------------------------------------------
@@ -177,19 +194,24 @@
 #   cada afirmación es una columna de los datos; si no, las columnas, bloque
 #   tras bloque, en el orden en que se declaran los bloques.
 #
-# Output: list(y = one matrix per block, status = persons x blocks, format), or
-#   list(expected, found) when the number of columns does not fit the design.
+# Output: list(y = one matrix per block, status = persons x blocks, format,
+#   impossible = impossible values of each column, named), or list(expected,
+#   found) when the number of columns does not fit the design.
 # -----------------------------------------------------------------------------
 .tl_answers <- function(design, data, columns = NULL, format = "ranks",
                         highest_preferred = FALSE) {
     width <- .tl_format_width(format, design$size)
     if (!is.null(columns) && length(columns) != width * nrow(design$blocks))
         return(list(expected = width * nrow(design$blocks), found = length(columns)))
-    read <- lapply(design$usable, function(i) {
-        own <- if (is.null(columns)) design$blocks[i, ] else columns[width * (i - 1) + seq_len(width)]
-        .tl_read_block(.tl_read_numbers(data, own), format, design$size, highest_preferred)
-    })
+    own <- lapply(design$usable, function(i)
+        if (is.null(columns)) design$blocks[i, ] else columns[width * (i - 1) + seq_len(width)])
+    read <- lapply(own, function(k)
+        .tl_read_block(.tl_read_numbers(data, k), format, design$size, highest_preferred))
+    impossible <- stats::setNames(unlist(lapply(read, `[[`, "impossible")), unlist(own))
     list(y = lapply(read, `[[`, "y"),
          status = matrix(unlist(lapply(read, `[[`, "status")), nrow = nrow(data)),
-         format = format)
+         format = format,
+         # A statement in two blocks of the boxes is one column, counted once.
+         # ES: Una afirmación en dos bloques de las cajas es una columna, contada una vez.
+         impossible = impossible[!duplicated(names(impossible))])
 }

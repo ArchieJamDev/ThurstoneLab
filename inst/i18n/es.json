@@ -461,8 +461,8 @@
             "Blocks with ties in the data: %s. Ranks given within a block never tie, so check that these are the blocks that were administered. If you generated them in order, look for a statement missing from the trait boxes: it shifts all the blocks after it.": [
                 "Bloques con empates en los datos: %s. Los rangos dados dentro de un bloque nunca empatan, así que compruebe que estos son los bloques que se aplicaron. Si los generó en orden, busque una afirmación que falte en las cajas de los rasgos: desplaza todos los bloques siguientes."
             ],
-            "Blocks with values that the declared format does not have: %s. Those answers are left out; check the columns, their order and the format.": [
-                "Bloques con valores que el formato declarado no tiene: %s. Esas respuestas quedan fuera; revise las columnas, su orden y el formato."
+            "Blocks with values that the declared format does not have: {blocks} ({count} values in all). Those answers are left out; check the columns, their order and the format.": [
+                "Bloques con valores que el formato declarado no tiene: {blocks} ({count} valores en total). Esas respuestas quedan fuera; revise las columnas, su orden y el formato."
             ],
             "Blocks without any complete row of data: %s.": [
                 "Bloques sin ninguna fila de datos completa: %s."
@@ -589,6 +589,9 @@
             ],
             "Columns of the answers": [
                 "Columnas de las respuestas"
+            ],
+            "Columns with ranks that are in no trait: {0}. In turns they cannot be given a place, so if one is a forgotten statement the blocks are wrong: put it in its trait and generate again.": [
+                "Columnas con rangos que no están en ningún rasgo: {0}. Por turnos no se les puede dar un lugar, así que, si alguna es una afirmación olvidada, los bloques están mal: póngala en su rasgo y genere de nuevo."
             ],
             "Common error": [
                 "Error común"
@@ -742,6 +745,9 @@
             ],
             "Declared direction": [
                 "Dirección declarada"
+            ],
+            "Declared more than once: {0}. Each statement goes in one list only: remove it from the others. Until then only the first one counts.": [
+                "Declaradas más de una vez: {0}. Cada afirmación va en una sola lista: quítela de las demás. Mientras tanto solo cuenta la primera."
             ],
             "Declares a forced-choice questionnaire (traits, direction of the statements and blocks of two, three or four), previews its design and estimates the Thurstonian IRT model, the scores of the persons and their precision, and compares groups (invariance and DIF).": [
                 "Declara un cuestionario de elección forzada (rasgos, dirección de las afirmaciones y bloques de dos, tres o cuatro), muestra su diseño y estima el modelo IRT thurstoniano, las puntuaciones de las personas y su precisión, y compara grupos (invarianza y DIF)."
@@ -995,6 +1001,9 @@
             "Group {group}. {reason}": [
                 "Grupo {group}. {reason}"
             ],
+            "Group {group}. The unique variance of these statements was estimated below zero, or so close to it that their loading was almost 1: {statements}. Their intervals include positive values, so it was kept at 0.05 and the group was estimated again. A difference in that variance cannot be seen.": [
+                "Grupo {group}. La varianza única de estas afirmaciones se estimó por debajo de cero, o tan cerca de él que su carga era casi 1: {statements}. Sus intervalos incluyen valores positivos, así que se mantuvo en 0.05 y se volvió a estimar el grupo. Una diferencia en esa varianza no se puede ver."
+            ],
             "Groups": [
                 "Grupos"
             ],
@@ -1115,6 +1124,9 @@
             "Highest standardized loading": [
                 "Carga estandarizada más alta"
             ],
+            "Holm's adjustment also covered the {n} pairs of groups; the tests of equal loadings and thresholds and those of the means were not adjusted for that number.": [
+                "El ajuste de Holm abarcó también las {n} parejas de grupos; los contrastes de igualdad de cargas y umbrales y los de las medias no se ajustaron por ese número."
+            ],
             "How good each statement sounds (optional, one per line, as statement: value)": [
                 "Lo bien que suena cada afirmación (opcional, una por línea, como afirmación: valor)"
             ],
@@ -1138,6 +1150,9 @@
             ],
             "Impossible": [
                 "Imposibles"
+            ],
+            "Impossible values: {count}. This format has only whole numbers from {from} to {to}. By column: {columns}. A row with one of them gives no comparison in its block.": [
+                "Valores imposibles: {count}. Este formato solo tiene números enteros de {from} a {to}. Por columna: {columns}. Una fila con alguno de ellos no da ninguna comparación en su bloque."
             ],
             "Impossible values: check the columns and the format": [
                 "Valores imposibles: revise las columnas y el formato"
@@ -1243,6 +1258,9 @@
             ],
             "Keep in mind": [
                 "Qué tener en cuenta"
+            ],
+            "Keep the blocks": [
+                "Conservar los bloques"
             ],
             "Key findings": [
                 "Hallazgos clave"
@@ -1351,6 +1369,9 @@
             ],
             "Mean utility: how much a statement attracts choices, whatever the person's traits. It is relative to the first statement of its scale, fixed at 0, so compare only statements of the same scale.": [
                 "Utilidad media: cuánto atrae una afirmación las elecciones, sean cuales sean los rasgos de la persona. Es relativa a la primera afirmación de su escala, fijada en 0, así que compare solo afirmaciones de la misma escala."
+            ],
+            "Measuring persons: they are too many for the module to compute their scores. The notice above the table of fit says what to do.": [
+                "Medir a las personas: son demasiadas para que el módulo calcule sus puntuaciones. El aviso sobre la tabla de ajuste dice qué hacer."
             ],
             "Methods paragraph": [
                 "Párrafo de métodos"
@@ -1592,8 +1613,8 @@
             "Order": [
                 "Orden"
             ],
-            "p adjusted with Holm's method over all the tests of each pair of groups. Change: for persons with the same traits, how much the probability of preferring one statement to the other changes between the groups, on average and without its sign (0.10 is 10 points in 100). The difference belongs to the block: the data cannot tell which of its statements causes it.": [
-                "p ajustada con el método de Holm sobre todos los contrastes de cada pareja de grupos. Cambio: en personas con los mismos rasgos, cuánto cambia entre los grupos la probabilidad de preferir una afirmación a la otra, en promedio y sin su signo (0.10 son 10 puntos de cada 100). La diferencia es del bloque: los datos no pueden decir cuál de sus afirmaciones la causa."
+            "p adjusted with Holm's method over the two tests of all the blocks, in all the pairs of groups compared. Change: for persons with the same traits, how much the probability of preferring one statement to the other changes between the groups, on average and without its sign (0.10 is 10 points in 100). The difference belongs to the block: the data cannot tell which of its statements causes it.": [
+                "p ajustada con el método de Holm sobre los dos contrastes de todos los bloques, en todas las parejas de grupos comparadas. Cambio: en personas con los mismos rasgos, cuánto cambia entre los grupos la probabilidad de preferir una afirmación a la otra, en promedio y sin su signo (0.10 son 10 puntos de cada 100). La diferencia es del bloque: los datos no pueden decir cuál de sus afirmaciones la causa."
             ],
             "Paired comparisons (1 = first preferred, 0 or 2 = second)": [
                 "Comparaciones pareadas (1 = se prefirió la primera, 0 o 2 = la segunda)"
@@ -1672,6 +1693,9 @@
             ],
             "points that leave the line, or bars that cross zero.": [
                 "puntos que se separan de la línea, o barras que cruzan el cero."
+            ],
+            "positive": [
+                "positiva"
             ],
             "Positive": [
                 "Positiva"
@@ -1838,6 +1862,9 @@
             "Repeat the plan with worse values, for example loadings from {low} to {high}: if the decision holds, it is safer.": [
                 "Repita el plan con valores peores, por ejemplo cargas de {low} a {high}: si la decisión se mantiene, es más segura."
             ],
+            "Replace the blocks": [
+                "Reemplazar los bloques"
+            ],
             "Report Content": [
                 "Contenido del reporte"
             ],
@@ -1867,6 +1894,9 @@
             ],
             "Reverse": [
                 "Inversa"
+            ],
+            "reverse-keyed": [
+                "inversa"
             ],
             "Reverse-keyed": [
                 "Inversas"
@@ -2096,6 +2126,9 @@
             "Single block": [
                 "Un solo bloque"
             ],
+            "So that an extreme completion could not stop the chain, the parameters were truncated in each step: unique variances from 0.1 to 5, with 1 in the statement that sets the scale; standardized loadings up to .949 in absolute value; and correlations between traits halved when their matrix was almost singular. These limits work as prior information. Some value reached them in {percent}% of the completions.": [
+                "Para que una compleción extrema no detuviera la cadena, los parámetros se truncaron en cada paso: varianzas únicas de 0.1 a 5, con 1 en la afirmación que fija la escala; cargas estandarizadas de hasta .949 en valor absoluto; y correlaciones entre rasgos reducidas a la mitad cuando su matriz era casi singular. Estos límites funcionan como información previa. Algún valor los alcanzó en el {percent}% de las compleciones."
+            ],
             "Some statements appeared in several blocks.": [
                 "Algunas afirmaciones aparecían en varios bloques."
             ],
@@ -2234,8 +2267,8 @@
             "The 95%% intervals contain the assumed value %.0f%% of the time, on average.": [
                 "Los intervalos al 95 %% contienen el valor supuesto el %.0f %% de las veces, en promedio."
             ],
-            "The answers leave some comparisons unknown. They were completed %d times by multiple imputation from the model, and the results were pooled. The fit is an average and is optimistic, because the completed part comes from the model itself.": [
-                "Las respuestas dejan algunas comparaciones sin conocer. Se completaron %d veces por imputación múltiple a partir del modelo y se combinaron los resultados. El ajuste es un promedio y es optimista, porque la parte completada viene del propio modelo."
+            "The answers leave some comparisons unknown. They were completed {n} times by multiple imputation from the model, in a single chain in which each completion starts from the one before, and the results were pooled. The completions are not independent: for the loadings and correlations they are worth between {min} and {max} independent ones. The standard errors take this into account, but the part that comes from the unknown comparisons is approximate. The fit is an average and is optimistic, because the completed part comes from the model itself.": [
+                "Las respuestas dejan algunas comparaciones sin conocer. Se completaron {n} veces por imputación múltiple a partir del modelo, en una sola cadena en la que cada compleción parte de la anterior, y se combinaron los resultados. Las compleciones no son independientes: en las cargas y correlaciones equivalen a entre {min} y {max} independientes. Los errores estándar lo tienen en cuenta, pero la parte que viene de las comparaciones sin conocer es aproximada. El ajuste es un promedio y es optimista, porque la parte completada viene del propio modelo."
             ],
             "The answers of this format leave comparisons unknown, and the module completes them by multiple imputation. Mplus would treat them in another way, so the results can differ.": [
                 "Las respuestas de este formato dejan comparaciones sin conocer, y el módulo las completa por imputación múltiple. Mplus las trataría de otra manera, así que los resultados pueden diferir."
@@ -2279,8 +2312,8 @@
             "the color and the shape tell linked and unlinked designs apart; the name gives the size and the number of blocks; dashed line, your target.": [
                 "el color y la forma distinguen los diseños enlazados de los demás; el nombre da el número de bloques y su tamaño; línea discontinua, su objetivo."
             ],
-            "The comparisons that the answers left unknown were completed %d times by multiple imputation from the model, with parameters drawn from their sampling distribution, and the results were pooled with Rubin's rules; the fit measures are averages.": [
-                "Las comparaciones que las respuestas dejaron sin conocer se completaron %d veces por imputación múltiple a partir del modelo, con parámetros extraídos de su distribución muestral, y los resultados se combinaron con las reglas de Rubin; las medidas de ajuste son promedios."
+            "The comparisons that the answers left unknown were completed by multiple imputation from the model: {n} completions of a single sequential chain (Gibbs sampling), with parameters drawn from their sampling distribution, pooled with Rubin's rules. Successive completions are autocorrelated, so the rules used, for each parameter, the number of independent completions that the chain is worth (from {min} to {max} for the loadings and correlations), estimated from the autocorrelation; the variance between completions is therefore approximate. The fit measures are averages.": [
+                "Las comparaciones que las respuestas dejaron sin conocer se completaron por imputación múltiple a partir del modelo: {n} compleciones de una sola cadena secuencial (muestreo de Gibbs), con parámetros extraídos de su distribución muestral, combinadas con las reglas de Rubin. Las compleciones sucesivas están autocorrelacionadas, así que las reglas usaron, en cada parámetro, el número de compleciones independientes a las que equivale la cadena (de {min} a {max} en las cargas y correlaciones), estimado con la autocorrelación; por eso la varianza entre compleciones es aproximada. Las medidas de ajuste son promedios."
             ],
             "The correlations between traits are too close to 1 or -1 to separate the traits: %s. This is frequent with few traits and only positive statements, even when the fit is good.": [
                 "Las correlaciones entre rasgos están demasiado cerca de 1 o -1 para separar los rasgos: %s. Es frecuente con pocos rasgos y solo afirmaciones positivas, incluso cuando el ajuste es bueno."
@@ -2351,9 +2384,6 @@
             "The error is largest at these scores: %s.": [
                 "El error es mayor en estas puntuaciones: %s."
             ],
-            "The estimated unique variance of these statements was slightly negative, which is impossible but can come from sampling error alone: %s. It was kept at 0.05 and the model was estimated again. Interpret them with care: a loading so close to 1 is rarely real.": [
-                "La varianza única estimada de estas afirmaciones salió ligeramente negativa, lo que es imposible pero puede deberse solo al error de muestreo: %s. Se mantuvo en 0.05 y se volvió a estimar el modelo. Interprételas con cautela: una carga tan cercana a 1 rara vez es real."
-            ],
             "the estimation did not converge.": [
                 "la estimación no convergió."
             ],
@@ -2366,11 +2396,14 @@
             "The fit was χ²({df}) = {chisq}, p {p}, CFI = {cfi}, RMSEA = {rmsea}, 90% CI [{lower}, {upper}], SRMR = {srmr}.": [
                 "El ajuste fue χ²({df}) = {chisq}, p {p}, CFI = {cfi}, RMSEA = {rmsea}, IC 90 % [{lower}, {upper}], SRMR = {srmr}."
             ],
-            "The groups {groups} were compared with {reference} as the reference. The model was estimated in each group separately (free baseline; Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests adjusted with Holm's method, with the remaining blocks as anchors.": [
-                "Se compararon los grupos {groups}, con {reference} como referencia. El modelo se estimó en cada grupo por separado (línea base libre; Lee et al., 2021) y los parámetros se compararon dejando que difirieran las medias y las desviaciones estándar de los rasgos. La igualdad de cargas y la de umbrales se contrastaron con estadísticos escalados y desplazados (Asparouhov y Muthén, 2010), y cada bloque con contrastes de Wald ajustados con el método de Holm, con los demás bloques como anclas."
+            "The groups {groups} were compared with {reference} as the reference. The model was estimated in each group separately, without equal parameters between groups (following Lee et al., 2021), and the parameters were compared once the means and standard deviations of the traits were allowed to differ. Equal loadings and equal thresholds were tested with scaled and shifted statistics (Asparouhov & Muthén, 2010), and each block with Wald tests, with the remaining blocks as anchors and Holm's adjustment over the two tests of all the blocks.": [
+                "Se compararon los grupos {groups}, con {reference} como referencia. El modelo se estimó en cada grupo por separado, sin igualar parámetros entre grupos (como proponen Lee et al., 2021), y los parámetros se compararon dejando que difirieran las medias y las desviaciones estándar de los rasgos. La igualdad de cargas y la de umbrales se contrastaron con estadísticos escalados y desplazados (Asparouhov y Muthén, 2010), y cada bloque con contrastes de Wald, con los demás bloques como anclas y el ajuste de Holm sobre los dos contrastes de todos los bloques."
             ],
             "The groups were not compared. The comparison needs the complete order of each block, and these answers leave comparisons unknown.": [
                 "No se compararon los grupos. La comparación necesita el orden completo de cada bloque, y estas respuestas dejan comparaciones sin conocer."
+            ],
+            "The groups were not compared. The design has {n} comparisons and the variable {groups} groups: with this design the module compares up to {max} groups, because more would take too long. Join categories or leave some groups out with a filter.": [
+                "No se compararon los grupos. El diseño tiene {n} comparaciones y la variable {groups} grupos: con este diseño el módulo compara hasta {max} grupos, porque más tardarían demasiado. Una categorías o deje fuera algunos grupos con un filtro."
             ],
             "The groups were not compared. The variable has a single group.": [
                 "No se compararon los grupos. La variable tiene un solo grupo."
@@ -2423,6 +2456,9 @@
             "The model needs the thresholds to compute the scores, but they do not say how well a statement measures: the loadings do.": [
                 "El modelo necesita los umbrales para calcular las puntuaciones, pero no dicen lo bien que mide una afirmación: eso lo dicen las cargas."
             ],
+            "The model of all the persons kept the unique variance of these statements at 0.05, and so did every group: %s. A difference between groups in that variance cannot be seen.": [
+                "El modelo de todas las personas mantuvo en 0.05 la varianza única de estas afirmaciones, y también cada grupo: %s. Una diferencia entre grupos en esa varianza no se puede ver."
+            ],
             "The model reproduces the choices closely: %s.": [
                 "El modelo reproduce bien las elecciones: %s."
             ],
@@ -2438,11 +2474,17 @@
             "The model was not estimated. It needs statements of at least two traits.": [
                 "No se estimó el modelo. Necesita afirmaciones de al menos dos rasgos."
             ],
-            "The model was not estimated. Only {used} of {total} persons have a valid answer in every block. The declared blocks are probably not the ones that were administered: look at the ties in the table of blocks.": [
-                "No se estimó el modelo. Solo {used} de {total} personas tienen una respuesta válida en todos los bloques. Probablemente los bloques declarados no son los que se aplicaron: mire los empates en la tabla de bloques."
+            "The model was not estimated. Only {used} of {total} persons have a valid answer in every block. The declared blocks are probably not the ones that were administered: look at the ties and the impossible values in the table of blocks.": [
+                "No se estimó el modelo. Solo {used} de {total} personas tienen una respuesta válida en todos los bloques. Probablemente los bloques declarados no son los que se aplicaron: mire los empates y los valores imposibles en la tabla de bloques."
             ],
             "The model was not estimated. Only %d persons have a valid answer in every block.": [
                 "No se estimó el modelo. Solo %d personas tienen una respuesta válida en todos los bloques."
+            ],
+            "The model was not estimated. The design has {n} comparisons and the module estimates up to {max} when the answers leave comparisons unknown, because it repeats the estimation hundreds of times. The design and the answers are shown. Estimate a part of the blocks that has every trait.": [
+                "No se estimó el modelo. El diseño tiene {n} comparaciones y el módulo estima hasta {max} cuando las respuestas dejan comparaciones sin conocer, porque repite la estimación cientos de veces. Se muestran el diseño y las respuestas. Estime una parte de los bloques que tenga todos los rasgos."
+            ],
+            "The model was not estimated. The design has {n} comparisons and the module estimates up to {max}: a larger design needs too much time and memory. The design, the answers and the R code are shown. Estimate here a part of the blocks that has every trait, or use the code to estimate the whole design with ThurMod in R, on a computer with enough memory.": [
+                "No se estimó el modelo. El diseño tiene {n} comparaciones y el módulo estima hasta {max}: uno más grande necesita demasiado tiempo y memoria. Se muestran el diseño, las respuestas y el código R. Estime aquí una parte de los bloques que tenga todos los rasgos, o use el código para estimar el diseño entero con ThurMod en R, en un equipo con memoria suficiente."
             ],
             "The model was not estimated. The design has more parameters than its comparisons can determine. It needs more blocks.": [
                 "No se estimó el modelo. El diseño tiene más parámetros de los que sus comparaciones pueden determinar. Necesita más bloques."
@@ -2546,6 +2588,12 @@
             "The scores take the lowest number of each block as the most preferred statement. Check it: with the opposite coding the fit is the same, but every score changes its sign.": [
                 "Las puntuaciones toman el número más bajo de cada bloque como la afirmación preferida. Compruébelo: con la codificación opuesta el ajuste es el mismo, pero todas las puntuaciones cambian de signo."
             ],
+            "The scores were not computed. There are {n} persons with a valid answer in every block, and the module scores up to {max}. The model was estimated with all of them. To get the scores, filter the data in parts: each part is then estimated on its own, so the scores of different parts are not on exactly the same scale.": [
+                "No se calcularon las puntuaciones. Hay {n} personas con una respuesta válida en todos los bloques, y el módulo puntúa hasta {max}. El modelo se estimó con todas ellas. Para obtener las puntuaciones, filtre los datos por partes: cada parte se estima entonces por separado, así que las puntuaciones de partes distintas no están exactamente en la misma escala."
+            ],
+            "The search in each group started from the solution of all the persons together.": [
+                "La búsqueda en cada grupo partió de la solución de todas las personas juntas."
+            ],
             "the shape of the point is the declared direction.": [
                 "la forma del punto es la dirección declarada."
             ],
@@ -2566,6 +2614,9 @@
             ],
             "The standard errors of some statements could not be computed, a sign that the data do not identify the model: %s.": [
                 "No se pudieron calcular los errores estándar de algunas afirmaciones, señal de que los datos no identifican el modelo: %s."
+            ],
+            "The standard errors take the parameters of the model as known, so they do not include the uncertainty of completing the unknown comparisons.": [
+                "Los errores estándar toman los parámetros del modelo como conocidos, así que no incluyen la incertidumbre de completar las comparaciones sin conocer."
             ],
             "The standardized loading says how strongly a statement depends on its trait, from -1 to 1. Its square is the part of the differences between persons in the appeal of the statement that comes from the trait.": [
                 "La carga estandarizada dice con qué fuerza depende una afirmación de su rasgo, de -1 a 1. Su cuadrado es la parte de las diferencias entre personas en el atractivo de la afirmación que se debe al rasgo."
@@ -2597,8 +2648,17 @@
             "The typical error is the distance between an estimate and the assumed value. Coverage is how often the 95% intervals contain that value; it should be near 0.95.": [
                 "El error típico es la distancia entre una estimación y el valor supuesto. La cobertura es la frecuencia con que los intervalos al 95 % contienen ese valor; debe estar cerca de 0.95."
             ],
+            "The unique variance of these statements was estimated below zero, which is impossible, or so close to it that their loading was almost 1: %s. Their intervals include positive values, so sampling error alone can explain it. It was kept at 0.05 and the model was estimated again. Interpret them with care: a loading so close to 1 is rarely real.": [
+                "La varianza única de estas afirmaciones se estimó por debajo de cero, lo que es imposible, o tan cerca de él que su carga era casi 1: %s. Sus intervalos incluyen valores positivos, así que puede deberse solo al error de muestreo. Se mantuvo en 0.05 y se volvió a estimar el modelo. Interprételas con cautela: una carga tan cercana a 1 rara vez es real."
+            ],
+            "The unique variances that this solution kept at 0.05 were also kept in every group, which favors invariance in these statements: %s.": [
+                "Las varianzas únicas que esa solución mantuvo en 0.05 se mantuvieron también en cada grupo, lo que favorece la invarianza en estas afirmaciones: %s."
+            ],
             "The values are the ones you entered; the module does not compute them. A block is unbalanced when its range is larger than %s.": [
                 "Los valores son los que usted escribió; el módulo no los calcula. Un bloque está desequilibrado si su amplitud es mayor que %s."
+            ],
+            "Their standard errors take the parameters as known and do not include the uncertainty of the imputation.": [
+                "Sus errores estándar toman los parámetros como conocidos y no incluyen la incertidumbre de la imputación."
             ],
             "Their standard errors were multiplied by a factor obtained by simulation, because repeated statements bring the same error to several blocks.": [
                 "Sus errores estándar se multiplicaron por un factor obtenido por simulación, porque las afirmaciones repetidas llevan el mismo error a varios bloques."
@@ -2633,6 +2693,9 @@
             "These models put more or fewer conditions on the same choices. Comparing them shows which conditions the data accept.": [
                 "Estos modelos ponen más o menos condiciones a las mismas elecciones. Compararlos muestra qué condiciones aceptan los datos."
             ],
+            "These p values are not adjusted for the number of pairs of groups (%d).": [
+                "Estos valores p no están ajustados por el número de parejas de grupos (%d)."
+            ],
             "These sample sizes cannot be used: %s. Write whole numbers from 50 to 5000, separated by commas.": [
                 "Estos tamaños de muestra no se pueden usar: %s. Escriba números enteros de 50 a 5000, separados por comas."
             ],
@@ -2665,6 +2728,9 @@
             ],
             "This design is not ready for estimation. First correct these blocks: %s. The table of blocks says what is wrong with each one. The R code below declares only the complete blocks, including those with ties.": [
                 "Este diseño no está listo para la estimación. Corrija antes estos bloques: %s. La tabla de bloques dice qué le pasa a cada uno. El código R de abajo declara solo los bloques completos, incluidos los que tienen empates."
+            ],
+            "This replaces the blocks in the list, with any change made by hand.": [
+                "Esto reemplaza los bloques de la lista, con cualquier cambio hecho a mano."
             ],
             "Threshold": [
                 "Umbral"
@@ -2752,6 +2818,9 @@
             ],
             "Trait correlations plot": [
                 "Gráfico de correlaciones entre rasgos"
+            ],
+            "Trait scores were not computed, because the module scores samples of up to {max} persons.": [
+                "No se calcularon las puntuaciones de los rasgos, porque el módulo puntúa muestras de hasta {max} personas."
             ],
             "Trait scores were the mode of the posterior distribution, with the likelihood of the complete answer to each block (Yousfi, 2020) and a normal prior with the estimated trait correlations. Their empirical reliability was %s.": [
                 "Las puntuaciones fueron la moda de la distribución posterior, con la verosimilitud de la respuesta completa a cada bloque (Yousfi, 2020) y una distribución previa normal con las correlaciones estimadas entre rasgos. Su fiabilidad empírica fue %s."

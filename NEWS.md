@@ -1,4 +1,4 @@
-# ThurstoneLab 1.1.0
+# ThurstoneLab 1.1.0 (2026-12-27)
 
 Planning a questionnaire before collecting data.
 
@@ -21,14 +21,50 @@ Planning a questionnaire before collecting data.
   (Li et al., 2025), 536 to 549 persons each.
 
 **Corrections**, after checking the module against what the jamovi team has asked of the
-other modules of the suite:
+other modules of the suite, and from a review of the whole repository:
 
+* **Ranks are checked.** A rank must be a whole number from 1 to the size of the block. Any
+  other value (0, 99, 1.5, a 7 in a block of three or a text) was read as an order; now it is
+  impossible, as in the other formats: the row gives no comparison in that block. The table
+  of blocks gives the count of each column, and the R code of the report does the same.
+  **Results change if the data had such values**, also with ranks of the whole questionnaire
+  (1 to 30): they must be turned into ranks within each block. A row of ratings that happen
+  to be 1, 2 and 3 still cannot be told from a valid order.
+* **One way of declaring the design at a time.** With the boxes, the panel hides the text and
+  the columns of the answers; with the text, it hides the boxes and the list of blocks. What
+  was written in the other way is kept.
+* **Generate blocks in order asks first** if it would replace blocks edited by hand or saved
+  in the file.
+* **A statement in two lists is named in the panel** as soon as it is declared, also in the
+  design as text.
+* With one statement per trait in turn, a forgotten statement cannot be given a place. The
+  panel now names the columns that look like one.
 * **Comparing three or more groups** no longer stops when one of them cannot be compared,
   for example because it has fewer than 200 persons.
 * A single block can be deleted from the list of blocks: its button was hidden with blocks
   of two or three, and stopped with an error of jamovi.
 * The methods paragraph names only the groups that were compared, not all of them.
+* **Unknown comparisons: honest errors.** The completions of most/least and single choice
+  form one chain and are not independent, but their errors were computed as if they were.
+  Now the module measures the autocorrelation, uses the number of independent completions
+  that the chain is worth, and goes on up to 600 completions if it is small. The report says
+  that number, the limits within which the parameters are kept and how often they were reached,
+  and that the errors of the scores do not include the imputation. The errors of a single
+  choice change a little, and it can take up to twice as long.
+* **Comparison between groups.** With three or more groups, Holm's adjustment covers all the
+  pairs, so p values are higher than before. A unique variance is kept above zero in a group
+  only under the conditions of the main analysis, and always with a warning. The methods
+  paragraph says what each group takes from the solution of all the persons.
 * If the comparison of a group fails, the notice gives the message of R.
+* **Limits of size.** The model is estimated up to 90 comparisons, or 60 when the answers
+  leave comparisons unknown; groups are compared while the comparisons of the design
+  multiplied by the groups do not pass 300; and scores are given for up to 20,000 persons.
+  Above a limit a notice says so and everything else is shown, instead of a wait of hours.
+  **An analysis above them that used to be estimated no longer is.**
+* **The imputation and the search for blocks that work differently can be stopped** at any
+  completion and at any block, by changing an option or deleting the analysis.
+* The module is compiled for macOS and Linux too, and tested on the three systems with the
+  R and the packages of jamovi 28.21.
 * The table and the key findings of the simulation give the same margin for the percentage
   of usable solutions.
 * The R code, the syntax for Mplus and the lines of the design are preformatted results
@@ -49,11 +85,14 @@ other modules of the suite:
 * The rows of *Comparison of designs* appear before the calculation starts.
 * Each result declares in its `.r.yaml` file the options that show it.
 * The names of the real example datasets are in Spanish too.
-* **Minimum jamovi version 28.14.0** (it declared 1.0.8). It has been tested in 28.21.
+* **Minimum jamovi version 28.21.0** (it declared 1.0.8), the one in which it has been tested.
+* Minimum versions of ThurMod (1.1.20) and lavaan (0.6-21), those of the validation.
+* One licence in every file: GPL-3.0-or-later, as the headers of the code already said.
+* With answers completed by multiple imputation, the references include Rubin (1987).
 
 Analyses saved with 1.0.0 keep their options: none changed its name.
 
-# ThurstoneLab 1.0.0
+# ThurstoneLab 1.0.0 (2026-12-26)
 
 All block sizes and answer formats, comparison of models and a manual.
 
@@ -103,7 +142,7 @@ All block sizes and answer formats, comparison of models and a manual.
 
 Analyses saved with 0.2.0 keep their options: none changed its name.
 
-# ThurstoneLab 0.2.0
+# ThurstoneLab 0.2.0 (2026-12-25)
 
 Estimation of the Thurstonian IRT model and scores of the persons.
 
@@ -129,7 +168,7 @@ Estimation of the Thurstonian IRT model and scores of the persons.
 
 Limits: unlinked blocks of three with complete ranks.
 
-# ThurstoneLab 0.1.0
+# ThurstoneLab 0.1.0 (2026-12-25)
 
 First version: declaration and preview of a forced-choice design. Models and scores came
 in 0.2.0.

@@ -68,7 +68,14 @@ jobs:
       # ES: El diseño de bloques, la estimación y las puntuaciones frente a
       # ThurMod y lavaan. Cada script se detiene con un error si falla una
       # comprobación.
+      # The scripts already use every core. If the matrix library also opens a thread
+      # per core, they compete and the step takes more than an hour.
+      # ES: Los scripts ya usan todos los núcleos. Si la biblioteca de matrices abre
+      # además un hilo por núcleo, compiten y el paso tarda más de una hora.
       - name: Check the design, the estimation and the scores against ThurMod
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
         run: |
           Rscript validation/design_equivalence.R
           Rscript validation/estimation_equivalence.R

@@ -71,6 +71,9 @@ jamovi team has asked of the other modules of the suite.
 * With answers completed by multiple imputation, the references include Rubin (1987).
 
 Analyses saved with 1.1.0 keep their options: none changed its name.
+* **New icon and logo.** They show a forced-choice block: the statement that describes the
+  person most, the one that describes them least and the one left without a mark. In the
+  README the icon no longer rises above the name or falls below the tagline.
 
 # ThurstoneLab 1.1.0 (2026-12-26)
 

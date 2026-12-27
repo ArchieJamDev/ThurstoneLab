@@ -8,7 +8,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3%2B-blue.svg" alt="License: GPL v3 or later"></a>
   <a href="https://doi.org/10.5281/zenodo.25695449"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25695449.svg" alt="DOI: 10.5281/zenodo.25695449"></a>
-  <img src="https://img.shields.io/badge/version-1.2.0%20stable-4C9A5F" alt="Version 1.2.0, stable">
+  <img src="https://img.shields.io/badge/version-1.2.0-4C9A5F" alt="Version 1.2.0">
   <img src="https://img.shields.io/badge/built%20for-jamovi%2028.21-4A86E0" alt="Built for jamovi 28.21">
   <a href="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml"><img src="https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/jamovi-check.yml/badge.svg" alt="CI"></a>
   <img src="https://komarev.com/ghpvc/?username=ArchieJamDev-ThurstoneLab&label=views&color=lightgrey&style=flat" alt="Views">
@@ -19,7 +19,7 @@
 > with their error and compare groups.**
 
 > [!IMPORTANT]
-> Version 1.2.0 is stable. It is installed [from this repository](#installation),
+> Version 1.2.0 is installed [from this repository](#installation),
 > because it is not in the jamovi Library. It gives no norms or cut-off scores.
 
 The **[manual](docs/manual/ThurstoneLab-manual.md)**
@@ -319,7 +319,6 @@ What it does not do:
 - **It does not measure desirability.** It uses the values that you enter.
 - **It gives no norms or cut-off scores.** The scores are relative to your sample.
 - **It needs jamovi 28.21 or later**, the version in which it has been tested.
-- **The manual has not been tried with persons outside the project.**
 
 What no Thurstonian model can promise:
 
@@ -350,9 +349,7 @@ archived in Zenodo ([10.5281/zenodo.25695449](https://doi.org/10.5281/zenodo.256
 4. The **Thurstone Lab** menu appears in the Analyses ribbon.
 
 A second menu entry, **Simulation and Sample Size**, needs no data.
-The builds are for jamovi 28.21 (R 4.6). On macOS only the calculations have been tested, not
-the window. A `.jmo` works only with the R version it
-was built for. If jamovi says that the module needs to be updated, build it from
+The builds are for jamovi 28.21 (R 4.6). A `.jmo` works only with the R version it was built for. If jamovi says that the module needs to be updated, build it from
 source.
 
 ### From source
@@ -503,7 +500,7 @@ Copyright © 2026 Arquímedes De León Chacón Chacón
 
 **ThurstoneLab** es un módulo de jamovi para cuestionarios de elección forzada,
 en los que la persona ordena o elige las afirmaciones de un bloque en lugar de
-valorar cada una. La versión 1.2.0 es estable y se instala desde este repositorio,
+valorar cada una. La versión 1.2.0 se instala desde este repositorio,
 porque no está en la biblioteca de jamovi. Está
 archivada en Zenodo ([10.5281/zenodo.25695449](https://doi.org/10.5281/zenodo.25695449)). El [manual](docs/manual/ThurstoneLab-manual-es.md) explica los datos,
 un ejemplo, los resultados, las opciones y los avisos.
@@ -550,8 +547,7 @@ iniciada, abra la última ejecución correcta de
 [Build the jamovi module](https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/build-jmo.yml),
 descargue el archivo de su sistema (`ThurstoneLab-jmo-windows`, `-macos-arm64` para
 chips de Apple, `-macos-x64` para Intel o `-linux-x64`), descomprímalo y, en jamovi, use
-**⋮** → **Módulos** → **Instalar desde archivo**. Está compilado para jamovi 28.21. En
-macOS solo se han probado los cálculos, no la ventana.
+**⋮** → **Módulos** → **Instalar desde archivo**. Está compilado para jamovi 28.21.
 
 **Para practicar.** Incluye dos cuestionarios simulados (uno con dos grupos) y
 cuatro reales del HEXACO-60 (Li et al., 2025; 536 a 549 personas cada uno). El

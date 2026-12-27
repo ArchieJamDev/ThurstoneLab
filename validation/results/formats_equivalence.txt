@@ -1,0 +1,34 @@
+# Rscript validation/formats_equivalence.R
+# 2026-12-27, R 4.6.2, ThurstoneLab 1.2.0, ThurMod 1.1.20, lavaan 0.7.4, x86_64-pc-linux-gnu
+# 1 minutes with 4 processors
+
+two     best       equal to the code of the report. df = 114, CFI = 1.000, r of the loadings with the simulated ones = 0.996
+        lmean      equal to ThurMod and lavaan: chi-square 108.89
+        uc         equal to ThurMod and lavaan: chi-square 108.89
+        simple5    equal to ThurMod and lavaan: chi-square 3361.74
+two     pairs      equal to the code of the report. df = 114, CFI = 1.000, r of the loadings with the simulated ones = 0.996
+three   best_worst equal to the code of the report. df = 225, CFI = 0.994, r of the loadings with the simulated ones = 0.997
+        lmean      equal to ThurMod and lavaan: chi-square 261.78
+        uc         equal to ThurMod and lavaan: chi-square 254.03
+        simple3    equal to ThurMod and lavaan: chi-square 3728.43
+        simple5    equal to ThurMod and lavaan: chi-square 3708.15
+three   places     equal to the code of the report. df = 225, CFI = 0.994, r of the loadings with the simulated ones = 0.997
+four    ranks      equal to the code of the report. df = 374, CFI = 0.999, r of the loadings with the simulated ones = 0.999
+        lmean      equal to ThurMod and lavaan: chi-square 394.28
+        uc         equal to ThurMod and lavaan: chi-square 379.35
+        simple3    equal to ThurMod and lavaan: chi-square 5453.38
+        simple5    equal to ThurMod and lavaan: chi-square 5382.67
+four    pairs      equal to the code of the report. df = 374, CFI = 0.999, r of the loadings with the simulated ones = 0.999
+linked  ranks      equal to the code of the report. df = 479, CFI = 0.998, r of the loadings with the simulated ones = 0.998
+        lmean      equal to ThurMod and lavaan: chi-square 512.08
+        uc         equal to ThurMod and lavaan: chi-square 496.00
+        simple3    equal to ThurMod and lavaan: chi-square 6776.15
+        simple5    equal to ThurMod and lavaan: chi-square 6829.12
+linked  places     equal to the code of the report. df = 479, CFI = 0.998, r of the loadings with the simulated ones = 0.998
+small   ranks      equal to the code of the report. df = 127, CFI = 1.000, r of the loadings with the simulated ones = 0.988
+        lmean      equal to ThurMod and lavaan: chi-square 128.73
+        uc         equal to ThurMod and lavaan: chi-square 118.37
+        simple2    equal to ThurMod and lavaan: chi-square 129.91
+        simple3    equal to ThurMod and lavaan: chi-square 2285.45
+        simple5    equal to ThurMod and lavaan: chi-square 2274.48
+Orders of a block of four: largest difference 3.9e-16, sum 1.000000

@@ -1,0 +1,7 @@
+# Rscript validation/chain_dependence.R 1000
+# 2026-12-27, R 4.6.2, ThurstoneLab 1.2.0, ThurMod 1.1.20, lavaan 0.7.4, x86_64-pc-linux-gnu
+# 2 minutes with 4 processors
+
+best_worst  6 blocks of 4, 1000 completions: autocorrelation of the loadings at 1, 10 and 60 steps 0.28, -0.00, 0.01; distance: median 2, largest 3
+best       10 blocks of 3, 1000 completions: autocorrelation of the loadings at 1, 10 and 60 steps 0.72, 0.25, -0.02; distance: median 16, largest 45
+best        6 blocks of 4, 1000 completions: autocorrelation of the loadings at 1, 10 and 60 steps 0.76, 0.24, -0.01; distance: median 14, largest 87

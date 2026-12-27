@@ -1,0 +1,10 @@
+# Rscript validation/scores_equivalence.R
+# 2026-12-27, R 4.6.2, ThurstoneLab 1.2.0, ThurMod 1.1.20, lavaan 0.7.4, x86_64-pc-linux-gnu
+# 0 minutes with 4 processors
+
+Largest error in the proportions: thresholds subtracted 0.000, added 0.780
+Corrected get.scores(): largest difference 1.1e-05 in the score, 1.3e-06 in the error
+ThurMod 1.1.20, 100 persons  mean error -0.55 / -0.17 / 0.27, 95% intervals that hold the true value: 94.3%
+Module, the same 100         mean error 0.05 / 0.00 / 0.08, 95% intervals that hold the true value: 94.3%
+Module, all 1000             mean error -0.01 / 0.02 / 0.03, 95% intervals that hold the true value: 95.1%
+Reliability: 0.64 0.66 0.64  squared correlation with the true trait: 0.67 0.66 0.64 

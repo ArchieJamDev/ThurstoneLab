@@ -44,10 +44,12 @@ jobs:
           - part: tests
           - part: estimation
             scripts: design_equivalence estimation_equivalence scores_equivalence formats_equivalence simulation_equivalence
+          - part: documented figures
+            scripts: documented_examples
           - part: partial formats
-            scripts: partial_formats
+            scripts: partial_formats chain_dependence
           - part: groups
-            scripts: group_comparison group_designs
+            scripts: group_comparison group_designs real_halves
 
     steps:
       - name: Check out the repository

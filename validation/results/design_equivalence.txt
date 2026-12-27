@@ -1,0 +1,8 @@
+# Rscript validation/design_equivalence.R
+# 2026-12-27, R 4.6.2, ThurstoneLab 1.2.0, ThurMod 1.1.20, lavaan 0.7.4, x86_64-pc-linux-gnu
+# 0 minutes with 4 processors
+
+types
+  linked  partial unlinked 
+      58      112       30 
+Design preview equal to ThurMod 1.1.20 in 200 designs.

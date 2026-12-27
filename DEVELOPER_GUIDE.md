@@ -203,8 +203,10 @@ report.
 
 **validation/**
 
-Eight scripts that compare the design, the estimation, the formats, the scores, the groups
-and the simulation with ThurMod and lavaan, and with simulated parameters.
+Scripts that compare the design, the estimation, the formats, the scores, the groups and the
+simulation with ThurMod and lavaan, with simulated parameters and with the figures that the
+documents give. A figure of the documentation about how the module performs must come from one
+of them, with its output in `validation/results/` (`validation/record.R`).
 
 -------------------------------------------------------------------------------
 
@@ -880,7 +882,7 @@ Before publishing a new version verify
   `.yaml` change.
 
 □ Agreement with ThurMod confirmed
-  (`validation/`).
+  (`validation/`), and the figures of the documents equal to those of `validation/results/`.
 
 □ `build-jmo.yml` passes on `main`: it compiles the `.jmo` for Windows, macOS (arm64 and x64)
   and Linux and runs the tests with the R and the packages of jamovi. These platforms and those

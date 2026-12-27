@@ -33,6 +33,8 @@
 #   - detection: changed blocks that are flagged;
 #   - coverage of the 95% intervals of the differences in means and of the ratios of
 #     standard deviations, and bias of the means;
+#   - the tests of equal loadings and of equal thresholds, when nothing differs;
+#   - one loading that falls by 60%, in one design with 1000 persons per group;
 #   - the same with each group estimated without the solution of all the persons, to
 #     see how much starting from it moves the comparison towards invariance.
 # ES: Bloques de dos, tres y cuatro, dos y tres rasgos, 200 y 500 personas por grupo, y
@@ -40,7 +42,9 @@
 # parejas de grupos que se pueden comparar; falsas alarmas, parejas en las que se
 # señala algún bloque igual (nominal, como mucho el 5 %); detección, bloques cambiados
 # que se señalan; cobertura de los intervalos del 95 % de las diferencias de medias y
-# de las razones de desviaciones, y sesgo de las medias; y lo mismo con cada grupo
+# de las razones de desviaciones, y sesgo de las medias; los contrastes de cargas y de
+# umbrales iguales cuando nada difiere; una carga que baja un 60 %, en un diseño con 1000
+# personas por grupo; y lo mismo con cada grupo
 # estimado sin la solución de todas las personas, para ver cuánto acerca a la
 # invarianza partir de ella.
 #
@@ -91,11 +95,11 @@ prepare <- function(d) {
 
 # The answers of `n` persons of one group. ES: Las respuestas de `n` personas de un
 # grupo.
-answers <- function(p, n, mean, center = 0, spread = 1) {
+answers <- function(p, n, mean, center = 0, spread = 1, loading = p$loading) {
     k <- ncol(p$correlation)
     theta <- matrix(stats::rnorm(k * n), n) %*% chol(p$correlation)
     theta <- sweep(sweep(theta, 2, rep_len(spread, k), `*`), 2, rep_len(center, k), `+`)
-    u <- sweep(theta[, p$input$trait], 2, p$loading, `*`) + rep(mean, each = n) +
+    u <- sweep(theta[, p$input$trait], 2, loading, `*`) + rep(mean, each = n) +
         matrix(stats::rnorm(n * length(mean)), n) * rep(sqrt(1 - p$loading^2), each = n)
     y <- (u[, p$input$pairs$first] > u[, p$input$pairs$second]) * 1
     colnames(y) <- paste0("i", p$input$pairs$first, "i", p$input$pairs$second)
@@ -210,7 +214,11 @@ agree <- unlist(parallel::mclapply(names(designs), function(name) {
 stopifnot(length(agree) == length(designs), agree %in% TRUE)
 
 # --- 2. False alarms, detection and coverage ------------------------------------
-one_pair <- function(p, n, changed, seed) {
+# loading - the loading of that statement falls by 60%, instead of its attraction going
+#   up. Its unique variance does not change.
+# ES: loading - la carga de esa afirmación baja un 60 %, en lugar de subir su atractivo.
+#   Su varianza única no cambia.
+one_pair <- function(p, n, changed, seed, loading = FALSE) {
     set.seed(seed)
     k <- length(p$input$traits)
     # One statement of each changed block becomes more attractive in the second group.
@@ -219,12 +227,13 @@ one_pair <- function(p, n, changed, seed) {
     moved <- p$mean
     rows <- 3 * seq_len(changed) - 1
     at <- p$input$blocks[cbind(rows, rep_len(seq_len(ncol(p$input$blocks)), changed))]
-    moved[at] <- moved[at] + 0.5
+    weaker <- p$loading
+    if (loading) weaker[at] <- 0.4 * weaker[at] else moved[at] <- moved[at] + 0.5
     first <- answers(p, n, p$mean)
-    second <- answers(p, n, moved, true_mean, true_sd)
+    second <- answers(p, n, moved, true_mean, true_sd, weaker)
     describe <- function(found) {
         if (is.null(found))
-            return(c(usable = 0, rep(NA, 6)))
+            return(c(usable = 0, rep(NA, 8)))
         i <- found$impact
         z <- stats::qnorm(0.975)
         c(usable = 1, false_alarm = any(!found$flagged %in% rows),
@@ -232,7 +241,8 @@ one_pair <- function(p, n, changed, seed) {
           means = mean(abs(i$difference - true_mean[seq_len(k)]) < z * i$se),
           sds = mean(abs(i$sd - true_sd[seq_len(k)]) < z * i$sd_se),
           bias = mean((i$difference - true_mean[seq_len(k)]) * c(1, -1, 1)[seq_len(k)]),
-          first = i$difference[1])
+          first = i$difference[1],
+          unequal = stats::setNames(found$levels$p < 0.05, found$levels$level))
     }
     c(joint = describe(compare(p$input, first, second)),
       own = describe(compare(p$input, first, second, joint = FALSE)))
@@ -267,14 +277,34 @@ for (n in c(200, 500)) for (changed in c(0, 1, 3)) {
                 n, changed, m[1], m[2], if (changed > 0) sprintf("%.1f%%", m[3]) else "-",
                 m[4], m[5], m[6] / 100))
 }
+equal <- cases$changed[jobs$case] == 0
+for (n in c(200, 500)) {
+    rows <- equal & cases$n[jobs$case] == n
+    p <- 100 * colMeans(part(rows, names = c("unequal.loadings", "unequal.thresholds")), na.rm = TRUE)
+    cat(sprintf("%d persons, 0 changed: equal loadings rejected in %.1f%%, equal thresholds in %.1f%%\n",
+                n, p[1], p[2]))
+}
 
 # --- 3. What starting from the solution of all the persons changes ---------------
 both <- found[, "joint.usable"] == 1 & found[, "own.usable"] == 1
 moved <- abs(found[, "joint.first"] - found[, "own.first"])[both]
 cat(sprintf(paste("\n3. Starting from the solution of all the persons: %d more pairs and %d fewer of %d;",
-                  "difference in the first trait changed by more than .001 in %d\n"),
+                  "difference in the first trait changed by more than .001 in %d of the %d",
+                  "that both could compare, at most by %.3f\n"),
             sum(found[, "joint.usable"] > found[, "own.usable"]),
-            sum(found[, "joint.usable"] < found[, "own.usable"]), nrow(found), sum(moved > 0.001)))
+            sum(found[, "joint.usable"] < found[, "own.usable"]), nrow(found), sum(moved > 0.001),
+            length(moved), max(moved)))
+
+# --- 4. A change in a loading -------------------------------------------------------
+# Harder to see than one in a threshold, so with more persons and in one design.
+# ES: Más difícil de ver que uno en un umbral, así que con más personas y en un diseño.
+weak <- do.call(rbind, parallel::mclapply(seq_len(repetitions), function(k)
+    one_pair(prepared[["3 x 10, 3 traits"]], 1000, 1, 900000 + k, loading = TRUE),
+    mc.cores = cores))
+m <- 100 * colMeans(weak[, paste0("joint.", columns), drop = FALSE], na.rm = TRUE)
+cat(sprintf(paste("\n4. One loading 60%% lower, 3 x 10, 3 traits, 1000 persons, %d pairs: usable %.1f%%,",
+                  "false alarms %.1f%%, detected %.1f%%, coverage of means %.1f%% and SDs %.1f%%\n"),
+            repetitions, m[1], m[2], m[3], m[4], m[5]))
 
 # With at most one changed block, coverage must agree with 95% and false alarms with at
 # most 5%, within three simulation errors. With three, the shortfall is only reported.

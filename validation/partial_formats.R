@@ -33,14 +33,16 @@
 #      four, in repeated simulated samples: the loadings must have no bias, their
 #      95% intervals must hold the true loading and those of the scores the true
 #      trait, close to 95 times in 100. It also reports how many independent
-#      completions the chain is worth and how often it reaches its limits.
+#      completions the chain is worth and how often it reaches its limits, and what
+#      the intervals were when the completions were taken as independent.
 #   2. Linked blocks with known parameters: the scores need the correction of
 #      .tl_linked_factor() to reach 95%.
 # ES: 1: más/menos con bloques de cuatro y elección única con bloques de tres y
 #   cuatro, en muestras simuladas repetidas: las cargas no deben tener sesgo, sus
 #   intervalos del 95 % deben contener la carga verdadera y los de las puntuaciones
 #   el rasgo verdadero, cerca de 95 veces de cada 100. También da a cuántas
-#   compleciones independientes equivale la cadena y cada cuánto llega a sus límites. 2: bloques enlazados con
+#   compleciones independientes equivale la cadena, cada cuánto llega a sus límites y cómo
+#   eran los intervalos cuando las compleciones se tomaban como independientes. 2: bloques enlazados con
 #   parámetros conocidos: las puntuaciones necesitan la corrección de
 #   .tl_linked_factor() para llegar al 95 %.
 #
@@ -66,6 +68,29 @@ inputOf <- function(sim, format) {
 }
 
 # --- 1. Unknown comparisons ---------------------------------------------------
+# The same chain is pooled a second time as version 1.1.0 did: its first 300
+# completions, as if they were independent. The chain of the first estimation is kept
+# for that, so nothing is drawn again.
+# ES: La misma cadena se combina otra vez como hacía la versión 1.1.0: sus primeras 300
+# compleciones, como si fueran independientes. Para eso se guarda la cadena de la
+# primera estimación, así que no se sortea nada de nuevo.
+swap <- function(name, value) utils::assignInNamespace(name, value, "ThurstoneLab")
+draw_chain <- helper(".tl_partial_chain")
+measure_distance <- helper(".tl_chain_distance")
+last_chain <- NULL
+as_before <- function(input) {
+    chain <- last_chain
+    chain$fits <- utils::head(chain$fits, 5)
+    chain$draws <- utils::head(chain$draws, 300)
+    chain$limited <- utils::head(chain$limited, 300)
+    swap(".tl_partial_chain", function(...) chain)
+    swap(".tl_chain_distance", function(x) 1)
+    on.exit({
+        swap(".tl_partial_chain", draw_chain)
+        swap(".tl_chain_distance", measure_distance)
+    })
+    helper(".tl_fit_model")(input)
+}
 cases <- list(list(size = 4, blocks = 6, format = "best_worst"),
               list(size = 3, blocks = 10, format = "best"),
               list(size = 4, blocks = 6, format = "best"))
@@ -78,6 +103,7 @@ for (case in cases) {
         sim <- simulateBlocks(matrix(seq_len(n), ncol = case$size, byrow = TRUE),
                               rep_len(c(1, 2, 3, 2, 3, 1, 3, 1, 2), n), loading, 1000, seed = seed)
         input <- inputOf(sim, case$format)
+        swap(".tl_partial_chain", function(...) last_chain <<- draw_chain(...))
         model <- helper(".tl_fit_model")(input)
         # A sample without a usable solution gives no intervals: it is only counted.
         # ES: Una muestra sin solución utilizable no da intervalos: solo se cuenta.
@@ -86,13 +112,20 @@ for (case in cases) {
         s <- helper(".tl_scores")(input$y[input$used, ], input$blocks, model$pars, model$correlation)
         l <- model$loadings
         truth <- loading[match(l$statement, sim$name)]
+        before <- as_before(input)
+        b <- before$loadings
         data.frame(bias = mean(sign(truth) * (l$std - truth)), rmse = sqrt(mean((l$std - truth)^2)),
                    inside = mean(l$lower < truth & truth < l$upper),
                    scores = mean(abs(s$score - sim$theta) < 1.96 * s$se),
                    r_bias = mean(model$correlations$r) - 0.3,
                    r_inside = mean(model$correlations$lower < 0.3 & 0.3 < model$correlations$upper),
                    steps = model$imputations, fewest = model$independent[1],
-                   most = model$independent[2], limited = model$limited)
+                   most = model$independent[2], limited = model$limited,
+                   half = mean(l$upper - l$lower) / 2,
+                   before_inside = mean(b$lower < truth & truth < b$upper),
+                   before_r_inside = mean(before$correlations$lower < 0.3 &
+                                              0.3 < before$correlations$upper),
+                   before_half = mean(b$upper - b$lower) / 2)
     }, mc.cores = cores, mc.preschedule = FALSE)
     stopifnot(!vapply(found, inherits, logical(1), "try-error"))
     usable <- vapply(found, is.data.frame, logical(1))
@@ -109,6 +142,10 @@ for (case in cases) {
                 m[5], 100 * m[6]))
     cat(sprintf("           %.0f completions worth from %.0f to %.0f independent ones; %.0f%% reached a limit\n",
                 m[7], m[8], m[9], 100 * m[10]))
+    cat(sprintf(paste("           pooled as in 1.1.0 and now: coverage of the loadings %.1f%% and %.1f%%,",
+                      "of the correlations %.1f%% and %.1f%%; half width of the loadings %.3f and %.3f\n"),
+                100 * m[["before_inside"]], 100 * m[["inside"]], 100 * m[["before_r_inside"]],
+                100 * m[["r_inside"]], m[["before_half"]], m[["half"]]))
     stopifnot(abs(m[["bias"]]) < 0.05, m[["inside"]] > if (samples < 10) 0.75 else 0.90,
               m[["scores"]] > 0.91, m[["scores"]] < 0.975)
 }

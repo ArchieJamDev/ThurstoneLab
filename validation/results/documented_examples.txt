@@ -1,0 +1,45 @@
+# Rscript validation/documented_examples.R
+# 2026-12-27, R 4.6.2, ThurstoneLab 1.2.0, ThurMod 1.1.20, lavaan 0.7.4, x86_64-pc-linux-gnu
+# 2 minutes with 4 processors
+
+1. Simulated blocks of three (README, manual)
+Chi-square, degrees of freedom                       382 / 372
+p, CFI, RMSEA, its interval, SRMR                    0.352 / 0.998 / 0.005 / 0.000 / 0.013 / 0.046
+Correlations between traits                          0.02 / 0.02 / -0.04
+Smallest and largest loading                         0.42 / 0.89
+Reliabilities                                        0.64 / 0.66 / 0.64
+CFI of latent means and of the model without traits  0.998 / 0.307
+Smallest and largest classical correlation           0.28 / 0.40
+
+   Simulated blocks in two groups (manual)
+Blocks for review                                    5
+Difference in trait A, without them and with every block 0.58 / 0.72
+
+2. HEXACO-60, versions 1 to 4 (data/README.md)
+Version 1: persons                                   542
+   CFI, RMSEA                                        0.825 / 0.028
+   Lowest and highest reliability                    0.59 / 0.68
+   Unique variances kept at .05                      0
+Version 2: persons                                   539
+   CFI, RMSEA                                        0.824 / 0.028
+   No scores; correlation between H and X            -0.83
+Version 3: persons                                   549
+   CFI, RMSEA                                        0.798 / 0.028
+   Lowest and highest reliability                    0.50 / 0.67
+   Unique variances kept at .05                      0
+Version 4: persons                                   536
+   CFI, RMSEA                                        0.885 / 0.024
+   Lowest and highest reliability                    0.56 / 0.72
+   Unique variances kept at .05                      2
+
+3. Ten blocks of three, loadings from .45 to .85, 100 samples of each size (manual)
+ 33% reverse-keyed,  150 persons: usable 78 of 100; bias of the loadings 1.2%, of the correlations 0.001; reliability real 0.71 and reported 0.74; usable
+ 33% reverse-keyed,  200 persons: usable 93 of 100; bias of the loadings 0.7%, of the correlations -0.003; reliability real 0.72 and reported 0.74; error
+ 33% reverse-keyed,  300 persons: usable 98 of 100; bias of the loadings 0.9%, of the correlations 0.001; reliability real 0.74 and reported 0.74; enough
+ 33% reverse-keyed,  400 persons: usable 99 of 100; bias of the loadings 0.3%, of the correlations 0.002; reliability real 0.73 and reported 0.74; enough
+ 33% reverse-keyed, 1000 persons: usable 100 of 100; bias of the loadings 0.0%, of the correlations 0.001; reliability real 0.74 and reported 0.73; enough
+  0% reverse-keyed,  300 persons: usable 69 of 100; bias of the loadings -4.5%, of the correlations -0.133; reliability real 0.56 and reported 0.67; usable
+  0% reverse-keyed, 1000 persons: usable 100 of 100; bias of the loadings -2.1%, of the correlations -0.062; reliability real 0.62 and reported 0.63; error
+Reliability of the design, mixed and all positive    0.74 / 0.62
+
+Everything agrees

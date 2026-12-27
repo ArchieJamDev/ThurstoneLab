@@ -1,0 +1,10 @@
+# Rscript validation/estimation_equivalence.R
+# 2026-12-27, R 4.6.2, ThurstoneLab 1.2.0, ThurMod 1.1.20, lavaan 0.7.4, x86_64-pc-linux-gnu
+# 0 minutes with 4 processors
+
+ULSMV: tables equal to the code of the report. chisq = 381.8, df = 372, p = 0.3517, cfi = 0.9978, rmsea = 0.005136, lower = 0, upper = 0.01272, srmr = 0.0455
+WLSMV: tables equal to the code of the report. chisq = 388, df = 372, p = 0.273, cfi = 0.9972, rmsea = 0.006568, lower = 0, upper = 0.01343, srmr = 0.04566
+RMSEA interval equal to lavaan: 0.071 to 0.114
+RMSEA interval equal to lavaan: 0.000 to 0.053
+Standardized loadings against the simulated ones: r = 0.994, largest error 0.13
+FC in five unlinked blocks, all positive: undetermined 

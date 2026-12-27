@@ -178,7 +178,8 @@ Statistical algorithms.
 User interface definitions, plus the ribbon icon `jamovi/icons/thurstonelab.svg`,
 declared in `jamovi/0000.yaml` under `menuIcons:` with the key `Thurstone Lab`
 (it must match `menuGroup` in `tfc.a.yaml`). jamovi does not read an
-`icon:` key, so do not add one. The bundled example datasets live in `data/`.
+`icon:` key, so do not add one. The rules of jamovi for the icon and how to
+redraw it are in `docs/logo/README.md`. The bundled example datasets live in `data/`.
 
 **inst/**
 

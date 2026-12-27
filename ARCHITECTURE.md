@@ -956,6 +956,17 @@ of independent completions that the chain is worth, measured from its autocorrel
 (`.tl_chain_distance()`), and never its length. The parameters are kept within limits
 in each step, and the report says how often they were reached.
 
+**A size has a limit.** In large designs the time of the estimation grows with
+about the fourth to sixth power of the comparisons, and its memory with the fourth. `.tl_limits` holds the largest
+sizes. Above one, the analysis gives a notice and everything that does not need the step
+that was left out; it never starts a wait without end.
+
+**A run can be stopped.** jamovi stops an analysis with an error raised by
+`private$.checkpoint()`. So a checkpoint goes in every step of a loop that can be long and
+always **outside** a `tryCatch()`, which would take the stop for a failed step. Inside loops it
+is called with `FALSE`, which does not send the results. The estimation of lavaan is one call
+and cannot be stopped halfway: the limits keep it bounded.
+
 **An unfinished design is normal.** The user declares it step by step, so
 there is no Category A error here (CODE_STYLE.md §19.1): a wrong block keeps its
 row, says what to correct and is left out of the preview. The model waits until

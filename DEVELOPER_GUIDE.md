@@ -202,7 +202,7 @@ report.
 
 **validation/**
 
-Seven scripts that compare the design, the estimation, the formats, the scores, the groups
+Eight scripts that compare the design, the estimation, the formats, the scores, the groups
 and the simulation with ThurMod and lavaan, and with simulated parameters.
 
 -------------------------------------------------------------------------------
@@ -773,6 +773,9 @@ Before releasing any module verify
 
 □ User interface reviewed.
 
+□ Every loop that can be long has a checkpoint outside any `tryCatch()`, and what grows with
+  the data has a limit in `.tl_limits`.
+
 □ Plots render correctly under jamovi's default theme and at least one
   non-default palette (colorblind-safe or viridis).
 
@@ -878,8 +881,15 @@ Before publishing a new version verify
 □ Agreement with ThurMod confirmed
   (`validation/`).
 
-□ `.jmo` built and installed with `jmvtools::install()` on Windows, macOS and
-  Linux.
+□ `build-jmo.yml` passes on `main`: it compiles the `.jmo` for Windows, macOS (arm64 and x64)
+  and Linux and runs the tests with the R and the packages of jamovi. These platforms and those
+  of the workflow must be the same.
+
+□ `.jmo` installed and opened in the window of jamovi on at least one of those systems, and the
+  release notes say on which.
+
+□ The version of jamovi is the same in `build-jmo.yml` (`JAMOVI_VERSION`, `R_VERSION` and the
+  image of Linux), `jamovi-check.yml` (`R_VERSION`) and `minApp` in `jamovi/0000.yaml`.
 
 □ Every option that feeds the state of a table or plot is in its `clearWith`.
 

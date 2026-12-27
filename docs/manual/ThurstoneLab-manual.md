@@ -393,6 +393,9 @@ type each number after its colon. The results change when you click outside the 
 | Unique variance kept at 0.05 | The estimate fell below zero, or so close to it that the loading was almost 1, and sampling error can explain it. Look at that statement with care. The warning says whether it was in all the persons or in one group; there, a difference in that variance cannot be seen |
 | Fewer than five persons per parameter | Read the results as provisional |
 | A group with fewer than 200 persons, or whose solution cannot be used | That group is not compared. Join categories, if it makes sense, or add persons |
+| The design has more comparisons than the module estimates | Up to 90, or 60 when the answers leave comparisons unknown. Estimate a part of the blocks that has every trait, or the whole design in R |
+| Too many groups for the design | The comparisons of the design multiplied by the groups cannot pass 300: with 30 comparisons, 10 groups; with 60, 5; with 90, 3. Join categories or filter |
+| More than 20,000 persons | The model is estimated without scores. Filter the data in parts to get them; each part has its own scale |
 | Groups with fewer than 500 persons | Only large differences are found. Do not read their absence as proof |
 | The scores include blocks that work differently between groups | Do not compare persons of different groups with them. For the means use the table of differences, which leaves those blocks out |
 | Traits that reach a reliability of .70 at no score | Do not decide on single persons in them. Add blocks that inform about those traits |
@@ -419,6 +422,20 @@ take about four times as long.
 | 10 blocks of three or 6 of four, single choice | 1000 | 35 to 80 s |
 | 10 blocks of three, two groups of 600 | 1200 | 11 s |
 | 20 blocks of three, six traits, two groups of 270 (real data) | 540 | 1 to 3.5 min |
+
+The time grows fast with the size of the questionnaire. Measured on 27 December 2026 with
+simulated answers of 1000 persons, on a similar server; the longer times are those of an R
+without a fast matrix library:
+
+| Comparisons | Complete ranks | Single choice |
+| --- | --- | --- |
+| 30 | 4 s | 1.5 min |
+| 60 | 17 to 27 s | 7.5 min |
+| 90 | 1 to 5 min | Not estimated |
+
+To stop an analysis that is running, change an option or delete it. With unknown comparisons
+and between groups it stops in a few seconds, or, if a model is being estimated at that
+moment, when it ends.
 
 After that, showing or hiding a result does not estimate again, except in a saved file
 that was opened again. The Windows module

@@ -399,6 +399,9 @@ puntos. Los resultados cambian al hacer clic fuera del editor.
 | Varianza única mantenida en 0.05 | La estimación cayó por debajo de cero, o tan cerca que la carga era casi 1, y puede deberse al error de muestreo. Mire esa afirmación con cautela. La advertencia dice si fue en todas las personas o en un grupo; ahí, una diferencia en esa varianza no se puede ver |
 | Menos de cinco personas por parámetro | Lea los resultados como provisionales |
 | Un grupo con menos de 200 personas, o cuya solución no se puede usar | Ese grupo no se compara. Junte categorías, si tiene sentido, o añada personas |
+| El diseño tiene más comparaciones de las que estima el módulo | Hasta 90, o 60 si las respuestas dejan comparaciones sin conocer. Estime una parte de los bloques que tenga todos los rasgos, o el diseño entero en R |
+| Demasiados grupos para el diseño | Las comparaciones del diseño por el número de grupos no pueden pasar de 300: con 30 comparaciones, 10 grupos; con 60, 5; con 90, 3. Junte categorías o filtre |
+| Más de 20 000 personas | El modelo se estima sin puntuaciones. Para obtenerlas, filtre los datos por partes; cada parte tiene su propia escala |
 | Grupos con menos de 500 personas | Solo se encuentran diferencias grandes. No lea su ausencia como una prueba |
 | Las puntuaciones incluyen bloques que funcionan distinto entre grupos | No compare con ellas a personas de grupos diferentes. Para las medias, use la tabla de diferencias, que deja fuera esos bloques |
 | Rasgos que no alcanzan una fiabilidad de 0.70 en ninguna puntuación | No decida sobre personas concretas en ellos. Añada bloques que informen sobre esos rasgos |
@@ -425,6 +428,20 @@ puede tardar unas cuatro veces más.
 | 10 bloques de tres o 6 de cuatro, elección única | 1000 | 35 a 80 s |
 | 10 bloques de tres, dos grupos de 600 | 1200 | 11 s |
 | 20 bloques de tres, seis rasgos, dos grupos de 270 (datos reales) | 540 | 1 a 3.5 min |
+
+El tiempo crece deprisa con el tamaño del cuestionario. Medido el 27 de diciembre de 2026 con
+respuestas simuladas de 1000 personas, en un servidor parecido; los tiempos más largos son los
+de un R sin una biblioteca rápida de matrices:
+
+| Comparaciones | Rangos completos | Elección única |
+| --- | --- | --- |
+| 30 | 4 s | 1.5 min |
+| 60 | 17 a 27 s | 7.5 min |
+| 90 | 1 a 5 min | No se estima |
+
+Para detener un análisis en marcha, cambie una opción o elimínelo. Con comparaciones sin
+conocer y entre grupos se detiene en unos segundos o, si en ese momento se está estimando un
+modelo, cuando termine.
 
 Después, mostrar u ocultar un resultado no vuelve a estimar, salvo en un archivo guardado
 que se abrió de nuevo. El módulo para Windows

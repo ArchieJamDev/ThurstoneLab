@@ -139,9 +139,16 @@ jobs:
           mkdir "$RUNNER_TEMP/testlib"
           Rscript -e "install.packages(c('testthat', 'withr'), lib = file.path(Sys.getenv('RUNNER_TEMP'), 'testlib'), repos = 'https://cloud.r-project.org')"
 
+      # The compiler of jmvtools is run with the node of the machine, because the one
+      # that jmvtools brings only works on Apple chips. It is what jmvtools::install()
+      # does.
+      # ES: El compilador de jmvtools se ejecuta con el node de la máquina, porque el que
+      # trae jmvtools solo funciona en chips de Apple. Es lo que hace
+      # jmvtools::install().
       - name: Build the .jmo
         run: |
-          Rscript -e "jmvtools::install(home = '/Applications/jamovi.app')"
+          compiler=$(Rscript -e "cat(system.file('node_modules/jamovi-compiler/index.js', package = 'jmvtools'))")
+          node "$compiler" --install . --home /Applications/jamovi.app
           ls ThurstoneLab_*.jmo
 
       - name: Upload the .jmo

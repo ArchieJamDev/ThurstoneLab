@@ -309,6 +309,10 @@ What it does not do:
 - **Comparing groups has limits.** It needs the complete order of each block,
   it does not say which statement causes a difference and it does not correct the
   saved scores for blocks that work differently.
+- **Very large designs are not estimated.** Up to 90 comparisons (30 blocks of three or 15
+  of four), or 60 when the answers leave comparisons unknown. Above that it shows the design,
+  the answers and the R code, and says so. The design's comparisons multiplied by the groups
+  cannot pass 300, and it scores up to 20,000 persons.
 - **The simulation assumes complete ranks**, without missing answers or groups,
   and does not simulate designs of more than 120 comparisons.
 - **It does not measure desirability.** It uses the values that you enter.
@@ -331,17 +335,20 @@ What no Thurstonian model can promise:
 ThurstoneLab is installed from this repository; it is not in the jamovi Library. It needs
 jamovi 28.21 or later.
 
-### Windows
+### With the compiled module
 
 1. Sign in to GitHub and open the latest successful run of
    [Build the jamovi module](https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/build-jmo.yml).
-2. Under **Artifacts**, download `ThurstoneLab-jmo-windows` and unzip it.
+2. Under **Artifacts**, download the one of your system and unzip it:
+   `ThurstoneLab-jmo-windows`, `ThurstoneLab-jmo-macos-arm64` (Apple chips),
+   `ThurstoneLab-jmo-macos-x64` (Intel) or `ThurstoneLab-jmo-linux-x64`.
 3. In jamovi, open **⋮** → **Modules** → **Install from file** and choose the
    `.jmo`.
 4. The **Thurstone Lab** menu appears in the Analyses ribbon.
 
 A second menu entry, **Simulation and Sample Size**, needs no data.
-The build is for jamovi 28.21 (R 4.6). A `.jmo` works only with the R version it
+The builds are for jamovi 28.21 (R 4.6). On macOS only the calculations have been tested, not
+the window. A `.jmo` works only with the R version it
 was built for. If jamovi says that the module needs to be updated, build it from
 source.
 
@@ -378,7 +385,10 @@ declarations, ties, missing ranks, accented and symbol names, recovery of
 simulated parameters, unusable solutions, the Spanish report) and
 [`validation/`](validation/), which compares the designs, the estimation and the
 scores with ThurMod and lavaan.
-A pull request that changes the module also compiles it for Windows.
+
+[`build-jmo.yml`](.github/workflows/build-jmo.yml) compiles the module for Windows, macOS
+and Linux with jamovi 28.21, on every push to `main` and every pull request that changes it,
+and runs the same suite with the R and the packages of that jamovi.
 
 With simulated data, the 95% intervals of the scores hold the true value about 95
 times in 100, and about 94 when unknown comparisons had to be completed.
@@ -533,9 +543,10 @@ elección: una codificación equivocada ajusta igual e invierte las puntuaciones
 probado. Con la sesión de GitHub
 iniciada, abra la última ejecución correcta de
 [Build the jamovi module](https://github.com/ArchieJamDev/ThurstoneLab/actions/workflows/build-jmo.yml),
-descargue `ThurstoneLab-jmo-windows`, descomprímalo y, en jamovi, use **⋮** →
-**Módulos** → **Instalar desde archivo**. Está compilado para jamovi 28.21 en
-Windows.
+descargue el archivo de su sistema (`ThurstoneLab-jmo-windows`, `-macos-arm64` para
+chips de Apple, `-macos-x64` para Intel o `-linux-x64`), descomprímalo y, en jamovi, use
+**⋮** → **Módulos** → **Instalar desde archivo**. Está compilado para jamovi 28.21. En
+macOS solo se han probado los cálculos, no la ventana.
 
 **Para practicar.** Incluye dos cuestionarios simulados (uno con dos grupos) y
 cuatro reales del HEXACO-60 (Li et al., 2025; 536 a 549 personas cada uno). El
@@ -548,7 +559,9 @@ correctos. Active después **Estimar el modelo y las puntuaciones**; tardó unos
 idénticos.
 
 **Límites.** Un solo tamaño de bloque por análisis y sin baremos ni puntos de
-corte. La comparación entre grupos necesita el orden completo de cada bloque y al
+corte. Estima hasta 90 comparaciones (30 bloques de tres o 15 de cuatro), o 60 si las
+respuestas dejan comparaciones sin conocer; las comparaciones por el número de grupos no
+pueden pasar de 300, y puntúa hasta 20 000 personas. La comparación entre grupos necesita el orden completo de cada bloque y al
 menos 200 personas por grupo. La simulación supone rangos completos y no dice
 nada sobre la validez. Con pocos rasgos y solo
 afirmaciones positivas las puntuaciones pueden quedar en parte ipsativas aunque

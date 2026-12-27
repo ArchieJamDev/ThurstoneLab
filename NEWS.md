@@ -56,6 +56,15 @@ other modules of the suite, and from a review of the whole repository:
   only under the conditions of the main analysis, and always with a warning. The methods
   paragraph says what each group takes from the solution of all the persons.
 * If the comparison of a group fails, the notice gives the message of R.
+* **Limits of size.** The model is estimated up to 90 comparisons, or 60 when the answers
+  leave comparisons unknown; groups are compared while the comparisons of the design
+  multiplied by the groups do not pass 300; and scores are given for up to 20,000 persons.
+  Above a limit a notice says so and everything else is shown, instead of a wait of hours.
+  **An analysis above them that used to be estimated no longer is.**
+* **The imputation and the search for blocks that work differently can be stopped** at any
+  completion and at any block, by changing an option or deleting the analysis.
+* The module is compiled for macOS and Linux too, and tested on the three systems with the
+  R and the packages of jamovi 28.21.
 * The table and the key findings of the simulation give the same margin for the percentage
   of usable solutions.
 * The R code, the syntax for Mplus and the lines of the design are preformatted results

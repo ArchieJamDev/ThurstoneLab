@@ -30,8 +30,8 @@ Rscript validation/group_designs.R
 Rscript validation/simulation_equivalence.R
 ```
 
-They also run in the `Validate jamovi module` workflow on every push and pull
-request to `main`, and stop it on any failure.
+They also run in the `Validate jamovi module` workflow on every pull request and every push
+to `main`, in three groups at the same time, and stop it on any failure.
 
 ## Results on 2026-12-25 (R 4.6.0, ThurMod 1.1.20, lavaan 0.6.21)
 

@@ -1,0 +1,19 @@
+# Rscript validation/partial_formats.R 40
+# 2026-12-27, R 4.6.2, ThurstoneLab 1.2.0, ThurMod 1.1.20, lavaan 0.7.4, x86_64-pc-linux-gnu
+# 32 minutes with 4 processors
+
+best_worst blocks of 4, 40 samples: bias 0.003, typical error 0.043, coverage of the loadings 95.4%, of the scores 94.1%
+           correlations between traits (true .30): bias 0.003, coverage 97.5%
+           300 completions worth from 85 to 241 independent ones; 3% reached a limit
+           pooled as in 1.1.0 and now: coverage of the loadings 95.4% and 95.4%, of the correlations 97.5% and 97.5%; half width of the loadings 0.088 and 0.088
+best       blocks of 3: 1 of 40 samples without a usable solution (not_converged)
+best       blocks of 3, 39 samples: bias 0.012, typical error 0.068, coverage of the loadings 97.4%, of the scores 93.8%
+           correlations between traits (true .30): bias 0.025, coverage 88.0%
+           500 completions worth from 10 to 138 independent ones; 81% reached a limit
+           pooled as in 1.1.0 and now: coverage of the loadings 97.3% and 97.4%, of the correlations 88.0% and 88.0%; half width of the loadings 0.162 and 0.171
+best       blocks of 4, 40 samples: bias 0.007, typical error 0.076, coverage of the loadings 97.3%, of the scores 94.0%
+           correlations between traits (true .30): bias -0.009, coverage 94.2%
+           590 completions worth from 7 to 114 independent ones; 79% reached a limit
+           pooled as in 1.1.0 and now: coverage of the loadings 94.2% and 97.3%, of the correlations 93.3% and 94.2%; half width of the loadings 0.171 and 0.195
+16 linked blocks: coverage of the scores 90.3% without the correction, 94.9% with it (factors 1.16, 1.17, 1.19)
+24 linked blocks: coverage of the scores 85.6% without the correction, 95.3% with it (factors 1.36, 1.31, 1.37)

@@ -435,9 +435,9 @@ de un R sin una biblioteca rápida de matrices:
 
 | Comparaciones | Rangos completos | Elección única |
 | --- | --- | --- |
-| 30 | 4 s | 1.5 min |
-| 60 | 17 a 27 s | 7.5 min |
-| 90 | 1 a 5 min | No se estima |
+| 30 | 3 a 4 s | 1 min |
+| 60 | 13 a 21 s | 8 min |
+| 90 | 0.5 a 4.5 min | No se estima |
 
 Para detener un análisis en marcha, cambie una opción o elimínelo. Con comparaciones sin
 conocer y entre grupos se detiene en unos segundos o, si en ese momento se está estimando un

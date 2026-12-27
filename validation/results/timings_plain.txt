@@ -1,0 +1,10 @@
+# Rscript validation/timings.R ranks90, and at the same time ranks30 ranks60 dif
+# 2026-12-27, R 4.6.2, ThurstoneLab 1.2.0, ThurMod 1.1.20, lavaan 0.7.4, x86_64-pc-linux-gnu
+# 4 processors, the reference BLAS and LAPACK 3.12.0 as the matrix library
+
+Matrix library: /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+Processor: Intel(R) Xeon(R) Processor @ 2.10GHz 
+30 comparisons, complete ranks, 1000 persons: model                       4 s, 0.2 GB
+60 comparisons, complete ranks, 1000 persons: model                      21 s, 0.5 GB
+90 comparisons, complete ranks, 1000 persons: model                     271 s, 1.3 GB
+60 comparisons, one pair of groups: search for blocks that differ        38 s, 0.5 GB, 10 blocks out, at most 0.5 s between checkpoints

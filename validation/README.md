@@ -56,6 +56,11 @@ Rscript validation/record.R <script>              # the others need no number
 ```
 
 The seeds are fixed, so the same versions give the same figures, except the times.
+`results/timings_plain.txt` is `timings.R` with the reference matrix library instead of OpenBLAS.
+
+No script gives the times measured inside jamovi (the first table of section 9 of the manual and
+the Quick Start): they were taken with jamovi on the computers that the text names. The
+number of checks that passed on each platform is in the logs of `Build the jamovi module`.
 
 ## Results on 2026-12-27 (R 4.6.2, ThurMod 1.1.20, lavaan 0.7-4)
 
@@ -135,13 +140,14 @@ independent completions among the loadings and correlations.
 The intervals of the correlations between traits fall short with a single choice in blocks of
 three: 88% instead of 95%, with a simulation error of about 3 points.
 
-The same chains pooled as if their first 300 completions were independent, as before this date:
+The same chains pooled as version 1.1.0 did, with their first 300 completions as if they were
+independent:
 
 | Format | Samples | Loadings, before and now | Correlations, before and now | Half width of the loadings, before and now |
 | --- | --- | --- | --- | --- |
-| Most/least, 6 blocks of four | 41 | 95.5% and 95.5% | 97.6% and 97.6% | .088 and .088 |
-| Single choice, 10 blocks of three | 32 | 96.9% and 97.2% | 87.5% and 87.5% | .160 and .170 |
-| Single choice, 6 blocks of four | 25 | 93.7% and 98.0% | 92.0% and 93.3% | .170 and .195 |
+| Most/least, 6 blocks of four | 40 | 95.4% and 95.4% | 97.5% and 97.5% | .088 and .088 |
+| Single choice, 10 blocks of three | 39 | 97.3% and 97.4% | 88.0% and 88.0% | .162 and .171 |
+| Single choice, 6 blocks of four | 40 | 94.2% and 97.3% | 93.3% and 94.2% | .171 and .195 |
 
 ## Comparison between groups in many designs, 2026-12-27
 

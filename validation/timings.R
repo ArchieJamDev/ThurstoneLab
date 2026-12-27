@@ -54,7 +54,7 @@ if (!alone) {
     if (length(chosen) == 0 || identical(chosen, "all"))
         chosen <- cases
     stopifnot(chosen %in% cases)
-    cat("Matrix library:", basename(extSoftVersion()[["BLAS"]]), "\n")
+    cat("Matrix library:", normalizePath(extSoftVersion()[["BLAS"]], mustWork = FALSE), "\n")
     if (file.exists("/proc/cpuinfo"))
         cat("Processor:", sub(".*: ", "", grep("model name", readLines("/proc/cpuinfo"), value = TRUE)[1]), "\n")
     for (case in chosen)

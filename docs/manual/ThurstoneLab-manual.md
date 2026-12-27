@@ -428,9 +428,9 @@ without a fast matrix library:
 
 | Comparisons | Complete ranks | Single choice |
 | --- | --- | --- |
-| 30 | 4 s | 1.5 min |
-| 60 | 17 to 27 s | 7.5 min |
-| 90 | 1 to 5 min | Not estimated |
+| 30 | 3 to 4 s | 1 min |
+| 60 | 13 to 21 s | 8 min |
+| 90 | 0.5 to 4.5 min | Not estimated |
 
 To stop an analysis that is running, change an option or delete it. With unknown comparisons
 and between groups it stops in a few seconds, or, if a model is being estimated at that

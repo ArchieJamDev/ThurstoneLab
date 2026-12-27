@@ -348,8 +348,8 @@ archived in Zenodo ([10.5281/zenodo.25695449](https://doi.org/10.5281/zenodo.256
 4. The **Thurstone Lab** menu appears in the Analyses ribbon.
 
 A second menu entry, **Simulation and Sample Size**, needs no data.
-The builds are for jamovi 28.21 (R 4.6). A `.jmo` works only with the R version it was built for. If jamovi says that the module needs to be updated, build it from
-source.
+The builds are for jamovi 28.21 (R 4.6). A `.jmo` works only with the R version it was built
+for. If jamovi says that the module needs to be updated, build it from source.
 
 ### From source
 

@@ -1,0 +1,26 @@
+# Rscript validation/simulation_equivalence.R
+# 2026-12-27, R 4.6.2, ThurstoneLab 1.2.0, ThurMod 1.1.20, lavaan 0.7.4, x86_64-pc-linux-gnu
+# 2 minutes with 4 processors
+
+3 traits, 8 blocks of 3                  n =  300: usable 5 and 5 of 5; largest difference: loadings 5.3e-08, correlations 1.8e-08, errors 2.7e-08 (0.0e+00 with empty cells); 0.4 s and 15.9 s
+3 traits, 8 blocks of 3                  n = 1000: usable 5 and 5 of 5; largest difference: loadings 7.9e-08, correlations 3.8e-08, errors 4.3e-08 (0.0e+00 with empty cells); 0.4 s and 17.6 s
+5 traits, 15 blocks of 2                 n = 1000: usable 5 and 5 of 5; largest difference: loadings 3.7e-07, correlations 2.5e-07, errors 5.5e-07 (0.0e+00 with empty cells); 0.4 s and 7.6 s
+5 traits, 15 blocks of 2                 n =  300: usable 3 and 3 of 5; largest difference: loadings 4.8e-08, correlations 7.4e-08, errors 1.0e-07 (0.0e+00 with empty cells); 1.2 s and 9.3 s
+5 traits, 15 blocks of 2                 n =  100: usable 0 and 1 of 5; largest difference: loadings 0.0e+00, correlations 0.0e+00, errors 0.0e+00 (0.0e+00 with empty cells); 2.7 s and 30.7 s
+3 traits, 8 blocks of 3                  n =  100: usable 4 and 4 of 5; largest difference: loadings 1.3e-15, correlations 1.3e-15, errors 3.3e-09 (5.0e-02 with empty cells); 1.6 s and 34.8 s
+4 traits, 5 blocks of 4                  n =  300: usable 5 and 5 of 5; largest difference: loadings 2.3e-07, correlations 1.6e-07, errors 1.5e-07 (3.3e-02 with empty cells); 0.5 s and 35.7 s
+4 traits, 5 blocks of 4                  n = 1000: usable 5 and 5 of 5; largest difference: loadings 6.8e-08, correlations 4.1e-08, errors 4.1e-08 (0.0e+00 with empty cells); 0.5 s and 32.1 s
+3 traits, 6 blocks of 3, 3 more linked   n =  100: usable 5 and 5 of 5; largest difference: loadings 4.2e-07, correlations 3.8e-07, errors 3.9e-09 (3.9e-02 with empty cells); 0.5 s and 31.9 s
+4 traits, 5 blocks of 4                  n =  100: usable 5 and 5 of 5; largest difference: loadings 8.6e-07, correlations 4.7e-07, errors 6.6e-09 (2.4e-01 with empty cells); 0.9 s and 41.5 s
+3 traits, 6 blocks of 3, 3 more linked   n =  300: usable 5 and 5 of 5; largest difference: loadings 7.2e-08, correlations 1.2e-07, errors 7.8e-08 (0.0e+00 with empty cells); 0.2 s and 14.7 s
+3 traits, 6 blocks of 3, 3 more linked   n = 1000: usable 5 and 5 of 5; largest difference: loadings 9.9e-09, correlations 4.0e-09, errors 7.5e-09 (0.0e+00 with empty cells); 0.2 s and 15.7 s
+Same decision on the sample: 59 of 60
+
+Code of the plan, blocks of 2: loadings against the assumed ones, r = 0.972
+Code of the plan, blocks of 3: loadings against the assumed ones, r = 0.996
+Code of the plan, blocks of 4: loadings against the assumed ones, r = 0.989
+
+Blocks of 3 for .75, 33% reverse-keyed: 10; with 4000 other persons they give 0.756
+Blocks of 3 for .75, 0% reverse-keyed: 26; with 4000 other persons they give 0.763
+
+Everything agrees

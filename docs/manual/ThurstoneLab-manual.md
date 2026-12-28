@@ -297,20 +297,19 @@ group B; with block 5 included it would be 0.72.
 
 **How far it can be trusted**
 
-- At least 200 persons per group are required, and 500 or more are advisable. With 250
-  persons per group and 30 statements, 1 comparison in 4 was not possible; with 270 and
-  60 statements, half of them were not.
+- At least 200 persons per group are required, and 500 or more are advisable. With 200
+  persons per group and 30 statements, up to 1 comparison in 5 was not possible; with 270 and
+  60 statements, 3 in 5 were not.
 - In simulations of five designs, with blocks of two, three and four, 3 comparisons in 100
-  flagged by mistake some block that worked the same (4 with 200 persons per group). With
-  500 persons per group, one block whose statement had moved 0.5 was found 97 times in 100;
-  with 200, only 46.
-  Changes in a loading are harder to see: one that fell by 60% was found 87 times in 100
-  with 1000 persons per group.
+  flagged by mistake some block that worked the same, also with 200 persons per group. With
+  500 persons per group, one block whose statement had moved 0.5 was found 95 times in 100;
+  with 200, only 44. A loading that fell by 60% was found in the 100 comparisons of the only
+  design tried, with 1000 persons per group.
   Smaller changes, or smaller groups, are missed more often: finding nothing does not
   prove that the groups are equal.
 - The traits of two groups are only comparable if most blocks work the same. If several
   change in the same direction, the differences in the traits are biased. With three
-  changed blocks the 95% intervals of the means held the true value 92 times in 100, and only
+  changed blocks the 95% intervals of the means held the true value 91 times in 100, and only
   78 with blocks of two, where half of those blocks were not found. If half or
   more are flagged, the module warns against comparing the means.
 - With three or more groups, the p values of the blocks are adjusted for all the pairs. Those
@@ -429,9 +428,9 @@ without a fast matrix library:
 
 | Comparisons | Complete ranks | Single choice |
 | --- | --- | --- |
-| 30 | 4 s | 1.5 min |
-| 60 | 17 to 27 s | 7.5 min |
-| 90 | 1 to 5 min | Not estimated |
+| 30 | 3 to 4 s | 1 min |
+| 60 | 13 to 21 s | 8 min |
+| 90 | 0.5 to 4.5 min | Not estimated |
 
 To stop an analysis that is running, change an option or delete it. With unknown comparisons
 and between groups it stops in a few seconds, or, if a model is being estimated at that
@@ -448,8 +447,7 @@ about 94 when unknown comparisons had to be completed. With the public responses
 of a HEXACO-60 questionnaire in blocks of three (Li et al., 2025), the module gave
 scores in three. In the fourth it withheld them, because two traits could not be told
 apart. The comparison between groups gives the same differences as a joint model in
-lavaan, but it has only been tried with simulated groups and with random halves of real
-data, not with real groups that differ. The details are in [`validation/`](../../validation/README.md).
+lavaan, and it was checked with simulated groups and with random halves of real data. The details are in [`validation/`](../../validation/README.md).
 
 ## 10. Simulation and sample size
 

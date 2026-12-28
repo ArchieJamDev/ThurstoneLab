@@ -2,7 +2,7 @@
 
 Scripts that check ThurstoneLab against ThurMod. Unlike `tests/` (small designs
 solved by hand and unfinished declarations), these scripts compare with another
-implementation.
+implementation, with simulated parameters or with the figures that the documents give.
 
 | Script | Checks |
 | --- | --- |
@@ -10,7 +10,11 @@ implementation.
 | `estimation_equivalence.R` | The tables of the model against the R code that the report shows, run with ThurMod and lavaan; the RMSEA interval against lavaan's; recovery of the simulated loadings; and `FC` of ThurMod in five unlinked blocks, which must give no scores |
 | `formats_equivalence.R` | Blocks of two, three and four, linked or not, in every complete format: the tables against the R code of the report; the other models against `fit.lavaan()`; and the probabilities of the orders against mvtnorm |
 | `partial_formats.R` | Bias and coverage in simulated data where the module uses its own methods: unknown comparisons and repeated statements |
-| `group_designs.R` | False alarms, changed blocks found and coverage at 95% of the comparison between groups, in five designs, two sizes and none, one or three changed blocks; and what starting from the solution of all the persons changes |
+| `chain_dependence.R` | How far apart two completions of the unknown comparisons must be to be independent |
+| `documented_examples.R` | The figures that the README, the manual and `data/README.md` give for the examples, the real data and the default plan |
+| `real_halves.R` | False alarms of the comparison between groups in random halves of the real data |
+| `timings.R` | Time and memory by size, the reason for the limits. It checks nothing: the figures depend on the computer |
+| `group_designs.R` | False alarms, changed blocks found and coverage at 95% of the comparison between groups, in five designs, two sizes and none, one or three changed blocks, and with a changed loading; and what starting from the solution of all the persons changes |
 | `group_comparison.R` | The differences between groups against a joint model in lavaan, and the precision along the trait against the real error of simulated persons |
 | `simulation_equivalence.R` | The fast estimation of the simulation against lavaan, with 100, 300 and 1000 persons; the R code of the plan; and the number of blocks that it advises, with other persons |
 | `scores_equivalence.R` | The scores against a corrected copy of `get.scores()`, and against the traits that generated the example |
@@ -22,19 +26,43 @@ ThurMod and lavaan installed:
 R CMD INSTALL .
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1  # the scripts already use every core
 Rscript validation/design_equivalence.R
+Rscript validation/documented_examples.R
 Rscript validation/estimation_equivalence.R
 Rscript validation/scores_equivalence.R
 Rscript validation/formats_equivalence.R
 Rscript validation/partial_formats.R
+Rscript validation/chain_dependence.R
 Rscript validation/group_comparison.R
 Rscript validation/group_designs.R
+Rscript validation/real_halves.R
 Rscript validation/simulation_equivalence.R
 ```
 
 They also run in the `Validate jamovi module` workflow on every pull request and every push
-to `main`, in three groups at the same time, and stop it on any failure.
+to `main`, in groups at the same time, and stop it on any failure. `timings.R` is the exception.
 
-## Results on 2026-12-25 (R 4.6.0, ThurMod 1.1.20, lavaan 0.6.21)
+## Where each figure comes from
+
+The workflow uses few samples, enough to notice a mistake. The figures of this page, of the
+manual and of [`docs/reviews/`](../docs/reviews/) come from longer runs, whose complete output
+is in [`results/`](results/), with the command, the date and the versions in its first lines.
+To repeat one, and replace its file:
+
+```sh
+Rscript validation/record.R partial_formats 40    # 40 samples per format
+Rscript validation/record.R group_designs 100     # 100 pairs of groups per case
+Rscript validation/record.R real_halves 5         # 5 pairs of halves per version
+Rscript validation/record.R <script>              # the others need no number
+```
+
+The seeds are fixed, so the same versions give the same figures, except the times.
+`results/timings_plain.txt` is `timings.R` with the reference matrix library instead of OpenBLAS.
+
+No script gives the times measured inside jamovi (the first table of section 9 of the manual and
+the Quick Start): they were taken with jamovi on the computers that the text names. The
+number of checks that passed on each platform is in the logs of `Build the jamovi module`.
+
+## Results on 2026-12-27 (R 4.6.2, ThurMod 1.1.20, lavaan 0.7-4)
 
 - **Estimation.** Same loadings, correlations and corrected fit as the R code of
   the report, with ULSMV and WLSMV. Example: df = 372, CFI = .998, RMSEA = .005.
@@ -53,7 +81,7 @@ to `main`, in three groups at the same time, and stop it on any failure.
 - **Scores.** `get.scores()` of ThurMod 1.1.20 adds the thresholds that lavaan
   subtracts, uses the unique variance of each comparison as that of a statement,
   and stops after two iterations. With the three points corrected, its scores
-  equal the module's (largest difference 7e-06).
+  equal the module's (largest difference 1e-05).
 
 | Example, scores against the simulated traits | Mean error by trait | 95% intervals that hold the true value |
 | --- | --- | --- |
@@ -63,41 +91,23 @@ to `main`, in three groups at the same time, and stop it on any failure.
 
 The results of the partial formats are below, with the date of the current method.
 
-## Precision and comparison between groups, 2026-12-26
+## Precision, joint model and real halves, 2026-12-27
 
-- **Precision along the trait.** With 5000 to 6000 simulated persons, the line differs
+- **Precision along the trait.** With 6000 simulated persons, the line differs
   by less than .03 from the standard errors of the persons with that score, and by less
   than .05 from their real error.
 - **Joint model.** With the nine blocks that work the same in the example of two groups,
-  the module and a multiple-group model in lavaan give differences in means of .58 and
-  .53, −.04 and −.03, and −.05 and −.03, and ratios of standard deviations of 1.19 and
-  1.21, .96 and .95, and 1.03 and 1.00.
+  the module and a multiple-group model in lavaan give differences in means of .578 and
+  .566, −.039 and −.038, and −.051 and −.045, and ratios of standard deviations of 1.189
+  and 1.209, .963 and .955, and 1.031 and 1.000.
 
-Simulated pairs of groups, ten blocks of three and three traits. *Usable* are the pairs
-in which both groups gave a solution that can be compared; the rest is computed with
-them.
+- **Real data.** With random halves of the HEXACO-60 samples (`real_halves.R 5`: about 270
+  persons per group, 60 statements), 8 of 20 pairs could be compared; in the others one half
+  had no usable solution. In one of the 8 some block was flagged. The halves only differ by
+  chance, so it is a false alarm; with a rate of 5%, one or more in 8 pairs is expected one
+  time in three.
 
-| Persons per group | Difference in the statements | Usable | A block flagged by mistake | Changed block found | Coverage of the 95% intervals |
-| --- | --- | --- | --- | --- | --- |
-| 250 | None | 76 of 100 | 2.6% | | 93–97% |
-| 500 | None | 98 of 100 | 2% | | 93–97% |
-| 500 | One threshold, 0.5 | 58 of 60 | 1.7% | 95% | 88–98% |
-| 1000 | One loading, 60% lower | 60 of 60 | 3.3% | 87% | 92–100% |
-
-The intervals are those of the differences in means and ratios of standard deviations.
-Equal loadings were rejected in none of the 98 pairs of 500 without a difference, so that
-overall test is conservative; equal thresholds were rejected in 5.1%.
-
-With three blocks changed in 500 persons per group, 2.4 of the 3 were found on average,
-and the difference in the first trait came out as .47 instead of .40: several blocks that
-change together bias the comparison.
-
-- **Real data.** With random halves of the HEXACO-60 samples (about 270 persons per
-  group, 60 statements), 4 of 8 pairs could be compared and no block was flagged, which
-  is right, because the halves do not differ. The other 4 were withheld because one
-  group had no usable solution. There was no real group variable to try.
-
-## Simulation and sample size, 2026-12-26
+## Simulation and sample size, 2026-12-27
 
 Five samples of each of 12 combinations of design (blocks of two, three and four, and
 linked) and size (100, 300 and 1000 persons):
@@ -130,58 +140,64 @@ independent completions among the loadings and correlations.
 The intervals of the correlations between traits fall short with a single choice in blocks of
 three: 88% instead of 95%, with a simulation error of about 3 points.
 
-The same chains pooled as if their first 300 completions were independent, as before this date:
+The same chains pooled as version 1.1.0 did, with their first 300 completions as if they were
+independent:
 
 | Format | Samples | Loadings, before and now | Correlations, before and now | Half width of the loadings, before and now |
 | --- | --- | --- | --- | --- |
-| Most/least, 6 blocks of four | 41 | 95.5% and 95.5% | 97.6% and 97.6% | .088 and .088 |
-| Single choice, 10 blocks of three | 32 | 96.9% and 97.2% | 87.5% and 87.5% | .160 and .170 |
-| Single choice, 6 blocks of four | 25 | 93.7% and 98.0% | 92.0% and 93.3% | .170 and .195 |
+| Most/least, 6 blocks of four | 40 | 95.4% and 95.4% | 97.5% and 97.5% | .088 and .088 |
+| Single choice, 10 blocks of three | 39 | 97.3% and 97.4% | 88.0% and 88.0% | .162 and .171 |
+| Single choice, 6 blocks of four | 40 | 94.2% and 97.3% | 93.3% and 94.2% | .171 and .195 |
 
 ## Comparison between groups in many designs, 2026-12-27
 
-`group_designs.R`: 100 pairs of groups per case. The fast estimation without lavaan gave the
+`group_designs.R 100`: 100 pairs of groups per case. The fast estimation without lavaan gave the
 same parameters and errors as the module (largest difference 2e-07). Percentages, except the
 bias. The simulation error of a coverage is about 1 to 2 points in each case.
 
 | Design (block size x blocks) | Persons per group | Blocks changed | Usable | False alarms | Changed found | Coverage, means | Coverage, SDs | Bias of the means |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2 x 15, 3 traits | 200 | 0 | 94 | 1 |  | 96 | 95 | .015 |
-| 2 x 15, 3 traits | 200 | 1 | 93 | 2 | 10 | 94 | 95 | −.037 |
-| 2 x 15, 3 traits | 200 | 3 | 96 | 2 | 25 | 89 | 96 | .085 |
-| 2 x 15, 3 traits | 500 | 0 | 100 | 2 |  | 95 | 97 | .006 |
-| 2 x 15, 3 traits | 500 | 1 | 100 | 2 | 86 | 96 | 93 | .001 |
-| 2 x 15, 3 traits | 500 | 3 | 100 | 2 | 53 | 78 | 94 | .081 |
-| 3 x 10, 2 traits | 200 | 0 | 84 | 10 |  | 96 | 95 | .012 |
-| 3 x 10, 2 traits | 200 | 1 | 85 | 5 | 76 | 95 | 96 | .014 |
-| 3 x 10, 2 traits | 200 | 3 | 85 | 2 | 47 | 95 | 94 | .033 |
-| 3 x 10, 2 traits | 500 | 0 | 98 | 1 |  | 96 | 96 | −.002 |
-| 3 x 10, 2 traits | 500 | 1 | 99 | 3 | 100 | 97 | 91 | .006 |
-| 3 x 10, 2 traits | 500 | 3 | 98 | 2 | 93 | 95 | 94 | .005 |
-| 3 x 10, 3 traits | 200 | 0 | 86 | 3 |  | 97 | 96 | −.010 |
-| 3 x 10, 3 traits | 200 | 1 | 80 | 1 | 38 | 94 | 96 | −.008 |
-| 3 x 10, 3 traits | 200 | 3 | 77 | 4 | 51 | 91 | 94 | −.005 |
-| 3 x 10, 3 traits | 500 | 0 | 99 | 5 |  | 96 | 93 | .006 |
-| 3 x 10, 3 traits | 500 | 1 | 99 | 4 | 98 | 95 | 94 | −.002 |
-| 3 x 10, 3 traits | 500 | 3 | 100 | 1 | 97 | 95 | 94 | −.008 |
-| 4 x 8, 2 traits | 200 | 0 | 99 | 7 |  | 91 | 95 | −.001 |
-| 4 x 8, 2 traits | 200 | 1 | 99 | 7 | 54 | 94 | 95 | −.003 |
-| 4 x 8, 2 traits | 200 | 3 | 100 | 4 | 67 | 92 | 92 | −.005 |
-| 4 x 8, 2 traits | 500 | 0 | 100 | 3 |  | 96 | 96 | .011 |
-| 4 x 8, 2 traits | 500 | 1 | 100 | 2 | 100 | 95 | 96 | .005 |
-| 4 x 8, 2 traits | 500 | 3 | 100 | 2 | 99 | 96 | 96 | −.007 |
-| 4 x 8, 3 traits | 200 | 0 | 99 | 2 |  | 96 | 93 | .011 |
-| 4 x 8, 3 traits | 200 | 1 | 99 | 3 | 52 | 95 | 96 | −.004 |
-| 4 x 8, 3 traits | 200 | 3 | 100 | 2 | 60 | 92 | 93 | −.005 |
-| 4 x 8, 3 traits | 500 | 0 | 100 | 4 |  | 94 | 96 | .000 |
-| 4 x 8, 3 traits | 500 | 1 | 100 | 5 | 99 | 94 | 95 | .004 |
-| 4 x 8, 3 traits | 500 | 3 | 100 | 2 | 96 | 95 | 96 | −.001 |
+| 2 x 15, 3 traits | 200 | 0 | 93 | 0 |  | 97 | 95 | .00 |
+| 2 x 15, 3 traits | 200 | 1 | 98 | 2 | 16 | 95 | 93 | −.03 |
+| 2 x 15, 3 traits | 200 | 3 | 94 | 2 | 28 | 82 | 96 | .11 |
+| 2 x 15, 3 traits | 500 | 0 | 100 | 1 |  | 96 | 95 | .00 |
+| 2 x 15, 3 traits | 500 | 1 | 100 | 2 | 80 | 94 | 93 | −.01 |
+| 2 x 15, 3 traits | 500 | 3 | 100 | 3 | 54 | 78 | 94 | .07 |
+| 3 x 10, 2 traits | 200 | 0 | 87 | 10 |  | 94 | 95 | −.01 |
+| 3 x 10, 2 traits | 200 | 1 | 83 | 4 | 77 | 95 | 98 | −.01 |
+| 3 x 10, 2 traits | 200 | 3 | 79 | 1 | 46 | 95 | 98 | .05 |
+| 3 x 10, 2 traits | 500 | 0 | 98 | 2 |  | 96 | 94 | −.01 |
+| 3 x 10, 2 traits | 500 | 1 | 97 | 1 | 100 | 96 | 96 | .00 |
+| 3 x 10, 2 traits | 500 | 3 | 95 | 6 | 96 | 96 | 95 | .00 |
+| 3 x 10, 3 traits | 200 | 0 | 86 | 1 |  | 97 | 95 | .00 |
+| 3 x 10, 3 traits | 200 | 1 | 79 | 1 | 39 | 95 | 95 | −.01 |
+| 3 x 10, 3 traits | 200 | 3 | 83 | 5 | 53 | 90 | 94 | −.01 |
+| 3 x 10, 3 traits | 500 | 0 | 100 | 2 |  | 94 | 95 | .00 |
+| 3 x 10, 3 traits | 500 | 1 | 99 | 2 | 99 | 94 | 96 | .00 |
+| 3 x 10, 3 traits | 500 | 3 | 93 | 1 | 95 | 94 | 97 | .00 |
+| 4 x 8, 2 traits | 200 | 0 | 99 | 4 |  | 97 | 92 | .00 |
+| 4 x 8, 2 traits | 200 | 1 | 100 | 4 | 52 | 92 | 96 | .00 |
+| 4 x 8, 2 traits | 200 | 3 | 99 | 3 | 63 | 91 | 96 | .00 |
+| 4 x 8, 2 traits | 500 | 0 | 100 | 5 |  | 95 | 96 | .00 |
+| 4 x 8, 2 traits | 500 | 1 | 99 | 2 | 99 | 97 | 96 | .00 |
+| 4 x 8, 2 traits | 500 | 3 | 100 | 1 | 98 | 94 | 98 | −.01 |
+| 4 x 8, 3 traits | 200 | 0 | 97 | 2 |  | 98 | 96 | .01 |
+| 4 x 8, 3 traits | 200 | 1 | 99 | 5 | 40 | 93 | 94 | −.02 |
+| 4 x 8, 3 traits | 200 | 3 | 98 | 1 | 63 | 94 | 91 | .00 |
+| 4 x 8, 3 traits | 500 | 0 | 100 | 2 |  | 95 | 97 | .00 |
+| 4 x 8, 3 traits | 500 | 1 | 100 | 5 | 97 | 95 | 94 | .01 |
+| 4 x 8, 3 traits | 500 | 3 | 100 | 3 | 97 | 94 | 94 | .00 |
 
-- With 500 persons and at most one changed block, the coverage is 95.6% for the means and 94.8%
-  for the standard deviations, and 3.1% of the pairs had a false alarm.
-- With three changed blocks it falls to 91.7%, and to 78% with blocks of two.
-- Starting from the solution of all the persons changed nothing measurable in 750 pairs, and
-  neither did the old rule that kept any impossible variance of a group.
+- With 500 persons and at most one changed block, the coverage is 95.2% for the means and 95%
+  for the standard deviations, and 2.4% of the pairs had a false alarm.
+- With three changed blocks that of the means falls to 91.0%, and to 78% with blocks of two.
+- If nothing differs, equal loadings were rejected in 1.1% of the pairs with 200 persons and
+  2.4% with 500, and equal thresholds in 4.1% and 3.6%: the first test is conservative.
+- **One loading 60% lower**, ten blocks of three, three traits and 1000 persons per group: found
+  in the 100 pairs; false alarms in 2%, coverage of 94.3% for the means and 93.7% for the
+  standard deviations.
+- Starting from the solution of all the persons changed the difference in the first trait by
+  more than .001 in 6 of 2848 pairs, at most by .003. It made 7 more pairs usable and 2 fewer.
 
 ## What this shows
 

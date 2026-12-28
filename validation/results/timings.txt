@@ -1,0 +1,17 @@
+# Rscript validation/timings.R all
+# 2026-12-27, R 4.6.2, ThurstoneLab 1.2.0, ThurMod 1.1.20, lavaan 0.7.4, x86_64-pc-linux-gnu
+# 14 minutes with 4 processors, OpenBLAS as the matrix library
+
+Matrix library: libblas.so.3 
+Processor: Intel(R) Xeon(R) Processor @ 2.10GHz 
+30 comparisons, complete ranks, 1000 persons: model                       3 s, 0.2 GB
+60 comparisons, complete ranks, 1000 persons: model                      13 s, 0.5 GB
+90 comparisons, complete ranks, 1000 persons: model                      35 s, 1.3 GB
+120 comparisons, complete ranks, 1000 persons: model                     87 s, 3.7 GB
+30 comparisons, single choice, 1000 persons: model                       66 s, 0.2 GB
+60 comparisons, single choice, 1000 persons: model                      467 s, 0.6 GB
+60 comparisons, complete ranks, 20000 persons: model                     34 s, 1.2 GB
+60 comparisons, one pair of groups: search for blocks that differ         6 s, 0.5 GB, 10 blocks out, at most 0.1 s between checkpoints
+60 comparisons in blocks of 3, 10000 persons: scores                      4 s, 0.2 GB
+60 comparisons in blocks of 3, 40000 persons: scores                     15 s, 0.2 GB
+90 comparisons in blocks of 4, 2000 persons: scores                       7 s, 0.2 GB

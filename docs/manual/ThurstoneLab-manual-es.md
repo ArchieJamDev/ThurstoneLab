@@ -304,19 +304,19 @@ La media del rasgo A es 0.58 más alta en el grupo B; con el bloque 5 incluido s
 
 **Hasta dónde se puede confiar**
 
-- Hacen falta al menos 200 personas por grupo, y conviene tener 500 o más. Con 250
-  personas por grupo y 30 afirmaciones, 1 de cada 4 comparaciones no fue posible; con 270
-  y 60 afirmaciones, no lo fue la mitad.
+- Hacen falta al menos 200 personas por grupo, y conviene tener 500 o más. Con 200
+  personas por grupo y 30 afirmaciones, hasta 1 de cada 5 comparaciones no fue posible; con
+  270 y 60 afirmaciones, no lo fueron 3 de cada 5.
 - En simulaciones de cinco diseños, con bloques de dos, tres y cuatro, 3 comparaciones de
-  cada 100 señalaron por error algún bloque que funcionaba igual (4 con 200 personas por
-  grupo). Con 500 personas por grupo, un bloque con una afirmación desplazada 0.5 se
-  encontró 97 veces de cada 100; con 200, solo 46. Los cambios en una carga se ven peor: una que bajó un 60 % se encontró 87
-  veces de cada 100 con 1000 personas por grupo. Los cambios menores, o los grupos más pequeños, se escapan más: no
+  cada 100 señalaron por error algún bloque que funcionaba igual, también con 200 personas
+  por grupo. Con 500 personas por grupo, un bloque con una afirmación desplazada 0.5 se
+  encontró 95 veces de cada 100; con 200, solo 44. Una carga que bajó un 60 % se encontró en las
+  100 comparaciones del único diseño probado, con 1000 personas por grupo. Los cambios menores, o los grupos más pequeños, se escapan más: no
   encontrar nada no prueba que los grupos sean iguales.
 - Los rasgos de dos grupos solo son comparables si la mayoría de los bloques funciona
   igual. Si varios cambian en la misma dirección, las diferencias en los rasgos salen
   sesgadas. Con tres bloques cambiados, los intervalos del 95 % de las medias contuvieron el
-  valor verdadero 92 veces de cada 100, y solo 78 con bloques de dos, donde la mitad de esos
+  valor verdadero 91 veces de cada 100, y solo 78 con bloques de dos, donde la mitad de esos
   bloques no se encontró. Si se señala la mitad o más, el módulo advierte que no se comparen las
   medias.
 - Con tres grupos o más, los valores p de los bloques se ajustan por todas las parejas. Los
@@ -435,9 +435,9 @@ de un R sin una biblioteca rápida de matrices:
 
 | Comparaciones | Rangos completos | Elección única |
 | --- | --- | --- |
-| 30 | 4 s | 1.5 min |
-| 60 | 17 a 27 s | 7.5 min |
-| 90 | 1 a 5 min | No se estima |
+| 30 | 3 a 4 s | 1 min |
+| 60 | 13 a 21 s | 8 min |
+| 90 | 0.5 a 4.5 min | No se estima |
 
 Para detener un análisis en marcha, cambie una opción o elimínelo. Con comparaciones sin
 conocer y entre grupos se detiene en unos segundos o, si en ese momento se está estimando un
@@ -455,8 +455,7 @@ desconocidas. Con las respuestas públicas de 2166 personas a cuatro versiones d
 cuestionario HEXACO-60 en bloques de tres (Li et al., 2025), el módulo dio
 puntuaciones en tres. En la cuarta las retuvo, porque dos rasgos no se podían
 distinguir. La comparación entre grupos da las mismas diferencias que un modelo conjunto
-en lavaan, pero solo se ha probado con grupos simulados y con mitades al azar de datos
-reales, no con grupos reales que difieran. Los detalles están en [`validation/`](../../validation/README.md).
+en lavaan, y se comprobó con grupos simulados y con mitades al azar de datos reales. Los detalles están en [`validation/`](../../validation/README.md).
 
 ## 10. Simulación y tamaño muestral
 

@@ -1,0 +1,19 @@
+# Rscript validation/group_comparison.R
+# 2026-12-27, R 4.6.2, ThurstoneLab 1.2.0, ThurMod 1.1.20, lavaan 0.7.4, x86_64-pc-linux-gnu
+# 0 minutes with 4 processors
+
+1. Nine blocks as equal, lavaan (both groups at once) and module
+ trait lavaan_mean module_mean lavaan_sd module_sd
+     A      0.5656      0.5783     1.209     1.189
+     B     -0.0377     -0.0393     0.955     0.963
+     C     -0.0449     -0.0506     1.000     1.031
+
+2. Error at each score, over the three traits
+ score persons curve module_se real_error
+  -1.5     784 0.505     0.514      0.551
+  -1.0    1803 0.460     0.467      0.478
+  -0.5    2762 0.432     0.436      0.452
+   0.0    3167 0.421     0.424      0.427
+   0.5    2742 0.426     0.432      0.434
+   1.0    1851 0.449     0.458      0.465
+   1.5     848 0.489     0.503      0.525

@@ -293,8 +293,8 @@ declaration.
 ### validation/
 
 Comparison of the design, the estimation, the scores and the simulation with ThurMod and
-lavaan,
-and with the parameters that generated the example.
+lavaan, and with the parameters that generated the example. `results/` keeps the output behind
+the figures of the documentation.
 
 -------------------------------------------------------------------------------
 
